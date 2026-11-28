@@ -2048,20 +2048,61 @@ function syncAudio(){
   const want = S.signedIn && S.playing;
   if (S.signedIn && S.now && realTape(S.now)) loadReal(); else unloadReal();
   audioSync = true;
-  if (want && audio.paused) audio.play().catch(() => {});
+  if (want && audio.paused) startAudio();
   if (!want && !audio.paused) audio.pause();
   audioSync = false;
-  if (MS) MS.playbackState = want ? 'playing' : (S.signedIn && S.now ? 'paused' : 'none');
+  if (MS) MS.playbackState = want && !audio.paused ? 'playing' : (S.signedIn && S.now ? 'paused' : 'none');
   updateMeta(); updatePosition(true);
 }
+/* Start the audio. If the phone refuses (for example after it has been asleep), try once more with the
+   stream reloaded at the same point; if that fails too, show it as paused rather than pretending it plays. */
+function startAudio(retry){
+  const p = audio.play();
+  if (!p || !p.catch) return;
+  p.then(() => { if (MS) MS.playbackState = 'playing'; updatePosition(true); }).catch(err => {
+    if (!S.playing) return;
+    if (!retry && realKey && err && err.name !== 'NotAllowedError') { reloadAtSameSpot(); startAudio(true); return; }
+    S.playing = false; render();
+    if (err && err.name === 'NotAllowedError') toast('Tap play to carry on', 'Your phone paused the music.');
+  });
+}
+/* Load the same tape again from where it was. Used when the stream has gone quiet. */
+function reloadAtSameSpot(){
+  const sec = realSec(), d = dur();
+  realKey = ''; S.progress = Math.min(99.9, sec / d * 100);
+  loadReal();
+}
+/* Watchdog: if the app says it's playing but the music hasn't moved for a few seconds (the phone slept and
+   dropped the stream), reload the stream at the same point; if it's still stuck, stop and say so. */
+let wdLast = -1, wdStuck = 0;
+setInterval(() => {
+  if (!realKey || !S.playing || scrubbing) { wdStuck = 0; wdLast = audio.currentTime; return; }
+  if (audio.paused) startAudio();
+  const moved = Math.abs(audio.currentTime - wdLast) > 0.05; wdLast = audio.currentTime;
+  wdStuck = moved ? 0 : wdStuck + 1;
+  if (wdStuck >= 2 && MS) MS.playbackState = 'paused';   // the lock screen stops counting while nothing is heard
+  const busyNow = $('app').classList.contains('buffering');
+  if (wdStuck === (busyNow ? 8 : 4)) reloadAtSameSpot(), startAudio(true);
+  if (wdStuck >= 14) { wdStuck = 0; S.playing = false; render(); toast('The music stopped', 'Check your connection, then tap play.'); }
+}, 1000);
+/* Coming back to the app (screen on, or switching back to it): make what you see match what you hear. */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !S.signedIn) return;
+  if (S.playing && audio.paused) startAudio();
+  if (!S.playing && !audio.paused && realKey) { S.playing = true; }
+  render();
+});
+/* keep the lock screen in step with the real audio */
+audio.addEventListener('playing', () => { if (MS && S.playing) MS.playbackState = 'playing'; });
+audio.addEventListener('pause', () => { if (MS) MS.playbackState = S.playing && !switching ? MS.playbackState : 'paused'; });
 /* iPhone can pause the audio itself (a call, another app, the lock-screen button): follow it */
 audio.addEventListener('pause', () => { if (!audioSync && !switching && S.playing) { S.playing = false; render(); } });
 ['playing', 'loadedmetadata', 'error'].forEach(ev => audio.addEventListener(ev, () => { if (ev !== 'loadedmetadata' || !S.playing) switching = false; }));
 audio.addEventListener('play', () => { if (!audioSync && !S.playing && S.signedIn) { S.playing = true; render(); } });
 if (MS) {
   const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
-  h('play', () => { if (!S.playing) { if (S.progress >= 100) play(S.now); else { S.playing = true; if (!timer) timer = setInterval(tick, 120); render(); } } });
-  h('pause', () => { if (S.playing) { S.playing = false; render(); } });
+  h('play', () => { if (S.progress >= 100) { play(S.now); return; } audioSync = true; S.playing = true; startAudio(); audioSync = false; if (!timer) timer = setInterval(tick, 120); render(); });
+  h('pause', () => { S.playing = false; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
   h('nexttrack', () => skip(1));
   h('previoustrack', () => { if (S.progress > 8) { S.progress = 0; updateProgress(); updatePosition(true); } else skip(-1); });
   h('seekto', d => { S.progress = Math.max(0, Math.min(99.9, d.seekTime / dur() * 100)); S.curTrack = -2; updateProgress(); updatePosition(true); });
@@ -2466,6 +2507,7 @@ function togglePlay(){
   if (!S.playing && S.last !== S.now) { play(S.now, {keep:true}); return; }
   S.playing = !S.playing;
   if (S.playing && !timer) timer = setInterval(tick, 120);
+  if (S.playing && realKey && audio.paused) { audioSync = true; startAudio(); audioSync = false; }
   render();
 }
 function setVol(v, fromSlider){
