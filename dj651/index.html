@@ -2020,11 +2020,11 @@ function unloadReal(){
   audio.loop = SILENCE_LOOP; audio.src = SILENT_SRC;
 }
 /* Move the audio to where the needle is. If the audio isn't ready yet, it happens on loadedmetadata. */
-let seekTarget = -1;
+let seekTarget = -1, seekTargetAt = 0;   // where the last jump should land, and when it was made
 function applySeek(){
   if (!realKey) return;
   const d = dur();
-  lastP = S.progress; seekTarget = Math.min(d - 0.5, S.progress / 100 * d);
+  lastP = S.progress; seekTarget = Math.min(d - 0.5, S.progress / 100 * d); seekTargetAt = Date.now();
   if (audio.readyState < 1) { seekPending = true; return; }
   seekPending = false;
   try { audio.currentTime = Math.min(d - 0.5, S.progress / 100 * d); } catch (e) { seekPending = true; }
@@ -2041,9 +2041,14 @@ function followAudio(){
 function tickReal(){ if (seekPending && audio.readyState >= 1) applySeek(); }
 audio.addEventListener('timeupdate', followAudio);
 audio.addEventListener('loadedmetadata', () => { if (realKey && seekPending) applySeek(); });
-['canplay', 'playing'].forEach(ev => audio.addEventListener(ev, () => {
-  if (realKey && seekTarget >= 0 && !audio.seeking && Math.abs(audio.currentTime - seekTarget) > 2) { try { audio.currentTime = seekTarget; } catch (e) {} }
-  if (ev === 'playing') seekTarget = -1;
+/* Only straight after a jump: once it has landed, or a few seconds have passed, the check is dropped. (Before,
+   a check left over from an earlier jump could fire on the next play after a pause and pull the mix back.) */
+['canplay', 'playing', 'seeked'].forEach(ev => audio.addEventListener(ev, () => {
+  if (seekTarget < 0) return;
+  if (Date.now() - seekTargetAt > 8000 || !realKey) { seekTarget = -1; return; }
+  if (audio.seeking) return;
+  if (Math.abs(audio.currentTime - seekTarget) <= 2) { seekTarget = -1; return; }
+  try { audio.currentTime = seekTarget; } catch (e) {}
 }));
 audio.addEventListener('ended', () => { if (realKey && S.playing) ended(); });
 audio.addEventListener('error', () => { if (realKey && (appleNative || blobUrl)) streamTrouble(); });
@@ -2135,7 +2140,7 @@ audio.addEventListener('play', () => { if (!audioSync && !S.playing && S.signedI
 if (MS) {
   const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
   h('play', () => { if (S.progress >= 100) { play(S.now); return; } audioSync = true; S.playing = true; startAudio(); audioSync = false; if (!timer) timer = setInterval(tick, 120); render(); });
-  h('pause', () => { S.playing = false; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
+  h('pause', () => { S.playing = false; seekTarget = -1; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
   h('nexttrack', () => skip(1));
   h('previoustrack', () => { if (S.progress > 8) { S.progress = 0; updateProgress(); updatePosition(true); } else skip(-1); });
   h('seekto', d => { S.progress = Math.max(0, Math.min(99.9, d.seekTime / dur() * 100)); S.curTrack = -2; updateProgress(); updatePosition(true); });
@@ -2543,6 +2548,7 @@ function togglePlay(){
   if (S.progress >= 100) { play(S.now); return; }
   if (!S.playing && S.last !== S.now) { play(S.now, {keep:true}); return; }
   S.playing = !S.playing;
+  if (!S.playing) seekTarget = -1;
   if (S.playing && !timer) timer = setInterval(tick, 120);
   if (S.playing && realKey && audio.paused) { audioSync = true; startAudio(); audioSync = false; }
   render();
