@@ -1118,8 +1118,20 @@ const toSecs = len => { const [m,s] = len.split(':').map(Number); return m*60+s;
 const mmss = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const hrs = len => { const m = Math.round(toSecs(len)/60); return m >= 60 ? `${Math.floor(m/60)} hr ${m%60} min` : `${m} min`; };
 const dur = () => S.preview ? Math.min(PREVIEW, toSecs(byId[S.now].len)) : toSecs(byId[S.now].len);
-const tracks = id => (TRACKS[id] || []).map(x => { const [a,t] = x.split('|'); return t ? {a, t} : {a:DJ.name, t:a}; });
-const trackAt = (id, pct) => { const n = tracks(id).length; return n ? Math.min(n-1, Math.floor(pct/100*n)) : -1; };
+/* Song names and start times. The DJ sets them in the Control Centre; in this demo they reach the app through
+   storage shared on the same device. Without them, songs are spread evenly across the tape. */
+let TIMES = (() => { try { return JSON.parse(localStorage.getItem(DJ.key + '-times') || '{}'); } catch (e) { return {}; } })();
+const tracks = id => TIMES[id] && TIMES[id].length ? TIMES[id].map(x => ({a: x.a || DJ.name, t: x.t})) : (TRACKS[id] || []).map(x => { const [a,t] = x.split('|'); return t ? {a, t} : {a:DJ.name, t:a}; });
+/* where each block on the strip starts, in seconds: real song start times when set, else even */
+function starts(id){
+  const total = toSecs(byId[id].len), n = segCount(id), T = TIMES[id];
+  if (T && T.length === n) return T.map(x => Math.max(0, Math.min(total - 1, +x.s || 0)));
+  return Array.from({length: n}, (_, i) => i / n * total);
+}
+const blockLen = (id, st, i) => (i + 1 < st.length ? st[i + 1] : toSecs(byId[id].len)) - st[i];
+const idxAt = (id, sec) => { const st = starts(id); let k = 0; for (let i = 0; i < st.length; i++) if (st[i] <= sec + 0.01) k = i; return k; };
+const trackAt = (id, pct) => tracks(id).length ? idxAt(id, pct / 100 * toSecs(byId[id].len)) : -1;
+addEventListener('storage', e => { if (e.key === DJ.key + '-times') { try { TIMES = JSON.parse(e.newValue || '{}'); } catch (err) {} S.curTrack = -2; render(); } });
 const topPage = () => S.stack[S.stack.length - 1];
 /* Missed payment: Listen keeps working for a 14-day grace period while the card is retried */
 const GRACE_DAYS = 14;
@@ -1319,14 +1331,14 @@ const myLove = (id, i) => S.churs.filter(c => c.id === id && c.kind === 'song' &
    song list, "song" means the 5-minute block and "blend" the mixing in it. */
 function churSpot(id){
   const m = byId[id], tr = tracks(id), total = toSecs(m.len), sec = Math.max(0, realSec());
-  const n = segCount(id), i = Math.min(n - 1, Math.floor(sec / total * n)), into = sec / total * n - i;
+  const n = segCount(id), st = starts(id), i = idxAt(id, sec), into = (sec - st[i]) / Math.max(1, blockLen(id, st, i));
   const bi = !tr.length ? i : into < 0.35 && i > 0 ? i - 1 : i < n - 1 ? i : i - 1;
   return {id, sec, i, bi};
 }
 function churLabel(id, kind, k){
-  const tr = tracks(id), total = toSecs(byId[id].len), n = segCount(id);
-  if (kind === 'song') return tr[k] ? `${tr[k].t} · ${tr[k].a}` : `The mix from ${mmss(k / n * total)}`;
-  return tr[k] && tr[k + 1] ? `${tr[k].t} into ${tr[k + 1].t}` : `The mixing from ${mmss(k / n * total)}`;
+  const tr = tracks(id), st = starts(id);
+  if (kind === 'song') return tr[k] ? `${tr[k].t} · ${tr[k].a}` : `The mix from ${mmss(st[k] || 0)}`;
+  return tr[k] && tr[k + 1] ? `${tr[k].t} into ${tr[k + 1].t}` : `The mixing from ${mmss(st[k] || 0)}`;
 }
 function churSheet(){
   if (!S.now) return;
@@ -1481,7 +1493,7 @@ function mixPage(id){
   else if (PASS_ONLY) leftActs = `<button class="pill" data-act="plan" data-plan="listen">Get the pass $${PASS}/mth</button>`;
   else leftActs = `<button class="pill" data-act="buynow" data-id="${id}">Buy $${PRICE}</button><button class="a" data-act="addcart" data-id="${id}" aria-label="Add to cart">${ic(inCart(id)?'added':'add')}</button>`;
   const total = toSecs(m.len);
-  const rows = `<div class="thead"><span class="tno">#</span><span>Title</span><span class="tst">Starts at</span><span></span></div>` + (tr.length ? tr.map((t, i) => `<div class="trk ${cur && S.curTrack === i ? 'cur' : ''}" data-act="playat" data-id="${id}" data-i="${i}"><span class="tno"><i>${i + 1}</i>${ic('play')}</span><div style="min-width:0"><div class="tn">${t.t}</div><div class="ta">${t.a}</div></div><span class="tst tab">${mmss(i / tr.length * total)}</span><span class="more" data-act="mixmore" data-id="${id}">${ic('dots')}</span></div>`).join('')
+  const rows = `<div class="thead"><span class="tno">#</span><span>Title</span><span class="tst">Starts at</span><span></span></div>` + (tr.length ? tr.map((t, i) => `<div class="trk ${cur && S.curTrack === i ? 'cur' : ''}" data-act="playat" data-id="${id}" data-i="${i}"><span class="tno"><i>${i + 1}</i>${ic('play')}</span><div style="min-width:0"><div class="tn">${t.t}</div><div class="ta">${t.a}</div></div><span class="tst tab">${mmss(starts(id)[i])}</span><span class="more" data-act="mixmore" data-id="${id}">${ic('dots')}</span></div>`).join('')
     : `<div class="trk" data-act="play" data-id="${id}"><span class="tno"><i>1</i>${ic('play')}</span><div style="min-width:0"><div class="tn">${m.t} (full mix)</div><div class="ta">${DJ.name} · ${hrs(m.len)}</div></div><span class="tst tab">0:00</span><span class="more" data-act="mixmore" data-id="${id}">${ic('dots')}</span></div><p class="note">${DJ.name} hasn’t added the tracklist for this one yet.</p>`);
   return `<div class="mp" style="--pc:${c1};--pd:${c2}">
     <div class="mp-bg"></div>
@@ -1539,17 +1551,17 @@ function cartPage(){
 function fullPlayer(){
   const m = byId[S.now], own = owns(m.id), tr = tracks(m.id), n = segCount(m.id), total = toSecs(m.len);
   const dev = DEVICES.find(d => d.id === S.device);
-  const locked = i => S.preview && i / n * total >= PREVIEW;
+  const st = starts(m.id), locked = i => S.preview && st[i] >= PREVIEW;
   let cta = '';
   if (PASS_ONLY) cta = passCta(m.id);
   else if (own) cta = `<div class="card plain"><h3>You own this mix</h3><p style="margin:0;color:var(--muted);font-size:13.5px">Download the MP3 any time, even without a plan.</p><div class="cta"><button class="btn white" data-act="download" data-id="${m.id}">${ic('arrow')} Download MP3</button></div></div>`;
   else if (member()) cta = `<div class="card plain"><h3>Keep it forever</h3><p style="margin:0;color:var(--muted);font-size:13.5px">It's included with Listen. Buy the MP3 to keep it even if you cancel.</p><div class="cta"><button class="btn gold" data-act="buynow" data-id="${m.id}">Buy for $${MEMBER_PRICE}</button></div></div>`;
   else cta = `<div class="card plain"><h3>Own this mix</h3><p style="margin:0;color:var(--muted);font-size:13.5px">Buy it to keep and download, or stream every mix with Listen.</p><div class="cta"><button class="btn gold" data-act="buynow" data-id="${m.id}">Buy now $${PRICE}</button><button class="btn ghost" data-act="plan" data-plan="listen">Listen $${PASS}/mth</button></div></div>`;
-  const heat = Array.from({length:n}, (_, i) => `<i style="height:${Math.min(100, heatOf(m.id, i) + myLove(m.id, i) * 14)}%"></i>`).join('');
-  const segs = Array.from({length:n}, (_, i) => `<button class="${locked(i) ? 'lock' : ''}" data-act="seg" data-i="${i}" aria-label="${tr[i] ? `${tr[i].t}, ${tr[i].a}` : `From ${mmss(i / n * total)}`}${locked(i) ? ', locked' : ''}"></button>`).join('');
+  const heat = Array.from({length:n}, (_, i) => `<i style="flex:${blockLen(m.id, st, i)};height:${Math.min(100, heatOf(m.id, i) + myLove(m.id, i) * 14)}%"></i>`).join('');
+  const segs = Array.from({length:n}, (_, i) => `<button class="${locked(i) ? 'lock' : ''}" style="flex:${blockLen(m.id, st, i)}" data-act="seg" data-i="${i}" aria-label="${tr[i] ? `${tr[i].t}, ${tr[i].a}` : `From ${mmss(st[i])}`}${locked(i) ? ', locked' : ''}"></button>`).join('');
   const list = tr.length
     ? `<div class="qlist"><h3>Song list <small>${DJ.rateWord}s</small></h3><ol class="tl nd-tl" id="tl">${tr.map((t, i) => `<li class="${locked(i) ? 'lock' : ''}" data-act="seg" data-i="${i}"><span class="i">${i + 1}</span><span class="ti"><b>${t.t}</b><small>${t.a}</small></span><span class="tm tab">${locked(i) ? 'Locked' : `♥ ${Math.round(heatOf(m.id, i) * 2.4) + myLove(m.id, i)}`}</span></li>`).join('')}</ol></div>`
-    : `<p class="note">${DJ.name} hasn’t added the song list for this one yet, so each block is 5 minutes.</p>`;
+    : `<p class="note">${DJ.name} hasn’t added the song list for this one yet, so each block is 5 minutes. Once the song list and start times are set in the Control Centre, they show here.</p>`;
   return `<div class="fp nd g">
     <div class="fp-top"><button data-act="collapse" aria-label="Close player">${ic('down')}</button>
       <div class="c"><small>${S.preview ? `${PV} preview` : S.dial ? `Now playing · ${dialName()} next` : 'Now playing'}</small><b>${m.t}</b></div>
@@ -1676,7 +1688,7 @@ function updateProgress(){
   $('nav').style.setProperty('--p', pct + '%'); $('pbar').style.setProperty('--p', pct + '%');
   if ($('fpsong')) { $('fpsong').textContent = ti >= 0 ? tr[ti].t : byId[S.now].t; $('fpart').textContent = ti >= 0 ? tr[ti].a : DJ.name; $('fpn').textContent = ti >= 0 ? `Song ${ti + 1} of ${tr.length}` : 'Full tape'; }
   const st = $('ndstrip');
-  if (st) { const sn = segCount(S.now), si = Math.min(sn - 1, Math.floor(pct / 100 * sn));
+  if (st) { const si = idxAt(S.now, pct / 100 * toSecs(byId[S.now].len));
     if (st.dataset.si !== String(si)) { st.dataset.si = si; st.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('cur', i === si); b.classList.toggle('done', i < si); }); } }
   if ($('fpnow')) $('fpnow').textContent = ti >= 0 ? `${tr[ti].t} · ${tr[ti].a}` : DJ.name;
   if ($('msub') && ti >= 0) $('msub').textContent = `${S.preview ? 'Preview · ' : ''}${tr[ti].t} · ${tr[ti].a}`;
@@ -2194,11 +2206,11 @@ document.addEventListener('click', e => {
       return; }
     case 'dialoff': S.dial = null; break;
     case 'seg': case 'segstep': {
-      const n = segCount(S.now), total = toSecs(byId[S.now].len), at = fullPct() / 100 * n;
-      let i = a === 'seg' ? +b.dataset.i : Math.floor(at) + (+b.dataset.d);
-      if (a === 'segstep' && +b.dataset.d < 0 && (at % 1) * total / n > 4) i += 1;
+      const st = starts(S.now), n = st.length, total = toSecs(byId[S.now].len), now = fullPct() / 100 * total, cur = idxAt(S.now, now);
+      let i = a === 'seg' ? +b.dataset.i : cur + (+b.dataset.d);
+      if (a === 'segstep' && +b.dataset.d < 0 && now - st[cur] > 4) i += 1;
       i = Math.max(0, Math.min(n - 1, i));
-      const sec = i / n * total;
+      const sec = st[i];
       if (S.preview && sec >= dur()) {
         PASS_ONLY ? passOffer('Past the free preview', 'That song is on the full tape') : offer('Past the free preview', 'That song is on the full tape', `The free preview is the first ${PREVIEW_MIN} minutes. Own ${byId[S.now].t} for $${PRICE} and drop the needle anywhere.`,
           [{act:'buynow', id:S.now, label:`Own it $${PRICE}`}, {act:'plan', plan:'listen', label:'Every tape for $' + PASS + '/mth'}, {act:'closesheet', label:'Not now'}]);
@@ -2254,10 +2266,10 @@ document.addEventListener('click', e => {
       play(id); return;
     case 'playat': {
       const n = tracks(id).length, i = +b.dataset.i;
-      play(id, {at: n ? i / n * 100 + 0.01 : 0}); return; }
+      play(id, {at: n ? starts(id)[i] / toSecs(byId[id].len) * 100 + 0.01 : 0}); return; }
     case 'seekto': {
       if (S.preview) return;
-      S.progress = (+b.dataset.i) / tracks(S.now).length * 100 + 0.01; S.curTrack = -2; updateProgress(); return; }
+      S.progress = starts(S.now)[+b.dataset.i] / toSecs(byId[S.now].len) * 100 + 0.01; S.curTrack = -2; updateProgress(); return; }
     case 'toggle': togglePlay(); return;
     case 'next': { const l = upNext(); play(S.shuffle ? l[Math.floor(Math.random()*l.length)].id : l[0].id); return; }
     case 'prev': {
