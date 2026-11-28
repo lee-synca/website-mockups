@@ -467,7 +467,7 @@ const TRACKS = {
    demo that's how song start times set here reach the app, and how ratings fans give in the app show here.
    In the real app both go through the server. */
 const KEY = 'six51';
-const PASS_ONLY = true, PASS_PRICE = 29;
+const PASS_ONLY = true, PASS_PRICE = 14.99, PREMIUM_PRICE = 19.99, PREMIUM_DAYS = 30;   // Standard, Premium, and how long new tapes are Premium-only
 const MEDIA = {base: 'https://dj651-media.pages.dev/t192/', tapes: ['90s2','moon2','casa1','summer4','685music1','party1','vibe1','moon4','retro1','splash1','rocket','2000s2','2000s1','garage3','superbass','garage1','ridin1','kingdom','pills','sun1','popn1','taperock','90s1','summer2','froton','moon1','swag1']};
 const loadJSON = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 let TIMES = loadJSON(KEY + '-times') || {};
@@ -569,6 +569,8 @@ const FANS = Array.from({length: 148}, (_, i) => {
     stop: !sms && rnd() < .12, billDay: 1 + Math.floor(rnd() * 28), graceDay: plan === 'grace' ? 1 + Math.floor(rnd() * 12) : 0,
     months: plan === 'listen' || plan === 'grace' ? 1 + Math.floor(rnd() * Math.min(14, joined / 30)) : plan === 'cancelled' ? 1 + Math.floor(rnd() * 4) : 0, gifts: []};
 });
+FANS.forEach((f, i) => { f.tier = (i * 7) % 10 < 3 ? 'premium' : 'standard'; });   // about 3 in 10 members on Premium (example)
+const passPrice = f => f && f.tier === 'premium' ? PREMIUM_PRICE : PASS_PRICE;
 const fanBy = id => FANS.find(f => f.id === id);
 const isMember = f => f.plan === 'listen' || f.plan === 'grace';
 
@@ -581,7 +583,7 @@ for (let d = 44; d >= 0; d--) {
   for (let k = 0; k < n; k++) {
     const fan = FANS[Math.floor(rnd() * FANS.length)];
     if (PASS_ONLY) {
-      ORDERS.push({id: 'SO' + (++oid), day: d, fan: fan.id, kind: 'listen', mixes: [], amount: PASS_PRICE, status: 'paid', via: pick(['Preview ended','Drop announcement','Tape page','Gig QR code','Shared link'])});
+      ORDERS.push({id: 'SO' + (++oid), day: d, fan: fan.id, kind: 'listen', mixes: [], amount: passPrice(fan), status: 'paid', via: pick(['Preview ended','Drop announcement','Tape page','Gig QR code','Shared link'])});
     } else if (rnd() < .14) {
       const ids = new Set(); while (ids.size < 3) ids.add(paid[Math.floor(rnd() ** 1.5 * paid.length)].id);
       ORDERS.push({id: 'SO' + (++oid), day: d, fan: fan.id, kind: 'bundle', mixes: [...ids], amount: isMember(fan) ? 30 : 45, status: 'paid', via: 'Back-to-back offer'});
@@ -591,9 +593,9 @@ for (let d = 44; d >= 0; d--) {
     }
   }
   FANS.filter(f => (f.plan === 'listen' || f.plan === 'cancelled' && f.last > d) && f.billDay === day.getDate())
-    .forEach(f => ORDERS.push({id: 'SO' + (++oid), day: d, fan: f.id, kind: 'listen', mixes: [], amount: PASS_PRICE, status: 'paid', via: 'Pass renewal'}));
+    .forEach(f => ORDERS.push({id: 'SO' + (++oid), day: d, fan: f.id, kind: 'listen', mixes: [], amount: passPrice(f), status: 'paid', via: 'Pass renewal'}));
   FANS.filter(f => f.plan === 'grace' && f.graceDay === d)
-    .forEach(f => ORDERS.push({id: 'SO' + (++oid), day: d, fan: f.id, kind: 'listen', mixes: [], amount: PASS_PRICE, status: 'failed', via: 'Pass renewal'}));
+    .forEach(f => ORDERS.push({id: 'SO' + (++oid), day: d, fan: f.id, kind: 'listen', mixes: [], amount: passPrice(f), status: 'failed', via: 'Pass renewal'}));
 }
 ORDERS.reverse();
 ORDERS.forEach(o => o.mixes.forEach(id => { if (o.status === 'paid') fanBy(o.fan).owned.add(id); }));
@@ -610,7 +612,7 @@ const TRIGGERS_ALL = [
   {id:'payfail', name:'Missed payment', when:'A pass payment fails (reminders on day 0 and day 7, the pass ends on day 14)', msg:"Your pass payment didn't go through. Update your card by {date} to keep streaming.", channels:['text','email'], on:true, sent:23, sales:15, rev:435},
   {id:'winback', name:'Come back to the pass', when:'The pass ended because of a missed payment', msg:'Come back to the pass for $15. Everything in your Library unlocks again straight away.', price:'15', priceLabel:'First month back', channels:['email','app'], on:false, sent:0, sales:0, rev:0},
 ];
-const TRIGGERS = PASS_ONLY ? TRIGGERS_ALL.filter(t => !['b2b','repeat','spend'].includes(t.id)).map(t => t.id === 'preview' ? {...t, msg:'Want the full tape? Get the pass and play every tape for ${PASS_PRICE} a month.'} : t) : TRIGGERS_ALL;
+const TRIGGERS = PASS_ONLY ? TRIGGERS_ALL.filter(t => !['b2b','repeat','spend'].includes(t.id)).map(t => t.id === 'preview' ? {...t, msg:'Want the full tape? Get the pass from ${PASS_PRICE} a month and play every tape.'} : t) : TRIGGERS_ALL;
 const OFFERS = PASS_ONLY ? [
   {id:'o1', name:'Founding fans', type:'code', detail:'First 100 fans keep $7.99 a month for as long as they stay', code:'FOUNDING651', start: iso(dayOf(20)), end:'', uses:64, on:true},
   {id:'o2', name:'Gig night', type:'code', detail:'First month free, on the flyer and the screen at gigs', code:'651LIVE', start: iso(dayOf(9)), end: iso(dayOf(-21)), uses:23, on:true},
@@ -625,7 +627,7 @@ const BLASTS = [
   {mix:'90s5', when: dayOf(101), audience:"The 90's Tape fans", push:44, text:26, email:49, opened:72, sales:24},
 ];
 const HOME = {featured:'auto', shelves: ['new','tapes','rnb','island','pacific','party','hiphop','summer','classics','cruise','gospel','country'].map(id => ({id, on:true}))};
-const SETTINGS = {price:19, listen:PASS_PRICE, member:12, preview:10, grace:14, bundleN:3, bundle:45, bundleMember:30,
+const SETTINGS = {price:19, listen:PASS_PRICE, premium:PREMIUM_PRICE, premiumDays:PREMIUM_DAYS, member:12, preview:10, grace:14, bundleN:3, bundle:45, bundleMember:30,
   consent:'Text me offers and new mix alerts. Reply STOP any time.', receipt: PASS_ONLY ? 'Thanks for supporting DJ 651. Every tape is yours to play while your pass is on.' : 'Thanks for supporting DJ 651. Your mix is yours to keep.', splash:true, accent:'#f5c542'};
 const TEAM = [
   {name:'DJ 651', email:'owner@example.com', role:'owner', last:0, you:true},
@@ -704,7 +706,7 @@ function applyTheme(c){
 const curTheme = () => document.documentElement.getAttribute('data-theme') || 'auto';
 const mixCell = m => `<div class="cell"><img class="thumb" src="${cover(m.id)}" alt="" loading="lazy"><div><b>${esc(m.t)}</b><span>${esc(m.genre)}</span></div></div>`;
 const statusTag = s => `<span class="tag tag--${s}">${s}</span>`;
-const planTag = p => ({listen:'<span class="tag tag--listen">Pass</span>', grace:'<span class="tag tag--grace">Payment failed</span>', cancelled:'<span class="tag tag--cancelled">Cancelled</span>', ppm:`<span class="tag">${PASS_ONLY ? 'Free' : 'Pay per mix'}</span>`})[p];
+const planTag = (p, f) => p === 'listen' && f && f.tier === 'premium' ? '<span class="tag tag--listen">Premium</span>' : ({listen:`<span class="tag tag--listen">${PASS_ONLY ? 'Standard' : 'Pass'}</span>`, grace:'<span class="tag tag--grace">Payment failed</span>', cancelled:'<span class="tag tag--cancelled">Cancelled</span>', ppm:`<span class="tag">${PASS_ONLY ? 'Free' : 'Pay per mix'}</span>`})[p];
 const switchEl = (attrs, on) => `<label class="switch"><input type="checkbox" ${attrs} ${on ? 'checked' : ''}><span></span></label>`;
 
 /* ---------- charts ---------- */
@@ -856,6 +858,7 @@ function mixEditor(id){
         <div class="grid3"><div class="field"><label for="f-status">Status</label><select id="f-status" data-f="status">${[['draft','Draft (only you can see it)'],['scheduled','Scheduled'],['live','Live'],['hidden','Hidden (owners keep it)']].map(([k, l]) => `<option value="${k}" ${m.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
           <div class="field"><label for="f-d">Release date</label><input id="f-d" type="date" data-f="d" value="${esc(m.d)}"></div>
           <div class="field"><label for="f-time">Drop time</label><input id="f-time" type="time" data-f="time" value="${esc(m.time || '18:00')}"></div></div>
+        ${PASS_ONLY && PREMIUM_DAYS ? `<div class="hint" style="margin:-4px 0 12px">Premium members get it the day it drops. Standard members get it ${PREMIUM_DAYS} days later.</div>` : ''}
 ${PASS_ONLY ? '' : `        <div class="field"><label>Price</label><div class="radios">\${[['default',\`Standard ($\${SETTINGS.price})\`],['custom','Custom price'],['free','Free download']].map(([k, l]) => \`<label class="check"><input type="radio" name="pm" data-pm="\${k}" \${m.priceMode === k ? 'checked' : ''}>\${l}</label>\`).join('')}
           <input id="f-price" type="number" min="1" step="1" style="width:110px" data-f="price" value="\${m.priceMode === 'custom' ? m.price : ''}" placeholder="$" aria-label="Custom price" \${m.priceMode === 'custom' ? '' : 'disabled'}></div>
           <div class="hint">Pass members always pay $\${SETTINGS.member} to keep a paid mix.</div></div>
@@ -1334,7 +1337,7 @@ function fanList(){
 }
 function fanRows(){
   const list = fanList(), per = 20, pages = Math.max(1, Math.ceil(list.length / per)); fanPage = Math.min(fanPage, pages - 1);
-  const rows = list.slice(fanPage * per, fanPage * per + per).map(f => `<tr class="click" data-href="#fans/${f.id}"><td><b>${esc(f.name)}</b><div class="muted" style="font-size:12.5px">${esc(f.city)}</div></td><td>${planTag(f.plan)}</td><td class="num">${f.owned.size}</td><td class="num">${num(f.plays)}</td><td class="tab">${ago(f.last)}</td><td>${f.sms ? '<span class="tag tag--yes">Yes</span>' : f.stop ? '<span class="tag tag--cancelled">Replied STOP</span>' : '<span class="tag">No</span>'}</td><td class="num">${money(fanSpent(f))}</td></tr>`).join('') || `<tr><td colspan="7" class="empty">No fans match.</td></tr>`;
+  const rows = list.slice(fanPage * per, fanPage * per + per).map(f => `<tr class="click" data-href="#fans/${f.id}"><td><b>${esc(f.name)}</b><div class="muted" style="font-size:12.5px">${esc(f.city)}</div></td><td>${planTag(f.plan, f)}</td><td class="num">${f.owned.size}</td><td class="num">${num(f.plays)}</td><td class="tab">${ago(f.last)}</td><td>${f.sms ? '<span class="tag tag--yes">Yes</span>' : f.stop ? '<span class="tag tag--cancelled">Replied STOP</span>' : '<span class="tag">No</span>'}</td><td class="num">${money(fanSpent(f))}</td></tr>`).join('') || `<tr><td colspan="7" class="empty">No fans match.</td></tr>`;
   return {rows, pager: `<span>${list.length} fans${list.length > per ? ` · page ${fanPage + 1} of ${pages}` : ''}</span><span style="display:flex;gap:6px"><button class="btn btn--soft btn--sm" data-act="fanPrev" ${fanPage ? '' : 'disabled'}>Previous</button><button class="btn btn--soft btn--sm" data-act="fanNext" ${fanPage < pages - 1 ? '' : 'disabled'}>Next</button></span>`};
 }
 function fans(){
@@ -1354,7 +1357,7 @@ function fanDetail(id){
   return `<a class="back" href="#fans">${ic('back')}All fans</a>
   <div class="head"><div><h1>${esc(f.name)}</h1><p>${esc(f.email)}${f.phone ? ` · ${esc(f.phone)}` : ''} · ${esc(f.city)} · joined ${fmtDY(joined)}</p></div>
     <div class="head__actions"><button class="btn btn--soft btn--sm" data-act="gift" data-id="${f.id}">${ic('gift')}Gift a mix</button><button class="btn btn--soft btn--sm" data-act="refund" data-id="${f.id}">Refund</button>${isMember(f) || f.plan === 'cancelled' ? `<button class="btn btn--soft btn--sm" data-act="extend" data-id="${f.id}">Add 30 days of the pass</button>` : ''}<button class="btn btn--soft btn--sm" data-act="receipt" data-id="${f.id}">Resend last receipt</button></div></div>
-  <div class="tiles"><div class="tile"><div class="tile__num">${planTag(f.plan)}</div><div class="tile__cap">${f.plan === 'grace' ? `Day ${f.graceDay} of ${SETTINGS.grace}. Card being retried` : f.plan === 'listen' ? `Renews on the ${f.billDay}${['th','st','nd','rd'][f.billDay % 10 > 3 || [11,12,13].includes(f.billDay) ? 0 : f.billDay % 10]}` : f.plan === 'cancelled' ? 'Pass ended' : (PASS_ONLY ? 'Free, previews only' : 'Buys single mixes')}</div></div>
+  <div class="tiles"><div class="tile"><div class="tile__num">${planTag(f.plan, f)}</div><div class="tile__cap">${f.plan === 'grace' ? `Day ${f.graceDay} of ${SETTINGS.grace}. Card being retried` : f.plan === 'listen' ? `Renews on the ${f.billDay}${['th','st','nd','rd'][f.billDay % 10 > 3 || [11,12,13].includes(f.billDay) ? 0 : f.billDay % 10]}` : f.plan === 'cancelled' ? 'Pass ended' : (PASS_ONLY ? 'Free, previews only' : 'Buys single mixes')}</div></div>
     <div class="tile"><div class="tile__num tab">${f.owned.size}</div><div class="tile__cap">Mixes owned</div></div>
     <div class="tile"><div class="tile__num tab">${num(f.plays)}</div><div class="tile__cap">Plays · last ${ago(f.last).toLowerCase()}</div></div>
     <div class="tile"><div class="tile__num tab">${money(fanSpent(f))}</div><div class="tile__cap">Spent in total</div></div></div>
@@ -1428,12 +1431,12 @@ function moneyPage(){
   return `<div class="head"><div><h1>Money</h1><p>Payments are taken and paid out by Stripe. This page shows them. All amounts in NZD and include GST.</p></div><div class="head__actions"><button class="btn btn--soft" data-act="csv">${ic('dl')}Export for your accountant (CSV)</button></div></div>
   <div class="tiles"><div class="tile"><div class="tile__num tab">${money(mo.total)}</div><div class="tile__cap">Last 30 days</div><div class="tile__split"><span>Before: <b>${money(last.total)}</b></span></div></div>
     ${PASS_ONLY ? `<div class="tile"><div class="tile__num tab">${members()}</div><div class="tile__cap">Pass members</div><div class="tile__split"><span>New this month <b>${newM}</b></span></div></div>` : `<div class="tile"><div class="tile__num tab">${money(mo.mixes)}</div><div class="tile__cap">Mix sales · ${paidOrders.length} orders</div><div class="tile__split"><span>Average order <b>${money(Math.round(aov * 100) / 100)}</b></span></div></div>`}
-    <div class="tile"><div class="tile__num tab">${money(mo.listen)}</div><div class="tile__cap">Pass payments</div><div class="tile__split"><span>Monthly run rate <b>${money(members() * SETTINGS.listen)}</b></span></div></div>
+    <div class="tile"><div class="tile__num tab">${money(mo.listen)}</div><div class="tile__cap">Pass payments</div><div class="tile__split"><span>Monthly run rate <b>${money(Math.round(FANS.filter(f => f.plan === 'listen').reduce((a, f) => a + passPrice(f), 0)))}</b></span></div></div>
     <div class="tile"><div class="tile__num tab">${money(mo.total - fees)}</div><div class="tile__cap">After Stripe fees (about ${money(fees)})</div><div class="tile__split"><span>GST included <b>${money(gst)}</b></span></div></div></div>
   <div class="panel"><div class="panel__h"><h2>Revenue per day</h2></div>${revenueChart(30)}</div>
   <div class="cols cols--even">
     <div class="panel"><div class="panel__h"><h2>Pass members</h2></div>
-      <div class="row"><div class="row__main"><div><b>Active</b><span>Paying $${SETTINGS.listen} a month</span></div></div><b class="tab">${members()}</b></div>
+      ${PASS_ONLY ? `<div class="row"><div class="row__main"><div><b>Premium</b><span>$${PREMIUM_PRICE} a month</span></div></div><b class="tab">${FANS.filter(f => f.plan === 'listen' && f.tier === 'premium').length}</b></div><div class="row"><div class="row__main"><div><b>Standard</b><span>$${PASS_PRICE} a month</span></div></div><b class="tab">${FANS.filter(f => f.plan === 'listen' && f.tier !== 'premium').length}</b></div>` : `<div class="row"><div class="row__main"><div><b>Active</b><span>Paying $${SETTINGS.listen} a month</span></div></div><b class="tab">${members()}</b></div>`}
       <div class="row"><div class="row__main"><div><b>New this month</b></div></div><b class="tab" style="color:var(--ok)">+${newM}</b></div>
       <div class="row"><div class="row__main"><div><b>Cancelled or ended this month</b></div></div><b class="tab" style="color:var(--warn)">−${cancelled}</b></div></div>
     <div class="panel"><div class="panel__h"><h2>Failed payments</h2><p>The pass keeps working for ${SETTINGS.grace} days while the card is retried. Reminders go out on day 0 and day 7.</p></div>
@@ -1481,7 +1484,7 @@ function settings(sub){
   const tabs = `<nav class="tabs">${[['general', PASS_ONLY ? 'Price & previews' : 'Prices & previews'],['messages','Message wording'],['branding','Branding'],['licensing','Licensing']].map(([k, l]) => `<a href="#settings/${k}" ${sub === k ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
   let body = '';
   if (sub === 'general') body = `<div class="cols cols--even"><div class="panel"><div class="panel__h"><h2>Prices</h2><p>Changes apply to new purchases straight away. Existing members keep their price until their next renewal.</p></div>
-${PASS_ONLY ? `<div class="grid3"><div class="field"><label for="s-listen">Pass, per month</label><input id="s-listen" type="number" data-s="listen" value="${SETTINGS.listen}"></div></div>` : `      <div class="grid3"><div class="field"><label for="s-price">One mix</label><input id="s-price" type="number" data-s="price" value="\${SETTINGS.price}"></div>
+${PASS_ONLY ? `<div class="grid3"><div class="field"><label for="s-listen">Standard, per month</label><input id="s-listen" type="number" step="0.01" data-s="listen" value="${SETTINGS.listen}"></div><div class="field"><label for="s-prem">Premium, per month</label><input id="s-prem" type="number" step="0.01" data-s="premium" value="${SETTINGS.premium}"></div><div class="field"><label for="s-pdays">New tapes are Premium-only for</label><select id="s-pdays" data-s="premiumDays">${[0, 7, 14, 30, 60].map(v => `<option value="${v}" ${SETTINGS.premiumDays === v ? 'selected' : ''}>${v ? v + ' days' : 'Not at all'}</option>`).join('')}</select></div></div><div class="hint">Premium gets every new tape the day it drops. Standard gets it ${SETTINGS.premiumDays} days later.</div>` : `      <div class="grid3"><div class="field"><label for="s-price">One mix</label><input id="s-price" type="number" data-s="price" value="\${SETTINGS.price}"></div>
         <div class="field"><label for="s-listen">Pass, per month</label><input id="s-listen" type="number" data-s="listen" value="\${SETTINGS.listen}"></div>
         <div class="field"><label for="s-member">Mix price for members</label><input id="s-member" type="number" data-s="member" value="\${SETTINGS.member}"></div></div>
       <div class="grid3"><div class="field"><label for="s-bn">Bundle: how many mixes</label><input id="s-bn" type="number" data-s="bundleN" value="\${SETTINGS.bundleN}"></div>

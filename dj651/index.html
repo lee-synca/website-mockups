@@ -763,6 +763,15 @@ a.btn{text-decoration:none}
 .yr-vote.up{background:var(--gold);color:var(--gold-ink)}
 .yr-vote.down{border:1px solid var(--line);color:var(--muted)}
 
+/* choosing a pass */
+.pass-opt{border:1.5px solid var(--line);border-radius:var(--rad);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.pass-opt.gold{border-color:var(--gold)}
+.pass-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pass-h > b{font-family:var(--disp);font-weight:var(--dw);font-size:18px}
+.pass-h span{color:var(--muted);font-size:13px}
+.pass-h span b{color:var(--fg);font-size:17px}
+.pass-opt ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px}
+
 /* ================= SKINS =================
    To release a new skin: add one block here and one line in SKINS in the script. Nothing else changes. */
 
@@ -995,7 +1004,7 @@ const DJ = {
   face: 'hello1',                    // which cover stands in as the DJ's picture
   url: 'https://lee-synca.github.io/dj651-app/',   // where the app lives (used for the install link and QR code)
   key: 'six51',                      // short id used to remember this fan's choices on their phone
-  prices: {tape: 19, tapeWithPass: 12, pass: 29, comeBack: 15, three: 45, threeWithPass: 30, onRepeat: 15, onRepeatWithPass: 10},
+  prices: {tape: 19, tapeWithPass: 12, pass: 14.99, premium: 19.99, comeBack: 9.99, three: 45, threeWithPass: 30, onRepeat: 15, onRepeatWithPass: 10},
   previewMinutes: 10,                // how much of a tape plays free
   /* The Dial: each word, and the tag on the tapes it plays. */
   dial: [['cruise','Cruise'],['summer','BBQ'],['rnb','Slow jams'],['gospel','Sunday'],['party','Party'],['island','Island']],
@@ -1004,6 +1013,7 @@ const DJ = {
   /* How this DJ sells. 'both' = fans buy single tapes or take the monthly pass. 'pass' = pass only: nothing is
      bought one at a time, and pass holders can download tapes into the app to play offline (never a file). */
   sell: 'pass',
+  premiumDays: 30,                  // new tapes are Premium-only for this many days after they drop (0 = no Premium)
   rateWord: 'Chur',                 // the word on the rating button (fans rate the song or the blend)
   /* Tapes with real audio. Each tape is cut into 10-second chunks (HLS, 192 kbps) at <base><id>/full.m3u8, with the free
      preview at <base><id>/preview.m3u8. Tapes not listed here play silently in the demo. */
@@ -1099,9 +1109,16 @@ let S = restore(fresh());
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const vis = () => MIXES.filter(m => m.id !== 'mrmrsslick' || S.released);
-const member = () => S.plan === 'listen';
+const member = () => S.plan === 'listen' || S.plan === 'premium';
+const premiumMember = () => S.plan === 'premium';
+/* Premium: Standard plus new tapes the day they drop. A tape is Premium-only for its first DJ.premiumDays days. */
+const PREMIUM = DJ.prices.premium, PREMIUM_DAYS = DJ.premiumDays || 0;
+const daysOld = id => (Date.now() - new Date(byId[id].d + 'T12:00:00').getTime()) / 864e5;
+const premiumOnly = id => !!(PASS_ONLY && PREMIUM && PREMIUM_DAYS > 0 && byId[id] && daysOld(id) < PREMIUM_DAYS);
+const premiumUntil = id => { const d = new Date(byId[id].d + 'T12:00:00'); d.setDate(d.getDate() + PREMIUM_DAYS); return fmtDate(d.toISOString().slice(0, 10)); };
+const planPrice = () => premiumMember() ? PREMIUM : PASS;
 const owns = id => S.owned.has(id);
-const canPlay = id => owns(id) || member();
+const canPlay = id => owns(id) || (member() && (!premiumOnly(id) || premiumMember()));
 const inCart = id => S.cart.some(c => c.id === id);
 const inLib = id => owns(id) || S.saved.has(id);
 const unitPrice = () => member() ? MEMBER_PRICE : PRICE;
@@ -1194,14 +1211,26 @@ const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[
    holders get a Download button. Download saves the tape inside the app so it plays with no signal while the
    pass is on. It is never a file the fan can take out of the app. */
 const kept = id => PASS_ONLY ? member() && S.offline.has(id) : owns(id);
-const passOffer = (tag, title) => offer(tag, title, `The pass plays every tape in full for $${PASS} a month, and lets you download them to play offline.`,
-  [{act:'plan', plan:'listen', label:`Get the pass $${PASS}/mth`}, {act:'closesheet', label:'Not now'}]);
-const passCta = id => { const has = S.offline.has(id); return member()
+const upgradeOffer = id => offer('New tape', 'Premium hears it first', `${byId[id || S.now].t} is Premium-only until ${premiumUntil(id || S.now)}. Premium is $${PREMIUM} a month: everything in Standard, plus new tapes the day they drop.`,
+  [{act:'plan', plan:'premium', label:`Go Premium $${PREMIUM}/mth`}, {act:'closesheet', label:'Not now'}]);
+const passOffer = (tag, title) => member() ? upgradeOffer(S.now) : !PREMIUM ? offer(tag, title, `The pass plays every tape in full for $${PASS} a month, and lets you download them to play offline.`,
+  [{act:'plan', plan:'standard', label:`Get the pass $${PASS}/mth`}, {act:'closesheet', label:'Not now'}]) : passChoice(tag, title);
+function passChoice(tag, title){
+  const opt = (k, name, price, lines, gold) => `<div class="pass-opt ${gold ? 'gold' : ''}"><div class="pass-h"><b>${name}</b><span><b>$${price}</b> a month</span></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul><button class="btn ${gold ? 'gold' : 'ghost'} wide" data-act="plan" data-plan="${k}">${gold ? 'Go Premium' : 'Choose Standard'}</button></div>`;
+  openSheet(`${tag ? `<span class="tag">${tag}</span>` : ''}<h2>${title || 'Pick your pass'}</h2>
+    ${opt('premium', 'Premium', PREMIUM, ['Every tape in full', 'New tapes the day they drop', 'Download to play offline', 'Cancel any time'], true)}
+    ${opt('standard', 'Standard', PASS, ['Every tape in full', `New tapes ${PREMIUM_DAYS} days after they drop`, 'Download to play offline', 'Cancel any time'])}
+    <button class="btn ghost wide" data-act="closesheet">Not now</button>`);
+}
+const passLabel = () => PREMIUM ? `Get the pass from $${PASS}/mth` : `Get the pass $${PASS}/mth`;
+const passCta = id => { const has = S.offline.has(id);
+  if (member() && !canPlay(id)) return `<div class="card plain"><h3>New tape: Premium first</h3><p style="margin:0;color:var(--muted);font-size:13.5px">This one is Premium-only until ${premiumUntil(id)}, then it's on your Standard pass too. Premium gets every new tape the day it drops.</p><div class="cta"><button class="btn gold" data-act="plan" data-plan="premium">Go Premium $${PREMIUM}/mth</button></div></div>`;
+  return member()
   ? `<div class="card plain"><h3>${has ? 'Downloaded' : 'Play it offline'}</h3><p style="margin:0;color:var(--muted);font-size:13.5px">${has ? 'This tape is saved in the app and plays with no signal while your pass is on.' : 'Download this tape into the app and it plays with no signal. It stays in the app, so there is no file to save.'}</p><div class="cta"><button class="btn ${has ? 'ghost' : 'gold'}" data-act="offline" data-id="${id}">${ic(has ? 'dlOn' : 'dl')} <span data-dl="${id}">${DL[id] != null ? `Downloading ${Math.round(DL[id] * 100)}%` : has ? 'Remove download' : 'Download'}</span></button></div></div>`
-  : `<div class="card plain"><h3>Hear the whole tape</h3><p style="margin:0;color:var(--muted);font-size:13.5px">The pass plays every tape in full and lets you download them to play offline.</p><div class="cta"><button class="btn gold" data-act="plan" data-plan="listen">Get the pass $${PASS}/mth</button></div></div>`; };
-const passOpts = id => member()
+  : `<div class="card plain"><h3>Hear the whole tape</h3><p style="margin:0;color:var(--muted);font-size:13.5px">The pass plays every tape in full and lets you download them to play offline.</p><div class="cta"><button class="btn gold" data-act="plan" data-plan="listen">${passLabel()}</button></div></div>`; };
+const passOpts = id => member() && !canPlay(id) ? `<button class="opt" data-act="plan" data-plan="premium">${ic('tag')}<span>Go Premium · $${PREMIUM}/mth<small>New tapes the day they drop</small></span></button>` : member()
   ? `<button class="opt ${S.offline.has(id) ? 'on' : ''}" data-act="offline" data-id="${id}">${ic(S.offline.has(id) ? 'dlOn' : 'dl')}<span data-dl="${id}">${DL[id] != null ? `Downloading ${Math.round(DL[id] * 100)}%` : S.offline.has(id) ? 'Remove download' : 'Download'}</span></button>`
-  : `<button class="opt" data-act="plan" data-plan="listen">${ic('tag')}<span>Get the pass · $${PASS}/mth<small>Every tape in full, plus downloads</small></span></button>`;
+  : `<button class="opt" data-act="plan" data-plan="listen">${ic('tag')}<span>${passLabel()}<small>Every tape in full, plus downloads</small></span></button>`;
 function badge(m){
   if (PASS_ONLY) return member() ? '' : '<span class="badge pv">Preview</span>';
   if (owns(m.id)) return '<span class="badge own">Owned</span>';
@@ -1308,10 +1337,11 @@ function pulledCard(m){
   return `<div class="rk-pull">
     <button class="rk-cv" data-act="open" data-id="${m.id}" aria-label="Open ${m.t}">${cv(m.id)}</button>
     <div style="min-width:0"><h3>${m.t}</h3>
+      ${premiumOnly(m.id) ? `<span class="stamp" style="margin-top:6px">New · Premium until ${premiumUntil(m.id)}</span>` : ''}
       <p>${n ? `${n} songs · ` : ''}${hrs(m.len)} · ${fmtDate(m.d)}</p>
       <div class="rk-btns">
         <button class="rk-b" data-act="${cur ? 'toggle' : 'play'}" data-id="${m.id}">${cur ? 'Pause' : can ? 'Play' : `Play ${PREVIEW_MIN} min free`}</button>
-        ${PASS_ONLY ? (member() ? `<button class="rk-b ${S.offline.has(m.id) ? 'line' : 'buy'}" data-act="offline" data-id="${m.id}" data-dl="${m.id}">${DL[m.id] != null ? `Downloading ${Math.round(DL[m.id] * 100)}%` : S.offline.has(m.id) ? 'Downloaded ✓' : 'Download'}</button>` : `<button class="rk-b buy" data-act="plan" data-plan="listen">Get the pass $${PASS}/mth</button>`)
+        ${PASS_ONLY ? (member() && !can ? `<button class="rk-b buy" data-act="plan" data-plan="premium">Go Premium $${PREMIUM}/mth</button>` : member() ? `<button class="rk-b ${S.offline.has(m.id) ? 'line' : 'buy'}" data-act="offline" data-id="${m.id}" data-dl="${m.id}">${DL[m.id] != null ? `Downloading ${Math.round(DL[m.id] * 100)}%` : S.offline.has(m.id) ? 'Downloaded ✓' : 'Download'}</button>` : `<button class="rk-b buy" data-act="plan" data-plan="listen">${passLabel()}</button>`)
           : owns(m.id) ? '<span class="stamp">Owned</span>' : `<button class="rk-b buy" data-act="buynow" data-id="${m.id}">Own it $${unitPrice()}</button>`}
         <button class="rk-b line" data-act="open" data-id="${m.id}">Song list</button>
       </div></div></div>`;
@@ -1426,8 +1456,8 @@ function library(){
   return `<div class="g">
     <div class="stick"><div class="hd"><div class="h-title">Yours</div>${avatarBtn()}${cartIcon()}</div></div>
     ${payBanner()}
-    <div class="yr-pass ${member() ? 'on' : ''}"><div><b>Listen pass</b><span>${member() ? 'On. Every tape is unlocked for $' + PASS + ' a month.' : (PASS_ONLY ? 'Every tape in full, plus downloads to play offline, for $' + PASS + ' a month.' : 'Every tape on the Crate for $' + PASS + ' a month.')}</span></div>
-      ${member() ? `<button class="rk-b line" data-act="tab" data-tab="plans">Manage</button>` : `<button class="rk-b buy" data-act="plan" data-plan="listen">Start</button>`}</div>
+    <div class="yr-pass ${member() ? 'on' : ''}"><div><b>${PASS_ONLY && PREMIUM ? (premiumMember() ? 'Premium pass' : member() ? 'Standard pass' : 'The pass') : 'Listen pass'}</b><span>${PASS_ONLY && PREMIUM ? (premiumMember() ? `On. Every tape, and new ones the day they drop, for $${PREMIUM} a month.` : member() ? `On. Every tape for $${PASS} a month. New tapes join ${PREMIUM_DAYS} days after they drop.` : `Standard $${PASS} or Premium $${PREMIUM} a month. Every tape in full, plus downloads.`) : member() ? 'On. Every tape is unlocked for $' + PASS + ' a month.' : (PASS_ONLY ? 'Every tape in full, plus downloads to play offline, for $' + PASS + ' a month.' : 'Every tape on the Crate for $' + PASS + ' a month.')}</span></div>
+      ${member() ? (PREMIUM && !premiumMember() ? `<button class="rk-b buy" data-act="plan" data-plan="premium">Go Premium</button>` : `<button class="rk-b line" data-act="tab" data-tab="plans">Manage</button>`) : `<button class="rk-b buy" data-act="plan" data-plan="listen">Start</button>`}</div>
     <div class="sec"><h2>Your tapes</h2></div>
     <div class="chips">${(PASS_ONLY ? [['all','All'],['added','Added'],['offline','Downloaded']] : [['all','All'],['owned','Owned'],['added','Added'],['offline','On this phone']]).map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="lfilter" data-f="${k}">${l}</button>`).join('')}</div>
     <div style="margin-top:10px">${list.map(m => `<div class="row big" data-act="open" data-id="${m.id}">${cv(m.id)}<div style="min-width:0"><div class="rt" ${S.now===m.id && S.playing?'style="color:var(--gold)"':''}>${m.t}</div>
@@ -1447,15 +1477,18 @@ function library(){
 
 /* ---------- plans / account ---------- */
 function plans(){
-  const card = (k, name, price, bullets) => { const cur = S.plan === k;
+  const card = (k, name, price, bullets) => { const cur = S.plan === (k === 'standard' ? 'listen' : k);
     return `<div class="plan ${cur?'cur':''}"><div class="plan-h"><b>${name}</b><span class="plan-p">${price}</span></div>
       <ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-      <button class="btn ${cur?'':'gold'}" data-act="plan" data-plan="${k}" ${cur?'disabled':''} style="align-self:flex-start">${cur ? 'Your plan' : k === 'none' ? 'Cancel Listen' : 'Start Listen'}</button></div>`; };
+      <button class="btn ${cur?'':'gold'}" data-act="plan" data-plan="${k}" ${cur?'disabled':''} style="align-self:flex-start">${cur ? 'Your plan' : k === 'none' ? (PASS_ONLY ? 'Cancel the pass' : 'Cancel Listen') : k === 'premium' ? 'Go Premium' : k === 'standard' ? (premiumMember() ? 'Switch to Standard' : 'Choose Standard') : 'Start Listen'}</button></div>`; };
   return `<div class="g">
     <div class="hd"><div class="avatar">F</div><div class="h-title">Plans</div>${cartIcon()}</div>
     <p style="margin:0;color:var(--muted)">fan@example.com</p>
     ${payBanner()}
-    ${PASS_ONLY ? card('listen', 'Listen pass', '$' + PASS + '<small>/mth</small>', ['Play every tape in full', 'Download tapes into the app to play offline', 'New tapes the day they drop', 'Cancel any time'])
+    ${PASS_ONLY && PREMIUM ? card('premium', 'Premium pass', '$' + PREMIUM + '<small>/mth</small>', ['Every tape in full', 'New tapes the day they drop', 'Download tapes into the app to play offline', 'Cancel any time'])
+      + card('standard', 'Standard pass', '$' + PASS + '<small>/mth</small>', ['Every tape in full', `New tapes ${PREMIUM_DAYS} days after they drop`, 'Download tapes into the app to play offline', 'Cancel any time'])
+      + card('none', 'No pass', 'Free', [`${PV} previews of every tape`, 'No downloads'])
+    : PASS_ONLY ? card('listen', 'Listen pass', '$' + PASS + '<small>/mth</small>', ['Play every tape in full', 'Download tapes into the app to play offline', 'New tapes the day they drop', 'Cancel any time'])
       + card('none', 'No pass', 'Free', [`${PV} previews of every tape`, 'No downloads'])
     : card('listen', 'Listen', '$' + PASS + '<small>/mth</small>', ['Stream every mix on the shelf', 'Add mixes to your library and download them in the app', `Buy any mix to keep for $${MEMBER_PRICE}`, 'New mixes the day they drop'])}
     ${PASS_ONLY ? '' : card('none', 'Pay per mix', `$${PRICE}<small> a mix</small>`, ['Buy the mixes you want', 'Keep and download the MP3s forever', `${PV} previews of everything else`])}
@@ -1579,7 +1612,7 @@ function fullPlayer(){
       <button class="nd-pull" data-act="chur" aria-label="${DJ.rateWord}: rate this song or this blend">${DJ.rateWord}</button></div>
     <div class="fp-low"><button class="dev ${S.device!=='phone'?'on':''}" data-act="devices">${ic('devices')}${S.device!=='phone' ? dev.name : ''}</button>
       <div class="r"><button data-act="share" aria-label="Share">${ic('share')}</button><button data-act="queue" aria-label="Queue">${ic('queue')}</button></div></div>
-    ${S.preview ? `<div class="pvnote"><b>${PV} preview.</b> ${PASS_ONLY ? `Get the pass and play every tape for $${PASS} a month.` : `Own this tape for $${PRICE}, or play every tape for $${PASS} a month.`}</div>` : ''}
+    ${S.preview ? `<div class="pvnote"><b>${PV} preview.</b> ${PASS_ONLY ? (member() ? `This new tape is Premium-only until ${premiumUntil(S.now)}.` : PREMIUM ? `Get the pass from $${PASS} a month and play every tape.` : `Get the pass and play every tape for $${PASS} a month.`) : `Own this tape for $${PRICE}, or play every tape for $${PASS} a month.`}</div>` : ''}
     ${cta}
     ${list}
     <div class="about"><div class="ab-img" style="background-image:url(${cover(DJ.face)})"><span>About the artist</span></div>
@@ -2349,6 +2382,7 @@ document.addEventListener('click', e => {
       else { S.saved.add(id); toast('Added to Your Library', byId[id].t); }
       break;
     case 'offline':
+      if (PASS_ONLY && member() && !canPlay(id)) { upgradeOffer(id); return; }
       if (canDownload(id) && DL[id] != null) return;
       if (canDownload(id)) { if (S.offline.has(id)) removeDownload(id); else downloadTape(id); return; }
       if (S.offline.has(id)) { S.offline.delete(id); toast('Removed from downloads'); }
@@ -2356,12 +2390,15 @@ document.addEventListener('click', e => {
       break;
     case 'download': closeSheet(); toast('Downloading MP3', `${byId[id].t}. Demo only.`); return;
     case 'plan': {
-      const p = b.dataset.plan; if (p === S.plan) break;
+      let p = b.dataset.plan;
+      if (PASS_ONLY && PREMIUM && p === 'listen' && !member()) { passChoice(); return; }
+      if (p === 'standard') p = 'listen';
+      if (p === S.plan) { closeSheet(); break; }
       S.billing = 'ok'; S.lapsed = false;
       closeSheet(); S.plan = p;
       if (canPlay(S.now)) S.preview = false;
       else if (!S.preview) { S.preview = true; S.playing = false; S.progress = 0; }
-      toast(p === 'none' ? 'Listen cancelled' : 'Welcome to Listen', p === 'none' ? (PASS_ONLY ? 'Tapes are back to free previews. Your downloads unlock if you come back.' : 'You keep every mix you bought.') : 'Every mix is unlocked. Demo only, nothing charged.'); break; }
+      toast(p === 'none' ? (PASS_ONLY ? 'Pass cancelled' : 'Listen cancelled') : p === 'premium' ? 'Welcome to Premium' : PASS_ONLY ? 'Standard pass on' : 'Welcome to Listen', p === 'none' ? (PASS_ONLY ? 'Tapes are back to free previews. Your downloads unlock if you come back.' : 'You keep every mix you bought.') : 'Every mix is unlocked. Demo only, nothing charged.'); break; }
     case 'closesheet': closeSheet(); return;
     case 'payfail': {
       const started = !member();
@@ -2372,9 +2409,9 @@ document.addEventListener('click', e => {
       toast(started ? 'Listen started, then the next payment failed' : 'Payment failed', `Listen keeps working for ${GRACE_DAYS} days while the card is retried.`);
       S.tab = 'home'; S.stack = []; render(); $('screen').scrollTop = 0; return; }
     case 'updatecard':
-      openSheet(`<h2>Update your card</h2><p>Your card ending 4242 was declined. Add a new one and Listen carries on.</p>
-        <div class="item"><span class="iapp" style="width:52px;height:52px;font-size:15px;margin:0">${DJ.mark}</span><div style="min-width:0"><b>Listen</b><div style="color:var(--muted);font-size:13px">$${PASS} a month · next charge today</div></div><b class="tab">$${PASS}</b></div>
-        <button class="btn gold wide" data-act="cardfixed">Pay $${PASS} with a new card</button>
+      openSheet(`<h2>Update your card</h2><p>Your card ending 4242 was declined. Add a new one and ${PASS_ONLY ? 'your pass' : 'Listen'} carries on.</p>
+        <div class="item"><span class="iapp" style="width:52px;height:52px;font-size:15px;margin:0">${DJ.mark}</span><div style="min-width:0"><b>${PASS_ONLY ? (premiumMember() ? 'Premium pass' : 'The pass') : 'Listen'}</b><div style="color:var(--muted);font-size:13px">$${planPrice()} a month · next charge today</div></div><b class="tab">$${planPrice()}</b></div>
+        <button class="btn gold wide" data-act="cardfixed">Pay $${planPrice()} with a new card</button>
         <p style="text-align:center;font-size:12.5px">Apple Pay, Google Pay or card. Demo only, nothing is charged.</p>
         <button class="btn ghost wide" data-act="closesheet">Not now</button>`); return;
     case 'cardfixed': closeSheet(); S.billing = 'ok'; toast('Card updated', 'Listen carries on. Thanks!'); break;
@@ -2413,7 +2450,7 @@ document.addEventListener('click', e => {
       toast('14 days later', 'You haven’t played anything, so ' + DJ.name + ' sends a nudge.');
       break; }
     case 'drop': {
-      S.released = true; S.pulled = 'mrmrsslick';
+      S.released = true; S.pulled = 'mrmrsslick'; byId.mrmrsslick.d = new Date().toISOString().slice(0, 10);
       const similar = ['mrslick1','moon4','2000s4'].filter(x => S.plays[x]);
       if (similar.length) notify(DJ.app, 'New from ' + DJ.name, `Mr & Mrs Slick just dropped. You played ${byId[similar[0]].t}, so this one’s for you.`, 300);
       else notify('Mail · ' + DJ.name, 'This week on the shelf', 'Mr & Mrs Slick: 64 minutes of R&B slow jams.', 300);
