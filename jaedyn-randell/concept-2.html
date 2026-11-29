@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaedyn Randell | Two shores</title>
+<meta name="description" content="Jaedyn Randell. Māori singer from Waikato, living in Melbourne. Pop and soul in English and te reo Māori.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#1F6E78;--deep:#0A2F36;--mid:#134A52;--foam:#EEF4F1;--sand:#E7D8BF;--lip:#D9573F;--ink:#0B1F23;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--deep);color:var(--foam);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:.95;letter-spacing:-.01em}
+.cap{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font:600 14px var(--sans);letter-spacing:.04em;text-decoration:none;border:1px solid currentColor;transition:background .3s,color .3s,transform .3s}
+.btn:hover{transform:translateY(-2px);background:var(--foam);color:var(--deep);border-color:var(--foam)}
+.btn.fill{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);color:var(--foam);transition:background .4s,padding .4s}
+.nav.stuck{background:rgba(10,47,54,.92);backdrop-filter:blur(10px);padding-block:13px}
+.nav a{text-decoration:none}
+.nav .wm{font-family:var(--serif);font-size:22px;letter-spacing:.04em}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;padding:0}
+.nav li a{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:760px){.nav li.hide-s{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;align-items:end}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.36);transform-origin:76% 14%;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.46) translateX(-1.5%)}}
+@keyframes driftS{to{transform:scale(1.16)}}
+@media(max-width:760px){.hero-img{transform:scale(1.06);transform-origin:60% 20%;object-position:57% 50%;animation-name:driftS}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,47,54,.35),transparent 30%,transparent 50%,rgba(10,47,54,.92))}
+.hero-in{position:relative;z-index:2;padding:0 var(--pad) clamp(90px,14vh,150px)}
+.hero h1{font-size:clamp(60px,13.5vw,240px);letter-spacing:-.03em;margin-left:-.04em}
+.hero h1 i{font-weight:300}
+.hero h1 span{display:inline-block;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(10px)}}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:18px;animation:rise 1.2s .6s both}
+.hero-row p{max-width:27em;font-size:clamp(17px,1.5vw,20px)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.wave{position:absolute;left:0;bottom:-1px;width:200%;height:clamp(40px,7vw,90px);z-index:3;animation:swell 16s linear infinite}
+.wave.b{opacity:.5;animation-duration:24s;animation-direction:reverse}
+@keyframes swell{to{transform:translateX(-50%)}}
+
+/* crossing */
+.cross{position:fixed;left:var(--pad);right:var(--pad);bottom:18px;z-index:40;display:flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.cross .track{flex:1;height:1px;background:rgba(255,255,255,.4);position:relative}
+.cross .boat{position:absolute;top:50%;left:0;width:11px;height:11px;border-radius:50%;background:#fff;translate:-50% -50%}
+.cross .boat::before{content:"";position:absolute;right:100%;top:50%;width:46px;height:1px;background:linear-gradient(90deg,transparent,#fff)}
+@media(max-width:600px){.cross{display:none}}
+
+.sec{padding:clamp(80px,11vw,170px) var(--pad);position:relative}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.sec h2{font-size:clamp(46px,8vw,128px)}
+.sec h2 i{color:var(--sand)}
+
+/* intro */
+.intro{background:var(--foam);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,100px);align-items:end}
+.intro h2{font-size:clamp(38px,5.6vw,88px);line-height:1.02}
+.intro h2 i{color:var(--sea)}
+.lat{border-top:1px solid var(--ink)}
+.lat div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid rgba(11,31,35,.2)}
+.lat b{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,42px)}
+.lat span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:right}
+.intro p{margin-top:22px;max-width:32em}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+
+/* listen */
+.listen{background:var(--sea);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,100px);align-items:center}
+.listen p{margin-top:20px;max-width:28em}
+.listen .cta{margin-top:26px}
+.player{border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -34px rgba(0,0,0,.7)}
+.player iframe{display:block;width:100%;height:452px;border:0}
+@media(max-width:860px){.listen{grid-template-columns:1fr}}
+
+/* watch */
+.watch{background:var(--deep)}
+.watch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,60px)}
+.watch-head p{max-width:26em;opacity:.85}
+.frame{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000}
+.frame iframe,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(18px,2.4vw,34px)}
+.vid{position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden;border-radius:4px;color:#fff;text-align:left}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s;opacity:.7;transform:scale(1.3)}
+.vid:hover img,.vid:focus-visible img{opacity:1;transform:scale(1.4)}
+.vid span{position:absolute;left:16px;right:16px;bottom:14px;font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.vid small{display:block;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px;opacity:.85}
+.vid.live{aspect-ratio:16/9}.vid.live span{display:none}
+@media(max-width:860px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* story: the tide line */
+.story{background:var(--sand);color:var(--ink);padding-inline:0;overflow:hidden}
+.story>div:first-child{padding-inline:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.story h2 i{color:var(--sea)}
+.tide{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);padding:clamp(40px,6vw,80px) var(--pad) 30px;scrollbar-width:thin;scrollbar-color:var(--sea) transparent;cursor:grab}
+.tide li{flex:0 0 clamp(240px,26vw,340px);scroll-snap-align:start;list-style:none;padding:26px 34px 0 0;border-top:1px solid var(--ink);position:relative}
+.tide li::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--sea)}
+.tide li:nth-child(even){margin-top:46px}
+.tide b{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(54px,6vw,92px);line-height:.9;color:var(--sea);display:block}
+.tide p{margin-top:12px;font-size:18px;line-height:1.4;max-width:15em}
+.hint{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+
+/* reo */
+.reo{background:linear-gradient(180deg,var(--mid),var(--deep));text-align:center}
+.reo h2{font-style:italic;font-size:clamp(40px,7vw,110px)}
+.reo .trans{margin:16px auto 0;opacity:.75;max-width:34em}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(238,244,241,.25);margin-top:clamp(40px,6vw,80px);border-block:1px solid rgba(238,244,241,.25);text-align:left}
+.roles div{background:var(--deep);padding:clamp(22px,3vw,44px)}
+.roles h3{font-size:clamp(40px,5vw,78px)}
+.roles span{font-size:12px;font-weight:600;letter-spacing:.24em;color:var(--sand)}
+.roles p{margin-top:8px;opacity:.8}
+.reo blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.4vw,50px);line-height:1.15;max-width:22em;margin:clamp(40px,6vw,80px) auto 0;color:var(--sand)}
+.reo cite{display:block;font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--foam);margin-top:16px;opacity:.8}
+@media(max-width:760px){.roles{grid-template-columns:1fr}}
+
+/* book */
+.book{background:var(--foam);color:var(--ink);text-align:center}
+.book h2{font-size:clamp(50px,10vw,170px)}
+.book h2 i{color:var(--lip)}
+.book p{max-width:32em;margin:20px auto 28px}
+.book .mail{font-family:var(--serif);font-size:clamp(24px,4vw,56px);text-decoration:none;border-bottom:1px solid var(--ink);word-break:break-all}
+.book .mail:hover{color:var(--sea);border-color:var(--sea)}
+.book .cta{justify-content:center;margin-top:34px}
+.book .btn:hover{background:var(--ink);color:var(--foam);border-color:var(--ink)}
+footer{background:var(--deep);padding:50px var(--pad) 70px;text-align:center;display:grid;gap:22px;justify-items:center}
+footer .sign{font-family:var(--serif);font-style:italic;font-size:40px;color:var(--sand)}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none;padding:0}
+footer ul a{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+footer small{opacity:.5;font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="wm" href="#top">Jaedyn Randell</a>
+  <ul>
+    <li class="hide-s"><a href="#listen">Listen</a></li>
+    <li class="hide-s"><a href="#watch">Watch</a></li>
+    <li class="hide-s"><a href="#story">Story</a></li>
+    <li><a href="#bookings">Bookings</a></li>
+  </ul>
+</nav>
+
+<div class="cross" aria-hidden="true"><span>Waikato</span><div class="track"><div class="boat" id="boat"></div></div><span>Poipiripi</span></div>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="https://i.ytimg.com/vi/7jR9nF8p_Hw/maxresdefault.jpg" alt="Jaedyn Randell singing on a windswept coast, hair blowing across a teal sea and sky">
+  <div class="hero-in">
+    <h1><span>Jaedyn</span> <span><i>Randell</i></span></h1>
+    <div class="hero-row">
+      <p>A voice raised in Waikato and carried across the Tasman. Pop and soul, in English and te reo Māori.</p>
+      <div class="cta"><a class="btn fill" href="#listen">Listen</a><a class="btn" href="#watch">Watch</a></div>
+    </div>
+  </div>
+  <svg class="wave b" viewBox="0 0 2400 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#EEF4F1" d="M0 60 Q150 10 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V100 H0Z"/></svg>
+  <svg class="wave" viewBox="0 0 2400 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#EEF4F1" d="M0 70 Q200 30 400 70 T800 70 T1200 70 T1600 70 T2000 70 T2400 70 V100 H0Z"/></svg>
+</header>
+
+<main>
+<section class="sec intro">
+  <h2 class="rv">Two shores, <i>almost one line</i> of latitude.</h2>
+  <div class="rv">
+    <div class="lat">
+      <div><b>Waikato</b><span>Home · 37.8° S</span></div>
+      <div><b>Melbourne</b><span>Now · 37.8° S</span></div>
+    </div>
+    <p>About 2,600 kilometres of sea sit between where she's from and where she lives. The songs go back and forth across it.</p>
+  </div>
+</section>
+
+<section class="sec listen" id="listen">
+  <div class="rv">
+    <p class="cap">Listen</p>
+    <h2>Close to <i>the mic.</i></h2>
+    <p>Clean, big vocals with harmonies stacked underneath. This player is her Spotify page, so it keeps itself up to date.</p>
+    <div class="cta">
+      <a class="btn" href="https://open.spotify.com/artist/47CQu7UtSZRR5fYXVCBVuh" target="_blank" rel="noopener">Spotify</a>
+      <a class="btn" href="https://music.apple.com/nz/artist/jaedyn-randell/1300413182" target="_blank" rel="noopener">Apple Music</a>
+    </div>
+  </div>
+  <div class="player rv"><iframe title="Jaedyn Randell on Spotify" loading="lazy" src="https://open.spotify.com/embed/artist/47CQu7UtSZRR5fYXVCBVuh?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+</section>
+
+<section class="sec watch" id="watch">
+  <div class="watch-head rv">
+    <div><p class="cap">Watch</p><h2>On <i>screen.</i></h2></div>
+    <p>The big player follows her YouTube channel and always opens on the newest upload.</p>
+  </div>
+  <div class="frame rv"><iframe title="Latest videos from Jaedyn Randell" loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUndu5dVPTN4-FxOde2KLGWA&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="reel rv" id="reel"></div>
+</section>
+
+<section class="sec story" id="story">
+  <div class="rv"><div><p class="cap">Story</p><h2>The <i>tide line.</i></h2></div><p class="hint">Drag or scroll sideways →</p></div>
+  <ol class="tide" id="tide"></ol>
+</section>
+
+<section class="sec reo" id="reo">
+  <p class="cap rv">Te reo Māori</p>
+  <h2 class="rv" style="margin-top:14px">Ko Jaedyn tōku ingoa.</h2>
+  <p class="trans rv">“My name is Jaedyn.” Her first single was sung entirely in te reo, and she has voiced three Disney leads in the language.</p>
+  <div class="roles rv">
+    <div><span>2017</span><h3>Moana</h3><p>Moana Reo Māori. Cast at sixteen.</p></div>
+    <div><span>2022</span><h3>Anna</h3><p>Frozen Reo Māori.</p></div>
+    <div><span>2024</span><h3>Moana</h3><p>Moana 2 Reo Māori.</p></div>
+  </div>
+  <blockquote class="rv">“I'm so proud to be Māori. I'm so proud of my Māoritanga.”<cite>Jaedyn, to Te Ao Māori News</cite></blockquote>
+</section>
+
+<section class="sec book" id="bookings">
+  <p class="cap rv">Bookings</p>
+  <h2 class="rv">Bring her <i>over.</i></h2>
+  <p class="rv">Festivals, anthems, corporate and community events, kura visits, sync and collaborations. New show dates are announced on Instagram first.</p>
+  <a class="mail rv" href="mailto:jaedynmusic@gmail.com?subject=Booking%20enquiry">jaedynmusic@gmail.com</a>
+  <div class="cta rv"><a class="btn" href="https://www.instagram.com/jaedynrandell/" target="_blank" rel="noopener">See what's coming up</a></div>
+</section>
+</main>
+
+<footer>
+  <p class="sign">Nui te aroha.</p>
+  <ul>
+    <li><a href="https://www.instagram.com/jaedynrandell/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@jaedynrandell" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@jaedyn_randell" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.facebook.com/jaedynmusic/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://open.spotify.com/artist/47CQu7UtSZRR5fYXVCBVuh" target="_blank" rel="noopener">Spotify</a></li>
+  </ul>
+  <small>© <span id="yr"></span> Jaedyn Randell. Concept prototype.</small>
+</footer>
+
+<script>
+/* ===== EDIT HERE. Everything else looks after itself. ===== */
+const VIDEOS=[ /* [YouTube id, small label, title] */
+  ["6HBkp033IJk","The office","On & On"],
+  ["7jR9nF8p_Hw","The beach","Heaven"],
+  ["R9ag7Tib6_0","The lounge","Little More Time"],
+  ["z3zyRR5GjZI","Live","The national anthem"]
+];
+const STORY=[ /* [year, what happened] */
+  ["2011","Wins The One on What Now, aged ten."],
+  ["2017","At sixteen, becomes the voice of Moana in te reo Māori."],
+  ["2021","Patupaiārehe, her first single, sung entirely in te reo."],
+  ["2022","Anna, in Frozen Reo Māori."],
+  ["2024","Sings the anthem for the All Blacks in Auckland."],
+  ["2024","The Voice Australia. Team Kate. Runner-up."],
+  ["2025","Top Female Artist, Variety Artists Club of NZ."],
+  ["Now","Melbourne. Writing, releasing, crossing back often."]
+];
+/* ========================================================== */
+const $=id=>document.getElementById(id);
+$("yr").textContent=new Date().getFullYear();
+$("reel").innerHTML=VIDEOS.map(([id,k,t])=>`<button class="vid" data-id="${id}" aria-label="Play ${t}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span><small>${k}</small>${t}</span></button>`).join("");
+document.querySelectorAll(".vid").forEach(b=>b.addEventListener("click",()=>{
+  if(b.querySelector("iframe"))return;
+  b.classList.add("live");
+  const f=document.createElement("iframe");
+  f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+  f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");
+  b.appendChild(f);
+}));
+$("tide").innerHTML=STORY.map(([y,t])=>`<li><b>${y}</b><p>${t}</p></li>`).join("");
+/* drag to scroll the tide line */
+const tide=$("tide");let down=false,sx=0,sl=0;
+tide.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;sx=e.clientX;sl=tide.scrollLeft});
+addEventListener("pointermove",e=>{if(down)tide.scrollLeft=sl-(e.clientX-sx)});
+addEventListener("pointerup",()=>down=false);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const boat=$("boat");
+const sail=()=>{const m=document.documentElement.scrollHeight-innerHeight;boat.style.left=(m>0?scrollY/m*100:0)+"%";$("nav").classList.toggle("stuck",scrollY>innerHeight*.8)};
+addEventListener("scroll",sail,{passive:true});sail();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
