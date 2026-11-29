@@ -2038,6 +2038,7 @@ function followAudio(){
   updateProgress();
   if (S.playing && audio.currentTime >= d - 0.4) ended();
 }
+const atEnd = () => !!realKey && (audio.ended || (isFinite(audio.currentTime) && audio.currentTime >= dur() - 1.2));
 function tickReal(){ if (seekPending && audio.readyState >= 1) applySeek(); }
 audio.addEventListener('timeupdate', followAudio);
 audio.addEventListener('loadedmetadata', () => { if (realKey && seekPending) applySeek(); });
@@ -2050,7 +2051,8 @@ audio.addEventListener('loadedmetadata', () => { if (realKey && seekPending) app
   if (Math.abs(audio.currentTime - seekTarget) <= 2) { seekTarget = -1; return; }
   try { audio.currentTime = seekTarget; } catch (e) {}
 }));
-audio.addEventListener('ended', () => { if (realKey && S.playing) ended(); });
+/* The phone fires 'pause' just before 'ended' when a tape finishes, so don't require S.playing here. */
+audio.addEventListener('ended', () => { if (realKey && S.signedIn) { S.playing = true; ended(); } });
 audio.addEventListener('error', () => { if (realKey && (appleNative || blobUrl)) streamTrouble(); });
 function streamTrouble(){
   if (realKey.startsWith('http') && S.offline.has(S.now) && member() && streamFailed !== S.now) { streamFailed = S.now; syncAudio(); return; }
@@ -2094,7 +2096,14 @@ function syncAudio(){
 }
 /* Start the audio. If the phone refuses (for example after it has been asleep), try once more with the
    stream reloaded at the same point; if that fails too, show it as paused rather than pretending it plays. */
+let playTries = [];
 function startAudio(retry){
+  if (atEnd()) { if (S.playing) ended(); return; }
+  const now = Date.now(); playTries = playTries.filter(t => now - t < 10000); playTries.push(now);
+  if (playTries.length > 5) {                       // the phone keeps refusing: stop cleanly instead of flickering
+    playTries = []; S.playing = false; audio.pause(); render();
+    toast('Tap play to carry on', 'The music stopped.'); return;
+  }
   const p = audio.play();
   if (!p || !p.catch) return;
   p.then(() => { if (MS) MS.playbackState = 'playing'; updatePosition(true); }).catch(err => {
@@ -2115,6 +2124,7 @@ function reloadAtSameSpot(){
 let wdLast = -1, wdStuck = 0;
 setInterval(() => {
   if (!realKey || !S.playing || scrubbing) { wdStuck = 0; wdLast = audio.currentTime; return; }
+  if (atEnd()) { ended(); return; }
   if (audio.paused) startAudio();
   const moved = Math.abs(audio.currentTime - wdLast) > 0.05; wdLast = audio.currentTime;
   wdStuck = moved ? 0 : wdStuck + 1;
@@ -2134,12 +2144,12 @@ document.addEventListener('visibilitychange', () => {
 audio.addEventListener('playing', () => { if (MS && S.playing) MS.playbackState = 'playing'; });
 audio.addEventListener('pause', () => { if (MS) MS.playbackState = S.playing && !switching ? MS.playbackState : 'paused'; });
 /* iPhone can pause the audio itself (a call, another app, the lock-screen button): follow it */
-audio.addEventListener('pause', () => { if (!audioSync && !switching && S.playing) { S.playing = false; render(); } });
+audio.addEventListener('pause', () => { if (!audioSync && !switching && S.playing && !atEnd()) { S.playing = false; render(); } });
 ['playing', 'loadedmetadata', 'error'].forEach(ev => audio.addEventListener(ev, () => { if (ev !== 'loadedmetadata' || !S.playing) switching = false; }));
 audio.addEventListener('play', () => { if (!audioSync && !S.playing && S.signedIn) { S.playing = true; render(); } });
 if (MS) {
   const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
-  h('play', () => { if (S.progress >= 100) { play(S.now); return; } audioSync = true; S.playing = true; startAudio(); audioSync = false; if (!timer) timer = setInterval(tick, 120); render(); });
+  h('play', () => { if (S.progress >= 100 || atEnd()) { play(S.now); return; } audioSync = true; S.playing = true; startAudio(); audioSync = false; if (!timer) timer = setInterval(tick, 120); render(); });
   h('pause', () => { S.playing = false; seekTarget = -1; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
   h('nexttrack', () => skip(1));
   h('previoustrack', () => { if (S.progress > 8) { S.progress = 0; updateProgress(); updatePosition(true); } else skip(-1); });
@@ -2155,6 +2165,7 @@ function upNext(){
   return out;
 }
 function play(id, opts = {}){
+  playSeq++;
   const can = canPlay(id);
   if (!S.last) S.streak = 1; else if (S.last !== id) S.streak++;
   if (playNext === id) playNext = null;
@@ -2178,7 +2189,11 @@ function tick(){
   updateProgress();
   if (S.progress >= 100) ended();
 }
+let playSeq = 0, endedKey = '';
 function ended(){
+  const key = S.now + '|' + playSeq;
+  if (endedKey === key) return;          // the end of this play is handled once (timeupdate and 'ended' can both report it)
+  endedKey = key;
   const m = byId[S.now];
   if (S.preview){
     S.playing = false; S.fired.preview = true;
@@ -2186,7 +2201,7 @@ function ended(){
       [{act:'buynow', id:m.id, label:`Buy now $${PRICE}`}, {act:'plan', plan:'listen', label:'Stream everything for $' + PASS + '/mth'}, {act:'closesheet', label:'Not now'}]);
     render(); return;
   }
-  if (S.repeat) { S.progress = 0; return; }
+  if (S.repeat) { endedKey = ''; S.progress = 0; if (realKey) { S.playing = true; applySeek(); startAudio(); } return; }
   const list = upNext();
   play(S.shuffle ? list[Math.floor(Math.random() * list.length)].id : list[0].id);
 }
@@ -2545,7 +2560,7 @@ addEventListener('offline', () => toast('You’re offline', 'Your bought and dow
 addEventListener('online', () => toast('Back online'));
 
 function togglePlay(){
-  if (S.progress >= 100) { play(S.now); return; }
+  if (S.progress >= 100 || (!S.playing && atEnd())) { play(S.now); return; }
   if (!S.playing && S.last !== S.now) { play(S.now, {keep:true}); return; }
   S.playing = !S.playing;
   if (!S.playing) seekTarget = -1;
