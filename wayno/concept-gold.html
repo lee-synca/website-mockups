@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Wayno — Samoan music from Porirua (concept 2: Gold)</title>
+<meta name="description" content="Concept site for Wayno, the Samoan artist from Porirua behind the Siva Samoa series. Hear the latest release, the classics, and book him for your event.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400..700;1,400..700&family=Archivo:wdth,wght@62..125,400..800&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0b;
+  --coal:#141416;
+  --ash:#8b8780;
+  --bone:#ece6d8;
+  --gold:#d8b46a;
+  --gold-hi:#f7e3a8;
+  --gold-lo:#8e6a2c;
+  --serif:"Cormorant","Garamond",Georgia,serif;
+  --sans:"Archivo",system-ui,sans-serif;
+  --sig:"Mr Dafoe","Brush Script MT",cursive;
+  --pad:clamp(1.25rem,5vw,5.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--bone);font-family:var(--sans);font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* scratched-plate texture, like his channel banner */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.4 .92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.5'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+main,footer,header{position:relative;z-index:1}
+
+.gold{background:linear-gradient(100deg,var(--gold-lo) 0,var(--gold) 28%,var(--gold-hi) 46%,var(--gold) 60%,var(--gold-lo) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.label{font-stretch:118%;font-weight:600;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.5}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6.4vw,6rem);line-height:.98;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.7rem;font-stretch:115%;font-weight:600;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold);transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:var(--black)}
+.btn-solid{background:var(--gold);color:var(--black)}
+.btn-solid:hover{background:var(--gold-hi)}
+section{padding:clamp(4.5rem,10vw,9rem) var(--pad)}
+.head{display:grid;grid-template-columns:auto 1fr;gap:1rem 2.5rem;align-items:end;margin-bottom:clamp(2rem,5vw,4rem)}
+.head .num{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold);padding-bottom:.8rem}
+.head p{grid-column:2;max-width:34rem;color:var(--ash)}
+@media(max-width:640px){.head{grid-template-columns:1fr}.head p{grid-column:1}.head .num{padding:0}}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--pad);transition:background .4s}
+.nav.solid{background:rgba(10,10,11,.86);backdrop-filter:blur(12px)}
+.nav .logo{font-family:var(--sig);font-size:1.9rem;line-height:1;text-decoration:none;color:var(--gold);opacity:0;transition:opacity .4s}
+.nav.solid .logo{opacity:1}
+.nav ul{display:flex;gap:clamp(1rem,2.6vw,2.4rem);list-style:none}
+.nav ul a{text-decoration:none;font-stretch:118%;font-weight:600;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;padding:.4rem 0}
+.nav ul a:hover{color:var(--gold)}
+@media(max-width:600px){.nav li.opt{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:7rem var(--pad) 5rem;overflow:hidden;isolation:isolate}
+.spot{position:absolute;z-index:-1;left:50%;bottom:0;translate:-50% 0;height:min(92svh,62rem);aspect-ratio:1;opacity:.5;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 30%,transparent 78%);mask-image:radial-gradient(closest-side at 50% 46%,#000 30%,transparent 78%)}
+.spot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.62)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;z-index:-1;background:linear-gradient(transparent,var(--black))}
+.hero .label{display:block;margin-bottom:clamp(.5rem,2vh,1.5rem);opacity:0;animation:fade 1s 1.7s forwards}
+.signature{position:relative;display:inline-block;font-family:var(--sig);font-weight:400;font-size:clamp(6rem,27vw,25rem);line-height:.9;padding:.12em .22em .2em .1em;rotate:-5deg;
+  clip-path:inset(-10% 100% -10% 0);animation:write 1.9s .3s cubic-bezier(.6,.05,.3,1) forwards,sheen 7s ease-in-out infinite;filter:drop-shadow(0 12px 40px rgba(0,0,0,.8))}
+@keyframes write{to{clip-path:inset(-10% -5% -10% 0)}}
+.flare{position:absolute;left:19%;top:22%;width:clamp(5rem,13vw,13rem);aspect-ratio:1;pointer-events:none;opacity:0;animation:flare 5s 2.1s ease-in-out infinite;
+  background:radial-gradient(circle,#fff 0,rgba(255,236,180,.85) 6%,transparent 34%),linear-gradient(90deg,transparent 46%,rgba(255,244,210,.9) 50%,transparent 54%),linear-gradient(0deg,transparent 47%,rgba(255,244,210,.7) 50%,transparent 53%);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 68%);mask-image:radial-gradient(circle,#000 0,transparent 68%);mix-blend-mode:screen}
+@keyframes flare{0%,100%{opacity:0;scale:.5;rotate:0deg}12%,30%{opacity:1;scale:1;rotate:25deg}45%{opacity:0;scale:.6}}
+.hero p{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,2.1rem);line-height:1.25;max-width:34rem;margin:clamp(.5rem,2vh,1.5rem) auto 2.2rem;opacity:0;animation:fade 1s 2s forwards}
+.hero p em{color:var(--gold)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;opacity:0;animation:fade 1s 2.3s forwards}
+@keyframes fade{to{opacity:1}}
+.scroll{position:absolute;bottom:1.5rem;left:50%;translate:-50% 0;width:1px;height:3.2rem;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{scale:1 0;transform-origin:top}50%{scale:1 1;transform-origin:top}51%{transform-origin:bottom}100%{scale:1 0;transform-origin:bottom}}
+
+/* LATEST */
+.latest-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.plate{position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(216,180,106,.55);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 8px var(--coal),0 0 0 9px rgba(216,180,106,.3)}
+.plate iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.latest-grid h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.05;margin-bottom:1rem}
+.latest-grid p{color:var(--ash);margin-bottom:1.6rem;max-width:26rem}
+.latest-grid .cta{display:flex;flex-wrap:wrap;gap:.8rem}
+@media(max-width:900px){.latest-grid{grid-template-columns:1fr}}
+
+/* SIVA: gold records */
+.siva{background:var(--coal);border-block:1px solid rgba(216,180,106,.25)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:clamp(1.5rem,3vw,3rem) clamp(1rem,2vw,2rem)}
+.disc{display:grid;justify-items:center;gap:1.1rem;text-align:center}
+.disc .vinyl{position:relative;width:100%;max-width:15rem;aspect-ratio:1;border-radius:50%;transition:rotate 1.2s cubic-bezier(.2,.7,.2,1),scale .4s;
+  background:radial-gradient(circle,var(--black) 0 3%,transparent 3.4%),radial-gradient(circle,var(--coal) 0 31%,transparent 31.4%),
+   repeating-radial-gradient(circle,rgba(0,0,0,.28) 0 1px,transparent 1px 4px),
+   conic-gradient(from 30deg,var(--gold-lo),var(--gold-hi) 9%,var(--gold) 18%,#5d4317 30%,var(--gold) 42%,var(--gold-hi) 51%,var(--gold-lo) 62%,var(--gold) 76%,#5d4317 88%,var(--gold-lo));
+  box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.disc:hover .vinyl,.disc:focus-visible .vinyl{rotate:200deg;scale:1.05}
+.disc .yr{position:absolute;inset:0;display:grid;place-content:center;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:.95;color:var(--gold);transition:rotate 1.2s cubic-bezier(.2,.7,.2,1)}
+.disc:hover .yr,.disc:focus-visible .yr{rotate:-200deg}
+.disc .yr small{display:block;font-family:var(--sans);font-size:.5rem;letter-spacing:.28em;font-weight:600;color:var(--ash);margin-bottom:.2rem}
+.disc b{font-family:var(--serif);font-weight:500;font-size:1.35rem}
+.disc span.play{font-stretch:118%;font-weight:600;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid transparent}
+.disc:hover span.play{border-color:var(--gold)}
+
+/* CLASSICS */
+.classics{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,6rem);list-style:none;counter-reset:c}
+.classics li{counter-increment:c;border-bottom:1px solid rgba(236,230,216,.14)}
+.classics button{width:100%;display:grid;grid-template-columns:2.6rem 1fr auto;align-items:baseline;gap:.5rem;text-align:left;padding:1.15rem 0;transition:padding .3s,color .3s}
+.classics button::before{content:counter(c,decimal-leading-zero);font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1rem}
+.classics .t{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.7vw,2.3rem);line-height:1.05}
+.classics .t small{font-family:var(--sans);font-size:.72rem;color:var(--ash);margin-left:.7rem;letter-spacing:.04em}
+.classics .go{font-stretch:118%;font-weight:600;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .3s}
+.classics button:hover,.classics button:focus-visible{padding-left:.8rem;color:var(--gold-hi)}
+.classics button:hover .go,.classics button:focus-visible .go{opacity:1}
+@media(max-width:800px){.classics{grid-template-columns:1fr}}
+.stream{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.stream iframe{width:100%;height:352px;border:0;border-radius:12px}
+.stream h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.05;margin-bottom:1rem}
+.stream p{color:var(--ash);max-width:24rem;margin-bottom:1.5rem}
+.stream .cta{display:flex;flex-wrap:wrap;gap:.8rem}
+@media(max-width:800px){.stream{grid-template-columns:1fr}}
+
+/* STORY */
+.story{background:var(--coal);border-block:1px solid rgba(216,180,106,.25);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.story figure{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(216,180,106,.5)}
+.story figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:scale 1.2s}
+.story figure:hover img{scale:1.05}
+.story figure::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 50%,rgba(142,106,44,.45))}
+.story blockquote{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,3.3rem);line-height:1.1;letter-spacing:-.01em;margin:1.2rem 0 1.6rem}
+.story blockquote em{color:var(--gold)}
+.story p{color:var(--ash);max-width:34rem;margin-bottom:1rem}
+.story p strong{color:var(--bone);font-weight:500}
+@media(max-width:800px){.story{grid-template-columns:1fr}.story figure{max-width:22rem}}
+
+/* BOOK */
+.book{text-align:center}
+.book h2{font-size:clamp(3rem,9vw,8.5rem)}
+.book>p{max-width:34rem;margin:1.5rem auto 2.4rem;color:var(--ash)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(216,180,106,.3);border:1px solid rgba(216,180,106,.3);text-align:left;margin-top:clamp(2.5rem,5vw,4rem)}
+.doors a{display:flex;flex-direction:column;justify-content:space-between;min-height:13rem;padding:1.6rem;background:var(--black);text-decoration:none;transition:background .35s,color .35s}
+.doors a:hover{background:var(--gold);color:var(--black)}
+.doors a:hover .label,.doors a:hover p{color:var(--black)}
+.doors h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;margin:.5rem 0}
+.doors p{color:var(--ash);font-size:.9rem}
+@media(max-width:800px){.doors{grid-template-columns:1fr}}
+
+footer{padding:clamp(3rem,7vw,6rem) var(--pad) 2rem;text-align:center}
+footer .sigfoot{font-family:var(--sig);font-size:clamp(3.5rem,11vw,9rem);line-height:1;rotate:-4deg;display:inline-block;padding:.1em .2em}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;list-style:none;margin:2rem 0}
+footer ul a{text-decoration:none;font-stretch:118%;font-weight:600;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase}
+footer ul a:hover{color:var(--gold)}
+.pitch{font-size:.74rem;color:var(--ash);max-width:52rem;margin:1.5rem auto 0;padding-top:1rem;border-top:1px solid rgba(236,230,216,.14)}
+
+/* modal player */
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:1rem;background:rgba(5,5,6,.92);backdrop-filter:blur(8px)}
+.modal.open{display:grid}
+.modal .box{width:min(100%,70rem)}
+.modal .v{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--gold)}
+.modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal .bar{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem}
+.modal .bar b{font-family:var(--serif);font-weight:500;font-size:1.7rem}
+.modal .bar button{font-stretch:118%;font-weight:600;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+
+.switch{position:fixed;left:1rem;bottom:1rem;z-index:80;display:flex;gap:2px;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.switch a{padding:.5rem .7rem;background:rgba(20,20,22,.9);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+.switch a[aria-current]{background:#fff;color:#000}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.1,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .signature{clip-path:none}.hero .label,.hero p,.hero .cta,.reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Wayno, back to top">Wayno</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#latest">Latest</a></li>
+    <li class="opt"><a href="#siva">Siva Samoa</a></li>
+    <li><a href="#classics">Classics</a></li>
+    <li><a href="#book">Bookings</a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="spot"><img src="https://yt3.googleusercontent.com/KVOnW3nhgPJyqQk1spnGAyjAA9aCnawmqCJi-N09hHHjsUO5jciO4J7ZZTuqz4O9EusXZ68S=s1200" alt="Wayno in a cap and plaid shirt, pointing at the camera"></div>
+  <div>
+    <span class="label">Porirua · Aotearoa · Samoa</span>
+    <h1><span class="sr">Wayno</span><span class="signature gold" aria-hidden="true">Wayno<i class="flare"></i></span></h1>
+    <p>Samoan songs, sung the way they were handed down and turned up for the <em>next generation</em>.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#latest">Hear the latest</a>
+      <a class="btn" href="#book">Book Wayno</a>
+    </div>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section id="latest">
+  <div class="head reveal">
+    <span class="num">No. 1</span>
+    <h2>The <em>latest</em></h2>
+    <p>Straight from his channel. Whatever Wayno put out most recently is the first thing that plays.</p>
+  </div>
+  <div class="latest-grid">
+    <div class="plate reveal">
+      <!-- EVERGREEN: this is his YouTube "uploads" playlist. It always starts with his newest video. Nothing to update. -->
+      <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUNdvNKFno76P5jdBE3Pqwbg&rel=0" title="Latest from Wayno on YouTube" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="reveal">
+      <h3>New music lands here first.</h3>
+      <p>Every release, audio and video, in one running order. Press play and let it roll through the back catalogue.</p>
+      <div class="cta">
+        <a class="btn" href="https://www.youtube.com/@Wayno?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+        <a class="btn" href="https://open.spotify.com/artist/3HVur1nWxj1AGZoY5u04AW" target="_blank" rel="noopener">Spotify</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="siva" id="siva">
+  <div class="head reveal">
+    <span class="num">No. 2</span>
+    <h2>Siva <em>Samoa</em></h2>
+    <p>Every second year since 2018, a new mix of the songs every Samoan family knows. Pick a year and get up.</p>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section id="classics">
+  <div class="head reveal">
+    <span class="num">No. 3</span>
+    <h2>The <em>classics</em></h2>
+    <p>The slow jams and singalongs people keep coming back to.</p>
+  </div>
+  <ol class="classics reveal" id="list"></ol>
+
+  <div class="stream">
+    <div class="reveal">
+      <h3>Take him with you.</h3>
+      <p>The full catalogue is on every streaming service. This player keeps itself up to date.</p>
+      <div class="cta">
+        <a class="btn" href="https://music.apple.com/nz/artist/wayno/1542934907" target="_blank" rel="noopener">Apple Music</a>
+        <a class="btn" href="https://soundcloud.com/wayno1995" target="_blank" rel="noopener">SoundCloud</a>
+      </div>
+    </div>
+    <!-- EVERGREEN: Spotify's own artist player. Top songs and new releases update themselves. -->
+    <iframe class="reveal" loading="lazy" src="https://open.spotify.com/embed/artist/3HVur1nWxj1AGZoY5u04AW?theme=0" title="Wayno on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </div>
+</section>
+
+<section class="story">
+  <figure class="reveal"><img src="https://yt3.googleusercontent.com/KVOnW3nhgPJyqQk1spnGAyjAA9aCnawmqCJi-N09hHHjsUO5jciO4J7ZZTuqz4O9EusXZ68S=s1200" alt="Wayno, portrait"></figure>
+  <div class="reveal">
+    <span class="label">The artist</span>
+    <blockquote>Island vibes <em>from Porirua.</em></blockquote>
+    <p><strong>Wayno is Wayne Laai</strong>, a Samoan singer and producer based in Porirua, Aotearoa New Zealand.</p>
+    <p>He sings mostly in Samoan. Party mixes built from the old songs, slow jams for the long drive home, and EFKS hymns too. He also turns up on other people's records, from reggae bands to DJs.</p>
+    <p>His Siva Samoa series has run every two years since 2018.</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <span class="label reveal">Shows &amp; bookings</span>
+  <h2 class="reveal">See him <em>live</em></h2>
+  <p class="reveal">Upcoming shows are announced on Instagram first. For festivals, private events and features, send a message with your date and city.</p>
+  <div class="reveal"><a class="btn btn-solid" href="https://www.instagram.com/wayno5024/" target="_blank" rel="noopener">Message Wayno</a></div>
+  <div class="doors reveal">
+    <a href="https://www.instagram.com/wayno5024/" target="_blank" rel="noopener"><span class="label">Instagram</span><div><h3>Show dates</h3><p>Posters and ticket links go up here first.</p></div></a>
+    <a href="https://www.youtube.com/@Wayno" target="_blank" rel="noopener"><span class="label">YouTube</span><div><h3>Every release</h3><p>The full back catalogue, free to play.</p></div></a>
+    <a href="https://open.spotify.com/artist/3HVur1nWxj1AGZoY5u04AW" target="_blank" rel="noopener"><span class="label">Spotify</span><div><h3>Follow</h3><p>New songs drop into your library on release day.</p></div></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="sigfoot gold">Fa'afetai</span>
+  <ul>
+    <li><a href="https://www.instagram.com/wayno5024/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.youtube.com/@Wayno" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://open.spotify.com/artist/3HVur1nWxj1AGZoY5u04AW" target="_blank" rel="noopener">Spotify</a></li>
+    <li><a href="https://music.apple.com/nz/artist/wayno/1542934907" target="_blank" rel="noopener">Apple Music</a></li>
+  </ul>
+  <p>© <span id="yr"></span> Wayno · Porirua, Aotearoa</p>
+  <p class="pitch">Concept site, built as a pitch for Wayno. Not an official site. The photo comes from his own YouTube channel, standing in until press shots are supplied.</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="box"><div class="v" id="mv"></div><div class="bar"><b id="mt"></b><button id="mx">Close ✕</button></div></div>
+</div>
+
+<nav class="switch" aria-label="Concepts"><a href="index.html">1 Poster</a><a href="concept-gold.html" aria-current="page">2 Gold</a><a href="concept-sunset.html">3 Sunset</a></nav>
+
+<script>
+/* ============================================================
+   THE ONLY THINGS THAT EVER NEED EDITING
+   - A new Siva Samoa comes out (every two years): add one line to SIVA.
+   - A song becomes a classic: add one line to CLASSICS.
+   The second value is the YouTube video ID (the bit after "v=" in the link).
+   Latest release, Spotify player and the footer year update themselves.
+   ============================================================ */
+const SIVA = [
+  ['2018','KuUBHXxMukE'],
+  ['2020','G4qV2ABW1XQ'],
+  ['2022','EwhrjMucVGA'],
+  ['2024','sujWiY5-tKA'],
+  ['2026','X0BckNepYHc']
+];
+const CLASSICS = [
+  ["Seu Lo'u Pologa",'gODlmm98xN4'],
+  ['Ao Ma Le Po','sqpe0iD7IRY'],
+  ["Lo'u Nei Tino",'HEneSkM4yBQ'],
+  ["Toe Fo'i Tama Savaii",'dRmWN98HAgU'],
+  ['Tama O Le Faifaiaso','5B7iHvhZBTw'],
+  ["Mo'omo'oga",'K9WikQ-qClk'],
+  ['Sosefina','pss83hZdgiI','feat. U-Ali'],
+  ["Faleo'o",'KEepG8FxQLk','with Chrisjes'],
+  ['O Aso Uma','NTCWN0MT8O8'],
+  ['Nofo Pologa','cKrIG5i7HV4']
+];
+/* ============================================================ */
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+addEventListener('scroll',()=>$('nav').classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+
+const modal=$('modal');let last;
+function play(title,id){last=document.activeElement;$('mt').textContent=title;
+  $('mv').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  modal.classList.add('open');$('mx').focus()}
+function shut(){modal.classList.remove('open');$('mv').innerHTML='';last&&last.focus()}
+$('mx').onclick=shut;modal.onclick=e=>{if(e.target===modal)shut()};addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+[...SIVA].reverse().forEach((s,i)=>{const b=document.createElement('button');b.className='disc reveal';b.style.transitionDelay=i*80+'ms';
+  b.innerHTML=`<span class="vinyl"><span class="yr"><small>SIVA SAMOA</small>2K${s[0].slice(2)}</span></span><b>${s[0]}</b><span class="play">Play</span>`;
+  b.setAttribute('aria-label','Play Siva Samoa '+s[0]);b.onclick=()=>play('Siva Samoa 2K'+s[0].slice(2),s[1]);$('shelf').append(b)});
+
+CLASSICS.forEach(c=>{const li=document.createElement('li');
+  li.innerHTML=`<button><span class="t">${c[0]}${c[2]?`<small>${c[2]}</small>`:''}</span><span class="go">Play</span></button>`;
+  li.firstChild.onclick=()=>play(c[0],c[1]);$('list').append(li)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+</script>
+</body>
+</html>
