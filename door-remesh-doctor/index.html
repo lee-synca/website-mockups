@@ -51,6 +51,9 @@ p{margin:0}
 /* pitch notes */
 .pitchbar{background:#fff6d6;border-bottom:1px solid #ecd98a;font-size:.86rem;padding:8px 0}
 .pitchbar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.switch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.switch a{white-space:nowrap;padding:3px 10px;border-radius:99px;text-decoration:none;font-weight:600;border:1px solid #d9c36a}
+.switch a[aria-current]{background:#141821;color:#fff;border-color:#141821}
 .pitchbar label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
 .note{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.02em;text-transform:none;font-weight:500;line-height:1.3;background:#fff6d6;color:#6b5200;border:1px dashed #c9a400;border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:middle}
 .notes-off .note,.notes-off .pitchbar .hint{display:none}
@@ -237,7 +240,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 
 <div class="pitchbar">
   <div class="wrap">
-    <span><strong>Homepage concept</strong> for Door Remesh Doctor. Not live; the form is not connected. <span class="hint">Yellow tags mark details for Adam to confirm.</span></span>
+    <span class="switch"><strong>Concept:</strong>
+      <a href="./" aria-current="page">A · Screen door</a>
+      <a href="b/">B · The clinic</a>
+      <a href="c/">C · Text a photo</a>
+    </span>
     <label><input type="checkbox" id="notesToggle" checked> Show pitch notes</label>
   </div>
 </div>

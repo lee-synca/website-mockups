@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flyscreen Repair &amp; Security Door Mesh Replacement Melbourne | Door Remesh Doctor (concept B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --ward:#eef4fb;       /* pale clinic blue */
+  --blue:#1f4fb5;       /* his brand blue */
+  --deep:#122a5c;
+  --red:#d9342b;        /* the doctor's tie */
+  --line:#cfdcee;
+  --ink:#16203a;
+  --muted:#5b6780;
+  --slab:"Zilla Slab",Georgia,serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --chart:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--slab);margin:0;line-height:1.05;letter-spacing:-.01em;font-weight:700}
+h2{font-size:clamp(2rem,4.4vw,3rem)}
+h3{font-size:1.3rem;font-weight:600}
+.label{font-family:var(--chart);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:12px}
+.lede{color:var(--muted);max-width:58ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:700 1rem var(--body);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#b92820}
+.btn-line{border-color:var(--blue);color:var(--blue);background:#fff}
+.section{padding:84px 0}
+.section-head{margin-bottom:38px}
+
+.pitchbar{background:#fff6d6;border-bottom:1px solid #ecd98a;font-size:.86rem;padding:8px 0}
+.pitchbar .wrap{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pitchbar nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pitchbar nav a{white-space:nowrap}
+.pitchbar nav a{padding:3px 10px;border-radius:99px;text-decoration:none;font-weight:600;border:1px solid #d9c36a}
+.pitchbar nav a[aria-current]{background:#16203a;color:#fff;border-color:#16203a}
+.pitchbar label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.note{display:inline-block;font-family:var(--chart);font-size:.72rem;line-height:1.3;background:#fff6d6;color:#6b5200;border:1px dashed #c9a400;border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:none;letter-spacing:0;font-weight:400}
+.notes-off .note{display:none}
+
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:26px;height:80px}
+.logo{text-decoration:none}
+.logo img{height:64px;width:auto}
+.wordmark{font-family:var(--slab);font-weight:700;font-size:1.4rem;color:var(--blue)}
+nav.main{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:.95rem}
+nav.main a{text-decoration:none}
+nav.main a:hover{color:var(--blue)}
+.head-call{font-family:var(--slab);font-weight:700;font-size:1.45rem;color:var(--red);text-decoration:none;white-space:nowrap}
+
+/* hero */
+.hero{background:var(--ward);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 34px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font-size:clamp(2.7rem,6.2vw,4.6rem);color:var(--deep)}
+.hero h1 span{color:var(--red)}
+.hero .sub{font-size:1.14rem;margin-top:20px;max-width:42ch}
+.hero .proof{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.95rem;font-weight:600}
+.stars{color:#f2a900;letter-spacing:2px}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* triage card */
+.chartcard{background:#fff;border:2px solid var(--deep);border-radius:14px;box-shadow:8px 8px 0 var(--deep);overflow:hidden}
+.chartcard header{background:var(--deep);color:#fff;padding:12px 22px;display:flex;justify-content:space-between;font-family:var(--chart);font-size:.84rem;letter-spacing:.06em;text-transform:uppercase}
+.chartcard .body{padding:22px}
+.chartcard legend{font-family:var(--slab);font-weight:700;font-size:1.3rem;padding:0;margin-bottom:14px}
+fieldset{border:0;margin:0;padding:0}
+.symptoms{display:flex;flex-wrap:wrap;gap:8px}
+.symptoms label{cursor:pointer}
+.symptoms input{position:absolute;opacity:0;width:1px;height:1px}
+.symptoms span{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:600;font-size:.95rem;background:#fff;transition:background .15s,border-color .15s}
+.symptoms input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.symptoms input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.rx{margin-top:20px;border-top:2px dashed var(--line);padding-top:18px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start}
+.rx .mark{font-family:var(--slab);font-style:italic;font-size:2.6rem;font-weight:700;line-height:.8;color:var(--red);grid-row:span 3}
+.rx strong{font-family:var(--slab);font-size:1.35rem;line-height:1.15}
+.rx p{color:var(--muted);font-size:.98rem}
+.rx .btn{justify-self:start;margin-top:10px;min-height:46px}
+
+/* treatments */
+.treat{border-top:2px solid var(--deep)}
+.treat a{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:24px;align-items:center;padding:20px 6px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s,padding .15s}
+.treat a:hover{background:var(--ward);padding-left:16px}
+.treat p{color:var(--muted);font-size:.98rem}
+.treat .go{font-family:var(--chart);color:var(--blue);font-weight:700;white-space:nowrap}
+
+/* formulary */
+.ward{background:var(--ward);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meshes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mesh{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 18px;text-align:center}
+.mesh img,.mesh .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto 14px}
+.mesh h3{font-size:1.08rem;line-height:1.2}
+.mesh p{color:var(--muted);font-size:.9rem;margin-top:8px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--chart);font-size:.7rem;color:var(--muted);background-color:#e3ebf6;background-image:linear-gradient(rgba(18,42,92,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(18,42,92,.1) 1px,transparent 1px);background-size:7px 7px}
+.mesh .ph{font-size:0}
+
+/* fees + reviews */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.fees{list-style:none;margin:0;padding:0;font-family:var(--chart);font-size:1.02rem}
+.fees li{display:flex;gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px dotted #9fb3d1}
+.fees li span:first-child{flex:1}
+.fees b{font-size:1.2rem}
+.score{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.score b{font-family:var(--slab);font-size:4.2rem;line-height:.85;color:var(--blue)}
+.score span{display:block;color:var(--muted);font-size:.94rem}
+.notes{display:grid;gap:14px}
+.notes figure{margin:0;border-left:4px solid var(--red);background:var(--ward);padding:16px 20px;border-radius:0 10px 10px 0}
+.notes blockquote{margin:0 0 8px;font-size:1rem}
+.notes figcaption{font-weight:700;font-size:.9rem}
+
+/* house call */
+.call{background:var(--deep);color:#fff}
+.call .label{color:#a9c3f5}
+.call .lede{color:#cdd9f2}
+.call .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;font-family:var(--chart)}
+.facts li{display:flex;gap:12px}
+.facts li b{min-width:7.5em;color:#a9c3f5;font-weight:400}
+form.book{background:#fff;color:var(--ink);border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.book label{font-size:.84rem;font-weight:700;display:grid;gap:6px}
+form.book .full{grid-column:1/-1}
+form.book input,form.book select{font:400 1rem var(--body);height:50px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;width:100%;background:#fff}
+.photo{border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;font-weight:600;color:var(--blue);cursor:pointer;display:block;position:relative;overflow:hidden}
+form.book .photo input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;padding:0;border:0}
+.photo small{display:block;color:var(--muted);font-weight:400}
+form.book .btn{width:100%}
+.formmsg{font-size:.9rem;color:var(--muted);min-height:1.3em}
+
+footer{padding:36px 0 110px;font-size:.92rem;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mobilebar{display:none}
+
+@media (max-width:940px){
+  nav.main{display:none}
+  .head-call{margin-left:auto}
+  .hero .wrap,.two,.call .wrap{grid-template-columns:1fr;gap:38px}
+  .meshes{grid-template-columns:1fr 1fr}
+  .treat a{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .section{padding:58px 0}
+  header.site .wrap{height:66px}
+  .logo img{height:52px}
+  .head-call{font-size:1.2rem}
+  .chartcard{box-shadow:5px 5px 0 var(--deep)}
+  form.book{grid-template-columns:1fr;padding:20px}
+  .hero .cta .btn{flex:1 1 100%}
+  .mobilebar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  .mobilebar a{min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;color:#fff}
+  .mobilebar a:first-child{background:var(--deep)}
+  .mobilebar a:last-child{background:var(--red)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.treat a,.symptoms span{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="pitchbar">
+  <div class="wrap">
+    <nav aria-label="Concepts"><strong>Concept:</strong>
+      <a href="../">A · Screen door</a>
+      <a href="./" aria-current="page">B · The clinic</a>
+      <a href="../c/">C · Text a photo</a>
+    </nav>
+    <label><input type="checkbox" id="notesToggle" checked> Show pitch notes</label>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Door Remesh Doctor home"><img src="../img/logo.png" alt="Door Remesh Doctor"></a>
+    <nav class="main" aria-label="Main">
+      <a href="#treatments">Repairs</a>
+      <a href="#mesh">Mesh types</a>
+      <a href="#fees">Prices</a>
+      <a href="#fees">Reviews</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a class="head-call" href="tel:0468499725">0468 499 725</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="label">Flyscreen &amp; security door mesh repairs · Melbourne</p>
+      <h1>What's wrong with your <span>screen?</span></h1>
+      <p class="sub">Tell us the symptom and we'll tell you the fix. Then we come to your place and do it, anywhere within 100&nbsp;km of Melbourne.</p>
+      <div class="proof">
+        <span><span class="stars" aria-hidden="true">★★★★★</span> 4.8 from 63 Google reviews</span>
+        <span>House calls only: we come to you</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-red" href="#book">Book a house call</a>
+        <a class="btn btn-line" href="tel:0468499725">Call 0468 499 725</a>
+      </div>
+    </div>
+
+    <div class="chartcard">
+      <header><span>Patient: your screen</span><span>Chart no. 001</span></header>
+      <div class="body">
+        <fieldset>
+          <legend>What's the symptom?</legend>
+          <div class="symptoms" id="symptoms">
+            <label><input type="radio" name="s" value="tear" checked><span>Hole or tear</span></label>
+            <label><input type="radio" name="s" value="pet"><span>The dog or cat went through it</span></label>
+            <label><input type="radio" name="s" value="sag"><span>Mesh has gone loose</span></label>
+            <label><input type="radio" name="s" value="lock"><span>Lock or hinge playing up</span></label>
+            <label><input type="radio" name="s" value="privacy"><span>People can see in</span></label>
+            <label><input type="radio" name="s" value="coast"><span>Rusting near the coast</span></label>
+          </div>
+        </fieldset>
+        <div class="rx" aria-live="polite">
+          <span class="mark" aria-hidden="true">Rx</span>
+          <strong id="rxTitle"></strong>
+          <p id="rxText"></p>
+          <a class="btn btn-red" href="#book">Get a price for this</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="treatments">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Treatments</p>
+      <h2>What we fix</h2>
+      <p class="lede">All done on site, in the frames and doors you already have where we can. <span class="note">each row links to its own service page</span></p>
+    </div>
+    <div class="treat">
+      <a href="#book"><h3>Flyscreen repair &amp; replacement</h3><p>Holes, tears and loose mesh replaced in your existing frames.</p><span class="go">Details →</span></a>
+      <a href="#book"><h3>Security door mesh</h3><p>New stainless or aluminium mesh in the door you already own.</p><span class="go">Details →</span></a>
+      <a href="#book"><h3>Sliding door flyscreens</h3><p>Sliding screen doors remeshed at your place.</p><span class="go">Details →</span></a>
+      <a href="#book"><h3>Window flyscreens</h3><p>One window or the whole house, measured and fitted.</p><span class="go">Details →</span></a>
+      <a href="#book"><h3>Timber screen doors</h3><p>Older timber doors remeshed without replacing the door.</p><span class="go">Details →</span></a>
+      <a href="#book"><h3>Locks, hinges &amp; new doors</h3><p>Locks and hinges repaired. New security doors and flyscreens supplied and fitted.</p><span class="go">Details →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section ward" id="mesh">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">The dispensary</p>
+      <h2>Five meshes, five jobs</h2>
+      <p class="lede">We carry all of these. <span class="note">Adam to check each description</span></p>
+    </div>
+    <div class="meshes">
+      <div class="mesh"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/02/Fibreglass-Mesh.png" alt=""><h3>Standard fibreglass</h3><p>Everyday insect screening for windows and light-use doors.</p></div>
+      <div class="mesh"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/02/316-Stainless-Steel-Mesh-3.png" alt=""><h3>316 marine grade stainless roll mesh</h3><p>Tougher than fibreglass and resists corrosion.</p></div>
+      <div class="mesh"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/02/Stainless-Steel-Mesh-5.png" alt=""><h3>316 marine grade security mesh</h3><p>Woven stainless for security doors, with a clear view out.</p></div>
+      <div class="mesh"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/02/Limited-Vision-Mesh.png" alt=""><h3>Limited vision aluminium (Visionguard)</h3><p>You see out; passers-by struggle to see in.</p></div>
+      <div class="mesh"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/02/Perforated-Aluminium-Mesh.png" alt=""><h3>Perforated aluminium</h3><p>A punched sheet that takes knocks and lets air through.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fees">
+  <div class="wrap two">
+    <div>
+      <p class="label">Schedule of fees</p>
+      <h2>What it usually costs</h2>
+      <p class="lede">Starting points for common jobs. The exact price depends on size and mesh, and the quote is free.</p>
+      <ul class="fees" style="margin-top:22px">
+        <li><span>Window flyscreen, new mesh</span><span>from</span><b>$—</b></li>
+        <li><span>Sliding door flyscreen, new mesh</span><span>from</span><b>$—</b></li>
+        <li><span>Security door, stainless mesh</span><span>from</span><b>$—</b></li>
+        <li><span>Lock or hinge repair</span><span>from</span><b>$—</b></li>
+      </ul>
+      <p style="margin-top:14px"><span class="note" style="margin-left:0">Adam to supply "from" prices</span></p>
+    </div>
+    <div>
+      <p class="label">Patient notes</p>
+      <div class="score"><b>4.8</b><div><span class="stars" aria-hidden="true">★★★★★</span><span>from 63 reviews on Google</span></div></div>
+      <div class="notes">
+        <figure><blockquote>“Thanks Adam for an outstanding job. We couldn't be more impressed with the quality of our new mesh on our doors, great service too.”</blockquote><figcaption>Jasmine Lang</figcaption></figure>
+        <figure><blockquote>“They provided us with wonderful service and competitive pricing for our flyscreens, the job was done in just a couple of hours.”</blockquote><figcaption>Gabriel Lardner</figcaption></figure>
+      </div>
+      <p style="margin-top:14px"><span class="note" style="margin-left:0">Quotes from the current site; swap for live Google reviews</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section call" id="book">
+  <div class="wrap">
+    <div>
+      <p class="label">House calls</p>
+      <h2>Book a visit</h2>
+      <p class="lede">Send a photo of the damage and where you are. You'll get a price before anyone turns up.</p>
+      <ul class="facts">
+        <li><b>Phone</b><a href="tel:0468499725">0468 499 725</a></li>
+        <li><b>Hours</b><span>Mon to Fri, 8am to 4pm <span class="note">Google says Mon–Sat 7–5</span></span></li>
+        <li><b>Area</b><span>Within 100 km of Melbourne</span></li>
+        <li><b>ABN</b><span>41 629 576 165</span></li>
+      </ul>
+    </div>
+    <form class="book" id="bookForm" novalidate>
+      <label>Name<input type="text" name="name" autocomplete="name"></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>
+      <label>Suburb<input type="text" name="suburb" autocomplete="address-level2"></label>
+      <label>Symptom
+        <select name="job" id="jobSelect">
+          <option value="tear">Hole or tear</option>
+          <option value="pet">Pet damage</option>
+          <option value="sag">Loose mesh</option>
+          <option value="lock">Lock or hinge</option>
+          <option value="privacy">Want more privacy</option>
+          <option value="coast">Rust or corrosion</option>
+        </select>
+      </label>
+      <label class="photo full">Add a photo of the damage<small>Optional, but it gets you a faster price</small><input type="file" accept="image/*"></label>
+      <div class="full"><button class="btn btn-red" type="submit">Request my house call</button></div>
+      <p class="formmsg full" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Door Remesh Doctor · Mobile flyscreen repair and security door mesh replacement, Melbourne</span>
+    <span>Homepage concept B. Not live.</span>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <a href="tel:0468499725">Call now</a>
+  <a href="#book">Book a visit</a>
+</div>
+
+<script>
+var RX = {
+  tear:    ['New mesh in your existing frame', 'Small holes only get bigger. We cut out the old mesh and fit new fibreglass or stainless mesh on site, so there is no need for a new screen.'],
+  pet:     ['Tougher mesh that claws won’t shred', 'We replace the torn mesh with a stronger one, such as 316 stainless roll mesh, so it stands up to paws.'],
+  sag:     ['Remesh and re-tension', 'Loose, bagging mesh has usually pulled out of its channel. We fit new mesh and seat it properly.'],
+  lock:    ['Lock and hinge repair', 'Sticking locks and dropped hinges can usually be repaired without replacing the door.'],
+  privacy: ['Limited vision mesh', 'Limited vision aluminium mesh lets you see out while making it harder for people outside to see in.'],
+  coast:   ['316 marine grade stainless', 'Marine grade stainless resists corrosion, which makes it the usual choice near salt air.']
+};
+function showRx(v) {
+  document.getElementById('rxTitle').textContent = RX[v][0];
+  document.getElementById('rxText').textContent = RX[v][1];
+  document.getElementById('jobSelect').value = v;
+}
+document.getElementById('symptoms').addEventListener('change', function (e) { showRx(e.target.value); });
+showRx('tear');
+
+function standIn(img) {
+  var el = document.createElement(img.closest('.logo') ? 'span' : 'div');
+  if (img.closest('.logo')) { el.className = 'wordmark'; el.textContent = 'Door Remesh Doctor'; }
+  else { el.className = 'ph'; }
+  img.replaceWith(el);
+}
+document.querySelectorAll('img').forEach(function (img) {
+  if (img.complete && !img.naturalWidth) standIn(img);
+  else img.addEventListener('error', function () { standIn(img); });
+});
+document.getElementById('notesToggle').addEventListener('change', function (e) {
+  document.body.classList.toggle('notes-off', !e.target.checked);
+});
+document.getElementById('bookForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  this.querySelector('.formmsg').textContent = 'This is a concept page, so nothing was sent. On the live site this goes straight to Adam.';
+});
+</script>
+</body>
+</html>
