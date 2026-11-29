@@ -12,6 +12,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | DJ 651: Six.5.One fan app (demo) | https://mockups.getsynca.com.au/dj651/ |
 | DJ 651: Control Centre (demo) | https://mockups.getsynca.com.au/dj651/control/ |
 | Door Remesh Doctor (homepage concept pitch) | https://mockups.getsynca.com.au/door-remesh-doctor/ |
+| Fia: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/fia/ |
 | Ikon Music: Ikon Studio (demo) | https://mockups.getsynca.com.au/ikon-music/ |
 | Jaedyn Randell: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/jaedyn-randell/ |
 | JP Electrical & Airconditioning | https://mockups.getsynca.com.au/jp-electrical/ |

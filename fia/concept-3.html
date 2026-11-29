@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Love, Fia</title>
+<meta name="description" content="Fia is a singer-songwriter from Nānākuli, Hawaiʻi with Samoan roots. Island soul, R&B and reggae, sent with love from the Westside.">
+<meta name="theme-color" content="#D4E6DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Caveat:wght@500;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#D4E6DA;   /* the sun-faded green of the Love Me video */
+  --palm:#1E4B43;
+  --brick:#BD6B45;  /* the Westside wall */
+  --sun:#F3C150;
+  --paper:#FCF8EE;
+  --ink:#17302C;
+  --script:"Oleo Script",cursive;
+  --hand:"Caveat",cursive;
+  --body:"Archivo",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 var(--body);background:var(--mint);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
+h1,h2{font-family:var(--script);font-weight:700;line-height:.9;letter-spacing:-.01em}
+h2{font-size:clamp(52px,8.4vw,128px);color:var(--palm)}
+.hand{font:700 clamp(22px,2.4vw,30px)/1.1 var(--hand)}
+.tag{font:600 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase}
+.wrap{max-width:1240px;margin-inline:auto}
+section{padding:clamp(72px,9vw,140px) var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 14px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--paper);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.sun{background:var(--sun)}
+.btn.palm{background:var(--palm);color:var(--paper)}
+
+/* photo cards */
+.card{background:#fff;padding:12px 12px 0;box-shadow:0 18px 40px -18px rgba(23,48,44,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card img{width:100%;object-fit:cover}
+.card figcaption{font:700 24px/1 var(--hand);padding:12px 4px 14px;color:var(--ink)}
+.card:hover{transform:rotate(0) scale(1.03)!important;z-index:5}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad);transition:background .3s}
+.nav.stuck{background:rgba(252,248,238,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(23,48,44,.15)}
+.nav .name{font:700 34px/1 var(--script);text-decoration:none;color:var(--palm)}
+.nav ul{display:flex;gap:clamp(14px,2.2vw,30px);list-style:none;padding:0;align-items:center}
+.nav li a:not(.btn){font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.nav li a:not(.btn):hover{color:var(--brick)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:12px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:860px){.nav li:not(.keep){display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:center;padding:110px var(--pad) clamp(48px,6vw,90px);background:radial-gradient(90% 70% at 85% 20%,#E9F2E4,var(--mint) 70%)}
+.hero .tag{color:var(--brick)}
+.hero h1{white-space:nowrap;font-size:clamp(72px,11.5vw,200px);color:var(--palm);margin:14px 0 0 -.03em;position:relative;display:inline-block}
+.hero h1 svg{position:absolute;left:2%;bottom:-.1em;width:96%;height:.22em;overflow:visible}
+.hero h1 path{fill:none;stroke:var(--sun);stroke-width:9;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.2s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lede{max-width:40ch;font-size:19px;margin-top:44px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.fan{position:relative;height:min(74vh,640px);min-height:440px}
+.fan .card{position:absolute;width:58%}
+.fan .card img{aspect-ratio:1}
+.fan .c1{left:0;top:14%;transform:rotate(-9deg);animation:deal .9s .1s both}
+.fan .c2{right:0;top:0;transform:rotate(6deg);animation:deal .9s .25s both}
+.fan .c3{left:20%;bottom:0;transform:rotate(-2deg);z-index:2;animation:deal .9s .4s both}
+@keyframes deal{from{translate:0 70px}to{translate:0 0}}
+.stamp{position:absolute;right:2%;bottom:4%;z-index:6;width:118px;height:118px;border-radius:50%;border:3px dashed var(--brick);color:var(--brick);display:grid;place-items:center;text-align:center;font:700 13px/1.25 var(--body);letter-spacing:.12em;text-transform:uppercase;transform:rotate(14deg);background:rgba(252,248,238,.85)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:96px}.hero h1{font-size:clamp(72px,21vw,170px)}.fan{height:auto;min-height:0;aspect-ratio:1/1.05;max-width:520px;width:100%}}
+
+/* love me */
+.note{background:var(--brick);color:var(--paper)}
+.note .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.note h2{color:var(--paper);font-size:clamp(76px,12vw,190px);margin:6px 0 20px}
+.note .hand{color:var(--sun)}
+.note p{max-width:42ch}
+.note .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.tv{background:#fff;padding:12px;transform:rotate(-2deg);box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.player{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}
+.player img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.player:hover img{transform:scale(1.05)}
+.player .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center}
+.player .play svg{width:28px;height:28px;fill:var(--ink);margin-left:5px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:900px){.note .wrap{grid-template-columns:1fr}.note .tv{order:2}}
+
+/* music */
+.music{background:var(--paper)}
+.music .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.music iframe{width:100%;height:520px;border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink)}
+.music p{max-width:44ch;margin:20px 0 26px}
+.recs{list-style:none;padding:0;margin-bottom:28px}
+.recs li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:2px dotted var(--palm)}
+.recs b{font:700 clamp(26px,3vw,38px)/1 var(--script);color:var(--palm)}
+.recs small{font:600 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--brick)}
+.music .dsp{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.music .wrap{grid-template-columns:1fr}.music iframe{order:2;height:440px}}
+
+/* videos */
+.videos{background:var(--palm);color:var(--paper)}
+.videos h2{color:var(--sun)}
+.videos .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:clamp(30px,5vw,60px)}
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,36px)}
+.reel .card{padding:10px 10px 0}
+.reel .card:nth-child(3n+1){transform:rotate(-2deg)}
+.reel .card:nth-child(3n+2){transform:rotate(1.4deg)}
+.reel .card:nth-child(3n){transform:rotate(-1deg)}
+.reel figcaption span{display:block;font:500 13px/1.3 var(--body);opacity:.7;margin-top:4px}
+.reel .player .play{width:58px;height:58px;margin:-29px}
+.reel .player .play svg{width:20px;height:20px}
+.chan{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:center}
+.chan .frame{position:relative;aspect-ratio:16/9;border:2px solid var(--paper)}
+.chan iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chan .hand{color:var(--sun);margin-bottom:8px}
+@media(max-width:900px){.reel{grid-template-columns:1fr 1fr}.chan{grid-template-columns:1fr}}
+@media(max-width:560px){.reel{grid-template-columns:1fr}}
+
+/* live */
+.live{background:var(--mint)}
+.live .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.pile{position:relative;aspect-ratio:1/.86}
+.pile .card{position:absolute}
+.pile .card img{aspect-ratio:3/2}
+.pile .p1{width:72%;left:0;top:0;transform:rotate(-4deg)}
+.pile .p2{width:60%;right:0;top:26%;transform:rotate(5deg)}
+.pile .p3{width:56%;left:8%;bottom:0;transform:rotate(-1deg)}
+.live p{max-width:46ch;margin:20px 0 0}
+.live .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.live dl{margin-top:30px;display:grid;gap:14px}
+.live dt{font:600 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--brick);margin-bottom:4px}
+.live dd{margin:0;font-weight:600}
+@media(max-width:900px){.live .wrap{grid-template-columns:1fr}}
+
+/* story */
+.story{background:var(--paper)}
+.letter{max-width:900px;margin-inline:auto;position:relative}
+.letter .ph{float:right;width:min(38%,320px);margin:0 0 20px 34px;transform:rotate(3deg)}
+.letter .ph img{aspect-ratio:4/5}
+.letter h2{margin-bottom:24px}
+.letter p{font-size:19px;line-height:1.7}
+.letter p+p{margin-top:16px}
+.letter .aw{clear:both;list-style:none;padding:26px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.letter .aw li{border:2px solid var(--palm);color:var(--palm);border-radius:999px;padding:8px 14px;font:600 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.letter .sign{font:700 clamp(54px,7vw,92px)/1 var(--script);color:var(--brick);margin-top:30px;transform:rotate(-4deg);display:inline-block}
+@media(max-width:640px){.letter .ph{float:none;width:70%;margin:0 0 26px}}
+
+/* shop */
+.shop{background:var(--sun);text-align:center}
+.shop h2{color:var(--ink)}
+.shop p{max-width:44ch;margin:16px auto 26px;font-weight:500}
+
+/* contact */
+.contact{background:var(--palm);color:var(--paper)}
+.contact h2{color:var(--paper);margin-bottom:clamp(28px,4vw,56px)}
+.post{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px)}
+.post a{display:block;text-decoration:none;background:var(--paper);color:var(--ink);padding:26px 24px 28px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--sun);transition:transform .2s}
+.post a:nth-child(1){transform:rotate(-1.2deg)}.post a:nth-child(3){transform:rotate(1.2deg)}
+.post a:hover{transform:rotate(0) translateY(-5px)}
+.post .tag{color:var(--brick)}
+.post b{display:block;font:700 clamp(26px,2.8vw,36px)/1.05 var(--script);color:var(--palm);margin:12px 0 10px}
+.post span.e{font-size:15px;word-break:break-all;text-decoration:underline;text-underline-offset:4px}
+.post small{display:block;opacity:.7;margin-top:6px}
+@media(max-width:800px){.post{grid-template-columns:1fr}.post a{transform:none!important}}
+footer{margin-top:clamp(56px,8vw,100px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer img{height:50px;width:auto}
+footer ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0}
+footer a{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+footer a:hover{color:var(--sun)}
+footer p{flex-basis:100%;font-size:13px;opacity:.7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero h1 path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="name" href="#top">Fia</a>
+  <ul>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#live">Live</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="keep"><a class="btn sun" href="https://www.bandsintown.com/a/372696" target="_blank" rel="noopener">Shows</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div>
+    <p class="tag">Sent from Nānākuli, Hawaiʻi</p>
+    <h1>Love, Fia<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 90 2, 180 30, 260 12 S 370 8, 396 16"/></svg></h1>
+    <p class="lede">Island soul, R&amp;B and reggae from the west side of Oʻahu. Love is the message, and these songs are how it gets delivered.</p>
+    <div class="acts">
+      <a class="btn palm" href="#love-me">Play Love Me</a>
+      <a class="btn" href="#music">Hear the music</a>
+    </div>
+  </div>
+  <div class="fan">
+    <figure class="card c1"><img src="assets/about.jpg" alt="Fia singing into a microphone in a cap and olive jacket"><figcaption>soundcheck</figcaption></figure>
+    <figure class="card c2"><img src="assets/g2.jpg" alt="Fia seated in sunglasses against a wall of green leaves"><figcaption>off the clock</figcaption></figure>
+    <figure class="card c3"><img src="assets/g4.jpg" alt="Fia smiling in a cream polo against a pale blue sky" fetchpriority="high"><figcaption>Westside sky</figcaption></figure>
+    <span class="stamp" aria-hidden="true">Love is<br>the<br>message</span>
+  </div>
+</header>
+
+<section class="note" id="love-me" aria-labelledby="h-love">
+  <div class="wrap">
+    <div>
+      <p class="hand">the one everybody knows</p>
+      <h2 id="h-love">Love Me</h2>
+      <p>The second single Fia ever put out, and the song that carried his name from the Westside across the Pacific. It is still the most requested song at every show.</p>
+      <div class="acts">
+        <a class="btn sun" href="https://open.spotify.com/artist/3uwg3MMPpcXtJ7OknqdO9W" target="_blank" rel="noopener">Spotify</a>
+        <a class="btn" href="https://music.apple.com/us/artist/fia/1434453277" target="_blank" rel="noopener">Apple Music</a>
+      </div>
+    </div>
+    <div class="tv">
+      <button class="player" data-id="o927KTn4EZo" aria-label="Play the Love Me official music video"><img src="https://i.ytimg.com/vi/o927KTn4EZo/maxresdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="music" id="music" aria-labelledby="h-music">
+  <div class="wrap">
+    <div>
+      <h2 id="h-music">The music</h2>
+      <p>Songs about love, growing up and getting better. The player shows what people are playing most right now.</p>
+      <!-- EDIT: releases. Add new ones at the top. -->
+      <ul class="recs">
+        <li><b>Never Give Up</b><small>Album</small></li>
+        <li><b>Sweet Candy Apple</b><small>EP</small></li>
+        <li><b>The Artist</b><small>EP</small></li>
+      </ul>
+      <div class="dsp">
+        <a class="btn palm" href="https://open.spotify.com/artist/3uwg3MMPpcXtJ7OknqdO9W" target="_blank" rel="noopener">Spotify</a>
+        <a class="btn" href="https://music.apple.com/us/artist/fia/1434453277" target="_blank" rel="noopener">Apple Music</a>
+        <a class="btn" href="https://music.amazon.com/artists/B002A3RIVE" target="_blank" rel="noopener">Amazon Music</a>
+      </div>
+    </div>
+    <iframe title="Fia on Spotify" src="https://open.spotify.com/embed/artist/3uwg3MMPpcXtJ7OknqdO9W?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </div>
+</section>
+
+<section class="videos" id="videos" aria-labelledby="h-videos">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-videos">Moving pictures</h2>
+      <a class="btn sun" href="https://www.youtube.com/@theartistfia" target="_blank" rel="noopener">Subscribe on YouTube</a>
+    </div>
+    <!-- EDIT: official videos. Each one needs only the YouTube id and a title. -->
+    <div class="reel">
+      <figure class="card"><button class="player" data-id="-Dwxl58YMYE" aria-label="Play Westside"><img src="https://i.ytimg.com/vi/-Dwxl58YMYE/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span></button><figcaption>Westside<span>Official music video</span></figcaption></figure>
+      <figure class="card"><button class="player" data-id="b2qzyQr_4GE" aria-label="Play Games"><img src="https://i.ytimg.com/vi/b2qzyQr_4GE/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span></button><figcaption>Games<span>Official music video</span></figcaption></figure>
+      <figure class="card"><button class="player" data-id="iiPUcSxtHkA" aria-label="Play Morning Time (Awoia)"><img src="https://i.ytimg.com/vi/iiPUcSxtHkA/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span></button><figcaption>Morning Time<span>Official music video</span></figcaption></figure>
+      <figure class="card"><button class="player" data-id="OifqOoyy7NU" aria-label="Play Come Around"><img src="https://i.ytimg.com/vi/OifqOoyy7NU/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span></button><figcaption>Come Around<span>Lyric video</span></figcaption></figure>
+      <figure class="card"><button class="player" data-id="vWLSg74Mp88" aria-label="Play Calm My Nerves"><img src="https://i.ytimg.com/vi/vWLSg74Mp88/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span></button><figcaption>Calm My Nerves<span>Kolohe Kai featuring Fia</span></figcaption></figure>
+      <figure class="card"><button class="player" data-id="h7-v0jmQHg8" aria-label="Play Miss Royal"><img src="https://i.ytimg.com/vi/h7-v0jmQHg8/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span></button><figcaption>Miss Royal<span>High Watah featuring Fia</span></figcaption></figure>
+    </div>
+    <div class="chan">
+      <div>
+        <p class="hand">most played on the channel</p>
+        <p>Straight from Fia's YouTube. The list reorders itself as new videos take off, so it never needs touching.</p>
+      </div>
+      <!-- Self-updating: YouTube's own "popular uploads" list for the channel (UULP + channel id). -->
+      <div class="frame"><iframe title="Most watched from Fia on YouTube" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULPVZm7Ooc5c6rnuts59uVq8A&rel=0" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="live" id="live" aria-labelledby="h-live">
+  <div class="wrap">
+    <div class="pile">
+      <figure class="card p1"><img src="assets/hero-smile.jpg" alt="Fia dancing on an outdoor stage at night in front of a packed crowd" loading="lazy"><figcaption>they came out!</figcaption></figure>
+      <figure class="card p2"><img src="assets/stage-crowd.jpg" alt="Fia singing under crossed blue stage lights" loading="lazy"><figcaption>blue lights</figcaption></figure>
+      <figure class="card p3"><img src="assets/ig.jpg" alt="Fia from behind, facing an arena lit by phone lights" loading="lazy"><figcaption>every light a voice</figcaption></figure>
+    </div>
+    <div>
+      <h2 id="h-live">Wish you were here</h2>
+      <p>Hawaiʻi, the West Coast, Aotearoa, Australia, the Cook Islands, and an NBA halftime show in Los Angeles. Dates move fast, so they live in one place.</p>
+      <div class="acts">
+        <a class="btn palm" href="https://www.bandsintown.com/a/372696" target="_blank" rel="noopener">Shows and tickets</a>
+        <a class="btn" href="https://www.instagram.com/theartistfia/" target="_blank" rel="noopener">Tour news on Instagram</a>
+      </div>
+      <dl>
+        <div><dt>Stages shared with</dt><dd>Rebel Souljahz, The Green, Kolohe Kai, Steel Pulse, Katchafire</dd></div>
+        <div><dt>Festivals</dt><dd>Cali Roots, Holo Holo, Promiseland, One Love</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="h-story">
+  <div class="letter">
+    <figure class="card ph"><img src="assets/bw.jpg" alt="Fia standing with his arms open wide under a big sky" loading="lazy"><figcaption>home</figcaption></figure>
+    <h2 id="h-story">About the sender</h2>
+    <p>Fia is a singer and songwriter from Nānākuli, on the west side of Oʻahu, with Samoan roots. He grew up on R&amp;B and soul, and found his own lane where those meet island reggae.</p>
+    <p>His second single, Love Me, turned a local name into a Pacific one. Tours with Rebel Souljahz and The Green followed, then his own headline run through New Zealand, Australia and the Cook Islands, and a debut album, Never Give Up.</p>
+    <p>He writes the way he talks: plain, warm and close to home. The dream when he started was to write a song and hear a crowd sing it back.</p>
+    <ul class="aw" aria-label="Island Music Awards">
+      <li>Song of the Year</li><li>Male Solo Artist of the Year</li><li>Breakout Artist of the Year</li><li>Music Video of the Year, twice</li>
+    </ul>
+    <span class="sign" aria-hidden="true">Love, Fia</span>
+  </div>
+</section>
+
+<section class="shop" id="shop" aria-labelledby="h-shop">
+  <h2 id="h-shop">Wear the love</h2>
+  <p>Official Fia tees, hats and tour pieces, made and shipped by Cut N Sewn.</p>
+  <a class="btn palm" href="https://cutnsewn.com/collections/fia" target="_blank" rel="noopener">Shop the collection</a>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 id="h-contact">Write back</h2>
+    <!-- EDIT: contacts. -->
+    <div class="post">
+      <a href="mailto:russell@33andwest.com"><span class="tag">Bookings</span><b>Russell Brantley</b><span class="e">russell@33andwest.com</span><small>33 &amp; West</small></a>
+      <a href="mailto:antonio@visionizemedia.com"><span class="tag">Press</span><b>Antonio Agosto</b><span class="e">antonio@visionizemedia.com</span><small>Visionize Media</small></a>
+      <a href="mailto:theartistfia.contact@gmail.com"><span class="tag">Private events</span><b>Weddings, birthdays, schools</b><span class="e">theartistfia.contact@gmail.com</span><small>Tell us the date and the place</small></a>
+    </div>
+    <footer>
+      <img src="assets/logo-white.png" alt="Fia" width="750" height="363" loading="lazy">
+      <ul>
+        <li><a href="https://www.instagram.com/theartistfia/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@theartistfia" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@theartistfia" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/theartistfia/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://open.spotify.com/artist/3uwg3MMPpcXtJ7OknqdO9W" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a href="https://music.apple.com/us/artist/fia/1434453277" target="_blank" rel="noopener">Apple Music</a></li>
+      </ul>
+      <p>&copy; <span id="yr"></span> Fia. Love is the message.</p>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>40),{passive:true});
+document.querySelectorAll('.player').forEach(b=>b.addEventListener('click',()=>{
+  const f=document.createElement('iframe');
+  f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');
+  b.replaceChildren(f);
+},{once:true}));
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
