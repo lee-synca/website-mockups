@@ -23,6 +23,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Powerhouse Socials | https://mockups.getsynca.com.au/powerhouse-socials/ |
 | Redeemer Visuals | https://mockups.getsynca.com.au/redeemer-visuals/ |
 | Stan Walker: Kāinga (concept pitch) | https://mockups.getsynca.com.au/stan-walker/ |
+| Tenelle: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tenelle/ |
 | TheWesternGuide (concept pitch) | https://mockups.getsynca.com.au/the-western-guide/ |
 | Tomorrow People | https://mockups.getsynca.com.au/tomorrow-people/ |
 | Tomorrow People: seven homepage concepts | https://mockups.getsynca.com.au/tomorrow-people/concepts/ |
