@@ -1983,7 +1983,8 @@ async function savedTape(id){
 /* ---- playing ---- */
 /* A downloaded tape plays from the saved copy when it starts. If it was already streaming when the download
    finished, it keeps streaming, so the music never jumps; it moves to the saved copy only if the stream fails. */
-let streamFailed = '';
+let streamFailed = '', blobLoading = false;
+let softPaused = null;           // lock-screen soft pause (see softPause): {at: second to resume from, t: when it was paused}
 function loadReal(){
   const stream = `${DJ.media.base}${S.now}/${S.preview ? 'preview' : 'full'}.m3u8`;
   const saved = S.offline.has(S.now) && member() && canDownload(S.now);
@@ -1993,13 +1994,19 @@ function loadReal(){
   /* Same tape, a different version (preview to full, or stream to saved copy): carry on from the same second. */
   if (realKey && realKey.includes(`${S.now}`) && isFinite(audio.currentTime) && audio.currentTime > 0) S.progress = Math.min(99.9, audio.currentTime / dur() * 100);
   rec('load', {what: src.startsWith('saved:') ? 'saved copy' : src.split('/').slice(-1)[0].replace('.m3u8', ''), from: Math.round(S.progress / 100 * dur())});
-  realKey = src; lastP = -1; seekPending = true; switching = true; audio.loop = false;
+  realKey = src; lastP = -1; seekPending = true; switching = true; audio.loop = false; blobLoading = false;
   if (hls) { hls.destroy(); hls = null; }
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = ''; }
   if (offline) {
+    /* The saved copy takes a moment to put together. Until it's in, the old sound is still loaded: silence it,
+       and hold any jump until the saved copy has loaded (before, the jump landed on the old sound and was lost,
+       so the tape started again from 0:00). */
+    blobLoading = true; audio.pause();
     savedTape(S.now).then(blob => {
       if (realKey !== src) return;
+      blobLoading = false;
       if (!blob) { S.offline.delete(S.now); realKey = ''; syncAudio(); return; }
+      seekPending = true;
       blobUrl = URL.createObjectURL(blob); audio.src = blobUrl; audio.load();
       if (S.playing) audio.play().catch(() => {});
     });
@@ -2030,14 +2037,15 @@ function applySeek(){
   if (!realKey) return;
   const d = dur();
   lastP = S.progress; seekTarget = Math.min(d - 0.5, S.progress / 100 * d); seekTargetAt = Date.now();
-  if (audio.readyState < 1) { seekPending = true; return; }
+  if (softPaused) softPaused.at = seekTarget;       // a jump while soft-paused: resume there
+  if (audio.readyState < 1 || blobLoading) { seekPending = true; return; }
   seekPending = false;
   try { audio.currentTime = Math.min(d - 0.5, S.progress / 100 * d); } catch (e) { seekPending = true; }
 }
 /* Where the audio really is, in seconds from the start of what's loaded. */
-const realSec = () => realKey && !seekPending && isFinite(audio.currentTime) ? audio.currentTime : dur() * S.progress / 100;
+const realSec = () => softPaused ? softPaused.at : realKey && !seekPending && !blobLoading && isFinite(audio.currentTime) ? audio.currentTime : dur() * S.progress / 100;
 function followAudio(){
-  if (scrubbing || !realKey || seekPending || audio.seeking || !isFinite(audio.currentTime)) return;
+  if (scrubbing || !realKey || seekPending || blobLoading || softPaused || audio.seeking || !isFinite(audio.currentTime)) return;
   const d = dur();
   S.progress = Math.min(100, audio.currentTime / d * 100); lastP = S.progress;
   updateProgress();
@@ -2057,7 +2065,7 @@ audio.addEventListener('loadedmetadata', () => { if (realKey && seekPending) app
   try { audio.currentTime = seekTarget; } catch (e) {}
 }));
 /* The phone fires 'pause' just before 'ended' when a tape finishes, so don't require S.playing here. */
-audio.addEventListener('ended', () => { if (realKey && S.signedIn) { S.playing = true; ended(); } });
+audio.addEventListener('ended', () => { if (realKey && S.signedIn && !softPaused) { S.playing = true; ended(); } });
 audio.addEventListener('error', () => { if (realKey && (appleNative || blobUrl)) streamTrouble(); });
 function streamTrouble(){
   if (realKey.startsWith('http') && S.offline.has(S.now) && member() && streamFailed !== S.now) { streamFailed = S.now; syncAudio(); return; }
@@ -2094,7 +2102,7 @@ function syncAudio(){
   if (S.signedIn && S.now && realTape(S.now)) loadReal(); else unloadReal();
   audioSync = true;
   if (want && audio.paused) startAudio();
-  if (!want && !audio.paused) audio.pause();
+  if (!want && !audio.paused && !softPaused) audio.pause();   // a soft pause keeps the sound running, muted
   audioSync = false;
   if (MS) MS.playbackState = want && !audio.paused ? 'playing' : (S.signedIn && S.now ? 'paused' : 'none');
   updateMeta(); updatePosition(true);
@@ -2103,6 +2111,7 @@ function syncAudio(){
    stream reloaded at the same point; if that fails too, show it as paused rather than pretending it plays. */
 let playTries = [];
 function startAudio(retry){
+  if (blobLoading) return;                           // the saved copy starts itself once it has loaded
   if (atEnd()) { if (S.playing) ended(); return; }
   const now = Date.now(); playTries = playTries.filter(t => now - t < 10000); playTries.push(now);
   if (playTries.length > 5) {                       // the phone keeps refusing: stop cleanly instead of flickering
@@ -2153,13 +2162,48 @@ audio.addEventListener('pause', () => { if (MS) MS.playbackState = S.playing && 
 audio.addEventListener('pause', () => { if (!audioSync && !switching && S.playing && !atEnd()) { S.playing = false; render(); } });
 ['playing', 'loadedmetadata', 'error'].forEach(ev => audio.addEventListener(ev, () => { if (ev !== 'loadedmetadata' || !S.playing) switching = false; }));
 audio.addEventListener('play', () => { if (!audioSync && !S.playing && S.signedIn) { S.playing = true; render(); } });
+/* Soft pause. On iPhone, a home-screen app that really pauses while the phone is locked often gets no sound
+   back when play is pressed: the phone says it's playing, the time doesn't move, nothing is heard (seen in the
+   test reports). So the lock-screen pause button mutes the mix and remembers the spot instead; play goes back
+   to that spot and unmutes. After a few minutes it becomes a real pause, so a long pause doesn't use data. */
+const SOFT_MAX = () => (blobUrl ? 30 : 5) * 60000;
+function softPause(){
+  softPaused = {at: audio.currentTime, t: Date.now()};
+  audio.muted = true; S.playing = false; seekTarget = -1;
+  if (MS) MS.playbackState = 'paused';
+  rec('soft-pause', {at: Math.round(softPaused.at)}); render();
+}
+/* how: 'resume' (back to the spot, sound on), 'stop' (a real pause at the spot), 'drop' (another tape is starting) */
+function endSoftPause(how){
+  if (!softPaused) return false;
+  const at = softPaused.at; softPaused = null;
+  if (how === 'stop') { audioSync = true; audio.pause(); audioSync = false; }
+  if (how !== 'drop') { try { audio.currentTime = at; } catch (e) {} S.progress = Math.min(99.9, at / dur() * 100); lastP = S.progress; }
+  audio.muted = false;
+  rec('soft-pause-end', {how, at: Math.round(at)});
+  return true;
+}
+audio.addEventListener('timeupdate', () => { if (softPaused && Date.now() - softPaused.t > SOFT_MAX()) endSoftPause('stop'); });
+audio.addEventListener('ended', () => { if (softPaused) endSoftPause('stop'); }, true);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && softPaused) { endSoftPause('stop'); render(); } });
+function lockResume(){
+  if (softPaused) {
+    endSoftPause('resume'); S.playing = true;
+    if (audio.paused) { audioSync = true; startAudio(); audioSync = false; }
+    if (MS) MS.playbackState = 'playing';
+    if (!timer) timer = setInterval(tick, 120); updatePosition(true); render(); return;
+  }
+  if (S.progress >= 100 || atEnd()) { play(S.now); return; }
+  audioSync = true; S.playing = true; startAudio(); audioSync = false; if (!timer) timer = setInterval(tick, 120); render();
+}
 if (MS) {
   const h = (a, f) => { try { MS.setActionHandler(a, d => { rec('lock-screen', {button: a}); f(d); }); } catch (e) {} };
-  h('play', () => { if (S.progress >= 100 || atEnd()) { play(S.now); return; } audioSync = true; S.playing = true; startAudio(); audioSync = false; if (!timer) timer = setInterval(tick, 120); render(); });
-  h('pause', () => { S.playing = false; seekTarget = -1; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
-  h('nexttrack', () => skip(1));
-  h('previoustrack', () => { if (S.progress > 8) { S.progress = 0; updateProgress(); updatePosition(true); } else skip(-1); });
-  h('seekto', d => { S.progress = Math.max(0, Math.min(99.9, d.seekTime / dur() * 100)); S.curTrack = -2; updateProgress(); updatePosition(true); });
+  h('play', lockResume);
+  /* the phone may still show the pause button while soft-paused (the sound is technically running), so a second press resumes */
+  h('pause', () => { if (softPaused) { lockResume(); return; } if (realKey && !blobLoading && !audio.paused) { softPause(); return; } S.playing = false; seekTarget = -1; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
+  h('nexttrack', () => { endSoftPause('drop'); skip(1); });
+  h('previoustrack', () => { if (S.progress > 8) { if (softPaused) softPaused.at = 0; S.progress = 0; updateProgress(); updatePosition(true); } else { endSoftPause('drop'); skip(-1); } });
+  h('seekto', d => { if (softPaused) softPaused.at = d.seekTime; S.progress = Math.max(0, Math.min(99.9, d.seekTime / dur() * 100)); S.curTrack = -2; updateProgress(); updatePosition(true); });
 }
 
 /* ---------- playback ---------- */
@@ -2172,6 +2216,7 @@ function upNext(){
 }
 function play(id, opts = {}){
   playSeq++;
+  endSoftPause('drop');
   const can = canPlay(id);
   if (!S.last) S.streak = 1; else if (S.last !== id) S.streak++;
   if (playNext === id) playNext = null;
@@ -2568,6 +2613,7 @@ addEventListener('offline', () => toast('You’re offline', 'Your bought and dow
 addEventListener('online', () => toast('Back online'));
 
 function togglePlay(){
+  if (softPaused) { lockResume(); return; }
   if (S.progress >= 100 || (!S.playing && atEnd())) { play(S.now); return; }
   if (!S.playing && S.last !== S.now) { play(S.now, {keep:true}); return; }
   S.playing = !S.playing;
@@ -2654,7 +2700,7 @@ document.addEventListener('fullscreenchange', () => { if (!document.fullscreenEl
    the app and the audio thought they were playing. It's saved on the phone as it goes, so it survives a
    crash. "Report a problem" sends it, with what the tester typed, to the reports inbox. Errors, and the
    app giving up on playback, send a report by themselves (at most one every 3 minutes). */
-const APP_VERSION = '2026-11-29.8';
+const APP_VERSION = '2026-11-29.9';
 const RKEY = DJ.key + '-log';
 let RLOG = (() => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { return []; } })();
 let rlogDirty = false;
