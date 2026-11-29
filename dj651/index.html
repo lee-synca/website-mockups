@@ -1014,7 +1014,9 @@ const DJ = {
      bought one at a time, and pass holders can download tapes into the app to play offline (never a file). */
   sell: 'pass',
   premiumDays: 30,                  // new tapes are Premium-only for this many days after they drop (0 = no Premium)
-  rateWord: 'Chur',                 // the word on the rating button (fans rate the song or the blend)
+  rateWord: 'Chur',
+  reports: 'https://dj651-reports.flat-union-a317.workers.dev/report',                      // where "Report a problem" sends test reports (the reports inbox). Empty = off
+                 // the word on the rating button (fans rate the song or the blend)
   /* Tapes with real audio. Each tape is cut into 10-second chunks (HLS, 192 kbps) at <base><id>/full.m3u8, with the free
      preview at <base><id>/preview.m3u8. Tapes not listed here play silently in the demo. */
   media: {
@@ -1507,6 +1509,7 @@ function plans(){
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       <button class="btn" data-act="drop" ${S.released?'disabled':''}>Release a new mix</button>
       <button class="btn" data-act="skindrop" ${S.skinDrop?'disabled':''}>Release a new skin</button>
+      <button class="btn" data-act="report">Report a problem</button>
       ${S.billing === 'failed' ? `<button class="btn" data-act="graceend">Skip to day 14, card not fixed</button>` : `<button class="btn" data-act="payfail">Miss a payment</button>`}
       <button class="btn" data-act="quiet">Skip ahead 14 days</button>
       <button class="btn ghost" data-act="reset">Start again</button>
@@ -1788,7 +1791,8 @@ function moreSheet(id){
        <button class="opt" data-act="addcart" data-id="${id}">${ic('cart')}<span>${inCart(id) ? 'In your cart' : 'Add to cart'}</span></button>`}
     ${member() && !own ? `<button class="opt" data-act="save" data-id="${id}">${ic(S.saved.has(id)?'added':'add')}<span>${S.saved.has(id) ? 'Remove from Your Library' : 'Add to Your Library'}</span></button>` : ''}
     <button class="opt" data-act="queueadd" data-id="${id}">${ic('queue')}<span>Play next</span></button>
-    <button class="opt" data-act="share" data-id="${id}">${ic('share')}<span>Share</span></button>`);
+    <button class="opt" data-act="share" data-id="${id}">${ic('share')}<span>Share</span></button>
+    ${DJ.reports ? `<button class="opt" data-act="report">${ic('dots')}<span>Report a problem<small>Sends us what just happened</small></span></button>` : ''}`);
 }
 /* ---------- install guide ----------
    Works out where the fan is and shows the exact steps: iPhone Safari, iPhone Chrome/Firefox/Edge,
@@ -1988,6 +1992,7 @@ function loadReal(){
   if (realKey === src) return;
   /* Same tape, a different version (preview to full, or stream to saved copy): carry on from the same second. */
   if (realKey && realKey.includes(`${S.now}`) && isFinite(audio.currentTime) && audio.currentTime > 0) S.progress = Math.min(99.9, audio.currentTime / dur() * 100);
+  rec('load', {what: src.startsWith('saved:') ? 'saved copy' : src.split('/').slice(-1)[0].replace('.m3u8', ''), from: Math.round(S.progress / 100 * dur())});
   realKey = src; lastP = -1; seekPending = true; switching = true; audio.loop = false;
   if (hls) { hls.destroy(); hls = null; }
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = ''; }
@@ -2006,7 +2011,7 @@ function loadReal(){
     if (realKey !== src || !window.Hls || !Hls.isSupported()) return;
     hls = new Hls({maxBufferLength: 30, startPosition: S.progress / 100 * dur()});
     hls.attachMedia(audio);
-    hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) streamTrouble(); });
+    hls.on(Hls.Events.ERROR, (e, d) => { rec('stream-error', {type: d.type, details: d.details, fatal: d.fatal}); if (d.fatal) streamTrouble(); });
     hls.loadSource(src);
     if (S.playing) audio.play().catch(() => {});
   };
@@ -2102,11 +2107,12 @@ function startAudio(retry){
   const now = Date.now(); playTries = playTries.filter(t => now - t < 10000); playTries.push(now);
   if (playTries.length > 5) {                       // the phone keeps refusing: stop cleanly instead of flickering
     playTries = []; S.playing = false; audio.pause(); render();
-    toast('Tap play to carry on', 'The music stopped.'); return;
+    rec('play-gave-up'); autoReport('The phone kept refusing to play'); toast('Tap play to carry on', 'The music stopped.'); return;
   }
   const p = audio.play();
   if (!p || !p.catch) return;
   p.then(() => { if (MS) MS.playbackState = 'playing'; updatePosition(true); }).catch(err => {
+    rec('play-refused', {why: err && err.name, retry: !!retry});
     if (!S.playing) return;
     if (!retry && realKey && err && err.name !== 'NotAllowedError') { reloadAtSameSpot(); startAudio(true); return; }
     S.playing = false; render();
@@ -2131,7 +2137,7 @@ setInterval(() => {
   if (wdStuck >= 2 && MS) MS.playbackState = 'paused';   // the lock screen stops counting while nothing is heard
   const busyNow = $('app').classList.contains('buffering');
   if (wdStuck === (busyNow ? 8 : 4)) reloadAtSameSpot(), startAudio(true);
-  if (wdStuck >= 14) { wdStuck = 0; S.playing = false; render(); toast('The music stopped', 'Check your connection, then tap play.'); }
+  if (wdStuck >= 14) { wdStuck = 0; S.playing = false; render(); rec('watchdog-gave-up'); autoReport('The music stalled and could not recover'); toast('The music stopped', 'Check your connection, then tap play.'); }
 }, 1000);
 /* Coming back to the app (screen on, or switching back to it): make what you see match what you hear. */
 document.addEventListener('visibilitychange', () => {
@@ -2148,7 +2154,7 @@ audio.addEventListener('pause', () => { if (!audioSync && !switching && S.playin
 ['playing', 'loadedmetadata', 'error'].forEach(ev => audio.addEventListener(ev, () => { if (ev !== 'loadedmetadata' || !S.playing) switching = false; }));
 audio.addEventListener('play', () => { if (!audioSync && !S.playing && S.signedIn) { S.playing = true; render(); } });
 if (MS) {
-  const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
+  const h = (a, f) => { try { MS.setActionHandler(a, d => { rec('lock-screen', {button: a}); f(d); }); } catch (e) {} };
   h('play', () => { if (S.progress >= 100 || atEnd()) { play(S.now); return; } audioSync = true; S.playing = true; startAudio(); audioSync = false; if (!timer) timer = setInterval(tick, 120); render(); });
   h('pause', () => { S.playing = false; seekTarget = -1; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
   h('nexttrack', () => skip(1));
@@ -2292,6 +2298,8 @@ document.addEventListener('click', e => {
   if (['open','openfrom','cat','cart','tab'].includes(a)) S.fwd = [];
   switch (a){
     case 'noop': return;
+    case 'report': closeSheet(); reportSheet(); return;
+    case 'sendreport': { const note = ($('repnote') || {}).value || ''; closeSheet(); sendReport(note, false).then(ok => toast(ok ? 'Sent. Thanks!' : 'Couldn’t send the report', ok ? 'We can see exactly what happened.' : 'Check your connection and try again.')); return; }
     case 'pull': S.pulled = id || null; break;
     case 'dial': {
       if (S.dial === id) { S.dial = null; break; }
@@ -2640,6 +2648,61 @@ document.addEventListener('mousedown', e => {
 });
 deskMQ.addEventListener('change', () => render());
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && S.full && isDesk()) { S.full = false; render(); } });
+/* ---------- flight recorder (testing) ----------
+   The app keeps a log of the last 400 things that happened: play, pause, jumps, the tape ending, stalls,
+   reloads, lock-screen buttons, errors. Each entry has the time, the tape, the second it was at, and whether
+   the app and the audio thought they were playing. It's saved on the phone as it goes, so it survives a
+   crash. "Report a problem" sends it, with what the tester typed, to the reports inbox. Errors, and the
+   app giving up on playback, send a report by themselves (at most one every 3 minutes). */
+const APP_VERSION = '2026-11-29.8';
+const RKEY = DJ.key + '-log';
+let RLOG = (() => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { return []; } })();
+let rlogDirty = false;
+function rec(e, d){
+  const n = new Date(), a = typeof audio !== 'undefined' ? audio : null;
+  const x = {t: n.toISOString().slice(11, 23), e, tape: S && S.now || '', at: a && isFinite(a.currentTime) ? Math.round(a.currentTime * 10) / 10 : null,
+    app: S && S.playing ? 'playing' : 'paused', audio: !a ? '' : a.ended ? 'ended' : a.paused ? 'paused' : 'playing'};
+  if (d) Object.assign(x, d);
+  RLOG.push(x); if (RLOG.length > 400) RLOG = RLOG.slice(-400); rlogDirty = true;
+}
+const saveLog = () => { if (!rlogDirty) return; rlogDirty = false; try { localStorage.setItem(RKEY, JSON.stringify(RLOG)); } catch (e) {} };
+setInterval(saveLog, 2000);
+const device = () => { const u = navigator.userAgent; const m = u.match(/iPhone OS [\d_]+|Android [\d.]+|Windows NT [\d.]+|Mac OS X [\d_]+/); return (m ? m[0].replace(/_/g, '.') : u.slice(0, 60)) + (platform().standalone ? ' · home screen app' : ' · browser') + ` · ${screen.width}x${screen.height}`; };
+async function sendReport(note, auto){
+  if (!DJ.reports) return false;
+  saveLog();
+  const body = {note, auto, app: APP_VERSION, when: new Date().toISOString(), device: device(), ua: navigator.userAgent, url: location.href,
+    tape: S.now, state: {playing: S.playing, progress: Math.round(S.progress * 100) / 100, preview: S.preview, plan: S.plan, skin: SKIN, stream: realKey, online: navigator.onLine},
+    log: RLOG};
+  try { const r = await fetch(DJ.reports, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); rec('report-sent', {ok: r.ok, auto}); return r.ok; }
+  catch (e) { rec('report-failed', {auto}); return false; }
+}
+let lastAuto = 0;
+function autoReport(why){ if (!DJ.reports || Date.now() - lastAuto < 180000) return; lastAuto = Date.now(); sendReport('Automatic: ' + why, true); }
+function reportSheet(){
+  openSheet(`<h2>Report a problem</h2><p>What happened? A few words is plenty. The app's recent playback log goes with it, so we can see exactly what went wrong.</p>
+    <textarea id="repnote" rows="4" style="width:100%;font:inherit;font-size:16px;padding:10px;border-radius:var(--rad);border:1.5px solid var(--line);background:var(--elev);color:var(--fg)" placeholder="e.g. Near the end of The 90's Tape Vol 2 it stopped and the button kept flicking"></textarea>
+    <button class="btn gold wide" data-act="sendreport">Send</button><button class="btn ghost wide" data-act="closesheet">Cancel</button>`);
+  setTimeout(() => { const t = $('repnote'); if (t) t.focus(); }, 250);
+}
+/* wrap the main playback steps so each one is logged */
+[['play', a => ({id: a[0], from: a[1] && a[1].at != null ? Math.round(a[1].at * 10) / 10 + '%' : undefined})], ['togglePlay'], ['ended'], ['applySeek', () => ({to: Math.round(S.progress / 100 * dur())})],
+ ['reloadAtSameSpot'], ['streamTrouble'], ['downloadTape', a => ({id: a[0]})], ['removeDownload', a => ({id: a[0]})]]
+  .forEach(([name, info]) => { const f = window[name]; if (typeof f !== 'function') return; window[name] = function(...a){ rec(name, info ? info(a) : null); return f.apply(this, a); }; });
+['play', 'playing', 'pause', 'ended', 'waiting', 'stalled', 'seeking', 'seeked', 'emptied', 'loadedmetadata', 'error']
+  .forEach(ev => audio.addEventListener(ev, () => { if (realKey || ev === 'error') rec('audio:' + ev, ev === 'error' && audio.error ? {code: audio.error.code} : null); }));
+document.addEventListener('visibilitychange', () => { rec('screen:' + document.visibilityState); if (document.visibilityState === 'hidden') saveLog(); });
+addEventListener('pagehide', () => { rec('app-closed'); rlogDirty = true; saveLog(); try { localStorage.setItem(DJ.key + '-alive', '0'); } catch (e) {} });
+addEventListener('online', () => rec('online')); addEventListener('offline', () => rec('offline'));
+addEventListener('error', e => { rec('js-error', {msg: String(e.message).slice(0, 200), line: e.lineno}); autoReport('Error: ' + String(e.message).slice(0, 120)); });
+addEventListener('unhandledrejection', e => { const m = String(e.reason && (e.reason.message || e.reason)).slice(0, 200); rec('js-error', {msg: m, promise: true}); if (!/NotAllowedError|AbortError|play\(\)|ServiceWorker/.test(m)) autoReport('Error: ' + m.slice(0, 120)); });
+/* A crash or a white screen: if the app was on screen a moment ago and didn't close normally, say so. */
+(() => {
+  let prev = 0; try { prev = +localStorage.getItem(DJ.key + '-alive') || 0; } catch (e) {}
+  rec('app-opened', {version: APP_VERSION, device: device()});
+  if (prev && Date.now() - prev < 60000) { rec('restarted-unexpectedly', {secondsAgo: Math.round((Date.now() - prev) / 1000)}); setTimeout(() => autoReport('The app restarted unexpectedly'), 1500); }
+  setInterval(() => { if (document.visibilityState === 'visible') try { localStorage.setItem(DJ.key + '-alive', String(Date.now())); } catch (e) {} }, 5000);
+})();
 render();
 </script>
 
