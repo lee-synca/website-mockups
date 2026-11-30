@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kiwi Pacific Store, Laverton North — hot island food, Kiwi kai and catering (concept site)</title>
+<meta name="description" content="Concept site for Kiwi Pacific Store, Laverton North. Melbourne's first Samoan food store: hot island food by weight, fresh cream donuts, seafood, NZ groceries and catering. Family run since 2003.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121210;        /* the black of their logo and tees */
+  --mango:#FFC531;      /* Vai mango, lined up on the counter */
+  --mango-deep:#F2A900;
+  --coconut:#FFFBF0;    /* coconut cream */
+  --lau:#17523A;        /* taro leaf */
+  --guava:#F26B8A;      /* the pink Vai */
+  --steel:#D5DADD;      /* bain-marie */
+  --display:"Anybody","Arial Narrow",Impact,sans-serif;
+  --script:"Yellowtail","Brush Script MT",cursive;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"Martian Mono",ui-monospace,Consolas,monospace;
+  --pad:clamp(1.1rem,4.5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--mango);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--mango)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+h1,h2,h3{font-family:var(--display);font-weight:900;font-stretch:58%;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+h2{font-size:clamp(3rem,9vw,7.5rem)}
+.script{font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0;font-stretch:100%}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.btn-ink{background:var(--ink);color:var(--coconut);box-shadow:4px 4px 0 var(--coconut)}
+.btn-line{background:transparent;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn-ink:hover{box-shadow:6px 6px 0 var(--coconut)}
+.btn-line:hover{box-shadow:6px 6px 0 var(--ink);background:var(--coconut)}
+.btn-mango{background:var(--mango);color:var(--ink);border-color:var(--mango);box-shadow:4px 4px 0 var(--coconut)}
+
+/* siapo band: the repeat you see on tapa cloth, used where one room ends */
+.siapo{height:26px;background:
+  conic-gradient(from 135deg at 50% 0,var(--b,var(--ink)) 90deg,#0000 0) 0 0/26px 13px repeat-x,
+  conic-gradient(from -45deg at 50% 100%,var(--b,var(--ink)) 90deg,#0000 0) 13px 100%/26px 13px repeat-x,
+  var(--a,var(--mango))}
+
+/* TOP STRIP */
+.strip{background:var(--ink);color:var(--coconut);display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;justify-content:space-between;padding:.5rem var(--pad);font-size:.84rem}
+.strip a{text-decoration:none;font-weight:600}
+.strip a:hover{color:var(--mango)}
+.open{display:inline-flex;align-items:center;gap:.5rem;font-weight:600}
+.open i{width:.6rem;height:.6rem;border-radius:50%;background:#8a8a8a}
+.open.is-open i{background:#4be07f;box-shadow:0 0 0 4px #4be07f33}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:40;background:var(--mango);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem var(--pad);border-bottom:2px solid var(--ink)}
+.mark{display:flex;align-items:baseline;gap:.35rem;text-decoration:none;font-family:var(--display);font-weight:900;font-stretch:58%;font-size:1.7rem;text-transform:uppercase;line-height:1}
+.mark .script{font-size:1.5rem;transform:rotate(-4deg) translateY(2px);display:inline-block}
+.nav ul{display:flex;gap:1.6rem;font-weight:600;font-size:.95rem}
+.nav ul a{text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+.nav ul a:hover{border-color:var(--ink)}
+.nav .call{padding:.55rem 1rem;box-shadow:3px 3px 0 var(--ink);font-size:.92rem}
+@media(max-width:820px){.nav ul{display:none}}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(2rem,5vw,4.5rem) var(--pad) clamp(3rem,6vw,5.5rem)}
+.hero h1{font-size:clamp(4.6rem,15.5vw,14.5rem);position:relative}
+.hero h1 span{display:block}
+.hero h1 .script{position:absolute;left:42%;top:38%;font-size:.42em;color:var(--coconut);transform:rotate(-7deg);text-shadow:3px 3px 0 var(--ink);z-index:2}
+.hero h1 .l2{margin-top:.14em}
+.hero p.lede{max-width:33rem;font-size:clamp(1.08rem,1.5vw,1.3rem);margin:1.6rem 0 1.8rem;font-weight:500}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:1rem}
+.since{display:inline-block;background:var(--ink);color:var(--mango);padding:.4rem .7rem;margin-bottom:1.4rem;transform:rotate(-1.5deg)}
+
+/* THE SCALE — signature */
+.weigh{position:relative}
+.weigh-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:.8rem}
+.weigh-head h2{font-size:clamp(1.9rem,3.2vw,2.7rem)}
+.tray-wrap{position:relative;z-index:2;margin:0 7%}
+.tray{position:relative;aspect-ratio:3/2;border-radius:22px;padding:14px;background:repeating-linear-gradient(90deg,#f4f6f7 0 5px,#b9c0c4 5px 8px);box-shadow:0 14px 0 -6px #0003,0 0 0 2px var(--ink)}
+.tray-in{position:relative;width:100%;height:100%;border-radius:12px;background:radial-gradient(ellipse at 30% 20%,#fdfdfd,#cfd5d8 70%);box-shadow:inset 0 6px 14px #0004;overflow:hidden}
+.tray-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;color:#5d666b;font-weight:600}
+.tray-empty[hidden]{display:none}
+.scoop{position:absolute;width:31%;aspect-ratio:1;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;transform:translate(-50%,-50%) scale(0) rotate(var(--r));box-shadow:inset -6px -8px 12px #0003,inset 5px 6px 10px #fff4,0 3px 6px #0004;animation:plop .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.scoop::after{content:"";position:absolute;inset:14%;border-radius:inherit;background:var(--bits,none);opacity:.9}
+@keyframes plop{to{transform:translate(-50%,-50%) scale(1) rotate(var(--r))}}
+.scale{position:relative;margin-top:-18px;padding:34px 1.2rem 1.2rem;border:2px solid var(--ink);border-radius:18px;background:linear-gradient(#eef1f2,var(--steel));box-shadow:8px 8px 0 var(--ink)}
+.scale-row{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
+.dial{position:relative;width:148px;height:80px;overflow:hidden}
+.dial::before{content:"";position:absolute;left:0;top:0;width:148px;height:148px;border-radius:50%;border:2px solid var(--ink);background:
+  radial-gradient(circle,var(--coconut) 0 60%,#0000 61%),
+  repeating-conic-gradient(from -90deg,var(--ink) 0 1.2deg,#0000 1.2deg 18deg),var(--coconut)}
+.needle{position:absolute;left:73px;bottom:4px;width:3px;height:62px;margin-left:-1.5px;background:#D4322C;border-radius:2px;transform-origin:50% 100%;transform:rotate(-88deg);transition:transform .9s cubic-bezier(.3,1.9,.45,.9)}
+.dial i{position:absolute;left:66px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.lcd{background:#14231a;color:#a6ffb9;border-radius:8px;padding:.6rem .8rem;font-family:var(--mono);box-shadow:inset 0 2px 6px #000a}
+.lcd b{display:block;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;line-height:1.1}
+.lcd span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.verdict{min-height:1.6em;margin:.85rem 0 .7rem;font-weight:700}
+.dishes{display:flex;flex-wrap:wrap;gap:.45rem}
+.dishes button{padding:.45rem .7rem;border:2px solid var(--ink);border-radius:999px;background:var(--coconut);font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:.4rem;transition:transform .12s,background .12s}
+.dishes button::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:var(--c);border:1.5px solid var(--ink)}
+.dishes button:hover{background:var(--mango);transform:translateY(-2px)}
+.dishes button:active{transform:translateY(1px)}
+.weigh-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.8rem;font-size:.82rem}
+.weigh-foot button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.tray-wrap{margin:0 4%}}
+@media(max-width:420px){.scale-row{grid-template-columns:1fr}.dial{margin:auto}}
+
+/* TICKER */
+.ticker{background:var(--ink);color:var(--mango);overflow:hidden;padding:.8rem 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:run 38s linear infinite;font-family:var(--display);font-weight:800;font-stretch:62%;font-size:1.5rem;text-transform:uppercase}
+.ticker span{margin:0 1.1rem}
+.ticker span:nth-child(even){color:var(--coconut)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ROOMS */
+.rooms{background:var(--coconut);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.rooms-head{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.rooms-head p{max-width:24rem;font-weight:500}
+.room-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.room{border:2px solid var(--ink);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:.9rem;min-height:17rem;position:relative;overflow:hidden}
+.room h3{font-size:clamp(2.2rem,4vw,3.4rem)}
+.room .when{align-self:flex-start;background:var(--ink);color:var(--coconut);padding:.3rem .55rem;border-radius:4px}
+.room ul{display:flex;flex-wrap:wrap;gap:.35rem .4rem;margin-top:auto}
+.room li{border:1.5px solid currentColor;border-radius:999px;padding:.15rem .65rem;font-size:.9rem;font-weight:600}
+.r-hot{grid-column:span 7;background:var(--mango)}
+.r-bake{grid-column:span 5;background:var(--guava)}
+.r-sea{grid-column:span 4;background:var(--lau);color:var(--coconut)}
+.r-sea .when{background:var(--coconut);color:var(--lau)}
+.r-shelf{grid-column:span 5;background:var(--coconut)}
+.r-money{grid-column:span 3;background:var(--ink);color:var(--coconut);justify-content:space-between}
+.r-money .when{background:var(--mango);color:var(--ink)}
+.r-money h3{font-size:clamp(1.9rem,3vw,2.6rem)}
+@media(max-width:900px){.rooms-head{grid-template-columns:1fr}.room{grid-column:1/-1!important;min-height:0}}
+
+/* PRESS LINE */
+.press{background:var(--mango);padding:clamp(3rem,7vw,6rem) var(--pad);text-align:center}
+.press blockquote{font-family:var(--display);font-weight:900;font-stretch:58%;text-transform:uppercase;font-size:clamp(2.6rem,9vw,8rem);line-height:.88}
+.press blockquote em{font-family:var(--script);font-style:normal;text-transform:none;font-weight:400;color:var(--coconut);text-shadow:3px 3px 0 var(--ink);font-size:.8em;padding:0 .22em 0 .1em}
+.press cite{display:block;margin-top:1.4rem;font-style:normal}
+
+/* CATERING */
+.cater{background:var(--ink);color:var(--coconut);padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,5rem)}
+.cater h2 .script{color:var(--mango);font-size:.55em;display:block;transform:rotate(-3deg);margin-bottom:-.1em}
+.cater p{max-width:34rem;margin-top:1.4rem;color:#e9e3d2}
+.fed{margin-top:2.2rem;border-top:1px solid #fff3}
+.fed li{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid #fff3;align-items:baseline}
+.fed b{font-family:var(--display);font-weight:800;font-stretch:62%;font-size:1.5rem;text-transform:uppercase;color:var(--mango);line-height:1}
+.form{background:var(--coconut);color:var(--ink);border-radius:14px;padding:clamp(1.3rem,3vw,2rem);box-shadow:8px 8px 0 var(--mango);align-self:start}
+.form h3{font-size:2.3rem;margin-bottom:.3rem}
+.form>p{color:var(--ink);margin:0 0 1.2rem;font-size:.95rem}
+.form label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.9rem}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:.3rem;padding:.7rem .8rem;border:2px solid var(--ink);border-radius:6px;background:#fff;font:inherit;color:inherit}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form .btn{width:100%;justify-content:center;box-shadow:4px 4px 0 var(--mango)}
+.form small{display:block;margin-top:.8rem;font-size:.8rem}
+.form :focus-visible{outline-color:var(--ink)}
+@media(max-width:900px){.cater{grid-template-columns:1fr}}
+
+/* AIGA */
+.aiga{background:var(--lau);color:var(--coconut);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.aiga-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:end}
+.aiga-top p{max-width:32rem;color:#e6efe6}
+.aiga-top p+p{margin-top:1rem}
+.fam{margin-top:clamp(2rem,5vw,4rem);border-top:2px solid var(--coconut)}
+.fam li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.5rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid #fff5;transition:padding .25s,background .25s,color .25s}
+.fam li:hover{padding-left:1rem;padding-right:1rem;background:var(--mango);color:var(--ink)}
+.fam b{font-family:var(--display);font-weight:900;font-stretch:58%;font-size:clamp(2rem,5.2vw,4.4rem);text-transform:uppercase;line-height:.9}
+.samoa{margin-top:clamp(2rem,5vw,4rem);background:var(--coconut);color:var(--ink);border-radius:14px;padding:clamp(1.4rem,3.5vw,2.6rem);display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,4vw,3rem);align-items:center}
+.samoa .yr{font-family:var(--display);font-weight:900;font-stretch:58%;font-size:clamp(4rem,11vw,9rem);line-height:.8;color:var(--lau)}
+.samoa h3{font-size:clamp(1.9rem,3.4vw,2.8rem);margin-bottom:.6rem}
+@media(max-width:800px){.aiga-top,.fam li,.samoa{grid-template-columns:1fr}.fam li{gap:.2rem}}
+
+/* VISIT */
+.visit{background:var(--mango);padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem)}
+.visit address{font-style:normal;font-size:1.25rem;font-weight:600;margin:1.5rem 0}
+.visit .ctas{display:flex;flex-wrap:wrap;gap:1rem}
+.hours{background:var(--coconut);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);padding:clamp(1.2rem,3vw,2rem);align-self:start}
+.hours table{width:100%;border-collapse:collapse}
+.hours caption{text-align:left;margin-bottom:.8rem}
+.hours td{padding:.75rem 0;border-bottom:1.5px dashed #1212104d;font-weight:600}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:.9rem}
+.hours tr.today td{color:var(--lau)}
+.hours tr.today td:first-child::after{content:" · today";font-weight:500}
+.hours p{margin-top:1rem;font-size:.9rem}
+.social{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2rem;font-weight:700}
+@media(max-width:800px){.visit{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:var(--coconut);padding:2.5rem var(--pad) 5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.88rem}
+footer .mark{font-size:2.2rem;color:var(--mango)}
+footer p{max-width:30rem;color:#cfc9b9}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .ticker div{animation:none}
+  .scoop{animation-duration:.01s}
+  .needle{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <span class="open" id="openNow"><i></i><span>Open 7 days</span></span>
+  <span>6/110–116 Fitzgerald Rd, Laverton North · <a href="tel:+61480772629">0480 772 629</a></span>
+</div>
+
+<header class="nav">
+  <a class="mark" href="#top" aria-label="Kiwi Pacific Store, home">Kiwi Pacific <span class="script">Store</span></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#food">What's in store</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#family">The family</a></li>
+    <li><a href="#visit">Hours &amp; directions</a></li>
+  </ul></nav>
+  <a class="btn btn-line call" href="tel:+61480772629">Call the store</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <span class="label since">Samoan &amp; NZ family run · Melbourne · since 2003</span>
+    <h1><span>Taste</span><span class="script" aria-hidden="true">from</span><span class="sr">from</span><span class="l2">Home</span></h1>
+    <p class="lede">Melbourne's first Samoan food store. Hot island food, Kiwi kai and fresh cream donuts, cooked every morning in Laverton North. Grab a tray, fill it up, pay by weight.</p>
+    <div class="ctas">
+      <a class="btn btn-ink" href="#visit">Hours &amp; directions</a>
+      <a class="btn btn-line" href="#catering">Ask about catering</a>
+    </div>
+  </div>
+
+  <div class="weigh" aria-labelledby="weighT">
+    <div class="weigh-head">
+      <h2 id="weighT">Build your plate</h2>
+      <span class="label">Tap a dish to scoop</span>
+    </div>
+    <div class="tray-wrap"><div class="tray"><div class="tray-in" id="tray"><p class="tray-empty" id="trayEmpty">Empty tray.<br>That won't do.</p></div></div></div>
+    <div class="scale">
+      <div class="scale-row">
+        <div class="dial" aria-hidden="true"><span class="needle" id="needle"></span><i></i></div>
+        <div class="lcd" role="status" aria-live="polite"><span>On the scale</span><b id="grams">0 g</b></div>
+      </div>
+      <p class="verdict" id="verdict">Start with the sapasui. Everyone does.</p>
+      <div class="dishes" id="dishes"></div>
+      <div class="weigh-foot">
+        <span>Weights are a rough guide. The real scale is on the counter.</span>
+        <button type="button" id="reset">Start a new plate</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="rooms" id="food">
+  <div class="rooms-head">
+    <h2 class="rv">What's in <span class="script" style="font-size:.6em">store</span></h2>
+    <p class="rv">The hot food changes every day, so the best menu is the one behind the glass. This is what you can count on.</p>
+  </div>
+  <div class="room-grid">
+    <article class="room r-hot rv">
+      <span class="label when">Hot from the morning, daily</span>
+      <h3>Island hot food</h3>
+      <p>Home cooking, the way it's done for to'ona'i. Pick what you want from the bain-marie and it goes on the scale.</p>
+      <ul><li>Sapasui</li><li>Povi masima</li><li>Lamb ribs</li><li>Talo</li><li>Chicken curry</li><li>Sweet &amp; sour chicken</li><li>Fry bread</li><li>Seafood soup</li></ul>
+    </article>
+    <article class="room r-bake rv">
+      <span class="label when">Baked fresh</span>
+      <h3>Donuts &amp; pies</h3>
+      <p>Fresh cream and jam donuts, NZ-style pies for breakfast, banana keke for the drive home.</p>
+      <ul><li>Cream &amp; jam donuts</li><li>NZ pies</li><li>Banana keke</li></ul>
+    </article>
+    <article class="room r-sea rv">
+      <span class="label when">On ice</span>
+      <h3>Seafood</h3>
+      <p>The good stuff you can't get at the supermarket.</p>
+      <ul><li>Fresh kina</li><li>Raw fish</li><li>Mussels in coconut cream</li><li>Seafood trays</li></ul>
+    </article>
+    <article class="room r-shelf rv">
+      <span class="label when">On the shelves</span>
+      <h3>Kiwi &amp; island groceries</h3>
+      <p>Imported NZ snacks, drinks and lollies, plus the staples for cooking at home.</p>
+      <ul><li>NZ chips &amp; lollies</li><li>Fresh taro</li><li>Green banana</li><li>Cassava</li><li>Vai drinks</li><li>Muttonbird</li></ul>
+    </article>
+    <article class="room r-money rv">
+      <span class="label when">At the counter</span>
+      <h3>Send money home</h3>
+      <p>MoneyGram transfers while your tray gets packed.</p>
+    </article>
+  </div>
+</section>
+
+<div class="siapo" style="--a:var(--coconut)"></div>
+<section class="press">
+  <blockquote class="rv">“Pay by weight <em>and</em> stuff your face.”</blockquote>
+  <cite class="label">VICE Australia, Best Cheap Eats in Melbourne, 2024</cite>
+</section>
+<div class="siapo" style="--a:var(--mango)"></div>
+
+<section class="cater dark" id="catering">
+  <div>
+    <h2 class="rv"><span class="script">Kiwi Pacific</span>Catering</h2>
+    <p class="rv">The same family cooking, set up properly: chafing dishes, seafood bars, canapés and dessert cups, across Melbourne. Tell us the day and the headcount and we'll sort the rest.</p>
+    <ul class="fed">
+      <li class="rv"><b>300 guests</b><span>One Epping function, plus 60 special platters on the side.</span></li>
+      <li class="rv"><b>21sts</b><span>Birthdays, weddings and haircutting celebrations.</span></li>
+      <li class="rv"><b>Farewells</b><span>Final services handled with care, so the family doesn't have to cook.</span></li>
+      <li class="rv"><b>Seafood bar</b><span>Add it to the island favourites for the full spread.</span></li>
+    </ul>
+  </div>
+  <form class="form" id="caterForm">
+    <h3>Get a quote</h3>
+    <p>This opens an email to the catering team with your details filled in.</p>
+    <label>What's the occasion?
+      <select name="occasion"><option>Birthday</option><option>Wedding</option><option>Funeral or farewell</option><option>Church or community event</option><option>Work function</option><option>Something else</option></select>
+    </label>
+    <div class="two">
+      <label>Date <input type="date" name="date" required></label>
+      <label>Guests <input type="number" name="guests" min="10" step="5" placeholder="120" required></label>
+    </div>
+    <label>Suburb <input type="text" name="suburb" placeholder="Werribee" required></label>
+    <label>Anything we should know? <textarea name="notes" rows="3" placeholder="Seafood bar, dessert cups, dietary needs"></textarea></label>
+    <button class="btn btn-ink" type="submit">Email my catering request</button>
+    <small>Rather talk? Call <a href="tel:+61480772629">0480 772 629</a>.</small>
+  </form>
+</section>
+
+<section class="aiga dark" id="family">
+  <div class="aiga-top">
+    <h2 class="rv">One <span class="script" style="font-size:.6em;color:var(--mango)">aiga,</span><br>a lot going on</h2>
+    <div class="rv">
+      <p>Kiwi Pacific started in 2003 as a place to find the food you grew up on. It's still run by the same Samoan and New Zealand family, and regulars get treated like part of it.</p>
+      <p>Over twenty years the shop has grown a few branches.</p>
+    </div>
+  </div>
+  <ul class="fam">
+    <li class="rv"><b>Kiwi Pacific Store</b><span>The original. Hot food, baking and groceries, seven days.</span></li>
+    <li class="rv"><b>Catering</b><span>From 21sts to 300-guest functions.</span></li>
+    <li class="rv"><b>Factory One</b><span>Cafe and event space.</span></li>
+    <li class="rv"><b>Our Dairy</b><span>The dessert store.</span></li>
+    <li class="rv"><b>KP Food Truck</b><span>The bain-marie, on wheels.</span></li>
+    <li class="rv"><b>Mt Fao Band</b><span>The family band.</span></li>
+  </ul>
+  <div class="samoa rv">
+    <span class="yr">2027</span>
+    <div>
+      <h3>Kiwi Pacific Samoa</h3>
+      <p>Something big is going up in Lefaga. The plan is simple: create jobs, back local families, and buy straight from Samoan farmers and producers, then send it to Melbourne for your table.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2 class="rv">Come <span class="script" style="font-size:.6em;color:var(--coconut);text-shadow:3px 3px 0 var(--ink)">hungry</span></h2>
+    <address>Unit 6, 110–116 Fitzgerald Rd<br>Laverton North VIC 3026</address>
+    <div class="ctas">
+      <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=Kiwi+Pacific+Store+110+Fitzgerald+Rd+Laverton+North+VIC" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-line" href="tel:+61480772629">Call 0480 772 629</a>
+    </div>
+    <p style="margin-top:1.5rem;max-width:26rem">Outdoor seating out the front. The hot food goes fast on weekends, so earlier is better.</p>
+    <div class="social">
+      <a href="https://www.facebook.com/kiwipacificstores/" target="_blank" rel="noopener">Facebook · 67K</a>
+      <a href="https://www.tiktok.com/@kiwipacificstoremelb" target="_blank" rel="noopener">TikTok · 22.6K</a>
+      <a href="mailto:kiwipacificstore@gmail.com">kiwipacificstore@gmail.com</a>
+    </div>
+  </div>
+  <div class="hours rv">
+    <table>
+      <caption class="label">Trading hours</caption>
+      <tbody id="hoursBody"></tbody>
+    </table>
+    <p id="hoursNote">Open seven days a week.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <span class="mark">Kiwi Pacific <span class="script">Store</span></span>
+    <p style="margin-top:.6rem">Hot island food, Kiwi kai and catering. Family run in Melbourne's west since 2003.</p>
+  </div>
+  <p>Concept site prepared for Kiwi Pacific Store. Hours, phone and menu items taken from public listings and to be confirmed before launch.</p>
+</footer>
+
+<script>
+(function(){
+  /* ---------- plate builder ---------- */
+  var DISHES=[
+    {n:"Sapasui",g:180,c:"#6B4423",bits:"repeating-linear-gradient(35deg,#c9a56a 0 2px,#0000 2px 7px)"},
+    {n:"Talo",g:150,c:"#CFC4D6",bits:"radial-gradient(circle at 30% 30%,#b7a6c2 0 8%,#0000 9%),radial-gradient(circle at 65% 60%,#b7a6c2 0 6%,#0000 7%)"},
+    {n:"Povi masima",g:160,c:"#B5545C",bits:"repeating-linear-gradient(110deg,#d98a90 0 3px,#0000 3px 10px)"},
+    {n:"Lamb ribs",g:200,c:"#7A2E12",bits:"repeating-linear-gradient(90deg,#f0e2c8 0 4px,#0000 4px 16px)"},
+    {n:"Mussels in coconut cream",g:170,c:"#EFE8CF",bits:"radial-gradient(ellipse at 35% 40%,#2c3a34 0 14%,#0000 15%),radial-gradient(ellipse at 68% 62%,#2c3a34 0 12%,#0000 13%)"},
+    {n:"Raw fish",g:140,c:"#F7F2E8",bits:"radial-gradient(circle at 30% 35%,#3c9a55 0 6%,#0000 7%),radial-gradient(circle at 62% 30%,#e0453a 0 6%,#0000 7%),radial-gradient(circle at 50% 68%,#3c9a55 0 5%,#0000 6%)"},
+    {n:"Sweet & sour chicken",g:170,c:"#E8642A",bits:"radial-gradient(circle at 40% 40%,#f6a13c 0 12%,#0000 13%),radial-gradient(circle at 66% 64%,#c93f1c 0 10%,#0000 11%)"},
+    {n:"Fry bread",g:90,c:"#D99A3C",bits:"radial-gradient(circle at 45% 40%,#f0c373 0 30%,#0000 31%)"}
+  ];
+  var tray=document.getElementById("tray"),empty=document.getElementById("trayEmpty"),
+      needle=document.getElementById("needle"),grams=document.getElementById("grams"),
+      verdict=document.getElementById("verdict"),box=document.getElementById("dishes");
+  var total=0,count=0,MAX=14,shown=0,raf;
+  var SLOTS=[[24,32],[52,30],[78,34],[36,68],[66,70],[84,66],[18,66],[50,50],[30,48],[70,48],[40,28],[62,30],[24,50],[78,52]];
+  function say(){
+    if(count>=MAX) return "Tray's full. The lid won't close.";
+    if(total===0) return "Start with the sapasui. Everyone does.";
+    if(total<300) return "A light one. You sure?";
+    if(total<700) return "Now that's a lunch.";
+    if(total<1300) return "Sunday-sized. Good.";
+    return "Feeding the whole aiga? Ask us about catering.";
+  }
+  function render(){
+    needle.style.transform="rotate("+(-88+Math.min(total,2200)/2200*176)+"deg)";
+    verdict.textContent=say();
+    cancelAnimationFrame(raf);
+    var from=shown,t0=performance.now();
+    (function step(t){
+      var k=Math.min(1,(t-t0)/500);shown=Math.round(from+(total-from)*k);
+      grams.textContent=shown>=1000?(shown/1000).toFixed(2)+" kg":shown+" g";
+      if(k<1) raf=requestAnimationFrame(step);
+    })(t0);
+  }
+  DISHES.forEach(function(d){
+    var b=document.createElement("button");b.type="button";b.textContent=d.n;b.style.setProperty("--c",d.c);
+    b.setAttribute("aria-label","Add a scoop of "+d.n);
+    b.addEventListener("click",function(){
+      if(count>=MAX){render();return}
+      empty.hidden=true;
+      var s=document.createElement("span");s.className="scoop";
+      var slot=SLOTS[count%SLOTS.length];
+      s.style.left=(slot[0]+Math.random()*6-3)+"%";
+      s.style.top=(slot[1]+Math.random()*8-4)+"%";
+      s.style.background=d.c;s.style.setProperty("--bits",d.bits);s.style.setProperty("--r",(Math.random()*80-40)+"deg");
+      tray.appendChild(s);count++;total+=Math.round(d.g*(.9+Math.random()*.2));render();
+    });
+    box.appendChild(b);
+  });
+  document.getElementById("reset").addEventListener("click",function(){
+    tray.querySelectorAll(".scoop").forEach(function(s){s.remove()});
+    total=0;count=0;empty.hidden=false;render();
+  });
+
+  /* ---------- ticker ---------- */
+  var words=["Sapasui","Povi masima","Fresh kina","Cream donuts","Lamb ribs","Talo","Raw fish","NZ pies","Fry bread","Banana keke","Coconut cream mussels","Vai"];
+  var html=words.map(function(w){return "<span>"+w+"</span><span>✦</span>"}).join("");
+  document.getElementById("tick").innerHTML=html+html;
+
+  /* ---------- hours + open now (Melbourne time) ---------- */
+  var H=[[6,17],[7,17],[7,17],[7,17],[6,21],[6,21],[6,17]]; // Sun..Sat
+  var names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function fmt(h){return (h%12||12)+(h<12?"am":"pm")}
+  var p=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  var get=function(t){return p.find(function(x){return x.type===t}).value};
+  var day=names.indexOf(get("weekday")),now=(+get("hour")%24)+(+get("minute"))/60;
+  var body=document.getElementById("hoursBody");
+  [1,2,3,4,5,6,0].forEach(function(i){
+    var tr=document.createElement("tr");if(i===day)tr.className="today";
+    tr.innerHTML="<td>"+names[i]+"</td><td>"+fmt(H[i][0])+" – "+fmt(H[i][1])+"</td>";body.appendChild(tr);
+  });
+  var el=document.getElementById("openNow"),isOpen=now>=H[day][0]&&now<H[day][1];
+  if(isOpen){el.classList.add("is-open");el.lastElementChild.textContent="Open now until "+fmt(H[day][1])}
+  else{
+    var nx=now<H[day][0]?day:(day+1)%7;
+    el.lastElementChild.textContent="Closed. Opens "+fmt(H[nx][0])+(nx===day?" today":" "+names[nx]);
+  }
+
+  /* ---------- catering form -> email ---------- */
+  document.getElementById("caterForm").addEventListener("submit",function(e){
+    e.preventDefault();var f=e.target;
+    var lines=["Occasion: "+f.occasion.value,"Date: "+f.date.value,"Guests: "+f.guests.value,"Suburb: "+f.suburb.value,"","Notes: "+f.notes.value];
+    location.href="mailto:kiwipacificstore@gmail.com?subject="+encodeURIComponent("Catering request: "+f.occasion.value+", "+f.guests.value+" guests")+"&body="+encodeURIComponent(lines.join("\n"));
+  });
+
+  /* ---------- reveals ---------- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>

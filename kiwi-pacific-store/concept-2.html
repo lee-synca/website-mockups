@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kiwi Pacific Catering &amp; Store, Melbourne — island catering for 20 to 300 (concept 2)</title>
+<meta name="description" content="Concept site for Kiwi Pacific Store and Catering, Laverton North. Samoan and Kiwi family cooking for birthdays, weddings and farewells across Melbourne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500;1,6..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cloth:#8E1220;      /* the red tablecloths in their catering photos */
+  --cloth-deep:#6B0C17;
+  --linen:#FFFDF8;      /* the white runner */
+  --gold:#D9B45B;       /* chafing dishes */
+  --gold-deep:#A9812B;
+  --palm:#134A33;       /* the fronds on every table */
+  --ink:#1B0D0F;
+  --display:"Bodoni Moda","Didot","Times New Roman",serif;
+  --body:"Figtree",system-ui,sans-serif;
+  --pad:clamp(1.1rem,5vw,5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--cloth);color:var(--linen);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.light :focus-visible{outline-color:var(--cloth)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:.98;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--gold)}
+.light h2 em{color:var(--cloth)}
+h2{font-size:clamp(2.6rem,6.5vw,5.4rem)}
+.caps{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.btn{display:inline-block;padding:1rem 1.7rem;border-radius:999px;font-weight:700;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--linen)}
+.btn-ghost{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold)}
+.btn-ghost:hover{background:var(--gold);color:var(--ink)}
+.btn-red{background:var(--cloth);color:var(--linen)}
+.btn-red:hover{background:var(--ink)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem var(--pad);background:var(--cloth);border-bottom:1px solid #ffffff2e}
+.mark{font-family:var(--display);font-size:1.35rem;text-decoration:none;font-weight:800;letter-spacing:.01em}
+.mark em{font-weight:500;color:var(--gold)}
+.nav ul{display:flex;gap:1.8rem;font-size:.92rem;font-weight:600}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--gold)}
+.nav .btn{padding:.6rem 1.1rem;font-size:.9rem}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* HERO */
+.hero{padding:clamp(2.5rem,7vw,6rem) var(--pad) clamp(2rem,4vw,3rem);text-align:center}
+.hero .caps{color:var(--gold)}
+.hero h1{font-size:clamp(3.2rem,11vw,9.5rem);margin:1.2rem auto 1.4rem;max-width:13ch}
+.hero p{max-width:36rem;margin:0 auto 2rem;font-size:clamp(1.05rem,1.4vw,1.22rem);color:#f6e3e0}
+.hero .ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* THE TABLE — signature */
+.setter{padding:clamp(1rem,3vw,2rem) 0 clamp(3.5rem,7vw,6rem)}
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center;padding:0 var(--pad);max-width:70rem;margin:0 auto}
+.ask output{font-family:var(--display);font-size:clamp(4.5rem,13vw,10rem);font-weight:500;line-height:.8;color:var(--gold);min-width:2.6ch;text-align:right;font-variant-numeric:tabular-nums}
+.ask label{display:block;font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3vw,2.3rem);margin-bottom:1rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--gold) var(--fill,30%),#ffffff55 var(--fill,30%));border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:#ffffff55;border-radius:2px}
+input[type=range]::-moz-range-progress{height:3px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,var(--gold) 55%,var(--gold-deep));box-shadow:0 3px 8px #0006}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,var(--gold) 55%,var(--gold-deep));box-shadow:0 3px 8px #0006}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:#f0cfcb;margin-top:.3rem}
+.table-scroll{overflow-x:auto;padding:clamp(2rem,4vw,3rem) var(--pad) 1.5rem;scrollbar-color:var(--gold) transparent}
+.table{position:relative;display:flex;align-items:center;gap:clamp(.8rem,1.6vw,1.4rem);width:max-content;min-width:100%;justify-content:center;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.6rem,4vw,3rem);background:var(--linen);border-radius:10px;box-shadow:0 26px 40px -18px #0009,inset 0 0 0 1px #0001;background-image:repeating-linear-gradient(90deg,#0000 0 78px,#0000000a 78px 79px)}
+.item{flex:none;display:grid;justify-items:center;gap:.6rem;animation:set .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes set{from{opacity:0;transform:translateY(-14px) scale(.8)}}
+.item small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);max-width:7.5rem;text-align:center;line-height:1.25}
+.dish{width:clamp(74px,9vw,104px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff6d6 0 6%,#0000 7%),radial-gradient(circle,var(--f,#7a3b1d) 0 54%,#0000 55%),radial-gradient(circle,#f7dd95 0 60%,var(--gold) 61% 68%,var(--gold-deep) 69% 71%,#0000 72%);box-shadow:0 8px 12px -6px #0007}
+.platter{width:clamp(120px,15vw,168px);aspect-ratio:1.9;border-radius:50%;background:radial-gradient(ellipse at 28% 40%,#e9705a 0 10%,#0000 11%),radial-gradient(ellipse at 52% 55%,#f3ede0 0 12%,#0000 13%),radial-gradient(ellipse at 72% 38%,#2d3b36 0 9%,#0000 10%),radial-gradient(ellipse,#dfe8ea 0 62%,#b9c4c7 63% 68%,#0000 69%);box-shadow:0 8px 12px -6px #0007}
+.cups{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:clamp(74px,9vw,100px)}
+.cups i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#f1c44f 31% 62%,#e7e2d6 63%);box-shadow:0 3px 4px -2px #0006}
+.frond{flex:none;width:clamp(46px,6vw,70px);aspect-ratio:.5;background:var(--palm);-webkit-mask:repeating-linear-gradient(170deg,#000 0 5px,#0000 5px 9px);mask:repeating-linear-gradient(170deg,#000 0 5px,#0000 5px 9px);border-radius:50% 50% 50% 50%/70% 70% 30% 30%;transform:rotate(var(--t,8deg));opacity:.9}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff2e;border-block:1px solid #ffffff2e;margin:1.5rem var(--pad) 0}
+.sum div{background:var(--cloth);padding:1.3rem 1rem;text-align:center}
+.sum b{display:block;font-family:var(--display);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:500;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.sum span{font-size:.82rem;color:#f6e3e0}
+.setter .fine{text-align:center;margin:1.3rem var(--pad) 0;font-size:.9rem;color:#f0cfcb}
+.setter .fine a{color:var(--gold);font-weight:700}
+@media(max-width:640px){.ask{grid-template-columns:1fr;text-align:center}.ask output{text-align:center}.sum{grid-template-columns:1fr 1fr}}
+
+/* ON THE TABLE */
+.menu{background:var(--linen);color:var(--ink);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.menu-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:end;margin-bottom:clamp(2rem,5vw,4rem)}
+.courses{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink)}
+.courses article{padding:1.6rem 1.4rem 1.6rem 0;border-right:1px solid #1b0d0f2e}
+.courses article+article{padding-left:1.4rem}
+.courses article:last-child{border-right:0}
+.courses h3{font-size:clamp(1.7rem,2.6vw,2.3rem);font-style:italic;color:var(--cloth);margin:.5rem 0 .8rem}
+.courses li{padding:.45rem 0;border-bottom:1px dotted #1b0d0f55;font-weight:500}
+.courses .caps{color:var(--gold-deep)}
+@media(max-width:900px){.menu-head{grid-template-columns:1fr}.courses{grid-template-columns:1fr 1fr}.courses article{padding:1.4rem 1rem 1.4rem 0!important;border-right:0;border-bottom:1px solid #1b0d0f2e}}
+@media(max-width:520px){.courses{grid-template-columns:1fr}}
+
+/* OCCASIONS */
+.occ{padding:clamp(3.5rem,8vw,7rem) var(--pad);background:var(--palm)}
+.occ ul{margin-top:clamp(1.5rem,4vw,3rem)}
+.occ li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:baseline;padding:1.1rem 0;border-top:1px solid #ffffff3d}
+.occ li:last-child{border-bottom:1px solid #ffffff3d}
+.occ b{font-family:var(--display);font-weight:500;font-size:clamp(2rem,5.5vw,4.6rem);line-height:1;transition:color .25s,font-style .25s}
+.occ li:hover b{color:var(--gold);font-style:italic}
+.occ span{color:#dfeae2;max-width:30rem}
+@media(max-width:700px){.occ li{grid-template-columns:1fr;gap:.3rem}}
+
+/* STORE */
+.store{background:var(--linen);color:var(--ink);padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
+.store p{max-width:32rem;margin-top:1.2rem}
+.store address{font-style:normal;font-weight:700;margin:1.5rem 0}
+.store .ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.store .btn-ghost{box-shadow:inset 0 0 0 1.5px var(--cloth);color:var(--cloth)}
+.store .btn-ghost:hover{background:var(--cloth);color:var(--linen)}
+.hours{align-self:start;border-top:1.5px solid var(--ink)}
+.hours table{width:100%;border-collapse:collapse}
+.hours caption{text-align:left;padding:1rem 0 .4rem;color:var(--gold-deep)}
+.hours td{padding:.7rem 0;border-bottom:1px dotted #1b0d0f55;font-weight:500}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--cloth);font-weight:700}
+.status{display:inline-block;margin-top:1rem;font-weight:700}
+@media(max-width:800px){.store{grid-template-columns:1fr}}
+
+/* FAMILY + ENQUIRE */
+.enq{padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
+.enq p{max-width:32rem;margin-top:1.3rem;color:#f6e3e0}
+.enq blockquote{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #ffffff3d;font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2}
+.enq cite{display:block;margin-top:.8rem;font-family:var(--body);font-style:normal;color:var(--gold)}
+.form{background:var(--linen);color:var(--ink);padding:clamp(1.4rem,3.5vw,2.4rem);border-radius:10px;align-self:start}
+.form h3{font-size:2.2rem;font-style:italic;color:var(--cloth);margin-bottom:.4rem}
+.form>p{color:var(--ink);margin:0 0 1.2rem;font-size:.94rem}
+.form label{display:block;font-size:.88rem;font-weight:700;margin-bottom:.9rem}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:.3rem;padding:.7rem 0;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:inherit;color:inherit;border-radius:0}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .btn{width:100%;text-align:center;margin-top:.4rem}
+.form small{display:block;margin-top:.9rem}
+@media(max-width:800px){.enq{grid-template-columns:1fr}}
+
+footer{background:var(--cloth-deep);padding:2.5rem var(--pad) 5rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;font-size:.88rem;color:#f0cfcb}
+footer a{font-weight:700;color:var(--linen)}
+footer p{max-width:30rem}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.item{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="#top">Kiwi Pacific <em>Catering</em></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#table">Set your table</a></li>
+    <li><a href="#menu">On the table</a></li>
+    <li><a href="#store">The store</a></li>
+    <li><a href="#enquire">Enquire</a></li>
+  </ul></nav>
+  <a class="btn btn-gold" href="#enquire">Get a quote</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <span class="caps">Samoan &amp; Kiwi family cooking · Melbourne · since 2003</span>
+  <h1>You host. <em>We'll feed everyone.</em></h1>
+  <p>Kiwi Pacific has cooked for Melbourne's island families for over twenty years. Birthdays, weddings and farewells, from twenty people to three hundred.</p>
+  <div class="ctas">
+    <a class="btn btn-gold" href="#enquire">Get a catering quote</a>
+    <a class="btn btn-ghost" href="#store">Visit the store</a>
+  </div>
+</section>
+
+<section class="setter" id="table" aria-labelledby="guestsLabel">
+  <div class="ask">
+    <output id="guestsOut" for="guests">120</output>
+    <div>
+      <label id="guestsLabel" for="guests">How many are you feeding?</label>
+      <input type="range" id="guests" min="20" max="300" step="10" value="120">
+      <div class="ends"><span>20</span><span>300</span></div>
+    </div>
+  </div>
+  <div class="table-scroll" tabindex="0" aria-label="Your table, scroll sideways to see it all">
+    <div class="table" id="tableRow"></div>
+  </div>
+  <div class="sum" aria-live="polite">
+    <div><b id="sHot">0</b><span>hot dishes</span></div>
+    <div><b id="sSea">0</b><span>seafood platters</span></div>
+    <div><b id="sCup">0</b><span>dessert cups</span></div>
+    <div><b id="sLen">0</b><span>metres of table</span></div>
+  </div>
+  <p class="fine">A rough guide to what a spread looks like. We plan the real menu with you. <a href="#enquire" id="carry">Send this headcount to the team</a></p>
+</section>
+
+<section class="menu light" id="menu">
+  <div class="menu-head">
+    <h2 class="rv">What goes <em>on the table</em></h2>
+    <p class="rv">The same food that's on the counter in Laverton North every morning, set up in chafing dishes with someone to look after it.</p>
+  </div>
+  <div class="courses">
+    <article class="rv"><span class="caps">Hot</span><h3>Island favourites</h3><ul><li>Sapasui</li><li>Povi masima</li><li>Lamb ribs</li><li>Chicken curry</li><li>Talo in coconut cream</li></ul></article>
+    <article class="rv"><span class="caps">On ice</span><h3>The seafood bar</h3><ul><li>Raw fish</li><li>NZ mussels</li><li>Fresh kina</li><li>Seafood trays</li></ul></article>
+    <article class="rv"><span class="caps">To start</span><h3>Canapé range</h3><ul><li>Passed bites for arrivals</li><li>Special platters</li><li>Fry bread</li></ul></article>
+    <article class="rv"><span class="caps">To finish</span><h3>Baking &amp; dessert</h3><ul><li>Dessert cups</li><li>Fresh cream donuts</li><li>Banana keke</li></ul></article>
+  </div>
+</section>
+
+<section class="occ">
+  <h2 class="rv">Every kind <em>of gathering</em></h2>
+  <ul>
+    <li class="rv"><b>21sts</b><span>And every birthday before and after it.</span></li>
+    <li class="rv"><b>Weddings</b><span>Seafood bar, the full hot spread, dessert cups for every guest.</span></li>
+    <li class="rv"><b>Haircuttings</b><span>The celebrations that need to be done right.</span></li>
+    <li class="rv"><b>Farewells</b><span>Final services looked after, so the family doesn't have to cook.</span></li>
+    <li class="rv"><b>300 in Epping</b><span>Our biggest recent function, with 60 special platters on the side.</span></li>
+  </ul>
+</section>
+
+<section class="store light" id="store">
+  <div>
+    <h2 class="rv">Try it first <em>at the store</em></h2>
+    <p>Not sure what to order for the day? Come in for lunch. The hot food is on from the morning, you pay by weight, and the cream donuts are fresh.</p>
+    <address>Unit 6, 110–116 Fitzgerald Rd, Laverton North VIC 3026</address>
+    <div class="ctas">
+      <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&destination=Kiwi+Pacific+Store+110+Fitzgerald+Rd+Laverton+North+VIC" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-ghost" href="tel:+61480772629">Call 0480 772 629</a>
+    </div>
+  </div>
+  <div class="hours">
+    <table><caption class="caps">Store hours</caption><tbody id="hoursBody"></tbody></table>
+    <span class="status" id="openNow"></span>
+  </div>
+</section>
+
+<section class="enq" id="enquire">
+  <div>
+    <h2 class="rv">Tell us <em>about the day</em></h2>
+    <p>The same family has run Kiwi Pacific since 2003: the store, the catering, Factory One event space, the food truck and the Mt Fao Band. If you need a room and music as well as the food, ask.</p>
+    <blockquote>“Pay by weight and stuff your face.”<cite class="caps">VICE Australia, on the store, 2024</cite></blockquote>
+  </div>
+  <form class="form" id="caterForm">
+    <h3>Get a quote</h3>
+    <p>This opens an email to the catering team with your details filled in.</p>
+    <label>Occasion
+      <select name="occasion"><option>Birthday</option><option>Wedding</option><option>Funeral or farewell</option><option>Church or community event</option><option>Work function</option><option>Something else</option></select>
+    </label>
+    <div class="two">
+      <label>Date <input type="date" name="date" required></label>
+      <label>Guests <input type="number" name="guests" id="formGuests" min="10" step="5" value="120" required></label>
+    </div>
+    <label>Suburb <input type="text" name="suburb" placeholder="Werribee" required></label>
+    <label>Anything we should know? <textarea name="notes" rows="2" placeholder="Seafood bar, dessert cups, dietary needs"></textarea></label>
+    <button class="btn btn-red" type="submit">Email my catering request</button>
+    <small>Rather talk? Call <a href="tel:+61480772629">0480 772 629</a>.</small>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p><a href="https://www.facebook.com/kiwipacificstores/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@kiwipacificstoremelb" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:kiwipacificstore@gmail.com">kiwipacificstore@gmail.com</a></p>
+  <p>Concept site prepared for Kiwi Pacific Store. Hours, phone and menu items taken from public listings and to be confirmed before launch.</p>
+</footer>
+
+<script>
+(function(){
+  /* ---------- set the table ---------- */
+  var HOT=[["Sapasui","#6B4423"],["Povi masima","#B5545C"],["Lamb ribs","#7A2E12"],["Chicken curry","#D9A022"],["Talo","#CFC4D6"],["Sweet & sour chicken","#E8642A"],["Chop suey","#8a5a2c"],["Fry bread","#D99A3C"]];
+  var range=document.getElementById("guests"),out=document.getElementById("guestsOut"),row=document.getElementById("tableRow"),fg=document.getElementById("formGuests");
+  function el(c,html){var d=document.createElement("div");d.className=c;if(html)d.innerHTML=html;return d}
+  function set(){
+    var g=+range.value;out.textContent=g;fg.value=g;
+    range.style.setProperty("--fill",((g-20)/280*100)+"%");
+    var hot=Math.min(14,4+Math.round(g/28)),sea=Math.max(1,Math.round(g/60)),cupTrays=Math.max(1,Math.round(g/45));
+    var items=[],h=0,i;
+    for(i=0;i<sea;i++)items.push("sea");
+    for(i=0;i<hot;i++)items.push("hot");
+    for(i=0;i<cupTrays;i++)items.push("cup");
+    row.innerHTML="";
+    items.forEach(function(t,ix){
+      if(ix%4===0){var f=el("frond");f.style.setProperty("--t",(ix%8?-10:10)+"deg");row.appendChild(f)}
+      var it=el("item");it.style.animationDelay=Math.min(ix*28,500)+"ms";
+      if(t==="hot"){var d=HOT[h++%HOT.length];var c=el("dish");c.style.setProperty("--f",d[1]);it.appendChild(c);it.appendChild(el("","<small>"+d[0]+"</small>").firstChild)}
+      else if(t==="sea"){it.appendChild(el("platter"));it.appendChild(el("","<small>Seafood platter</small>").firstChild)}
+      else{it.appendChild(el("cups","<i></i><i></i><i></i><i></i><i></i><i></i>"));it.appendChild(el("","<small>Dessert cups</small>").firstChild)}
+      row.appendChild(it);
+    });
+    row.appendChild(el("frond"));
+    document.getElementById("sHot").textContent=hot;
+    document.getElementById("sSea").textContent=sea;
+    document.getElementById("sCup").textContent=g;
+    document.getElementById("sLen").textContent=(items.length*.55).toFixed(1);
+  }
+  range.addEventListener("input",set);set();
+
+  /* ---------- hours (Melbourne time) ---------- */
+  var H=[[6,17],[7,17],[7,17],[7,17],[6,21],[6,21],[6,17]],names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function fmt(h){return (h%12||12)+(h<12?"am":"pm")}
+  var p=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  function get(t){return p.find(function(x){return x.type===t}).value}
+  var day=names.indexOf(get("weekday")),now=(+get("hour")%24)+(+get("minute"))/60,body=document.getElementById("hoursBody");
+  [1,2,3,4,5,6,0].forEach(function(i){var tr=document.createElement("tr");if(i===day)tr.className="today";tr.innerHTML="<td>"+names[i]+"</td><td>"+fmt(H[i][0])+" – "+fmt(H[i][1])+"</td>";body.appendChild(tr)});
+  var nx=now<H[day][0]?day:(day+1)%7;
+  document.getElementById("openNow").textContent=(now>=H[day][0]&&now<H[day][1])?"Open now until "+fmt(H[day][1]):"Closed. Opens "+fmt(H[nx][0])+(nx===day?" today":" "+names[nx]);
+
+  /* ---------- form -> email ---------- */
+  document.getElementById("caterForm").addEventListener("submit",function(e){
+    e.preventDefault();var f=e.target;
+    var lines=["Occasion: "+f.occasion.value,"Date: "+f.date.value,"Guests: "+f.guests.value,"Suburb: "+f.suburb.value,"","Notes: "+f.notes.value];
+    location.href="mailto:kiwipacificstore@gmail.com?subject="+encodeURIComponent("Catering request: "+f.occasion.value+", "+f.guests.value+" guests")+"&body="+encodeURIComponent(lines.join("\n"));
+  });
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>

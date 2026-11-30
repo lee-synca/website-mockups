@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kiwi Pacific Store, Laverton North — everything you'd bring back in a box (concept 3)</title>
+<meta name="description" content="Concept site for Kiwi Pacific Store, Laverton North. Taro, NZ snacks, fresh kina, hot island food and cream donuts. Family run in Melbourne since 2003.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --card:#C99A66;       /* the taro box */
+  --card-lo:#B08352;
+  --card-hi:#D8AE7C;
+  --ink:#1D1510;        /* stencil spray */
+  --tape:#EAD9A0;       /* packing tape */
+  --red:#D4281C;        /* fragile sticker */
+  --blue:#0B4EA2;       /* Pacific, and the luggage tag */
+  --tag:#FBF8F0;
+  --board:#15171A;
+  --amber:#FFB83D;
+  --display:"Stardos Stencil","Impact",serif;
+  --body:"Archivo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --pad:clamp(1.1rem,4.5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--card);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:repeating-linear-gradient(90deg,#0000 0 5px,#00000009 5px 6px)} /* corrugation */
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--amber)}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+h2{font-size:clamp(2.6rem,7vw,5.6rem)}
+.mono{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;padding:.9rem 1.4rem;font-family:var(--mono);font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);transition:background .15s,color .15s,transform .15s}
+.btn:hover{transform:rotate(-1deg) translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--tag)}
+.btn-ink:hover{background:var(--blue);border-color:var(--blue)}
+.btn-line:hover{background:var(--tag)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;margin-left:-60px;background:var(--tape);opacity:.85;transform:rotate(var(--tr,-2deg));box-shadow:0 1px 2px #0003;-webkit-mask:linear-gradient(90deg,#0000 0,#000 3px calc(100% - 3px),#0000);mask:linear-gradient(90deg,#0000 0,#000 3px calc(100% - 3px),#0000)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem var(--pad);background:var(--tape);border-bottom:2px solid var(--ink)}
+.mark{font-family:var(--display);font-weight:700;font-size:1.45rem;text-transform:uppercase;text-decoration:none}
+.nav ul{display:flex;gap:1.6rem}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.93rem}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.nav .status{display:inline-flex;align-items:center;gap:.5rem}
+.nav .status i{width:.6rem;height:.6rem;border-radius:50%;background:#777}
+.nav .status.is-open i{background:#1c9a4b;box-shadow:0 0 0 4px #1c9a4b33}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(2.5rem,6vw,5rem) var(--pad) clamp(3rem,7vw,6rem)}
+.hero h1{font-size:clamp(3.1rem,9.2vw,8.4rem)}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:32rem;margin:1.5rem 0 1.8rem;font-size:clamp(1.08rem,1.5vw,1.28rem);font-weight:500}
+.hero .ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.route{display:inline-flex;gap:.7rem;align-items:center;margin-bottom:1.3rem;border:2px solid var(--ink);padding:.35rem .7rem;transform:rotate(-1.5deg)}
+
+/* THE BOX — signature */
+.boxwrap{position:relative;perspective:900px;padding-top:clamp(150px,20vw,210px)}
+.contents{position:absolute;left:4%;right:4%;top:0;height:clamp(150px,20vw,210px);display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:.4rem;padding-bottom:.6rem}
+.contents span{background:var(--tag);border:2px solid var(--ink);padding:.25rem .6rem;font-family:var(--mono);font-size:.78rem;font-weight:600;text-transform:uppercase;opacity:0;transform:translateY(70px) scale(.6) rotate(var(--r,0deg));transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .3s;transition-delay:calc(var(--i)*60ms + 250ms)}
+.open .contents span{opacity:1;transform:rotate(var(--r,0deg))}
+.box{position:relative;width:100%;border:0;display:block;text-align:left}
+.box .face,.box .flaps,.box .flap{display:block}
+.boxwrap{padding-top:clamp(250px,25vw,300px)!important}
+.boxwrap .contents{height:clamp(250px,25vw,300px);padding-bottom:calc(clamp(60px,9vw,96px) + 14px)}
+.boxwrap .ltag{top:7%}
+@media(max-width:520px){.box .up{display:none}.box .fragile{top:34%;right:4%;font-size:.85rem}}
+.nav .status{white-space:nowrap}
+@media(max-width:560px){.mark{font-size:1.1rem}.nav .status{font-size:.62rem}}
+.flaps{position:absolute;left:0;right:0;bottom:100%;height:0;transform-style:preserve-3d}
+.flap{position:absolute;bottom:0;width:50%;height:clamp(60px,9vw,96px);background:linear-gradient(var(--card-hi),var(--card-lo));border:2px solid var(--ink);transform-origin:50% 100%;transform:rotateX(-88deg);transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.flap.l{left:0}.flap.r{right:0;transition-delay:.08s}
+.open .flap.l{transform:rotateX(18deg) skewX(-10deg)}
+.open .flap.r{transform:rotateX(18deg) skewX(10deg)}
+.face{position:relative;aspect-ratio:1.45;background:linear-gradient(var(--card-hi),var(--card) 30%,var(--card-lo));border:2px solid var(--ink);box-shadow:14px 14px 0 #0000002b;overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,#0000 0 5px,#0000000d 5px 6px),linear-gradient(var(--card-hi),var(--card) 30%,var(--card-lo))}
+.face::before{content:"";position:absolute;left:50%;top:0;width:15%;height:38%;margin-left:-7.5%;background:var(--tape);opacity:.82;transition:height .4s}
+.open .face::before{height:9%}
+.stencil{position:absolute;left:7%;bottom:9%;font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.85;font-size:clamp(2.6rem,6.6vw,5.6rem);opacity:.88}
+.stencil small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;margin-top:.7rem;font-weight:600}
+.up{position:absolute;right:7%;bottom:10%;display:grid;justify-items:center;gap:.3rem;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.up i{display:flex;gap:6px}
+.up i::before,.up i::after{content:"";width:0;height:0;border:11px solid #0000;border-bottom:17px solid var(--ink);border-top:0;box-shadow:0 12px 0 -8px var(--ink)}
+.fragile{position:absolute;right:6%;top:12%;background:var(--red);color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1rem,2vw,1.5rem);padding:.25rem .8rem;transform:rotate(7deg);text-transform:uppercase}
+.ltag{position:absolute;left:-10px;top:26%;background:var(--tag);border:2px solid var(--ink);padding:.5rem .7rem .5rem 1.4rem;font-family:var(--mono);transform-origin:0 0;transform:rotate(-9deg);animation:sway 4s ease-in-out infinite alternate;border-radius:0 6px 6px 0}
+.ltag::before{content:"";position:absolute;left:.45rem;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:2px solid var(--ink)}
+.ltag b{display:block;font-size:1.6rem;line-height:1;color:var(--blue)}
+.ltag span{font-size:.6rem;letter-spacing:.1em}
+@keyframes sway{to{transform:rotate(-3deg)}}
+.hint{display:block;text-align:center;margin-top:1.6rem}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+
+/* ARRIVALS BOARD */
+.board{background:var(--board);color:var(--amber);padding:clamp(3rem,7vw,6rem) var(--pad);font-family:var(--mono)}
+.board-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.board h2{color:#fff;font-size:clamp(2.4rem,6vw,4.8rem)}
+.board time{font-size:clamp(1.1rem,2vw,1.6rem);font-weight:600}
+.rows{border-top:2px solid #ffffff26}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:1.2rem;padding:.95rem 0;border-bottom:1px solid #ffffff26;align-items:center;text-transform:uppercase;font-size:clamp(.82rem,1.3vw,1.02rem);font-weight:500}
+.rows li.h{color:#8f949b;font-size:.7rem;letter-spacing:.14em;padding:.6rem 0}
+.rows em{font-style:normal;color:#fff}
+.st{padding:.2rem .6rem;background:#1c9a4b;color:#fff;font-weight:600;white-space:nowrap}
+.st.off{background:#3a3d42;color:#c9ccd1}
+.st.go{animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+.board p{margin-top:1.4rem;color:#8f949b;font-size:.82rem;max-width:44rem}
+@media(max-width:640px){.rows li{grid-template-columns:1fr auto}.rows li>:first-child{grid-column:1/-1;color:#8f949b;font-size:.72rem}.rows li.h{display:none}}
+
+/* CRATES */
+.crates{padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.crates>p{max-width:34rem;margin:1.2rem 0 clamp(2.5rem,5vw,4rem);font-weight:500}
+.crate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,2.4rem)}
+.crate{background:var(--tag);border:2px solid var(--ink);padding:2rem 1.5rem 1.5rem;box-shadow:8px 8px 0 #0000002b;transform:rotate(var(--rot,0deg));transition:transform .25s}
+.crate:hover{transform:rotate(0) translateY(-4px)}
+.crate .code{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,6vw,5rem);line-height:.8;color:var(--blue)}
+.crate h3{font-family:var(--body);text-transform:none;font-size:1.25rem;font-weight:700;letter-spacing:0;line-height:1.2;margin:.9rem 0 .5rem}
+.crate ul{margin-top:1rem;border-top:2px dashed var(--ink);padding-top:.9rem;font-family:var(--mono);font-size:.84rem;font-weight:500;text-transform:uppercase}
+.crate li{display:flex;justify-content:space-between;padding:.22rem 0}
+.crate li::after{content:"✓";color:var(--red);font-weight:700}
+@media(max-width:900px){.crate-grid{grid-template-columns:1fr}.crate{transform:none}}
+
+/* CATERING */
+.cater{background:var(--blue);color:#fff;padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.cater p{max-width:32rem;margin:1.3rem 0 1.8rem;color:#e3edfa}
+.cater .btn{border-color:#fff}
+.cater .btn-line{color:#fff}.cater .btn-line:hover{background:#fff;color:var(--blue)}
+.cater .ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.manifest{background:var(--tag);color:var(--ink);border:2px solid var(--ink);padding:1.6rem 1.5rem;font-family:var(--mono);font-size:.88rem;transform:rotate(1.5deg);box-shadow:10px 10px 0 #0000004d}
+.manifest h3{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;border-bottom:2px solid var(--ink);padding-bottom:.7rem;margin-bottom:.4rem;line-height:1.3}
+.manifest li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed #1d151066;text-transform:uppercase}
+.manifest li b{color:var(--red);white-space:nowrap}
+.manifest .stamp{display:inline-block;margin-top:1.1rem;border:3px solid var(--red);color:var(--red);font-family:var(--display);font-weight:700;font-size:1.4rem;padding:.1rem .7rem;transform:rotate(-5deg);text-transform:uppercase}
+@media(max-width:900px){.cater{grid-template-columns:1fr}}
+
+/* FAMILY + RETURN FLIGHT */
+.fam{padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.fam-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:end}
+.fam-top p{max-width:32rem;font-weight:500}
+.stickers{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+.stickers li{background:var(--ink);color:var(--tag);padding:.5rem .9rem;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.9rem);text-transform:uppercase;transform:rotate(var(--r,0deg))}
+.stickers li:nth-child(3n){background:var(--red)}
+.stickers li:nth-child(4n){background:var(--tag);color:var(--ink);outline:2px solid var(--ink)}
+.pass{margin-top:clamp(2.5rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--tag);border:2px solid var(--ink);box-shadow:10px 10px 0 #0000002b}
+.pass-main{padding:clamp(1.3rem,3.5vw,2.5rem)}
+.legs{display:flex;align-items:center;gap:clamp(.8rem,3vw,2rem);font-family:var(--display);font-weight:700;font-size:clamp(3rem,10vw,8rem);line-height:.85;color:var(--blue)}
+.legs i{flex:1;height:0;border-top:3px dashed var(--ink);position:relative;min-width:2rem}
+.legs i::after{content:"✈";position:absolute;right:-.1em;top:-.62em;font-style:normal;font-size:.36em;color:var(--ink)}
+.legs small{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--ink);margin-top:.6rem;font-weight:600}
+.pass-main p{max-width:40rem;margin-top:1.4rem;font-weight:500}
+.stub{border-left:2px dashed var(--ink);padding:clamp(1.3rem,3vw,2rem);display:grid;align-content:space-between;gap:1rem;min-width:9.5rem}
+.stub b{font-family:var(--display);font-size:clamp(2.4rem,5vw,3.6rem);line-height:.85;color:var(--red)}
+.bars{height:46px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 9px,#0000 9px 11px)}
+@media(max-width:800px){.fam-top,.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed var(--ink)}}
+
+/* VISIT */
+.visit{background:var(--tape);border-top:2px solid var(--ink);padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
+.visit address{font-style:normal;font-weight:700;font-size:1.2rem;margin:1.4rem 0}
+.visit .ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.visit .links{margin-top:1.8rem;display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;font-weight:700}
+.hours{background:var(--tag);border:2px solid var(--ink);padding:1.4rem 1.5rem;align-self:start;font-family:var(--mono)}
+.hours table{width:100%;border-collapse:collapse}
+.hours caption{text-align:left;font-weight:600;padding-bottom:.6rem;border-bottom:2px solid var(--ink)}
+.hours td{padding:.6rem 0;border-bottom:1px dashed #1d151066;font-size:.9rem;text-transform:uppercase}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--red);font-weight:600}
+@media(max-width:800px){.visit{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#d8cdbd;padding:2.2rem var(--pad) 5rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;font-size:.86rem}
+footer p{max-width:32rem}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.crate.rv.in{transform:rotate(var(--rot,0deg))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transition:none}.ltag,.st.go{animation:none}.flap,.contents span{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="#top">Kiwi Pacific Store</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#board">On the counter</a></li>
+    <li><a href="#crates">In store</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#visit">Hours &amp; directions</a></li>
+  </ul></nav>
+  <span class="mono status" id="openNow"><i></i><span>Open 7 days</span></span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <span class="mono route">Samoa · Aotearoa · Laverton North</span>
+    <h1>Everything you'd bring back <span>in a box.</span></h1>
+    <p>You know the box. Taped up twice, name in marker, first off the carousel. We keep what's in it on the shelf seven days a week, and cook the rest fresh every morning.</p>
+    <div class="ctas">
+      <a class="btn btn-ink" href="#visit">Hours &amp; directions</a>
+      <a class="btn btn-line" href="#catering">Catering</a>
+    </div>
+  </div>
+  <div>
+    <div class="boxwrap" id="boxwrap">
+      <div class="contents" id="contents" aria-hidden="true"></div>
+      <button class="box" id="box" type="button" aria-expanded="false" aria-controls="contents">
+        <span class="flaps"><span class="flap l"></span><span class="flap r"></span></span>
+        <span class="face">
+          <span class="fragile">Handle with alofa</span>
+          <span class="ltag"><b>MEL</b><span>KIWI PACIFIC / 2003</span></span>
+          <span class="stencil">Taste<br>from home<small>Unit 6, 110–116 Fitzgerald Rd</small></span>
+          <span class="up"><i></i>This way up</span>
+        </span>
+      </button>
+    </div>
+    <span class="mono hint" id="hint">Tap the box to open it</span>
+  </div>
+</section>
+
+<section class="board dark" id="board">
+  <div class="board-head">
+    <h2>On the counter</h2>
+    <time id="clock" aria-label="Melbourne time"></time>
+  </div>
+  <ul class="rows" id="rows">
+    <li class="h"><span>From</span><span>What</span><span>Status</span></li>
+  </ul>
+  <p>The hot food changes daily and you pay by weight. Status follows the store's trading hours, Melbourne time.</p>
+</section>
+
+<section class="crates" id="crates">
+  <h2 class="rv">Three boxes, one shop</h2>
+  <p class="rv">Melbourne's first Samoan food store has been unpacking home for this side of town since 2003.</p>
+  <div class="crate-grid">
+    <article class="crate tape rv" style="--rot:-1.2deg">
+      <div class="code">ISL</div>
+      <h3>From the islands</h3>
+      <p>The staples for cooking it yourself, the way your mum does.</p>
+      <ul><li>Fresh taro</li><li>Green banana</li><li>Cassava</li><li>Vai drinks</li></ul>
+    </article>
+    <article class="crate tape rv" style="--rot:.8deg;--tr:3deg">
+      <div class="code">AKL</div>
+      <h3>From Aotearoa</h3>
+      <p>The snacks you'd fill a suitcase with on the way back from Auckland.</p>
+      <ul><li>NZ chips &amp; lollies</li><li>NZ drinks</li><li>Muttonbird</li><li>NZ mussels</li></ul>
+    </article>
+    <article class="crate tape rv" style="--rot:-.6deg;--tr:-4deg">
+      <div class="code">MEL</div>
+      <h3>From our kitchen</h3>
+      <p>Cooked and baked on site every morning. No box needed, just a tray.</p>
+      <ul><li>Sapasui &amp; povi masima</li><li>Lamb ribs</li><li>NZ-style pies</li><li>Cream &amp; jam donuts</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="cater dark" id="catering">
+  <div>
+    <h2 class="rv">We deliver by the trayload</h2>
+    <p>Kiwi Pacific Catering brings the hot food, a seafood bar, canapés and dessert cups to your function anywhere in Melbourne. Birthdays, weddings, haircuttings and farewells.</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="mailto:kiwipacificstore@gmail.com?subject=Catering%20request">Email a catering request</a>
+      <a class="btn btn-line" href="tel:+61480772629">Call 0480 772 629</a>
+    </div>
+  </div>
+  <div class="manifest rv">
+    <h3>CATERING MANIFEST<br>EPPING · RECENT FUNCTION</h3>
+    <ul>
+      <li><span>Guests fed</span><b>300</b></li>
+      <li><span>Special platters</span><b>60</b></li>
+      <li><span>Seafood bar</span><b>Yes</b></li>
+      <li><span>Island favourites</span><b>All of them</b></li>
+      <li><span>Family cooking for you</span><b>Since 2003</b></li>
+    </ul>
+    <span class="stamp">Delivered</span>
+  </div>
+</section>
+
+<section class="fam" id="family">
+  <div class="fam-top">
+    <h2 class="rv">One family, a few labels</h2>
+    <p class="rv">Kiwi Pacific is still run by the Samoan and New Zealand family that opened it. Over twenty years it has picked up a few more stickers.</p>
+  </div>
+  <ul class="stickers">
+    <li style="--r:-2deg">Kiwi Pacific Store</li><li style="--r:1.5deg">Catering</li><li style="--r:-1deg">Factory One event space</li><li style="--r:2deg">Our Dairy dessert store</li><li style="--r:-1.5deg">KP Food Truck</li><li style="--r:1deg">Mt Fao Band</li><li style="--r:-2.5deg">Samoa Exports</li>
+  </ul>
+  <div class="pass rv">
+    <div class="pass-main">
+      <span class="mono">Return flight · boarding 2027</span>
+      <div class="legs"><span>MEL<small>Laverton North</small></span><i></i><span>APW<small>Lefaga, Samoa</small></span></div>
+      <p>For twenty years the boxes came one way. Now we're sending something back: Kiwi Pacific Samoa, to create jobs, back local families and buy straight from Samoan farmers and producers for your table in Melbourne.</p>
+    </div>
+    <div class="stub"><span class="mono">Kiwi Pacific Samoa</span><b>2027</b><span class="bars" aria-hidden="true"></span></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2 class="rv">Pick-up is at the counter</h2>
+    <address>Unit 6, 110–116 Fitzgerald Rd<br>Laverton North VIC 3026</address>
+    <div class="ctas">
+      <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=Kiwi+Pacific+Store+110+Fitzgerald+Rd+Laverton+North+VIC" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-line" href="tel:+61480772629">Call 0480 772 629</a>
+    </div>
+    <div class="links">
+      <a href="https://www.facebook.com/kiwipacificstores/" target="_blank" rel="noopener">Facebook · 67K</a>
+      <a href="https://www.tiktok.com/@kiwipacificstoremelb" target="_blank" rel="noopener">TikTok · 22.6K</a>
+      <a href="mailto:kiwipacificstore@gmail.com">kiwipacificstore@gmail.com</a>
+    </div>
+  </div>
+  <div class="hours tape rv">
+    <table><caption class="mono">Trading hours · open 7 days</caption><tbody id="hoursBody"></tbody></table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Kiwi Pacific Store. Hot island food, Kiwi kai and catering, family run in Melbourne's west since 2003. MoneyGram transfers at the counter.</p>
+  <p>Concept site prepared for Kiwi Pacific Store. Hours, phone and product details taken from public listings and to be confirmed before launch.</p>
+</footer>
+
+<script>
+(function(){
+  /* ---------- the box ---------- */
+  var wrap=document.getElementById("boxwrap"),box=document.getElementById("box"),cont=document.getElementById("contents"),hint=document.getElementById("hint");
+  ["Taro","NZ pies","Fresh kina","Cream donuts","Sapasui","Povi masima","Raw fish","Green banana","NZ lollies","Vai","Lamb ribs","Fry bread","Muttonbird","Banana keke"].forEach(function(w,i){
+    var s=document.createElement("span");s.textContent=w;s.style.setProperty("--i",i);s.style.setProperty("--r",((i*37)%9-4)+"deg");cont.appendChild(s);
+  });
+  function toggle(on){
+    var o=on===undefined?!wrap.classList.contains("open"):on;
+    wrap.classList.toggle("open",o);box.setAttribute("aria-expanded",o);cont.setAttribute("aria-hidden",!o);
+    hint.textContent=o?"That's the lot. Tap to tape it back up":"Tap the box to open it";
+  }
+  box.addEventListener("click",function(){toggle()});
+  setTimeout(function(){toggle(true)},900);
+
+  /* ---------- time, hours, board ---------- */
+  var H=[[6,17],[7,17],[7,17],[7,17],[6,21],[6,21],[6,17]],names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function fmt(h){return (h%12||12)+(h<12?"am":"pm")}
+  var p=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  function get(t){return p.find(function(x){return x.type===t}).value}
+  var day=names.indexOf(get("weekday")),hr=+get("hour")%24,now=hr+(+get("minute"))/60;
+  var isOpen=now>=H[day][0]&&now<H[day][1],nx=now<H[day][0]?day:(day+1)%7;
+  var back="Back "+fmt(H[nx][0])+" "+names[nx].slice(0,3);
+  document.getElementById("clock").textContent=names[day].slice(0,3).toUpperCase()+" "+String(hr).padStart(2,"0")+":"+get("minute")+" MEL";
+  var el=document.getElementById("openNow");
+  if(isOpen){el.classList.add("is-open");el.lastElementChild.textContent="Open until "+fmt(H[day][1])}
+  else el.lastElementChild.textContent="Closed · "+back;
+  var ROWS=[["Our kitchen","Sapasui, povi masima, lamb ribs",1],["Our kitchen","NZ-style pies",0],["Our bakery","Fresh cream & jam donuts",1],["On ice","Kina, raw fish, mussels in coconut cream",0],["The islands","Taro, green banana, cassava",0],["Aotearoa","Chips, drinks, lollies",0]];
+  var rows=document.getElementById("rows");
+  ROWS.forEach(function(r){
+    var li=document.createElement("li");
+    li.innerHTML="<span>"+r[0]+"</span><em>"+r[1]+"</em><span class='st "+(isOpen?(r[2]?"go":""):"off")+"'>"+(isOpen?(r[2]?"Hot now":"On the counter"):back)+"</span>";
+    rows.appendChild(li);
+  });
+  var body=document.getElementById("hoursBody");
+  [1,2,3,4,5,6,0].forEach(function(i){var tr=document.createElement("tr");if(i===day)tr.className="today";tr.innerHTML="<td>"+names[i]+(i===day?" · today":"")+"</td><td>"+fmt(H[i][0])+" – "+fmt(H[i][1])+"</td>";body.appendChild(tr)});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
