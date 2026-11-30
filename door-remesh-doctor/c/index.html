@@ -106,6 +106,12 @@ nav.main a:hover{text-decoration:underline;text-underline-offset:5px;text-decora
 .job p{color:var(--muted);font-size:.96rem;margin-top:6px}
 .ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.7rem;color:#40507a;background-color:#c9dcf7;background-image:linear-gradient(rgba(16,32,63,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(16,32,63,.1) 1px,transparent 1px);background-size:7px 7px}
 
+.encsec{background:var(--sky)}
+.enc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.enc svg{width:100%;height:auto;display:block;border-radius:24px}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{background:#fff;border-radius:14px;padding:10px 16px;font-weight:700}
+@media (max-width:940px){.enc{grid-template-columns:1fr;gap:30px}}
 /* mesh strip */
 .meshsec{background:var(--ink);color:#fff}
 .meshsec .lede{color:#c3cde3}
@@ -189,6 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <nav class="main" aria-label="Main">
         <a href="#reviews">Reviews</a>
         <a href="#jobs">What we fix</a>
+        <a href="#enclosures">Enclosures</a>
         <a href="#mesh">Mesh types</a>
         <a href="#prices">Prices</a>
       </nav>
@@ -251,6 +258,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/09/Timber-Flyscreen-Door-Remesh.jpg" alt="Timber screen door"><div><h3>Timber screen doors</h3><p>Old doors kept, new mesh fitted.</p></div></a>
       <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/04/Gallery-4.jpg" alt="Door lock and hinge"><div><h3>Locks, hinges &amp; new doors</h3><p>Repairs, plus new doors supplied and fitted.</p></div></a>
     </div>
+  </div>
+</section>
+
+<section class="section encsec" id="enclosures">
+  <div class="wrap enc">
+    <div>
+      <h2>We build porch &amp; patio enclosures too</h2>
+        <p class="lede">We build a framed mesh wall with a lockable door across your front porch, patio or entry, so the whole area is closed in.</p>
+        <ul class="ticks">
+          <li>Leave the front door open for the breeze</li>
+          <li>Parcels, shoes and bikes stay behind a lock</li>
+          <li>Kids and pets stay in; insects stay out</li>
+          <li>Built in the same security mesh as our doors</li>
+        </ul>
+        <p style="margin-top:14px"><span class="note" style="margin-left:0">Adam to confirm types built (porch, patio, balcony), mesh used, and supply photos</span></p>
+        <a class="btn btn-ink" href="#quote" style="margin-top:22px">Ask about an enclosure</a>
+    </div>
+    <svg viewBox="0 0 480 300" role="img" aria-label="Drawing of a house with a mesh security enclosure across the front porch">
+          <defs><pattern id="encmesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 .5H6M.5 0V6" stroke="#10203f" stroke-width=".9" opacity=".55"/></pattern></defs>
+          <rect width="480" height="300" fill="#ffd23f"/>
+          <rect y="250" width="480" height="50" fill="#1d7a4f"/>
+          <rect x="40" y="92" width="400" height="158" fill="#fffdf6"/>
+          <polygon points="18,96 240,22 462,96" fill="#10203f"/>
+          <rect x="68" y="140" width="56" height="62" fill="#fff" stroke="#10203f" stroke-width="3"/>
+          <rect x="356" y="140" width="56" height="62" fill="#fff" stroke="#10203f" stroke-width="3"/>
+          <rect x="150" y="120" width="180" height="130" fill="#26324f"/>
+          <rect x="214" y="150" width="52" height="100" fill="#1f4fb5"/>
+          <circle cx="257" cy="204" r="3" fill="#fff"/>
+          <rect x="150" y="120" width="180" height="130" fill="url(#encmesh)"/>
+          <g fill="none" stroke="#10203f" stroke-width="5"><rect x="150" y="120" width="180" height="130"/><path d="M208 120V250M272 120V250"/></g>
+          <rect x="262" y="180" width="6" height="22" rx="3" fill="#10203f"/>
+          <path d="M196 250h88l14 50H182z" fill="#fff" opacity=".55"/>
+        </svg>
   </div>
 </section>
 

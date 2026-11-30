@@ -107,6 +107,12 @@ nav.main a:hover{border-color:var(--orange)}
 .svc p{color:var(--muted);font-size:.96rem;margin-top:8px}
 .svc span.go{display:inline-block;margin-top:14px;font-weight:700;color:var(--blue);font-size:.94rem}
 
+.enc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.enc svg{width:100%;height:auto;border-radius:8px;display:block}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.ticks li{padding-left:28px;position:relative;font-weight:500}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:rotate(-45deg)}
+@media (max-width:960px){.enc{grid-template-columns:1fr;gap:28px}}
 /* mesh chart */
 .meshsec{background:var(--alu-light)}
 .chart{background:#fff;border-radius:8px;border:1px solid #dfe3e9;overflow:hidden}
@@ -263,6 +269,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     </a>
     <nav class="main" aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#enclosures">Enclosures</a>
       <a href="#mesh">Mesh types</a>
       <a href="#prices">Prices</a>
       <a href="#reviews">Reviews</a>
@@ -372,6 +379,40 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
         <div><h3>Locks, hinges &amp; new doors</h3><p>Sticking locks and dropped hinges fixed. New doors and screens supplied and fitted.</p><span class="go">Repairs and new doors →</span></div>
       </a>
     </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="enclosures">
+  <div class="wrap enc">
+    <div>
+      <p class="eyebrow">Bigger jobs</p>
+      <h2>Porch &amp; patio security enclosures</h2>
+        <p class="lede">We build a framed mesh wall with a lockable door across your front porch, patio or entry, so the whole area is closed in.</p>
+        <ul class="ticks">
+          <li>Leave the front door open for the breeze</li>
+          <li>Parcels, shoes and bikes stay behind a lock</li>
+          <li>Kids and pets stay in; insects stay out</li>
+          <li>Built in the same security mesh as our doors</li>
+        </ul>
+        <p style="margin-top:14px"><span class="note" style="margin-left:0">Adam to confirm types built (porch, patio, balcony), mesh used, and supply photos</span></p>
+        <a class="btn btn-primary" href="#quote" style="margin-top:22px">Ask about an enclosure</a>
+    </div>
+    <svg viewBox="0 0 480 300" role="img" aria-label="Drawing of a house with a mesh security enclosure across the front porch">
+          <defs><pattern id="encmesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 .5H6M.5 0V6" stroke="#0d1d3f" stroke-width=".9" opacity=".55"/></pattern></defs>
+          <rect width="480" height="300" fill="#bcd9f3"/>
+          <rect y="250" width="480" height="50" fill="#6fae5a"/>
+          <rect x="40" y="92" width="400" height="158" fill="#eef0f3"/>
+          <polygon points="18,96 240,22 462,96" fill="#0d1d3f"/>
+          <rect x="68" y="140" width="56" height="62" fill="#fff" stroke="#0d1d3f" stroke-width="3"/>
+          <rect x="356" y="140" width="56" height="62" fill="#fff" stroke="#0d1d3f" stroke-width="3"/>
+          <rect x="150" y="120" width="180" height="130" fill="#26324f"/>
+          <rect x="214" y="150" width="52" height="100" fill="#ef4a1b"/>
+          <circle cx="257" cy="204" r="3" fill="#fff"/>
+          <rect x="150" y="120" width="180" height="130" fill="url(#encmesh)"/>
+          <g fill="none" stroke="#0d1d3f" stroke-width="5"><rect x="150" y="120" width="180" height="130"/><path d="M208 120V250M272 120V250"/></g>
+          <rect x="262" y="180" width="6" height="22" rx="3" fill="#0d1d3f"/>
+          <path d="M196 250h88l14 50H182z" fill="#fff" opacity=".55"/>
+        </svg>
   </div>
 </section>
 
@@ -554,6 +595,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
           <option>Security door mesh</option>
           <option>Lock or hinge</option>
           <option>New door or screen</option>
+          <option>Porch or patio enclosure</option>
           <option>Something else</option>
         </select>
       </label>
@@ -581,6 +623,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
         <li>Sliding door flyscreens</li>
         <li>Window flyscreens</li>
         <li>Locks &amp; hinges</li>
+        <li>Porch &amp; patio enclosures</li>
       </ul>
     </div>
     <div>

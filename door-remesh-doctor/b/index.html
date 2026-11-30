@@ -98,6 +98,12 @@ fieldset{border:0;margin:0;padding:0}
 .treat p{color:var(--muted);font-size:.98rem}
 .treat .go{font-family:var(--chart);color:var(--blue);font-weight:700;white-space:nowrap}
 
+.enc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.enc svg{width:100%;height:auto;display:block;border:2px solid var(--deep);border-radius:14px;box-shadow:8px 8px 0 var(--deep)}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"+";position:absolute;left:0;top:-.1em;font-family:var(--slab);font-weight:700;font-size:1.4rem;line-height:1.2;color:var(--red)}
+@media (max-width:940px){.enc{grid-template-columns:1fr;gap:30px}}
 /* formulary */
 .ward{background:var(--ward);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .meshes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
@@ -186,6 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a class="logo" href="#top" aria-label="Door Remesh Doctor home"><img src="../img/logo.png" alt="Door Remesh Doctor"></a>
     <nav class="main" aria-label="Main">
       <a href="#treatments">Repairs</a>
+      <a href="#enclosures">Enclosures</a>
       <a href="#mesh">Mesh types</a>
       <a href="#fees">Prices</a>
       <a href="#fees">Reviews</a>
@@ -252,6 +259,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#book"><h3>Window flyscreens</h3><p>One window or the whole house, measured and fitted.</p><span class="go">Details →</span></a>
       <a href="#book"><h3>Timber screen doors</h3><p>Older timber doors remeshed without replacing the door.</p><span class="go">Details →</span></a>
       <a href="#book"><h3>Locks, hinges &amp; new doors</h3><p>Locks and hinges repaired. New security doors and flyscreens supplied and fitted.</p><span class="go">Details →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="enclosures">
+  <div class="wrap enc">
+    <svg viewBox="0 0 480 300" role="img" aria-label="Drawing of a house with a mesh security enclosure across the front porch">
+          <defs><pattern id="encmesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 .5H6M.5 0V6" stroke="#122a5c" stroke-width=".9" opacity=".55"/></pattern></defs>
+          <rect width="480" height="300" fill="#eef4fb"/>
+          <rect y="250" width="480" height="50" fill="#cfdcee"/>
+          <rect x="40" y="92" width="400" height="158" fill="#ffffff"/>
+          <polygon points="18,96 240,22 462,96" fill="#122a5c"/>
+          <rect x="68" y="140" width="56" height="62" fill="#fff" stroke="#122a5c" stroke-width="3"/>
+          <rect x="356" y="140" width="56" height="62" fill="#fff" stroke="#122a5c" stroke-width="3"/>
+          <rect x="150" y="120" width="180" height="130" fill="#26324f"/>
+          <rect x="214" y="150" width="52" height="100" fill="#d9342b"/>
+          <circle cx="257" cy="204" r="3" fill="#fff"/>
+          <rect x="150" y="120" width="180" height="130" fill="url(#encmesh)"/>
+          <g fill="none" stroke="#122a5c" stroke-width="5"><rect x="150" y="120" width="180" height="130"/><path d="M208 120V250M272 120V250"/></g>
+          <rect x="262" y="180" width="6" height="22" rx="3" fill="#122a5c"/>
+          <path d="M196 250h88l14 50H182z" fill="#fff" opacity=".55"/>
+        </svg>
+    <div>
+      <p class="label">Major procedures</p>
+      <h2>Porch &amp; patio security enclosures</h2>
+        <p class="lede">We build a framed mesh wall with a lockable door across your front porch, patio or entry, so the whole area is closed in.</p>
+        <ul class="ticks">
+          <li>Leave the front door open for the breeze</li>
+          <li>Parcels, shoes and bikes stay behind a lock</li>
+          <li>Kids and pets stay in; insects stay out</li>
+          <li>Built in the same security mesh as our doors</li>
+        </ul>
+        <p style="margin-top:14px"><span class="note" style="margin-left:0">Adam to confirm types built (porch, patio, balcony), mesh used, and supply photos</span></p>
+        <a class="btn btn-red" href="#book" style="margin-top:22px">Ask about an enclosure</a>
     </div>
   </div>
 </section>
@@ -324,6 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <option value="lock">Lock or hinge</option>
           <option value="privacy">Want more privacy</option>
           <option value="coast">Rust or corrosion</option>
+          <option value="enclosure">Porch or patio enclosure</option>
         </select>
       </label>
       <label class="photo full">Add a photo of the damage<small>Optional, but it gets you a faster price</small><input type="file" accept="image/*"></label>
