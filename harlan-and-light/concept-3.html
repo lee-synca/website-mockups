@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Harlan &amp; Light Photography | Concept 3: Sunny Side</title>
+<meta name="description" content="Harlan & Light is Teresa, a Point Cook family photographer who comes to you.">
+<link rel="icon" href="Logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+/* Concept 3 — Sunny Side. The logo's colours turned all the way up: big rose type, suns, arches and pills. */
+:root {
+  --shell: #F5EDE7;
+  --rose: #D9A5A0;
+  --blush: #EFCFC9;
+  --peach: #F4C7A1;
+  --sun: #F0B45B;
+  --cocoa: #43261F;
+  --display: "Caprasimo", "Cooper Black", serif;
+  --script: "La Belle Aurore", cursive;
+  --body: "DM Sans", system-ui, sans-serif;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --gap: clamp(4.5rem, 11vw, 9rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --bounce: cubic-bezier(.34, 1.56, .64, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--shell); color: var(--cocoa); font: 400 clamp(1rem, .95rem + .3vw, 1.18rem)/1.6 var(--body); overflow-x: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+h1, h2, h3, p, ol, figure, fieldset { margin: 0; padding: 0; }
+ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cocoa); outline-offset: 4px; border-radius: 6px; }
+.wrap { width: min(100% - var(--pad) * 2, 1200px); margin-inline: auto; }
+h2 { font: 400 clamp(2.6rem, 1.2rem + 6vw, 6rem)/.95 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.script { font: 400 clamp(1.5rem, 1.2rem + 1.3vw, 2.3rem)/1 var(--script); }
+.btn { display: inline-block; font: 700 .85rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; background: var(--cocoa); color: var(--shell); border: 0; border-radius: 999px; padding: 1.2rem 1.9rem; cursor: pointer; transition: transform .4s var(--bounce), background-color .3s; }
+.btn:hover { transform: scale(1.06) rotate(-2deg); background: #5a342b; }
+
+/* Nav */
+.nav { position: fixed; z-index: 40; top: .9rem; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.8rem); background: rgba(245, 237, 231, .88); backdrop-filter: blur(10px); border-radius: 999px; padding: .5rem .5rem .5rem 1.4rem; box-shadow: 0 10px 30px -18px rgba(67,38,31,.5); white-space: nowrap; }
+.nav__mark { font: 400 1.15rem/1 var(--display); color: #B8726D; text-decoration: none; }
+.nav a:not(.nav__mark):not(.btn) { font-weight: 500; font-size: .9rem; text-decoration: none; }
+.nav a:not(.nav__mark):not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav .btn { padding: .85rem 1.2rem; font-size: .75rem; }
+
+/* Hero: the photo is a sun that rises and grows to fill the sky */
+.hero { height: 190svh; position: relative; }
+.hero__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.hero__sun { position: absolute; inset: 0; clip-path: circle(var(--r, 24vmin) at 50% var(--cy, 68%)); will-change: clip-path; }
+.hero__sun img { object-position: 50% 60%; }
+.hero__word { position: relative; text-align: center; font: 400 clamp(4.2rem, 17vw, 17rem)/.8 var(--display); letter-spacing: -.025em; color: var(--rose); margin-top: -18svh; opacity: var(--fade, 1); transform: translateY(calc((1 - var(--fade, 1)) * -6vh)); }
+.hero__word span { display: block; animation: pop 1s var(--bounce) both; }
+.hero__word span:nth-child(2) { animation-delay: .12s; }
+.hero__word .script { position: absolute; right: 6%; bottom: -.9em; font-size: .2em; color: var(--cocoa); rotate: -6deg; letter-spacing: 0; animation: none; }
+@keyframes pop { from { transform: translateY(40%) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.hero__badge { position: absolute; right: clamp(1rem, 9vw, 9rem); bottom: 12svh; width: clamp(7.5rem, 13vw, 11rem); aspect-ratio: 1; opacity: var(--fade, 1); }
+.hero__badge svg { width: 100%; height: 100%; animation: spin 22s linear infinite; }
+.hero__badge text { font: 700 7px var(--body); letter-spacing: .17em; text-transform: uppercase; fill: var(--cocoa); }
+.hero__badge i { position: absolute; inset: 32%; border-radius: 50%; background: var(--sun); }
+@keyframes spin { to { rotate: 360deg; } }
+.hero__line { position: absolute; left: var(--pad); bottom: 12svh; max-width: 17rem; font-weight: 500; opacity: var(--fade, 1); }
+.hero__end { position: absolute; left: 0; right: 0; bottom: 9svh; text-align: center; color: var(--shell); opacity: var(--show, 0); transform: translateY(calc((1 - var(--show, 0)) * 30px)); pointer-events: none; }
+.hero__end p { font: 400 clamp(2rem, 5.5vw, 5rem)/1 var(--display); text-shadow: 0 4px 40px rgba(67,38,31,.5); margin-bottom: 1.4rem; }
+.hero__end .btn { background: var(--shell); color: var(--cocoa); pointer-events: auto; }
+
+/* Marquee */
+.band { background: var(--rose); color: var(--cocoa); overflow: hidden; padding: 1.1rem 0; rotate: -1.5deg; margin: -1.5rem -2vw 0; position: relative; z-index: 2; }
+.band__run { display: flex; width: max-content; animation: run 34s linear infinite; }
+.band span { font: 400 clamp(1.4rem, 3vw, 2.4rem)/1 var(--display); padding-right: 1.2em; white-space: nowrap; }
+.band span::after { content: "✺"; padding-left: 1.2em; color: var(--shell); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* Story */
+.story { padding-block: var(--gap); }
+.story__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+.story__pic { position: relative; }
+.story__pic figure { aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; overflow: hidden; position: relative; z-index: 1; }
+.story__pic::before { content: ""; position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--sun); right: -9%; top: -7%; }
+.story__pic::after { content: ""; position: absolute; width: 34%; height: 18%; border-radius: 999px; background: var(--rose); left: -10%; bottom: 9%; z-index: 2; }
+.story h2 { margin: .6rem 0 1.4rem; }
+.story h2 b { font-weight: 400; color: #C98580; }
+.story p + p { margin-top: 1rem; }
+.story__text > p:not(.script) { max-width: 48ch; }
+.sign { font: 400 2.8rem/1 var(--script); color: #B8726D; rotate: -4deg; display: inline-block; margin-top: 1.4rem; }
+
+/* Places */
+.places { background: var(--blush); padding-block: var(--gap); border-radius: clamp(2rem, 6vw, 5rem); }
+.places__head { text-align: center; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.places__head p:last-child { max-width: 44ch; margin: 1.2rem auto 0; }
+.shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.2rem); align-items: end; }
+.shape { text-decoration: none; text-align: center; display: grid; gap: 1rem; }
+.shape figure { overflow: hidden; aspect-ratio: 3 / 4; transition: transform .6s var(--bounce), border-radius .6s var(--ease); }
+.shape img { transition: transform 1s var(--ease); }
+.shape:hover figure, .shape:focus-visible figure { transform: translateY(-12px) rotate(var(--tilt, -2deg)); }
+.shape:hover img { transform: scale(1.07); }
+.shape--arch figure { border-radius: 999px 999px 24px 24px; }
+.shape--pill figure { border-radius: 999px; --tilt: 2deg; }
+.shape--circle figure { aspect-ratio: 1; border-radius: 50%; }
+.shape--leaf figure { border-radius: 999px 24px 999px 24px; --tilt: 2deg; }
+.shape:nth-child(2) { --tilt: 2deg; margin-bottom: 3rem; }
+.shape:nth-child(4) { --tilt: 2deg; margin-bottom: 2rem; }
+.shape h3 { font: 400 clamp(1.4rem, 2.4vw, 2.2rem)/1 var(--display); }
+.shape span { font: 400 1.5rem/1 var(--script); color: #9A5752; }
+
+/* Moments */
+.moments { padding-block: var(--gap); }
+.moments__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); align-items: center; margin-top: clamp(2rem, 5vw, 4rem); }
+.moments figure { overflow: hidden; }
+.m1 { grid-column: 1 / span 4; aspect-ratio: 4 / 5; border-radius: 28px 999px 28px 28px; }
+.m2 { grid-column: 5 / span 5; aspect-ratio: 3 / 2; border-radius: 999px; }
+.m3 { grid-column: 10 / span 3; aspect-ratio: 1; border-radius: 50%; }
+.m4 { grid-column: 3 / span 6; aspect-ratio: 3 / 2; border-radius: 28px 28px 999px 28px; }
+.moments__note { grid-column: 9 / span 4; background: var(--sun); border-radius: 28px; padding: clamp(1.4rem, 3vw, 2.4rem); font: 400 clamp(1.2rem, 1rem + 1vw, 1.8rem)/1.15 var(--display); rotate: 2deg; }
+
+/* Steps */
+.steps { padding-bottom: var(--gap); }
+.steps ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.4rem); margin-top: clamp(2rem, 5vw, 4rem); }
+.steps li { border-radius: 28px; padding: clamp(1.4rem, 2.4vw, 2.2rem); display: grid; gap: .7rem; align-content: start; min-height: 19rem; transition: transform .5s var(--bounce); }
+.steps li:hover { transform: translateY(-10px) rotate(-1.5deg); }
+.steps li:nth-child(1) { background: var(--rose); }
+.steps li:nth-child(2) { background: var(--peach); margin-top: 2rem; }
+.steps li:nth-child(3) { background: var(--sun); }
+.steps li:nth-child(4) { background: var(--cocoa); color: var(--shell); margin-top: 2rem; }
+.steps b { font: 400 4.2rem/.9 var(--display); }
+.steps h3 { font: 400 1.5rem/1.05 var(--display); }
+.steps li p { font-size: 1rem; line-height: 1.5; }
+
+/* Enquire */
+.enquire { background: var(--rose); border-radius: clamp(2rem, 6vw, 5rem) clamp(2rem, 6vw, 5rem) 0 0; padding-block: var(--gap) clamp(3rem, 6vw, 5rem); position: relative; overflow: hidden; }
+.enquire::before { content: ""; position: absolute; width: min(46vw, 34rem); aspect-ratio: 1; border-radius: 50%; background: var(--sun); left: -12vw; bottom: -16vw; }
+.enquire__grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.enquire h2 { color: var(--shell); margin: .5rem 0 1.4rem; }
+.enquire__intro p:last-child { max-width: 38ch; font-weight: 500; }
+.form { background: var(--shell); border-radius: 32px; padding: clamp(1.4rem, 3.5vw, 3rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1rem; box-shadow: 0 40px 80px -40px rgba(67,38,31,.6); }
+.field { display: grid; gap: .4rem; } .full { grid-column: 1 / -1; }
+.field label, legend { font-weight: 700; font-size: .85rem; }
+legend { margin-bottom: .6rem; }
+input[type=text], input[type=email], textarea { width: 100%; font: 400 1.05rem/1.4 var(--body); color: var(--cocoa); background: #fff; border: 2px solid transparent; border-radius: 16px; padding: .85rem 1rem; transition: border-color .25s; }
+input::placeholder { color: rgba(67,38,31,.4); }
+input:focus, textarea:focus { outline: none; border-color: var(--cocoa); }
+.is-invalid { border-color: #C0473A !important; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; font-weight: 500; background: #fff; border-radius: 999px; padding: .65rem 1.1rem; cursor: pointer; transition: background-color .25s, transform .4s var(--bounce); }
+.chips label:hover span { transform: scale(1.06); }
+.chips input:checked + span { background: var(--sun); }
+.chips input:focus-visible + span { outline: 3px solid var(--cocoa); outline-offset: 2px; }
+.form__foot { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.form__status { font-weight: 500; max-width: 30ch; }
+.foot { position: relative; margin-top: clamp(3rem, 7vw, 6rem); display: flex; justify-content: space-between; gap: .6rem 2rem; flex-wrap: wrap; font-size: .9rem; font-weight: 500; }
+
+.up { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .8s ease, transform 1s var(--bounce); }
+.up.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .nav a:not(.nav__mark):not(.btn) { display: none; }
+  .hero__word { margin-top: -44svh; font-size: 21vw; }
+  .hero__badge { right: 1rem; bottom: 5svh; }
+  .hero__line { bottom: 5svh; max-width: 11rem; font-size: .95rem; }
+  .story__grid, .enquire__grid { grid-template-columns: 1fr; }
+  .story__pic { max-width: 22rem; margin-inline: auto; }
+  .shapes { grid-template-columns: 1fr 1fr; }
+  .shape:nth-child(2), .shape:nth-child(4) { margin-bottom: 0; margin-top: 2.5rem; }
+  .m1 { grid-column: 1 / span 7; } .m2 { grid-column: 3 / span 10; } .m3 { grid-column: 1 / span 6; } .m4 { grid-column: 1 / -1; }
+  .moments__note { grid-column: 7 / span 6; grid-row: 3; }
+  .steps ol { grid-template-columns: 1fr 1fr; }
+  .steps li { min-height: 0; } .steps li:nth-child(n) { margin-top: 0; }
+  .form { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .steps ol { grid-template-columns: 1fr; } .moments__note { grid-column: 1 / -1; grid-row: auto; } .m3 { grid-column: 4 / span 6; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .up { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<!-- Concept 3. Photos are AI-generated stand-ins; enquiry email is a placeholder (see script at bottom). -->
+
+<header class="nav">
+  <a class="nav__mark" href="#top" aria-label="Harlan &amp; Light, back to top">H&amp;L</a>
+  <a href="#story">The name</a>
+  <a href="#places">Places</a>
+  <a href="#session">How it goes</a>
+  <a class="btn" href="#enquire">Enquire</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero__stage">
+      <div class="hero__sun"><img src="images/hero.jpg" alt="A family of four walking through long golden grass at sunset" fetchpriority="high"></div>
+      <h1 class="hero__word"><span>Harlan</span><span>&amp; Light</span><em class="script">photography</em></h1>
+      <p class="hero__line">Family photography on location, based in Point Cook, Victoria.</p>
+      <div class="hero__badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="ring" d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"/></defs>
+          <text><textPath href="#ring">Your people ✺ your place ✺ the good light ✺</textPath></text></svg>
+        <i></i>
+      </div>
+      <div class="hero__end">
+        <p>Out where the light is.</p>
+        <a class="btn" href="#enquire">Enquire about a session</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band__run">
+    <span>Beach days</span><span>Bush walks</span><span>Paddock sunsets</span><span>The back steps</span><span>Muddy knees</span><span>The good light</span>
+    <span>Beach days</span><span>Bush walks</span><span>Paddock sunsets</span><span>The back steps</span><span>Muddy knees</span><span>The good light</span>
+  </div></div>
+
+  <section class="story" id="story">
+    <div class="wrap story__grid">
+      <div class="story__pic up"><figure><img src="images/camera.jpg" alt="Hands holding a camera in a field at sunset" loading="lazy"></figure></div>
+      <div class="story__text">
+        <p class="script up">where the name comes from</p>
+        <h2 class="up">Harlan is my son. <b>Light</b> is the other thing I chase.</h2>
+        <p class="up">I'm Teresa. The first half of the name belongs to my boy. The second half is what I go looking for every time I pick up the camera.</p>
+        <p class="up">I'm based in Point Cook, Victoria, and I photograph families outdoors and at home. No studio, no backdrop, no one told to say cheese.</p>
+        <span class="sign up">Teresa</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="places" id="places">
+    <div class="wrap">
+      <div class="places__head">
+        <p class="script up">you choose where</p>
+        <h2 class="up">Pick your place.</h2>
+        <p class="up">Every session happens on location, somewhere that is yours. These are the four I get asked for most. If yours isn't here, tell me about it.</p>
+      </div>
+      <div class="shapes">
+        <a class="shape shape--arch up" href="#enquire" data-place="The beach"><figure><img src="images/beach.jpg" alt="A mother and toddler on the shoreline at dusk" loading="lazy"></figure><div><span>salt &amp; wet sand</span><h3>The beach</h3></div></a>
+        <a class="shape shape--pill up" href="#enquire" data-place="The bush"><figure><img src="images/bush.jpg" alt="A father carrying a child through gum trees" loading="lazy"></figure><div><span>gum leaves &amp; dust</span><h3>The bush</h3></div></a>
+        <a class="shape shape--circle up" href="#enquire" data-place="The paddock"><figure><img src="images/paddock.jpg" alt="Two children running through a paddock with a dog" loading="lazy"></figure><div><span>room to run</span><h3>The paddock</h3></div></a>
+        <a class="shape shape--leaf up" href="#enquire" data-place="Home"><figure><img src="images/home.jpg" alt="A family reading on the front steps" loading="lazy"></figure><div><span>the back steps</span><h3>Home</h3></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="moments" id="moments">
+    <div class="wrap">
+      <p class="script up">what I'm watching for</p>
+      <h2 class="up">The bits in between.</h2>
+      <div class="moments__grid">
+        <figure class="m1 up"><img src="images/lift.jpg" alt="A mother lifting her laughing baby" loading="lazy"></figure>
+        <figure class="m2 up"><img src="images/hands.jpg" alt="A small sandy hand holding an adult's fingers" loading="lazy"></figure>
+        <figure class="m3 up"><img src="images/rug.jpg" alt="Three children laughing on a picnic rug" loading="lazy"></figure>
+        <figure class="m4 up"><img src="images/creek.jpg" alt="Grandparents and grandchildren at a creek" loading="lazy"></figure>
+        <p class="moments__note up">The photo you'll keep on the fridge is rarely the one where everyone looked at the camera.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="session">
+    <div class="wrap">
+      <p class="script up">from hello to photos</p>
+      <h2 class="up">How a session goes.</h2>
+      <ol>
+        <li class="up"><b>1</b><h3>Say hello</h3><p>Send an enquiry and tell me who's in your family. I'll come back with dates and the session details.</p></li>
+        <li class="up"><b>2</b><h3>We pick the place</h3><p>Somewhere that matters to you, timed for the light there. Usually the last hour before sunset.</p></li>
+        <li class="up"><b>3</b><h3>Turn up as you are</h3><p>We walk, play and explore. Gentle direction when it helps. Kids set the pace.</p></li>
+        <li class="up"><b>4</b><h3>Your photos arrive</h3><p>I edit your gallery by hand and send it to you, ready to print, frame and pass around.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div class="wrap">
+      <div class="enquire__grid">
+        <div class="enquire__intro">
+          <p class="script">before the sun goes down</p>
+          <h2>Let's find your light.</h2>
+          <p>Tell me a little about your family and where you'd love to be photographed. I'll reply with availability and everything you need to know.</p>
+        </div>
+        <form class="form" id="enquiryForm" novalidate>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field full"><label for="f-family">Who's in your family?</label><input id="f-family" name="family" type="text" placeholder="Two adults, a four-year-old, a baby and a kelpie"></div>
+          <fieldset class="field full"><legend>Where would you like to be photographed?</legend>
+            <div class="chips">
+              <label><input type="radio" name="place" value="The beach"><span>The beach</span></label>
+              <label><input type="radio" name="place" value="The bush"><span>The bush</span></label>
+              <label><input type="radio" name="place" value="The paddock"><span>The paddock</span></label>
+              <label><input type="radio" name="place" value="Home"><span>Home</span></label>
+              <label><input type="radio" name="place" value="Somewhere else"><span>Somewhere else</span></label>
+            </div>
+          </fieldset>
+          <div class="field full"><label for="f-when">Roughly when?</label><input id="f-when" name="when" type="text" placeholder="A month or season is plenty"></div>
+          <div class="field full"><label for="f-msg">Anything else I should know?</label><textarea id="f-msg" name="message" rows="2"></textarea></div>
+          <div class="form__foot full"><button class="btn" type="submit">Send enquiry</button><p class="form__status" id="formStatus" role="status" aria-live="polite"></p></div>
+        </form>
+      </div>
+      <footer class="foot">
+        <span>Harlan &amp; Light Photography</span>
+        <span>Family photography on location · Point Cook, Victoria</span>
+        <span>© 2026</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+const ENQUIRY_EMAIL = 'hello@example.com'; // PLACEHOLDER: replace before launch
+
+// The sun rises and grows with scroll until the photo fills the screen
+const hero = document.getElementById('hero');
+const stage = hero.querySelector('.hero__stage');
+function rise() {
+  const span = hero.offsetHeight - window.innerHeight;
+  const p = Math.min(1, Math.max(0, window.scrollY / span));
+  const e = p * p * (3 - 2 * p);
+  const base = window.innerWidth < 860 ? 40 : 24;
+  stage.style.setProperty('--r', `calc(${base + e * 4}vmin + ${e * 130}vmax)`);
+  stage.style.setProperty('--cy', `${68 - e * 18}%`);
+  stage.style.setProperty('--fade', Math.max(0, 1 - p * 2.6).toFixed(3));
+  stage.style.setProperty('--show', Math.max(0, (p - .62) / .3).toFixed(3) > 1 ? 1 : Math.max(0, (p - .62) / .3).toFixed(3));
+}
+let tick = false;
+window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { rise(); tick = false; }); } }, { passive: true });
+window.addEventListener('resize', rise);
+rise();
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.up').forEach((el) => io.observe(el));
+
+document.querySelectorAll('.shape').forEach((s) => s.addEventListener('click', () => {
+  const r = document.querySelector(`input[name="place"][value="${s.dataset.place}"]`);
+  if (r) r.checked = true;
+}));
+
+const form = document.getElementById('enquiryForm');
+const statusEl = document.getElementById('formStatus');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
+  const nameOk = name.length > 0, emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  form.elements.name.classList.toggle('is-invalid', !nameOk);
+  form.elements.email.classList.toggle('is-invalid', !emailOk);
+  if (!nameOk || !emailOk) {
+    statusEl.textContent = !nameOk ? 'Add your name so Teresa knows who to reply to.' : 'Check your email address so Teresa can reply.';
+    (!nameOk ? form.elements.name : form.elements.email).focus(); return;
+  }
+  const body = [`Name: ${name}`, `Email: ${email}`, `Family: ${d.get('family') || '-'}`, `Place: ${d.get('place') || 'Not sure yet'}`, `When: ${d.get('when') || '-'}`, '', d.get('message') || ''].join('\n');
+  window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent('Session enquiry from ' + name)}&body=${encodeURIComponent(body)}`;
+  statusEl.textContent = 'Your email app has opened with your enquiry. Press send there to finish.';
+});
+</script>
+<script src="switch.js"></script>
+</body>
+</html>

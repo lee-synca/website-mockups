@@ -16,6 +16,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Door Remesh Doctor: concept C, text a photo | https://mockups.getsynca.com.au/door-remesh-doctor/c/ |
 | Fia: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/fia/ |
 | Fia: link-in-bio page | https://mockups.getsynca.com.au/fia/links.html |
+| Harlan & Light Photography: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/harlan-and-light/ |
 | Ikon Music: Ikon Studio (demo) | https://mockups.getsynca.com.au/ikon-music/ |
 | Jaedyn Randell: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/jaedyn-randell/ |
 | JP Electrical & Airconditioning | https://mockups.getsynca.com.au/jp-electrical/ |

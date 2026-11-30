@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Harlan &amp; Light Photography | Concept 2: The Roll</title>
+<meta name="description" content="Harlan & Light is Teresa, a Point Cook family photographer who comes to you.">
+<link rel="icon" href="Logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Concept 2 — The Roll. The site is one roll of film: dark room, frames that develop as they cross the middle. */
+:root {
+  --dark: #1C110E;
+  --strip: #0E0806;
+  --shell: #F5EDE7;
+  --rose: #D9A5A0;
+  --edge: #E8A655;            /* the orange of film edge printing */
+  --dim: rgba(245, 237, 231, .62);
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --logo: "Caprasimo", "Cooper Black", serif;
+  --pad: clamp(1.25rem, 4.5vw, 4rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--dark); color: var(--shell); font-family: var(--serif); font-size: clamp(1.15rem, 1rem + .5vw, 1.45rem); line-height: 1.45; overflow-x: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+h1, h2, h3, p, ol, figure, fieldset { margin: 0; padding: 0; }
+ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--edge); outline-offset: 4px; }
+
+.mono { font: 400 .72rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.edge { color: var(--edge); }
+em { font-style: italic; color: var(--rose); }
+
+/* Nav */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--pad); mix-blend-mode: difference; }
+.nav__mark { font: 400 1.25rem/1 var(--logo); text-decoration: none; }
+.nav a.mono { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .25rem; }
+
+/* Hero */
+.hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; padding: 7rem var(--pad) clamp(2rem, 6vh, 4rem); }
+.hero h1 { font-weight: 400; font-size: clamp(3.2rem, 9.6vw, 10rem); line-height: .9; letter-spacing: -.025em; text-wrap: balance; }
+.hero__meta { display: flex; flex-wrap: wrap; gap: .6rem 2.5rem; margin-top: clamp(1.5rem, 4vh, 3rem); color: var(--dim); }
+.hero__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; align-self: center; }
+.hero__frame img { animation: develop 3.2s ease .3s both; }
+@keyframes develop { from { filter: brightness(.08) sepia(1) saturate(2.5) hue-rotate(-25deg); } to { filter: none; } }
+.hero__frame figcaption { position: absolute; left: .8rem; bottom: .7rem; }
+
+/* The roll */
+.roll { position: relative; }
+.roll__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.roll__track { display: flex; align-items: stretch; height: min(74svh, 720px); will-change: transform; background: var(--strip); position: relative; padding-inline: 8vw; }
+/* sprocket holes, top and bottom */
+.roll__track::before, .roll__track::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 2.6rem; z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 1rem, var(--dark) 1rem 2.3rem, transparent 2.3rem 3.3rem) center / auto 1rem no-repeat,
+    var(--strip);
+}
+.roll__track::before { top: 0; } .roll__track::after { bottom: 0; }
+.cell { position: relative; flex: none; padding: 3.5rem .5rem; display: flex; }
+.cell__n { position: absolute; z-index: 3; bottom: .85rem; left: 1rem; color: var(--edge); white-space: nowrap; }
+.cell__k { position: absolute; z-index: 3; top: .85rem; left: 1rem; color: var(--edge); white-space: nowrap; opacity: .8; }
+.frame { position: relative; height: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: #2a1a15; }
+.frame--tall { aspect-ratio: 3 / 4; }
+.frame img { filter: brightness(.3) sepia(.9) saturate(1.6) hue-rotate(-20deg); transition: filter 1.4s ease; }
+.cell.is-dev .frame img { filter: none; }
+.frame__label { position: absolute; left: 1rem; bottom: .9rem; font-size: clamp(1.8rem, 3.4vw, 3.4rem); line-height: 1; font-style: italic; text-shadow: 0 2px 24px rgba(0,0,0,.5); opacity: 0; transform: translateY(10px); transition: opacity .8s ease .4s, transform .8s var(--ease) .4s; }
+.cell.is-dev .frame__label { opacity: 1; transform: none; }
+.card { width: min(34rem, 84vw); align-self: center; padding: 0 clamp(1.5rem, 4vw, 4rem); display: grid; gap: 1.1rem; }
+.card h2 { font-weight: 400; font-size: clamp(2.2rem, 4.4vw, 4.2rem); line-height: .95; letter-spacing: -.02em; }
+.card p { color: var(--dim); }
+.card p.mono { color: var(--edge); }
+.roll__hint { position: absolute; right: var(--pad); bottom: 1.2rem; color: var(--dim); }
+.roll__bar { position: absolute; left: var(--pad); bottom: 1.4rem; width: 9rem; height: 1px; background: rgba(245,237,231,.25); }
+.roll__bar i { display: block; height: 100%; background: var(--edge); transform-origin: left; transform: scaleX(0); }
+
+/* Steps */
+.steps { padding: clamp(5rem, 12vw, 10rem) var(--pad); }
+.steps__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.steps h2, .enquire h2 { font-weight: 400; font-size: clamp(2.8rem, 7.5vw, 7rem); line-height: .92; letter-spacing: -.025em; }
+.steps ol { border-top: 1px solid rgba(245,237,231,.25); }
+.steps li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 2rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid rgba(245,237,231,.25); transition: padding-left .5s var(--ease), background-color .5s; }
+.steps li:hover { padding-left: 1rem; background: rgba(217,165,160,.07); }
+.steps h3 { font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1; }
+.steps li p { color: var(--dim); max-width: 46ch; }
+
+/* Enquire */
+.enquire { padding: 6rem var(--pad) clamp(5rem, 10vw, 8rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.enquire__intro { position: sticky; top: 6rem; display: grid; gap: 1.4rem; }
+.enquire__intro p:not(.mono) { color: var(--dim); max-width: 36ch; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 1.4rem; }
+.field { display: grid; gap: .5rem; } .full { grid-column: 1 / -1; }
+.field label, legend { font: 400 .7rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--edge); }
+legend { margin-bottom: .8rem; }
+input[type=text], input[type=email], textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(245,237,231,.35); color: var(--shell); font: 400 1.35rem/1.3 var(--serif); padding: .3rem 0 .6rem; border-radius: 0; }
+input::placeholder { color: rgba(245,237,231,.3); font-style: italic; }
+input:focus, textarea:focus { outline: none; border-bottom-color: var(--edge); }
+.is-invalid { border-bottom-color: #F08C7A !important; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; font: 400 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 1px solid rgba(245,237,231,.35); padding: .8rem 1rem; cursor: pointer; transition: background-color .25s, color .25s; }
+.chips input:checked + span { background: var(--rose); color: var(--dark); border-color: var(--rose); }
+.chips input:focus-visible + span { outline: 2px solid var(--edge); outline-offset: 3px; }
+.btn { font: 500 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; background: var(--shell); color: var(--dark); border: 0; padding: 1.2rem 1.8rem; cursor: pointer; transition: background-color .3s; }
+.btn:hover { background: var(--edge); }
+.form__foot { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.form__status { color: var(--edge); font-size: 1.05rem; max-width: 30ch; }
+
+.foot { border-top: 1px solid rgba(245,237,231,.25); padding: 1.5rem var(--pad) 2rem; display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; color: var(--dim); }
+.foot b { font: 400 1.4rem/1 var(--logo); color: var(--rose); letter-spacing: 0; text-transform: none; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; align-items: start; }
+  .hero__frame { aspect-ratio: 3 / 2; order: -1; }
+  /* On phones the roll runs top to bottom */
+  .roll { height: auto !important; }
+  .roll__sticky { position: static; height: auto; display: block; }
+  .roll__track { flex-direction: column; height: auto; transform: none !important; padding: 2.5rem 2.8rem; }
+  .roll__track::before, .roll__track::after { top: 0; bottom: 0; height: auto; width: 2.2rem;
+    background: repeating-linear-gradient(180deg, transparent 0 1rem, var(--dark) 1rem 2.3rem, transparent 2.3rem 3.3rem) center / .9rem auto no-repeat, var(--strip); }
+  .roll__track::before { left: 0; right: auto; } .roll__track::after { right: 0; left: auto; }
+  .cell { padding: 1.8rem 0 .4rem; display: block; }
+  .cell__k { top: .2rem; left: 0; } .cell__n { display: none; }
+  .frame { height: auto; width: 100%; }
+  .card { width: auto; padding: 2rem 0; }
+  .roll__hint, .roll__bar { display: none; }
+  .steps li { grid-template-columns: 3rem 1fr; }
+  .steps li p { grid-column: 2; }
+  .enquire { grid-template-columns: 1fr; }
+  .enquire__intro { position: static; }
+  .form { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .frame img { filter: none; }
+}
+</style>
+</head>
+<body>
+<!-- Concept 2. Photos are AI-generated stand-ins; enquiry email is a placeholder (see script at bottom). -->
+
+<header class="nav">
+  <a class="nav__mark" href="#top" aria-label="Harlan &amp; Light, back to top">Harlan &amp; Light</a>
+  <a class="mono" href="#enquire">Enquire</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>Your family, on location, in the <em>good light.</em></h1>
+      <div class="hero__meta mono">
+        <span>Harlan &amp; Light Photography</span>
+        <span>Point Cook, Victoria</span>
+        <span class="edge">Scroll to wind the roll ↓</span>
+      </div>
+    </div>
+    <figure class="hero__frame">
+      <img src="images/lift.jpg" alt="A mother lifting her laughing baby into the evening light" fetchpriority="high">
+      <figcaption class="mono edge">H&amp;L 400 · 00</figcaption>
+    </figure>
+  </section>
+
+  <section class="roll" id="roll" aria-label="A roll of photographs">
+    <div class="roll__sticky">
+      <div class="roll__track" id="track">
+
+        <div class="cell"><div class="card">
+          <p class="mono">Where the name comes from</p>
+          <h2>Harlan is my son. <em>Light</em> is the other thing I chase.</h2>
+          <p>I'm Teresa. I'm based in Point Cook, Victoria, and I photograph families outdoors and at home, in the places that already mean something to them.</p>
+        </div></div>
+
+        <div class="cell"><span class="cell__k mono">H&amp;L 400</span><span class="cell__n mono">01 ▸ 01A</span>
+          <figure class="frame"><img src="images/hero.jpg" alt="A family of four walking through long grass at sunset" loading="lazy"></figure></div>
+
+        <div class="cell"><span class="cell__k mono">Safety film</span><span class="cell__n mono">02 ▸ 02A</span>
+          <figure class="frame frame--tall"><img src="images/camera.jpg" alt="Hands holding a camera in a field" loading="lazy"></figure></div>
+
+        <div class="cell"><div class="card">
+          <p class="mono">Four places, or yours</p>
+          <h2>No studio. <em>Pick your place.</em></h2>
+          <p>Every session happens on location, somewhere that is yours. These are the four I get asked for most.</p>
+        </div></div>
+
+        <div class="cell"><span class="cell__k mono">H&amp;L 400</span><span class="cell__n mono">03 ▸ 03A</span>
+          <figure class="frame frame--tall"><img src="images/beach.jpg" alt="A mother and toddler on the shoreline at dusk" loading="lazy"><span class="frame__label">The beach</span></figure></div>
+        <div class="cell"><span class="cell__n mono">04 ▸ 04A</span>
+          <figure class="frame frame--tall"><img src="images/bush.jpg" alt="A father carrying a child through gum trees" loading="lazy"><span class="frame__label">The bush</span></figure></div>
+        <div class="cell"><span class="cell__k mono">Safety film</span><span class="cell__n mono">05 ▸ 05A</span>
+          <figure class="frame frame--tall"><img src="images/paddock.jpg" alt="Two children running through a paddock with a dog" loading="lazy"><span class="frame__label">The paddock</span></figure></div>
+        <div class="cell"><span class="cell__n mono">06 ▸ 06A</span>
+          <figure class="frame frame--tall"><img src="images/home.jpg" alt="A family reading on the front steps" loading="lazy"><span class="frame__label">Home</span></figure></div>
+
+        <div class="cell"><div class="card">
+          <p class="mono">What I'm watching for</p>
+          <h2>The bits in <em>between.</em></h2>
+          <p>The photo you'll keep on the fridge is rarely the one where everyone looked at the camera.</p>
+        </div></div>
+
+        <div class="cell"><span class="cell__k mono">H&amp;L 400</span><span class="cell__n mono">07 ▸ 07A</span>
+          <figure class="frame"><img src="images/hands.jpg" alt="A small sandy hand holding an adult's fingers" loading="lazy"></figure></div>
+        <div class="cell"><span class="cell__n mono">08 ▸ 08A</span>
+          <figure class="frame"><img src="images/creek.jpg" alt="Grandparents and grandchildren at a creek" loading="lazy"></figure></div>
+        <div class="cell"><span class="cell__k mono">Safety film</span><span class="cell__n mono">09 ▸ 09A</span>
+          <figure class="frame frame--tall"><img src="images/rug.jpg" alt="Three children laughing on a picnic rug" loading="lazy"></figure></div>
+      </div>
+      <div class="roll__bar" aria-hidden="true"><i id="bar"></i></div>
+      <p class="roll__hint mono" aria-hidden="true">Keep scrolling · frames develop in the middle</p>
+    </div>
+  </section>
+
+  <section class="steps" id="session">
+    <div class="steps__head">
+      <h2>How a session <em>goes.</em></h2>
+      <p class="mono edge">Four steps, hello to photos</p>
+    </div>
+    <ol>
+      <li><span class="mono edge">Step 1</span><h3>Say hello</h3><p>Send an enquiry and tell me who's in your family and what you have in mind. I'll come back with dates and the session details.</p></li>
+      <li><span class="mono edge">Step 2</span><h3>We pick the place</h3><p>Somewhere that matters to you. I plan the time around the light there, usually the last hour or so before sunset.</p></li>
+      <li><span class="mono edge">Step 3</span><h3>You turn up as you are</h3><p>We walk, play and explore. I give gentle direction when it helps and stay out of the way when it doesn't.</p></li>
+      <li><span class="mono edge">Step 4</span><h3>Your photos arrive</h3><p>I edit your gallery by hand and send it to you, ready to print, frame and pass around the family.</p></li>
+    </ol>
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div class="enquire__intro">
+      <p class="mono edge">Next roll: yours</p>
+      <h2>Let's find <em>your light.</em></h2>
+      <p>Tell me a little about your family and where you'd love to be photographed. I'll reply with availability and everything you need to know.</p>
+    </div>
+    <form class="form" id="enquiryForm" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field full"><label for="f-family">Who's in your family?</label><input id="f-family" name="family" type="text" placeholder="Two adults, a four-year-old, a baby and a kelpie"></div>
+      <fieldset class="field full"><legend>Where would you like to be photographed?</legend>
+        <div class="chips">
+          <label><input type="radio" name="place" value="The beach"><span>The beach</span></label>
+          <label><input type="radio" name="place" value="The bush"><span>The bush</span></label>
+          <label><input type="radio" name="place" value="The paddock"><span>The paddock</span></label>
+          <label><input type="radio" name="place" value="Home"><span>Home</span></label>
+          <label><input type="radio" name="place" value="Somewhere else"><span>Somewhere else</span></label>
+        </div>
+      </fieldset>
+      <div class="field full"><label for="f-when">Roughly when?</label><input id="f-when" name="when" type="text" placeholder="A month or season is plenty"></div>
+      <div class="field full"><label for="f-msg">Anything else I should know?</label><textarea id="f-msg" name="message" rows="2"></textarea></div>
+      <div class="form__foot full"><button class="btn" type="submit">Send enquiry</button><p class="form__status" id="formStatus" role="status" aria-live="polite"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <b>Harlan &amp; Light</b>
+  <span>Family photography on location · Point Cook, Victoria</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+const ENQUIRY_EMAIL = 'hello@example.com'; // PLACEHOLDER: replace before launch
+const roll = document.getElementById('roll');
+const track = document.getElementById('track');
+const bar = document.getElementById('bar');
+const cells = [...track.querySelectorAll('.cell')];
+const wide = () => window.innerWidth > 860;
+
+function size() {
+  roll.style.height = wide() ? (track.scrollWidth - window.innerWidth + window.innerHeight) + 'px' : '';
+  wind();
+}
+function wind() {
+  const mid = wide() ? window.innerWidth / 2 : window.innerHeight / 2;
+  if (wide()) {
+    const max = track.scrollWidth - window.innerWidth;
+    const x = Math.min(max, Math.max(0, window.scrollY - roll.offsetTop));
+    track.style.transform = `translate3d(${-x}px,0,0)`;
+    bar.style.transform = `scaleX(${max ? x / max : 0})`;
+  }
+  cells.forEach((c) => {
+    const r = c.getBoundingClientRect();
+    const centre = wide() ? r.left + r.width / 2 : r.top + r.height / 2;
+    const reach = wide() ? window.innerWidth * 0.38 : window.innerHeight * 0.4;
+    if (Math.abs(centre - mid) < reach) c.classList.add('is-dev');
+  });
+}
+let tick = false;
+window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { wind(); tick = false; }); } }, { passive: true });
+window.addEventListener('resize', size);
+window.addEventListener('load', size);
+size();
+
+const form = document.getElementById('enquiryForm');
+const statusEl = document.getElementById('formStatus');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
+  const nameOk = name.length > 0, emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  form.elements.name.classList.toggle('is-invalid', !nameOk);
+  form.elements.email.classList.toggle('is-invalid', !emailOk);
+  if (!nameOk || !emailOk) {
+    statusEl.textContent = !nameOk ? 'Add your name so Teresa knows who to reply to.' : 'Check your email address so Teresa can reply.';
+    (!nameOk ? form.elements.name : form.elements.email).focus(); return;
+  }
+  const body = [`Name: ${name}`, `Email: ${email}`, `Family: ${d.get('family') || '-'}`, `Place: ${d.get('place') || 'Not sure yet'}`, `When: ${d.get('when') || '-'}`, '', d.get('message') || ''].join('\n');
+  window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent('Session enquiry from ' + name)}&body=${encodeURIComponent(body)}`;
+  statusEl.textContent = 'Your email app has opened with your enquiry. Press send there to finish.';
+});
+</script>
+<script src="switch.js"></script>
+</body>
+</html>

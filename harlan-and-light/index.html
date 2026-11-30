@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Harlan &amp; Light Photography | Family photographer, Point Cook, Victoria</title>
+<meta name="description" content="Harlan & Light is Teresa, a Point Cook family photographer who comes to you. Beach, bush, paddock or your own back steps, photographed in the good light.">
+<meta property="og:title" content="Harlan &amp; Light Photography">
+<meta property="og:description" content="Family photography on location, based in Point Cook, Victoria.">
+<meta property="og:image" content="images/hero.jpg">
+<link rel="icon" href="Logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@300;400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-light="dawn">
+
+<!--
+  NOTE FOR HANDOVER
+  - Every photo in /images is an AI-generated stand-in. Replace with Teresa's own work before launch.
+  - The enquiry form opens the visitor's email app. Set the real address in script.js (ENQUIRY_EMAIL).
+  - Based in Point Cook, Victoria. How far Teresa travels for sessions is not stated yet.
+-->
+
+<a class="skip" href="#story">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top" aria-label="Harlan &amp; Light, back to top">Harlan <span>&amp;</span> Light</a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#story">The name</a>
+    <a href="#places">Places</a>
+    <a href="#moments">Moments</a>
+    <a href="#session">How it goes</a>
+  </nav>
+  <a class="nav__cta" href="#enquire">Enquire</a>
+</header>
+
+<!-- The day: a small sun that crosses the sky as you scroll -->
+<div class="day" aria-hidden="true">
+  <svg viewBox="0 0 120 68" width="120" height="68">
+    <path class="day__arc" d="M10 60 A50 50 0 0 1 110 60" fill="none"/>
+    <line class="day__horizon" x1="2" y1="60" x2="118" y2="60"/>
+    <circle class="day__sun" id="sun" cx="10" cy="60" r="5"/>
+  </svg>
+  <span class="day__label" id="dayLabel">First light</span>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-light="dawn">
+    <div class="hero__photo">
+      <img src="images/hero.jpg" alt="A family of four walking hand in hand through long golden grass at sunset" fetchpriority="high">
+    </div>
+    <div class="hero__light" id="heroLight"></div>
+    <div class="hero__shade"></div>
+
+    <div class="hero__inner">
+      <h1 class="wordmark">
+        <span class="wordmark__line"><span>Harlan</span></span>
+        <span class="wordmark__line wordmark__line--2"><span>&amp; Light</span></span>
+        <em class="wordmark__script">photography</em>
+      </h1>
+      <div class="hero__aside">
+        <p>Family photography on location, based in Point Cook, Victoria.<br>Your people, your place, the good light.</p>
+        <a class="btn btn--light" href="#enquire">Enquire about a session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE NAME -->
+  <section class="story" id="story" data-light="morning">
+    <div class="wrap story__grid">
+      <figure class="story__photo reveal">
+        <img src="images/camera.jpg" alt="Hands holding a camera in a field at sunset" loading="lazy">
+      </figure>
+      <div class="story__text">
+        <p class="script reveal">where the name comes from</p>
+        <h2 class="reveal">Harlan is my son.<br><span class="rose">Light</span> is the other thing I chase.</h2>
+        <p class="lede reveal">I'm Teresa. The first half of the name belongs to my boy. The second half is what I go looking for every time I pick up the camera.</p>
+        <p class="reveal">I'm based in Point Cook, Victoria, and I photograph families outdoors and at home, in the places that already mean something to them. No studio, no backdrop, no one told to say cheese. Just your people being themselves somewhere they love, at the hour when the light goes soft.</p>
+        <p class="sign reveal">Teresa</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACES -->
+  <section class="places" id="places" data-light="noon">
+    <div class="wrap places__head">
+      <p class="script reveal">you choose where</p>
+      <h2 class="reveal">Pick your place.</h2>
+      <p class="places__intro reveal">Every session happens on location, somewhere that is yours. These are the four I get asked for most. If yours isn't here, tell me about it.</p>
+    </div>
+
+    <div class="panels reveal">
+      <a class="panel is-open" href="#enquire" data-place="The beach">
+        <img src="images/beach.jpg" alt="A mother and toddler walking the shoreline at dusk" loading="lazy">
+        <span class="panel__shade"></span>
+        <span class="panel__body">
+          <span class="panel__script">salt &amp; wet sand</span>
+          <span class="panel__name">The beach</span>
+          <span class="panel__note">Low tide, bare feet and a sky that turns pink on cue.</span>
+        </span>
+      </a>
+      <a class="panel" href="#enquire" data-place="The bush">
+        <img src="images/bush.jpg" alt="A father carrying a child on his shoulders through gum trees" loading="lazy">
+        <span class="panel__shade"></span>
+        <span class="panel__body">
+          <span class="panel__script">gum leaves &amp; dust</span>
+          <span class="panel__name">The bush</span>
+          <span class="panel__note">Light through the gums, a track to wander and sticks to collect.</span>
+        </span>
+      </a>
+      <a class="panel" href="#enquire" data-place="The paddock">
+        <img src="images/paddock.jpg" alt="Two children running through a golden paddock with a dog" loading="lazy">
+        <span class="panel__shade"></span>
+        <span class="panel__body">
+          <span class="panel__script">long grass &amp; room to run</span>
+          <span class="panel__name">The paddock</span>
+          <span class="panel__note">Wide open, golden, and the dog is absolutely invited.</span>
+        </span>
+      </a>
+      <a class="panel" href="#enquire" data-place="Home">
+        <img src="images/home.jpg" alt="A family reading together on the front steps of a weatherboard house" loading="lazy">
+        <span class="panel__shade"></span>
+        <span class="panel__body">
+          <span class="panel__script">the back steps</span>
+          <span class="panel__name">Home</span>
+          <span class="panel__note">The verandah, the garden, the house they are growing up in.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section class="moments" id="moments" data-light="afternoon">
+    <div class="wrap">
+      <div class="moments__head">
+        <p class="script reveal">what I'm watching for</p>
+        <h2 class="reveal">The bits in <span class="rose-deep">between.</span></h2>
+      </div>
+
+      <div class="prints">
+        <figure class="print print--a reveal" data-drift="-0.06">
+          <img src="images/lift.jpg" alt="A mother lifting her laughing baby into the evening light" loading="lazy">
+          <figcaption>the lift-up laugh</figcaption>
+        </figure>
+        <figure class="print print--b reveal" data-drift="0.05">
+          <img src="images/hands.jpg" alt="A small sandy hand holding an adult's fingers" loading="lazy">
+          <figcaption>sandy hands</figcaption>
+        </figure>
+        <p class="moments__quote reveal">The photo you'll keep on the fridge is rarely the one where everyone looked at the camera.</p>
+        <figure class="print print--c reveal" data-drift="-0.04">
+          <img src="images/creek.jpg" alt="Grandparents and grandchildren skipping stones at a creek" loading="lazy">
+          <figcaption>three generations, one creek</figcaption>
+        </figure>
+        <figure class="print print--d reveal" data-drift="0.07">
+          <img src="images/rug.jpg" alt="Three children lying on a picnic rug in long grass, laughing" loading="lazy">
+          <figcaption>nobody sitting still</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT GOES -->
+  <section class="session" id="session" data-light="golden">
+    <div class="wrap">
+      <div class="session__head">
+        <p class="script reveal">from hello to photos</p>
+        <h2 class="reveal">How a session goes.</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <span class="steps__n">1</span>
+          <h3>Say hello</h3>
+          <p>Send an enquiry and tell me who's in your family and what you have in mind. I'll come back with dates and the session details.</p>
+        </li>
+        <li class="reveal">
+          <span class="steps__n">2</span>
+          <h3>We pick the place</h3>
+          <p>Somewhere that matters to you. I plan the time around the light there, which usually means the last hour or so before sunset.</p>
+        </li>
+        <li class="reveal">
+          <span class="steps__n">3</span>
+          <h3>You turn up as you are</h3>
+          <p>We walk, play and explore. I give gentle direction when it helps and stay out of the way when it doesn't. Kids set the pace.</p>
+        </li>
+        <li class="reveal">
+          <span class="steps__n">4</span>
+          <h3>Your photos arrive</h3>
+          <p>I edit your gallery by hand and send it to you, ready to print, frame and pass around the family.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ENQUIRE -->
+  <section class="enquire" id="enquire" data-light="dusk">
+    <div class="wrap enquire__grid">
+      <div class="enquire__intro">
+        <p class="script reveal">before the sun goes down</p>
+        <h2 class="reveal">Let's find your light.</h2>
+        <p class="reveal">Tell me a little about your family and where you'd love to be photographed. I'll reply with availability and everything you need to know about sessions.</p>
+      </div>
+
+      <form class="form reveal" id="enquiryForm" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field field--full">
+          <label for="f-family">Who's in your family?</label>
+          <input id="f-family" name="family" type="text" placeholder="Two adults, a four-year-old, a baby and a kelpie">
+        </div>
+        <fieldset class="field field--full chips">
+          <legend>Where would you like to be photographed?</legend>
+          <label><input type="radio" name="place" value="The beach"><span>The beach</span></label>
+          <label><input type="radio" name="place" value="The bush"><span>The bush</span></label>
+          <label><input type="radio" name="place" value="The paddock"><span>The paddock</span></label>
+          <label><input type="radio" name="place" value="Home"><span>Home</span></label>
+          <label><input type="radio" name="place" value="Somewhere else"><span>Somewhere else</span></label>
+        </fieldset>
+        <div class="field field--full">
+          <label for="f-when">Roughly when?</label>
+          <input id="f-when" name="when" type="text" placeholder="A month or season is plenty">
+        </div>
+        <div class="field field--full">
+          <label for="f-msg">Anything else I should know?</label>
+          <textarea id="f-msg" name="message" rows="3"></textarea>
+        </div>
+        <div class="form__foot field--full">
+          <button class="btn btn--rose" type="submit">Send enquiry</button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-light="night">
+  <div class="wrap">
+    <p class="foot__mark">Harlan<br><span>&amp;</span> Light</p>
+    <p class="foot__script">photography</p>
+    <div class="foot__row">
+      <span>Family photography on location · Point Cook, Victoria</span>
+      <a href="#top">Back to first light ↑</a>
+      <span>© 2026 Harlan &amp; Light Photography</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="switch.js"></script>
+</body>
+</html>
