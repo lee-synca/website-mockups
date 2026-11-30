@@ -479,5 +479,6 @@ addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script src="switch.js"></script>
 </body>
 </html>

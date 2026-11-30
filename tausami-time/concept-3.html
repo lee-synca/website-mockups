@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tausami Time | Come hungry, bring everyone</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Family-run Samoan food truck in Melton. Tell us how many you're feeding and we'll tell you what to order, from one plate to a full catered spread.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CE1F3A;--dark:#9E1229;--navy:#0F1E4A;--white:#FFFFFF;--sand:#FFF6E9;--sun:#FFC83D;--ink:#161A2B;
+  --f:"Bricolage Grotesque",system-ui,sans-serif;--hand:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);font-size:18px;line-height:1.5;color:var(--ink);background:var(--sand);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 44px);margin-inline:auto}
+h1,h2{font-weight:800;line-height:.92;letter-spacing:-.03em}
+.hand{font-family:var(--hand);font-weight:600}
+
+/* lavalava print */
+.print{background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23fff' fill-opacity='.13'%3E%3Cg transform='translate(65 65)'%3E%3Cellipse rx='16' ry='34' transform='rotate(0) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(72) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(144) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(216) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(288) translate(0 -30)'/%3E%3C/g%3E%3Cg transform='translate(195 195) rotate(36)'%3E%3Cellipse rx='16' ry='34' transform='rotate(0) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(72) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(144) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(216) translate(0 -30)'/%3E%3Cellipse rx='16' ry='34' transform='rotate(288) translate(0 -30)'/%3E%3C/g%3E%3Cpath d='M170 40c20 4 34 16 40 36-20-4-34-16-40-36zM50 170c20 4 34 16 40 36-20-4-34-16-40-36z'/%3E%3C/g%3E%3C/svg%3E")}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;color:#fff;flex-wrap:wrap}
+.top .brand{font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.top nav{display:flex;gap:22px;font-weight:600;font-size:16px;align-items:center}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.status{background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.status i{width:9px;height:9px;border-radius:50%;background:#A9ADBA}
+.status.open i{background:#18A957}
+@media(max-width:720px){.top nav a{display:none}}
+
+.hero{color:#fff;padding-bottom:clamp(70px,9vw,130px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,70px);align-items:center;padding-top:clamp(20px,4vw,50px)}
+.hero h1{font-size:clamp(58px,10vw,148px)}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:clamp(19px,2vw,23px);max-width:44ch;margin-top:24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;background:var(--sun);color:var(--ink);border:0;cursor:pointer;font-family:var(--f)}
+.btn.ghost{background:none;border:2px solid currentColor;color:inherit}
+.photo{background:#fff;padding:14px 14px 10px;box-shadow:0 22px 50px rgba(0,0,0,.35);transform:rotate(3deg);color:var(--ink)}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 72%}
+.photo figcaption{font-family:var(--hand);font-size:28px;text-align:center;padding-top:6px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.photo{max-width:380px;margin:10px auto 0}}
+
+/* feeder */
+.feeder{padding:clamp(70px,10vw,140px) 0;text-align:center}
+.feeder h2{font-size:clamp(40px,6.6vw,92px);color:var(--navy)}
+.feeder .sub{max-width:48ch;margin:16px auto 0;color:#4A4F63}
+.dial{margin:46px auto 0;max-width:820px}
+.big{font-weight:800;font-size:clamp(120px,22vw,260px);line-height:.8;color:var(--red);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.big small{display:block;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-top:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:999px;margin:38px 0 10px;background:linear-gradient(90deg,var(--red) var(--p,3%),#E9DCC8 var(--p,3%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;background:var(--sun);border:5px solid var(--navy);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:var(--sun);border:5px solid var(--navy)}
+.scale{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#6B7086}
+.answer{margin-top:40px;background:var(--navy);color:#fff;border-radius:28px;padding:clamp(26px,4vw,46px);text-align:left;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.answer .who{font-family:var(--hand);font-size:30px;color:var(--sun);line-height:1}
+.answer h3{font-weight:800;font-size:clamp(28px,3.8vw,46px);line-height:1;letter-spacing:-.02em;margin:8px 0 10px}
+.answer p{color:#D3D8EC;max-width:50ch}
+.guide{font-size:14px;color:#6B7086;margin-top:16px}
+@media(max-width:720px){.answer{grid-template-columns:1fr}}
+
+/* table */
+.table{background:#fff;padding:clamp(70px,9vw,130px) 0}
+.table h2{font-size:clamp(40px,6vw,84px);color:var(--red)}
+.prints{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.5vw,30px);margin-top:44px}
+.prints figure{background:var(--sand);padding:12px 12px 6px;box-shadow:0 10px 26px rgba(22,26,43,.16)}
+.prints figure:nth-child(1){transform:rotate(-2deg)}.prints figure:nth-child(2){transform:rotate(1.5deg) translateY(14px)}.prints figure:nth-child(3){transform:rotate(-1deg)}
+.prints img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.prints figcaption{font-family:var(--hand);font-size:26px;text-align:center}
+.list{columns:3;column-gap:40px;margin-top:70px}
+.list div{break-inside:avoid;margin-bottom:26px}
+.list h3{font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:8px}
+.list li{list-style:none;padding:5px 0;font-weight:600}
+.list li small{display:block;font-weight:400;color:#5A5F74;font-size:15px}
+@media(max-width:820px){.prints{grid-template-columns:1fr;max-width:380px;margin-inline:auto}.prints figure:nth-child(2){transform:rotate(1.5deg)}.list{columns:1}}
+
+/* find */
+.find{background:var(--navy);color:#fff;padding:clamp(70px,9vw,120px) 0}
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.find h2{font-size:clamp(38px,5vw,68px)}
+.find .addr{font-family:var(--hand);font-size:34px;color:var(--sun);margin-top:10px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.16)}
+.hours td:last-child{text-align:right}
+.hours tr.off td{opacity:.45}
+.hours tr.today td{color:var(--sun);font-weight:800}
+.small{font-size:15px;opacity:.75;margin-top:14px}
+@media(max-width:820px){.find-grid{grid-template-columns:1fr}}
+
+.said{padding:clamp(60px,8vw,110px) 0;text-align:center}
+.said blockquote{font-family:var(--hand);font-size:clamp(40px,6vw,76px);line-height:1;color:var(--red)}
+.said cite{display:block;font-style:normal;font-weight:600;margin-top:14px;color:#4A4F63}
+footer{color:#fff;padding:34px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="print hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#">Tausami Time</a>
+      <nav><a href="#feed">Feed a crowd</a><a href="#table">Menu</a><a href="#find">Find us</a><span class="status" id="status"><i></i><span>Checking</span></span></nav>
+    </header>
+    <div class="hero-grid">
+      <div>
+        <h1>Come hungry.<br><span>Bring everyone.</span></h1>
+        <p>Samoan food is made for sharing. We're a family cooking for yours, from one plate at the truck window to the whole spread at your wedding.</p>
+        <div class="btns">
+          <a class="btn" href="#feed">How many are you feeding?</a>
+          <a class="btn ghost" href="#find">Find the truck</a>
+        </div>
+      </div>
+      <figure class="photo"><img src="img/crew.jpg" alt="The Tausami Time crew in front of the food truck"><figcaption>Talofa from the crew</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<section class="feeder" id="feed">
+  <div class="wrap">
+    <h2>How many are you feeding?</h2>
+    <p class="sub">Drag the slider. We'll tell you what to order, or when it's time to let us cater it.</p>
+    <div class="dial">
+      <div class="big" aria-hidden="true"><span id="num">4</span><small id="unit">people</small></div>
+      <input type="range" id="range" min="1" max="150" value="4" aria-label="Number of people to feed">
+      <div class="scale"><span>Just me</span><span>75</span><span>150+</span></div>
+      <div class="answer" aria-live="polite">
+        <div>
+          <p class="who" id="who"></p>
+          <h3 id="what"></h3>
+          <p id="why"></p>
+        </div>
+        <a class="btn" id="act" href="#find"></a>
+      </div>
+      <p class="guide">A rough guide. It's based on a family who ordered three Tausami Plates for five and had leftovers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="table" id="table">
+  <div class="wrap">
+    <h2>What's on the table</h2>
+    <div class="prints">
+      <figure><img src="img/plate.jpg" alt="A Tausami Plate" loading="lazy"><figcaption>The Tausami Plate</figcaption></figure>
+      <figure><img src="img/ribs.jpg" alt="Lamb ribs and chips" loading="lazy"><figcaption>Lamb ribs</figcaption></figure>
+      <figure><img src="img/wings.jpg" alt="Chicken wings and chips" loading="lazy"><figcaption>Chicken wings</figcaption></figure>
+    </div>
+    <div class="list">
+      <div><h3>Mains</h3><ul>
+        <li>Tausami Time Plate<small>Lamb ribs, chicken wings, chop suey, crabmeat salad, rice or potato salad</small></li>
+        <li>Lamb Ribs &amp; Chips</li><li>Chicken Wings &amp; Chips</li><li>Fish &amp; Chips</li><li>Island Snack</li></ul></div>
+      <div><h3>For the kids</h3><ul><li>Corndog &amp; Chips</li><li>Nuggets &amp; Chips<small>Both come with a juice box</small></li></ul></div>
+      <div><h3>On the side</h3><ul><li>Oka<small>Raw fish, island style</small></li><li>Lamb Buns<small>Steamed or fried</small></li><li>Moon Pie</li></ul></div>
+      <div><h3>Something sweet</h3><ul><li>Panikeke<small>Plain, Nutella or jam</small></li><li>Brownies</li></ul></div>
+      <div><h3>To drink</h3><ul><li>Vai Mago<small>Mango otai, by the litre</small></li><li>Watermelon Vai Meleni</li><li>Soft drinks &amp; water</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <div class="wrap find-grid">
+    <div>
+      <h2>Find the truck</h2>
+      <p class="addr">156 High St, Melton</p>
+      <p>Victoria 3337. Order at the window and eat while it's hot.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=156+High+Street+Melton+VIC+3337" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn ghost" href="tel:+61484360733">Call 0484 360 733</a>
+      </div>
+    </div>
+    <div>
+      <table class="hours" id="hours">
+        <tr data-d="Mon" class="off"><td>Monday</td><td>Resting</td></tr>
+        <tr data-d="Tue" class="off"><td>Tuesday</td><td>Resting</td></tr>
+        <tr data-d="Wed"><td>Wednesday</td><td>12pm to 4pm, 5pm to 10pm</td></tr>
+        <tr data-d="Thu"><td>Thursday</td><td>12pm to 4pm, 5pm to 10pm</td></tr>
+        <tr data-d="Fri"><td>Friday</td><td>12pm to 4pm, 5pm to 10pm</td></tr>
+        <tr data-d="Sat"><td>Saturday</td><td>12pm to 10pm</td></tr>
+        <tr data-d="Sun" class="off"><td>Sunday</td><td>Resting</td></tr>
+      </table>
+      <p class="small">Hours can shift for events. Each week's hours go up on <a href="https://www.instagram.com/tausamitime/" target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="said">
+  <div class="wrap">
+    <blockquote>“Tausami Time never disappoints!!”</blockquote>
+    <cite>Agnes T. Rated 4.8 out of 5 from 50+ DoorDash ratings.</cite>
+  </div>
+</section>
+
+<footer class="print"><div class="wrap"><span>Tausami Time. Family run since 18 November 2023.</span><nav><a href="https://www.instagram.com/tausamitime/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/Tausami.Time/" target="_blank" rel="noopener">Facebook</a><a href="mailto:tausamitime@gmail.com">Email</a></nav></div></footer>
+
+<script>
+const $=id=>document.getElementById(id),range=$('range');
+function feed(){
+  const n=+range.value,plates=Math.max(1,Math.ceil(n*.6));
+  range.style.setProperty('--p',((n-1)/149*100)+'%');
+  $('num').textContent=n>=150?'150+':n;$('unit').textContent=n===1?'person':'people';
+  let who,what,why,act,href;
+  if(n===1){who='Just you';what='One Tausami Plate';why="You'll probably have some left for tomorrow. Add a panikeke for the drive home.";act='Find the truck';href='#find'}
+  else if(n<=3){who='A couple of you';what=plates+' Tausami Plates';why='Add lamb buns on the side if someone always wants more.';act='Find the truck';href='#find'}
+  else if(n<=8){who='The family';what=plates+' Tausami Plates';why='Add a litre of vai mago for the table, and corndogs or nuggets for the little ones.';act='Find the truck';href='#find'}
+  else if(n<=19){who='A full house';what='About '+plates+' plates. Call ahead.';why="That's a big order for the window. Ring us first so it's ready when you arrive.";act='Call 0484 360 733';href='tel:+61484360733'}
+  else{who=n>=100?'The whole village':'A proper function';what="That's catering. We'd love to.";why='Send us the date, the place and the headcount, and we will come back to you with a spread for '+(n>=150?'150 or more':n)+'.';act='Email about catering';
+    href='mailto:tausamitime@gmail.com?subject='+encodeURIComponent('Catering enquiry for '+(n>=150?'150+':n)+' people')+'&body='+encodeURIComponent('Talofa,\n\nWe have about '+(n>=150?'150+':n)+' people to feed.\n\nDate:\nPlace:\nOccasion:\n')}
+  $('who').textContent=who;$('what').textContent=what;$('why').textContent=why;$('act').textContent=act;$('act').href=href;
+  range.setAttribute('aria-valuetext',n+' people: '+what);
+}
+range.addEventListener('input',feed);feed();
+
+const HOURS={Wed:[[12,16],[17,22]],Thu:[[12,16],[17,22]],Fri:[[12,16],[17,22]],Sat:[[12,22]]};
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],FULL={Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'};
+const fmtH=h=>(h%12||12)+(h<12?'am':'pm');
+function tick(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day=p.weekday,t=+p.hour+(+p.minute)/60,today=HOURS[day]||[],cur=today.find(s=>t>=s[0]&&t<s[1]);let txt;
+  if(cur) txt='Open till '+fmtH(cur[1]);
+  else{const next=today.find(s=>s[0]>t);
+    if(next) txt='Back at '+fmtH(next[0]);
+    else for(let i=1;i<=7;i++){const d=DAYS[(DAYS.indexOf(day)+i)%7];if(HOURS[d]){txt='Back '+(i===1?'tomorrow':FULL[d])+' '+fmtH(HOURS[d][0][0]);break}}}
+  $('status').className='status'+(cur?' open':'');$('status').lastElementChild.textContent=txt;
+  document.querySelectorAll('#hours tr').forEach(r=>r.classList.toggle('today',r.dataset.d===day));
+}
+tick();setInterval(tick,20000);
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
