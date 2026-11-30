@@ -20,7 +20,8 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Jaedyn Randell: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/jaedyn-randell/ |
 | JP Electrical & Airconditioning | https://mockups.getsynca.com.au/jp-electrical/ |
 | Le Makete | https://mockups.getsynca.com.au/le-makete/ |
-| McCarthy Plumbing Group | https://mockups.getsynca.com.au/mccarthy-plumbing/ |
+| McCarthy Plumbing Group: The sign's on (nine-page site concept) | https://mockups.getsynca.com.au/mccarthy-plumbing/ |
+| McCarthy Plumbing Group: earlier homepage concept | https://mockups.getsynca.com.au/mccarthy-plumbing/earlier-concept/ |
 | Metrocool Refrigeration & Air-Conditioning | https://mockups.getsynca.com.au/metrocool/ |
 | MITI | https://mockups.getsynca.com.au/miti/ |
 | Needle Drop: marketing site, demo app and Control Centre | https://mockups.getsynca.com.au/needle-drop/ |
