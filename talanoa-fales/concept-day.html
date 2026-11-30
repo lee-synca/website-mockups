@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A day at Talanoa Fales — Moamoa, Apia, Samoa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#F7CDB0;--ink:#2B1B3D;--serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--wrap:min(1240px,100% - 3rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.6 var(--sans);background:var(--sky);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(3.4rem,10vw,9rem)}
+h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
+h1 em,h2 em{font-style:italic}
+p{text-wrap:pretty}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* the sun */
+.sun{position:fixed;z-index:1;width:clamp(70px,9vw,130px);aspect-ratio:1;border-radius:50%;background:#FFE08A;box-shadow:0 0 80px 30px rgba(255,214,120,.55);pointer-events:none;left:0;top:0;transition:background .8s,box-shadow .8s;will-change:transform}
+.sun.moon{background:#F4EEDC;box-shadow:0 0 60px 10px rgba(244,238,220,.25), inset -18px 6px 0 0 rgba(13,19,48,.18)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:30;background:color-mix(in srgb,var(--sky) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mark,.btn{white-space:nowrap}
+.sun.moon{opacity:.4}
+@media(max-width:700px){.sun{width:54px;opacity:.7}.nav-in{padding:.7rem 0}.nav .btn{padding:.5rem 1rem;font-size:.88rem}}
+.nav-in{width:var(--wrap);margin-inline:auto;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.mark{font:400 1.5rem var(--serif);text-decoration:none}
+.right{display:flex;align-items:center;gap:1.2rem}
+.clock{font:500 .85rem var(--sans);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;font:600 .95rem var(--sans);text-decoration:none;padding:.7rem 1.3rem;border-radius:999px;border:1.5px solid currentColor;transition:background .25s,color .25s}
+.btn:hover,.btn.fill{background:var(--ink);color:var(--sky);border-color:var(--ink)}
+.btn.fill:hover{opacity:.85}
+@media(max-width:600px){.clock{display:none}}
+
+main{position:relative;z-index:2}
+.hero{min-height:100svh;display:grid;align-content:end;padding-top:7rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:end}
+.hero p{font-size:1.25rem;max-width:30rem;margin:1.6rem 0 2rem}
+.hero .txt{padding-bottom:clamp(2.5rem,7vh,5rem)}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5;max-height:78svh;justify-self:end;width:100%}
+.arch img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.eyebrow{font:500 .85rem var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.2rem}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.arch{max-height:55svh;order:-1}}
+
+.ch{padding:clamp(5rem,13vw,11rem) 0}
+.ch .wrap{display:grid;grid-template-columns:minmax(150px,.32fr) 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.time{position:sticky;top:6rem;font:italic 400 clamp(2.6rem,5.5vw,5rem)/1 var(--serif);border-top:1.5px solid currentColor;padding-top:1rem}
+.time small{font:500 .85rem var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:.5rem}
+.c>p{max-width:36rem;font-size:1.18rem;margin-top:1.4rem}
+.figs{display:grid;gap:1.2rem;margin-top:3rem}
+.figs.two{grid-template-columns:1.5fr 1fr;align-items:end}
+.figs.two.flip{grid-template-columns:1fr 1.5fr}
+.figs img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.figs figure{overflow:hidden;border-radius:4px}
+.wide{aspect-ratio:16/9}.land{aspect-ratio:4/3}.port{aspect-ratio:3/4}
+figcaption{display:none}
+@media(max-width:860px){.ch .wrap{grid-template-columns:1fr}.time{position:static}.figs.two,.figs.two.flip{grid-template-columns:1fr}}
+
+.list{list-style:none;padding:0;margin-top:2.5rem;max-width:44rem}
+.list li{display:flex;justify-content:space-between;gap:1.5rem;padding:1rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:1.12rem}
+.list b{font:400 1.6rem/1.1 var(--serif)}
+.list span{white-space:nowrap;font-weight:500}
+
+.scores{display:flex;flex-wrap:wrap;gap:2.5rem 4rem;margin-top:3rem}
+.scores div{font:400 clamp(3rem,6vw,5rem)/1 var(--serif)}
+.scores small{display:block;font:500 .85rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-top:.5rem}
+blockquote{font:italic 400 clamp(1.5rem,2.8vw,2.2rem)/1.3 var(--serif);max-width:38rem;margin-top:3rem}
+blockquote footer{font:500 .9rem var(--sans);font-style:normal;margin-top:1rem;letter-spacing:.04em}
+
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;max-width:50rem}
+.rates div{border:1.5px solid currentColor;border-radius:4px;padding:1.3rem}
+.rates b{font:400 2.6rem/1 var(--serif);display:block}
+.rates span{font-size:.92rem;display:block;margin-top:.5rem}
+@media(max-width:700px){.rates{grid-template-columns:1fr}}
+
+.end{min-height:90svh;display:grid;place-items:center;text-align:center;padding:6rem 0}
+.end p{max-width:32rem;margin:1.5rem auto 2.2rem;font-size:1.2rem}
+.cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.end .small{font-size:.95rem;margin-top:2.5rem;opacity:.85}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sun" id="sun" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="#top">Talanoa Fales</a>
+    <div class="right">
+      <span class="clock" id="clock" aria-hidden="true">Moamoa · 6:10 am</span>
+      <a class="btn" href="#stay">Stay with us</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <p class="eyebrow">Moamoa, Apia, Samoa</p>
+      <h1>One day at <em>Talanoa.</em></h1>
+      <p>Six garden fales at the foot of Mt Vaea. Scroll through a day here, from the first birds to lights out.</p>
+      <a class="btn fill" href="#stay">Stay with us</a>
+    </div>
+    <div class="arch"><img id="archImg" src="https://talanoafales.zohosites.com/313441408_590357289555946_1301146278017625005_n.jpg" alt="A garden fale behind palms and bright tropical plants, under a blue sky"></div>
+  </div>
+</section>
+
+<section class="ch" data-time="6:10 am">
+  <div class="wrap">
+    <div class="time">6:10<small>am · first light</small></div>
+    <div class="c">
+      <h2 class="rv">The birds are up <em>before you.</em></h2>
+      <p class="rv">The garden sits in the cool foothills, among fruit trees and vegetable plots, and the birds know it. Nobody will knock. Go back to sleep if you like.</p>
+      <div class="figs rv"><figure class="wide"><img src="https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457173372_1692408194945075_3210707894299050148_n.jpg" alt="Fales spread across a wide lawn under a big morning sky" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" data-time="7:30 am">
+  <div class="wrap">
+    <div class="time">7:30<small>am · your verandah</small></div>
+    <div class="c">
+      <h2 class="rv">Coffee, made <em>your way.</em></h2>
+      <p class="rv">Every fale has its own kitchenette with a fridge, gas stove, microwave and kettle. We leave breakfast items for your first morning. After that, the supermarket is a walk away.</p>
+      <div class="figs two rv">
+        <figure class="land"><img src="https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457220451_916386410352214_769825753545121379_n.jpg" alt="Front steps leading up to a fale verandah, edged with white stones" loading="lazy"></figure>
+        <figure class="port"><img src="https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457143337_866750928318639_958515478434985125_n.jpg" alt="A fale kitchenette with fridge, stove, kettle and sink" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" data-time="10:00 am">
+  <div class="wrap">
+    <div class="time">10:00<small>am · out the gate</small></div>
+    <div class="c">
+      <h2 class="rv">Town is ten minutes. <em>The bus is two tala.</em></h2>
+      <p class="rv">Ask at the office and we'll book a taxi or tell you which bus to wave down.</p>
+      <ul class="list rv">
+        <li><b>Apia town and markets</b><span>10 min drive</span></li>
+        <li><b>Faleata Sports Complex</b><span>5 min drive</span></li>
+        <li><b>Papase'ea Sliding Rocks</b><span>6 km</span></li>
+        <li><b>Palolo Deep snorkelling</b><span>6 km</span></li>
+        <li><b>To Sua Trench and Lalomanu Beach</b><span>Day trip</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ch" data-time="1:00 pm">
+  <div class="wrap">
+    <div class="time">1:00<small>pm · Fale Samoa</small></div>
+    <div class="c">
+      <h2 class="rv">On Sundays, <em>to'ona'i.</em></h2>
+      <p class="rv">The open-air Fale Samoa is where families gather for birthdays and the big Sunday lunch after church. It has tables, a kitchen and the best breeze on the property.</p>
+      <div class="figs two flip rv">
+        <figure class="port"><img src="https://talanoafales.zohosites.com/363005813_754841949774145_6521556345900446910_n.jpg" alt="A long table set with printed cloth, plates and red flowers" loading="lazy"></figure>
+        <figure class="land"><img src="https://talanoafales.zohosites.com/27.jpg" alt="Looking out from the Fale Samoa past a bowl of fruit and hibiscus to the garden" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" data-time="4:00 pm">
+  <div class="wrap">
+    <div class="time">4:00<small>pm · the garden</small></div>
+    <div class="c">
+      <h2 class="rv">Pick something. <em>It's allowed.</em></h2>
+      <p class="rv">Wander the plantation and help yourself to whatever fruit is in season. The flowers in your fale came from here too.</p>
+      <div class="figs two rv">
+        <figure class="land"><img src="https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457528415_1265248868180431_6586022092553237443_n.jpg" alt="A pink fale with blue shutters in a flowering garden" loading="lazy"></figure>
+        <figure class="port"><img src="https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/456890381_1020946843057639_9089317217970507046_n.jpg" alt="A hand-tied arrangement of ferns and pink flowers" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" data-time="6:30 pm">
+  <div class="wrap">
+    <div class="time">6:30<small>pm · talanoa</small></div>
+    <div class="c">
+      <h2 class="rv">Now we talk. <em>That's the name.</em></h2>
+      <p class="rv">Talanoa means to talk and swap stories with no agenda. It happens from verandah to verandah most evenings. Jacinta, Seumanu and the team are usually part of it.</p>
+      <div class="figs rv"><figure class="wide"><img src="https://talanoafales.zohosites.com/448069629_931886138736391_6022715338576285914_n.jpg" alt="The Talanoa Fales team standing together in the garden at dusk" loading="lazy"></figure></div>
+      <div class="scores rv">
+        <div>9.8<small>for staff<br>Booking.com</small></div>
+        <div>9.2<small>overall, 34 stays<br>Booking.com</small></div>
+        <div>4.8<small>out of 5<br>Tripadvisor</small></div>
+      </div>
+      <blockquote class="rv">“Ana is such a lovely host, would definitely stay again.”<footer>Theresa V-Muliaga, guest</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="ch" data-time="9:00 pm">
+  <div class="wrap">
+    <div class="time">9:00<small>pm · lights out</small></div>
+    <div class="c">
+      <h2 class="rv">Air-con on. <em>Door locked. Sleep.</em></h2>
+      <p class="rv">Your fale is open-plan and self-contained, with an ensuite, hot water, Wi-Fi and hand-printed elei linen. The grounds are fenced, with security overnight.</p>
+      <div class="figs two flip rv">
+        <figure class="port"><img src="https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/456588253_1213142869810523_1389075158192682925_n.jpg" alt="Inside a fale, looking past the dining table to the kitchenette" loading="lazy"></figure>
+        <figure class="land"><img src="https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/3.jpeg" alt="A bedroom with cobalt blue frangipani curtains and a carved timber bed" loading="lazy"></figure>
+      </div>
+      <div class="rates rv">
+        <div><b>$150</b><span>tala a night<br>Fale for one</span></div>
+        <div><b>$200</b><span>tala a night<br>Fale for two</span></div>
+        <div><b>+$30</b><span>tala a night<br>Each extra guest, up to four</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="stay" data-time="tomorrow">
+  <div class="wrap">
+    <h2>Same again <em>tomorrow?</em></h2>
+    <p>Send us your dates and how many are coming. We'll reply with your fale and the price, including any special that's running.</p>
+    <div class="cta">
+      <a class="btn fill" href="https://wa.me/6857222571?text=Talofa!%20I'd%20like%20to%20book%20a%20fale." target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn" href="mailto:bookings@talanoafales.com?subject=Booking%20enquiry">Email bookings</a>
+      <a class="btn" href="tel:+68521634">Call +685 21634</a>
+    </div>
+    <p class="small">Talanoa Fales Accommodation · Moamoa Road, Apia, Samoa<br>Check-in from 2 pm · Check-out by 10:30 am · Cash or bank transfer</p>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var stops=[[0,'#F7CDB0','#2B1B3D'],[.16,'#CFE8F2','#10263F'],[.42,'#FFF1CC','#20301F'],[.62,'#F6BD78','#3A1C0C'],[.70,'#E7A074','#3A1C0C'],[.735,'#84497A','#FFF0DC'],[.88,'#241F52','#F6EAD6'],[1,'#0D1330','#F3E9D8']];
+  function hex(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+  function mix(a,b,t){a=hex(a);b=hex(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+  var sun=document.getElementById('sun'),clock=document.getElementById('clock'),arch=document.getElementById('archImg');
+  var secs=[].slice.call(document.querySelectorAll('[data-time]'));
+  function frame(){
+    var max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,Math.max(0,scrollY/max)):0, i=0;
+    while(i<stops.length-2&&p>stops[i+1][0])i++;
+    var a=stops[i],b=stops[i+1],t=(p-a[0])/(b[0]-a[0]);
+    document.documentElement.style.setProperty('--sky',mix(a[1],b[1],t));
+    document.documentElement.style.setProperty('--ink',mix(a[2],b[2],t));
+    var w=sun.offsetWidth, night=p>.8;
+    var q=night?(p-.8)/.2:p/.8;                       // sun crosses, then the moon rises
+    var x=innerWidth*(.06+.82*q)-w/2, y=innerHeight*(.4-Math.sin(Math.PI*Math.min(1,q))*.27)-w/2;
+    if(night) y=innerHeight*(.36-Math.sin(Math.PI*q/1.6)*.22)-w/2;
+    sun.style.transform='translate('+x+'px,'+y+'px)';
+    sun.classList.toggle('moon',night);
+    sun.style.opacity=night?'':(q>.9?(1-q)*10:'');
+    var cur='6:10 am';
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.5)cur=s.dataset.time});
+    clock.textContent='Moamoa · '+cur;
+    if(arch) arch.style.transform='translateY('+(-Math.min(scrollY,innerHeight)*.1)+'px)';
+  }
+  var tick=false;
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){frame();tick=false})}},{passive:true});
+  addEventListener('resize',frame);frame();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>

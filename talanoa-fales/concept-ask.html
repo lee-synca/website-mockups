@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talanoa Fales — Pull up a chair and ask us anything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0F2A20;     /* the garden after dark */
+  --night2:#17382B;
+  --lamp:#F7C948;      /* verandah light */
+  --cream:#FFF5E1;
+  --ink:#1A2A22;
+  --hib:#EE5D43;       /* hibiscus */
+  --serif:"Young Serif",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.06rem/1.55 var(--sans);color:var(--cream);background:var(--night);min-height:100svh;
+  background-image:radial-gradient(60rem 34rem at 50% -8rem,rgba(247,201,72,.28),transparent 70%)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.col{width:min(760px,100% - 2rem);margin-inline:auto}
+
+header{padding:1.2rem 0;display:flex;justify-content:space-between;align-items:center}
+header b{font:400 1.35rem var(--serif)}
+header a{font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid var(--lamp);color:var(--lamp);padding:.55rem 1rem;border-radius:999px}
+.intro{padding:clamp(2.5rem,8vh,5rem) 0 2.5rem;text-align:center}
+.intro h1{font:400 clamp(2.8rem,8.5vw,5.6rem)/1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.intro h1 em{font-style:normal;color:var(--lamp)}
+.intro p{margin:1.2rem auto 0;max-width:30rem;color:#cfe0d5;font-size:1.15rem}
+
+.thread{display:flex;flex-direction:column;gap:1.1rem;padding-bottom:1rem}
+.msg{max-width:88%;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.host{align-self:flex-start}
+.you{align-self:flex-end}
+.who{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a9c4b5;margin:0 0 .35rem .3rem}
+.you .who{text-align:right;margin:0 .3rem .35rem 0}
+.bub{padding:1.05rem 1.25rem;border-radius:22px}
+.host .bub{background:var(--cream);color:var(--ink);border-bottom-left-radius:4px}
+.you .bub{background:var(--hib);color:#fff;border-bottom-right-radius:4px;font-weight:500}
+.bub p+p{margin-top:.7rem}
+.bub strong{font-family:var(--serif);font-weight:400;font-size:1.15em}
+.pics{display:grid;gap:.5rem;margin-top:.9rem;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.pics img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.pics.one img{aspect-ratio:16/10}
+.tbl{margin-top:.8rem;border-top:1.5px solid rgba(26,42,34,.2)}
+.tbl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1.5px solid rgba(26,42,34,.2)}
+.tbl b{font-weight:700}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.acts a{background:var(--ink);color:var(--cream);text-decoration:none;font-weight:700;padding:.7rem 1.1rem;border-radius:999px;font-size:.95rem}
+.acts a:first-child{background:#1E7D4F}
+.dots{display:inline-flex;gap:5px;padding:.2rem 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.35;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:1;transform:translateY(-3px)}}
+
+.tray{position:sticky;bottom:0;padding:1rem 0 4.4rem;background:linear-gradient(180deg,transparent,var(--night) 28%)}
+.tray p{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a9c4b5;margin-bottom:.6rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{background:var(--night2);color:var(--cream);border:1.5px solid rgba(255,245,225,.4);border-radius:999px;padding:.65rem 1.05rem;cursor:pointer;font-weight:500;transition:background .2s,border-color .2s,transform .2s}
+.chip:hover{background:#21503C;border-color:var(--cream);transform:translateY(-2px)}
+.chip.go{background:var(--lamp);color:var(--ink);border-color:var(--lamp);font-weight:700}
+.chip.go:hover{background:#ffd866}
+@media(max-width:700px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding:0 1rem .3rem;scroll-snap-type:x proximity}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;scroll-snap-align:start}
+  .chip.go{order:-1}
+  .msg{max-width:94%}
+}
+@media(prefers-reduced-motion:reduce){.msg{animation:none}.dots i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="col">
+  <header><b>Talanoa Fales</b><a href="tel:+68521634">Call +685 21634</a></header>
+  <section class="intro">
+    <h1>Pull up a chair. <em>Ask us anything.</em></h1>
+    <p>Talanoa means to talk. So this is a conversation. Pick a question and we'll answer it.</p>
+  </section>
+  <main class="thread" id="thread" aria-live="polite"></main>
+  <div class="tray">
+    <p id="trayLabel">Ask us</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <noscript><p>Talanoa Fales Accommodation, Moamoa Road, Apia, Samoa. Phone +685 21634 or email bookings@talanoafales.com.</p></noscript>
+</div>
+
+<script>
+(function(){
+  var P={hero:'https://talanoafales.zohosites.com/313441408_590357289555946_1301146278017625005_n.jpg',bed:'https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/3.jpeg',table:'https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/456588253_1213142869810523_1389075158192682925_n.jpg',kitchen:'https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457143337_866750928318639_958515478434985125_n.jpg',team:'https://talanoafales.zohosites.com/434107357_884299636828375_6786625124103850050_n.jpg',garden:'https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457528415_1265248868180431_6586022092553237443_n.jpg',falesamoa:'https://talanoafales.zohosites.com/27.jpg',sign:'https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457494656_1292118685531745_3503217576367281383_n.jpg',swans:'https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/456473205_534959375863495_4329573485904879835_n.jpg',steps:'https://talanoafales.zohosites.com/photoset/Accommodations%20Gallery/457220451_916386410352214_769825753545121379_n.jpg'};
+  function pics(list){return '<div class="pics'+(list.length===1?' one':'')+'">'+list.map(function(p){return '<img src="'+p[0]+'" alt="'+p[1]+'">'}).join('')+'</div>'}
+  var QA=[
+    {q:"What's a fale like inside?",a:"<p>Open-plan under a timber roof, and all yours. Each one has air-con, an ensuite with hot water, a kitchenette, a TV and a verandah facing the garden.</p><p>The curtains and bed linen are <i>elei</i>, printed by hand here in Samoa.</p>"+pics([[P.bed,'A fale bedroom with blue frangipani-print curtains'],[P.table,'The dining table and kitchenette inside a fale']])},
+    {q:"How much is it?",a:"<p>Prices are in Samoan tala, per night.</p><div class='tbl'><div><span>Fale for one</span><b>$150</b></div><div><span>Fale for two</span><b>$200</b></div><div><span>Each extra guest, up to four</span><b>$30</b></div><div><span>Special on now, two guests</span><b>$170</b></div></div><p>Tell us your dates and we'll confirm which rate applies.</p>"},
+    {q:"Where exactly are you?",a:"<p>Moamoa Road, in a quiet suburb at the foot of Mt Vaea. Town is close, and the bus costs about two tala.</p><div class='tbl'><div><span>Apia town</span><b>10 min drive</b></div><div><span>Faleata Sports Complex</span><b>5 min drive</b></div><div><span>Papase'ea Sliding Rocks</span><b>6 km</b></div><div><span>Fagali'i Airport</span><b>7 km</b></div><div><span>Faleolo International</span><b>29 km</b></div></div>"+pics([[P.sign,'The carved Talanoa Fales sign at the entrance']])},
+    {q:"What does talanoa mean?",a:"<p><strong>To talk.</strong> To swap stories with no agenda and no clock.</p><p>Jacinta and Seumanu built this place as a labour of love, and named it for what they hoped would happen on the verandahs. It does, most evenings.</p>"},
+    {q:"Is there food?",a:"<p>Your fale has a fridge, gas stove, microwave and kettle, and we leave breakfast items for your first morning. A supermarket is within walking distance.</p><p>Also, the garden is full of fruit trees. If it's ripe, pick it.</p>"+pics([[P.kitchen,'A fale kitchenette with fridge, stove and kettle'],[P.falesamoa,'Fruit and hibiscus on a table in the open Fale Samoa']])},
+    {q:"Who runs the place?",a:"<p>Jacinta and Seumanu own it, and the team is here every day. They'll show you the grounds, book your taxi and tell you which beach is worth the drive.</p><p>Guests rate the staff <strong>9.8 out of 10</strong> on Booking.com.</p>"+pics([[P.team,'Three of the team in green uniforms and flower crowns']])},
+    {q:"What do other guests say?",a:"<p><strong>9.2 out of 10</strong> on Booking.com from 34 verified stays, and 4.8 out of 5 on Tripadvisor.</p><p>The things people mention most: the hosts, waking up to birds, how spacious the fales are, and evenings on the verandah.</p>"},
+    {q:"Is it safe and quiet?",a:"<p>Yes to both. The property is fenced private land with security cameras and a guard on site. No parties, no pets, no smoking inside. Mornings are mostly birds.</p>"+pics([[P.garden,'A pink fale in a quiet flowering garden']])},
+    {q:"Can I pay by card?",a:"<p>Not yet. It's cash on arrival or a bank transfer. Check-in is from 2 pm and check-out is by 10:30 am.</p>"}
+  ];
+  var BOOK="<p>Lovely. Send us your dates and how many are coming, and we'll reply with your fale and the price.</p><div class='acts'><a href=\"https://wa.me/6857222571?text=Talofa!%20I'd%20like%20to%20book%20a%20fale.\" target='_blank' rel='noopener'>Message on WhatsApp</a><a href='mailto:bookings@talanoafales.com?subject=Booking%20enquiry'>Email bookings</a><a href='tel:+68521634'>Call +685 21634</a></div>";
+  var thread=document.getElementById('thread'),chips=document.getElementById('chips'),label=document.getElementById('trayLabel');
+  var quick=matchMedia('(prefers-reduced-motion: reduce)').matches, busy=false;
+  function add(side,html){var m=document.createElement('div');m.className='msg '+side;m.innerHTML='<p class="who">'+(side==='you'?'You':'Talanoa Fales')+'</p><div class="bub">'+html+'</div>';thread.appendChild(m);return m}
+  function reply(html,scroll){
+    busy=true;
+    var m=add('host','<span class="dots" aria-label="Typing"><i></i><i></i><i></i></span>');
+    setTimeout(function(){m.querySelector('.bub').innerHTML=html;busy=false;if(scroll)m.scrollIntoView({behavior:quick?'auto':'smooth',block:'start'})},quick?0:850);
+  }
+  function ask(text,html){if(busy)return;var y=add('you','<p>'+text+'</p>');y.scrollIntoView({behavior:quick?'auto':'smooth',block:'center'});reply(html,true)}
+  function draw(){
+    chips.innerHTML='';
+    QA.forEach(function(item,i){if(item.done)return;var b=document.createElement('button');b.className='chip';b.textContent=item.q;b.onclick=function(){if(busy)return;item.done=true;ask(item.q,item.a);draw()};chips.appendChild(b)});
+    var g=document.createElement('button');g.className='chip go';g.textContent="I'd like to book";g.onclick=function(){ask("I'd like to book.",BOOK)};chips.appendChild(g);
+    if(QA.every(function(x){return x.done}))label.textContent="That's everything. Ready when you are";
+  }
+  reply("<p><strong>Talofa lava!</strong> Welcome to Talanoa Fales: six garden fales at the foot of Mt Vaea, ten minutes from Apia.</p>"+pics([[P.hero,'A garden fale behind palms and bright tropical plants']])+"<p style='margin-top:.9rem'>What would you like to know?</p>",false);
+  draw();
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
