@@ -32,6 +32,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Redeemer Visuals | https://mockups.getsynca.com.au/redeemer-visuals/ |
 | Revus: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/revus/ |
 | Stan Walker: Kāinga (concept pitch) | https://mockups.getsynca.com.au/stan-walker/ |
+| Tausami Time: island food truck (concept pitch) | https://mockups.getsynca.com.au/tausami-time/ |
 | Tenelle: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tenelle/ |
 | TheWesternGuide (concept pitch) | https://mockups.getsynca.com.au/the-western-guide/ |
 | Tomorrow People | https://mockups.getsynca.com.au/tomorrow-people/ |

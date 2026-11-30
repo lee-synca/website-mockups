@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tausami Time | Samoan Island Street Food, Melton</title>
+<meta name="description" content="Family-run Samoan food truck at 156 High St, Melton. Tausami Plates, lamb ribs, oka, panikeke and vai mago, made fresh daily. Catering available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Yellowtail&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#080F2B;
+  --indigo:#111A47;
+  --panel:#0D1538;
+  --orange:#FF8A1F;
+  --green:#3DFF6E;
+  --pink:#FF4F8B;
+  --cream:#FFF1D6;
+  --muted:#9AA3CF;
+  --line:rgba(255,241,214,.14);
+  --neon:"Tilt Neon",system-ui,sans-serif;
+  --script:"Yellowtail",cursive;
+  --body:"Familjen Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:18px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:4px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+
+/* ---------- neon primitives ---------- */
+.tube-o{color:#FFE9CC;text-shadow:0 0 4px #fff,0 0 12px var(--orange),0 0 28px var(--orange),0 0 70px rgba(255,138,31,.75),0 0 130px rgba(255,138,31,.4)}
+.tube-g{color:#EFFFF3;text-shadow:0 0 4px #fff,0 0 10px var(--green),0 0 24px var(--green),0 0 60px rgba(61,255,110,.6)}
+.script{font-family:var(--script);font-weight:400}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:linear-gradient(rgba(8,15,43,.92),rgba(8,15,43,0));transition:background .3s}
+.nav.solid{background:rgba(8,15,43,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .brand{font-family:var(--neon);font-size:22px;letter-spacing:.06em;text-decoration:none;color:var(--orange)}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--green)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.pill.open{color:var(--green)}
+.pill.closed{color:var(--muted)}
+.pill.closed i{box-shadow:none}
+@media(max-width:820px){.nav ul li:not(.keep){display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 24px 90px;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 45% at 50% 42%,rgba(255,138,31,.20),transparent 70%),
+  radial-gradient(40% 30% at 50% 78%,rgba(61,255,110,.10),transparent 70%),
+  linear-gradient(#0B1338,#060B22)}
+.stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 78% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 64% 30%,#fff5,transparent),radial-gradient(1px 1px at 30% 8%,#fff7,transparent),radial-gradient(1px 1px at 90% 40%,#fff5,transparent),radial-gradient(1px 1px at 6% 52%,#fff4,transparent),radial-gradient(1.5px 1.5px at 45% 14%,#fff6,transparent)}
+.palm{position:absolute;bottom:-20px;width:min(34vw,420px);z-index:-1;color:#050920}
+.palm.l{left:-4vw}.palm.r{right:-4vw;transform:scaleX(-1)}
+.hero .kicker{font-size:15px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.sign{margin:18px 0 6px}
+.sign h1{font-family:var(--neon);font-weight:400;font-size:clamp(64px,15.5vw,230px);line-height:.88;letter-spacing:.02em;text-transform:uppercase}
+.sign h1 span{display:block}
+.sign .sub{font-size:clamp(34px,6vw,84px);line-height:1;margin-top:.12em;transform:rotate(-4deg)}
+.flick{animation:flick 2.4s linear 1 both}
+.flick2{animation:flick 2.4s linear .5s 1 both}
+@keyframes flick{0%,6%{opacity:.08;text-shadow:none}7%{opacity:1}9%{opacity:.1;text-shadow:none}16%{opacity:.1;text-shadow:none}17%{opacity:1}22%{opacity:1}23%{opacity:.25;text-shadow:none}26%,100%{opacity:1}}
+.clock{margin-top:44px;display:grid;gap:14px;justify-items:center}
+.clock .now{font-size:clamp(18px,2.2vw,24px);color:var(--cream)}
+.clock .now b{font-variant-numeric:tabular-nums;font-weight:700}
+.status{font-family:var(--neon);font-size:clamp(22px,3.2vw,38px);letter-spacing:.06em;text-transform:uppercase;padding:12px 28px;border-radius:14px;border:2.5px solid currentColor}
+.status.open{color:var(--green);box-shadow:0 0 14px var(--green),inset 0 0 14px rgba(61,255,110,.5);text-shadow:0 0 10px var(--green)}
+.status.closed{color:#5B6499;border-color:#333C72}
+.status-note{color:var(--muted);font-size:16px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:.04em;padding:15px 26px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn.fill{background:var(--orange);color:#1B0E00}
+.btn.fill:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,138,31,.6)}
+.btn.line{border:1.5px solid var(--cream)}
+.btn.line:hover{border-color:var(--green);color:var(--green)}
+
+/* ---------- ticker ---------- */
+.ticker{border-block:1px solid var(--line);background:var(--indigo);overflow:hidden;white-space:nowrap;padding:14px 0}
+.ticker div{display:inline-block;animation:slide 38s linear infinite;font-family:var(--neon);font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.ticker em{font-style:normal;color:var(--green);margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(80px,11vw,150px) 0}
+.eyebrow{font-family:var(--script);font-size:34px;color:var(--green);line-height:1}
+h2{font-family:var(--neon);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6.4vw,84px);line-height:.95;letter-spacing:.02em;margin:10px 0 22px}
+.lede{max-width:56ch;color:#D9DCF2;font-size:20px}
+
+/* ---------- plate ---------- */
+.plate-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:center;margin-top:50px}
+.plate{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
+.plate svg{width:100%;height:100%;overflow:visible}
+.plate .rim{fill:none;stroke:var(--cream);stroke-width:2;opacity:.25}
+.seg{fill:var(--panel);stroke:var(--orange);stroke-width:2.5;cursor:pointer;transition:fill .25s,filter .25s;outline:none}
+.seg.on{fill:var(--orange);filter:drop-shadow(0 0 18px rgba(255,138,31,.85))}
+.seg:focus-visible{stroke:var(--green);stroke-width:5}
+.seg-label{font-family:var(--neon);font-size:17px;letter-spacing:.06em;text-transform:uppercase;fill:var(--cream);text-anchor:middle;pointer-events:none;transition:fill .25s}
+.seg-label.on{fill:#1B0E00}
+.plate .hub{fill:var(--night);stroke:var(--green);stroke-width:2.5;filter:drop-shadow(0 0 10px rgba(61,255,110,.6))}
+.plate .hub-t{font-family:var(--script);font-size:30px;fill:var(--green);text-anchor:middle}
+.plate-list{list-style:none;display:grid;gap:4px;margin-top:26px}
+.plate-list button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:16px 18px;border-left:3px solid var(--line);transition:border-color .25s,background .25s}
+.plate-list button:focus-visible{outline:3px solid var(--green)}
+.plate-list b{display:block;font-family:var(--neon);font-weight:400;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+.plate-list span{display:block;color:var(--muted);font-size:16px;max-height:0;overflow:hidden;transition:max-height .3s}
+.plate-list .on{border-color:var(--orange);background:rgba(255,138,31,.07)}
+.plate-list .on b{color:var(--orange)}
+.plate-list .on span{max-height:80px}
+.feeds{margin-top:26px;padding:18px 20px;border:1px dashed rgba(61,255,110,.5);border-radius:14px;color:#D9DCF2;font-size:16px}
+.feeds strong{color:var(--green)}
+@media(max-width:860px){.plate-grid{grid-template-columns:1fr}}
+
+/* ---------- photo strip ---------- */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,30px);margin-top:clamp(60px,8vw,100px)}
+.shot{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--orange);box-shadow:0 0 22px rgba(255,138,31,.3);aspect-ratio:1;background:var(--panel)}
+.shot:nth-child(2){border-color:var(--green);box-shadow:0 0 22px rgba(61,255,110,.25);transform:translateY(26px)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.shot:hover img{transform:scale(1.05)}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(8,15,43,.92));font-family:var(--neon);font-size:clamp(16px,2vw,24px);letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:700px){.shots{grid-template-columns:1fr}.shot:nth-child(2){transform:none}}
+
+/* ---------- menu board ---------- */
+.menu{background:var(--indigo);border-block:1px solid var(--line)}
+.board{margin-top:50px;columns:2;column-gap:clamp(30px,6vw,80px)}
+.group{break-inside:avoid;margin-bottom:44px}
+.group h3{font-family:var(--script);font-weight:400;font-size:38px;color:var(--orange);line-height:1;margin-bottom:10px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item h4{font-family:var(--neon);font-weight:400;font-size:25px;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item p{color:var(--muted);font-size:16px;margin-top:2px}
+.tag{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--green);border:1px solid currentColor;border-radius:999px;padding:2px 9px;text-transform:uppercase}
+.menu-foot{margin-top:6px;color:var(--muted);font-size:15px}
+@media(max-width:760px){.board{columns:1}}
+
+/* ---------- find ---------- */
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);margin-top:50px;align-items:start}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:15px 10px;border-bottom:1px solid var(--line);font-size:18px}
+.hours td:first-child{font-family:var(--neon);text-transform:uppercase;letter-spacing:.06em;width:44%}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.off td{color:#5E6796}
+.hours tr.today td{color:var(--green)}
+.hours tr.today td:first-child::after{content:"today";font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.12em;margin-left:10px;border:1px solid currentColor;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.note{color:var(--muted);font-size:15px;margin-top:16px}
+.spot{border:2px solid var(--orange);border-radius:22px;padding:34px;box-shadow:0 0 26px rgba(255,138,31,.28),inset 0 0 26px rgba(255,138,31,.08)}
+.spot .addr{font-family:var(--neon);font-size:clamp(34px,4.4vw,54px);line-height:1;text-transform:uppercase;margin:6px 0 4px}
+.spot p{color:#D9DCF2}
+.spot .cta{justify-content:flex-start;margin-top:24px}
+@media(max-width:860px){.find-grid{grid-template-columns:1fr}}
+
+/* ---------- catering ---------- */
+.cater{background:linear-gradient(160deg,#16215A,#0A1130);border-block:1px solid var(--line)}
+.cater-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,80px);align-items:end}
+.occasions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.occasions li{list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
+.contact-card{display:grid;gap:14px}
+.contact-card a{display:block;text-decoration:none;padding:20px 22px;border:1px solid var(--line);border-radius:16px;transition:border-color .2s,transform .2s}
+.contact-card a:hover{border-color:var(--green);transform:translateX(4px)}
+.contact-card small{display:block;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.contact-card span{font-family:var(--neon);font-size:clamp(20px,2.4vw,28px);letter-spacing:.03em;word-break:break-word}
+@media(max-width:860px){.cater-grid{grid-template-columns:1fr}}
+
+/* ---------- word / story ---------- */
+.word-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:center}
+.score{text-align:center}
+.score .n{font-family:var(--neon);font-size:clamp(110px,16vw,200px);line-height:.85}
+.score p{color:var(--muted);margin-top:14px}
+blockquote{font-family:var(--script);font-size:clamp(34px,4.6vw,58px);line-height:1.1;color:var(--cream)}
+cite{display:block;font-family:var(--body);font-style:normal;font-size:15px;color:var(--muted);margin-top:14px;letter-spacing:.04em}
+.facts{list-style:none;margin-top:34px;display:grid;gap:12px;color:#D9DCF2}
+.facts li{padding-left:22px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+@media(max-width:860px){.word-grid{grid-template-columns:1fr}}
+
+.story{padding-top:0}
+.story-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,90px);align-items:center}
+.crew{border-radius:24px;overflow:hidden;border:2px solid var(--green);box-shadow:0 0 30px rgba(61,255,110,.25);transform:rotate(-2deg);aspect-ratio:4/5}
+.crew img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
+.story p{max-width:44ch;font-size:clamp(22px,2.6vw,30px);line-height:1.4}
+@media(max-width:860px){.story-grid{grid-template-columns:1fr}.crew{max-width:420px}}
+.story .since{margin-top:26px;color:var(--muted);font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+
+footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .brand{font-family:var(--neon);font-size:26px;color:var(--orange)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:var(--green)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .flick,.flick2,.ticker div{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">TAUSAMI TIME</a>
+  <ul>
+    <li><a href="#plate">The Plate</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#find">Find the truck</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li class="keep"><span class="pill closed" id="navPill"><i></i><span>Checking</span></span></li>
+  </ul>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <svg class="palm l" viewBox="0 0 400 420" aria-hidden="true"><g fill="currentColor"><path d="M150 420c8-120 22-210 60-290l14 6c-30 84-38 170-36 284z"/><path d="M214 132C160 70 86 60 20 96c70-10 128 6 178 50zM214 132c-8-70 26-118 96-132-50 34-70 78-74 132zM216 134c62-34 126-22 172 34-58-34-110-38-164-16zM212 136c-74-8-132 26-156 96 42-56 92-80 160-80zM218 138c58 20 86 70 80 140-18-62-48-98-92-122z"/></g></svg>
+  <svg class="palm r" viewBox="0 0 400 420" aria-hidden="true"><g fill="currentColor"><path d="M150 420c8-120 22-210 60-290l14 6c-30 84-38 170-36 284z"/><path d="M214 132C160 70 86 60 20 96c70-10 128 6 178 50zM214 132c-8-70 26-118 96-132-50 34-70 78-74 132zM216 134c62-34 126-22 172 34-58-34-110-38-164-16zM212 136c-74-8-132 26-156 96 42-56 92-80 160-80zM218 138c58 20 86 70 80 140-18-62-48-98-92-122z"/></g></svg>
+
+  <div>
+    <p class="kicker">156 High St, Melton</p>
+    <div class="sign">
+      <h1 class="tube-o flick"><span>Tausami</span><span>Time</span></h1>
+      <p class="sub script tube-g flick2">Island Street Food</p>
+    </div>
+    <div class="clock" aria-live="polite">
+      <p class="now">It's <b id="clockTime">--:--</b> in Melton.</p>
+      <p class="status closed" id="status">Checking the window</p>
+      <p class="status-note" id="statusNote">&nbsp;</p>
+    </div>
+    <div class="cta">
+      <a class="btn fill" href="#menu">See the menu</a>
+      <a class="btn line" href="#find">Find the truck</a>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div>
+  Talofa lava<em>✺</em>Samoan food, made fresh daily<em>✺</em>Lamb ribs<em>✺</em>Oka<em>✺</em>Panikeke<em>✺</em>Vai mago<em>✺</em>Family run since 2023<em>✺</em>
+  Talofa lava<em>✺</em>Samoan food, made fresh daily<em>✺</em>Lamb ribs<em>✺</em>Oka<em>✺</em>Panikeke<em>✺</em>Vai mago<em>✺</em>Family run since 2023<em>✺</em>
+</div></div>
+
+<section id="plate">
+  <div class="wrap">
+    <p class="eyebrow">The one everyone orders</p>
+    <h2>The Tausami Plate</h2>
+    <p class="lede">Five things on one plate, the way a Samoan family table does it. Tap around to see what you're getting.</p>
+    <div class="plate-grid">
+      <div class="plate reveal">
+        <svg viewBox="-260 -260 520 520" role="group" aria-label="The Tausami Plate, five parts">
+          <circle class="rim" r="252"/>
+          <g id="segs"></g>
+          <circle class="hub" r="74"/>
+          <text class="hub-t" y="-2">Tausami</text>
+          <text class="hub-t" y="28">Plate</text>
+        </svg>
+      </div>
+      <div class="reveal">
+        <ul class="plate-list" id="plateList"></ul>
+        <p class="feeds"><strong>How far does it go?</strong> One family ordered three plates for two adults, two teenagers and a child, and still had lunch for the next day.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="shot reveal"><img src="img/plate.jpg" alt="A Tausami Plate with lamb ribs, chicken wings, crab salad and potato salad" loading="lazy"><figcaption>The Tausami Plate</figcaption></figure>
+      <figure class="shot reveal"><img src="img/ribs.jpg" alt="Marinated lamb ribs on chips" loading="lazy"><figcaption>Lamb ribs &amp; chips</figcaption></figure>
+      <figure class="shot reveal"><img src="img/wings.jpg" alt="Seasoned chicken wings on chips with TT sauce" loading="lazy"><figcaption>Chicken wings &amp; chips</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <p class="eyebrow">At the window</p>
+    <h2>The menu</h2>
+    <p class="lede">Island street food, made fresh daily. Ask at the window for today's prices and what's just come off the grill.</p>
+    <div class="board">
+      <div class="group reveal">
+        <h3>Mains</h3>
+        <div class="item"><h4>Tausami Time Plate <span class="tag">Most loved</span></h4><p>Marinated lamb ribs, red seasoned chicken wings, chop suey, crabmeat salad, with rice or potato salad.</p></div>
+        <div class="item"><h4>Lamb Ribs &amp; Chips</h4><p>Marinated lamb ribs with chips or rice, sour cream and tomato sauce.</p></div>
+        <div class="item"><h4>Chicken Wings &amp; Chips</h4><p>Seasoned wings, chips and our TT sauce.</p></div>
+        <div class="item"><h4>Fish &amp; Chips</h4></div>
+        <div class="item"><h4>Island Snack</h4></div>
+      </div>
+      <div class="group reveal">
+        <h3>For the kids</h3>
+        <div class="item"><h4>Corndog &amp; Chips</h4><p>With tomato sauce and a juice box.</p></div>
+        <div class="item"><h4>Nuggets &amp; Chips</h4><p>With tomato sauce and a juice box.</p></div>
+      </div>
+      <div class="group reveal">
+        <h3>On the side</h3>
+        <div class="item"><h4>Oka <span class="tag">Favourite</span></h4><p>Raw fish, island style.</p></div>
+        <div class="item"><h4>Lamb Buns</h4><p>Steamed or fried. Sold by the piece.</p></div>
+        <div class="item"><h4>Moon Pie</h4></div>
+      </div>
+      <div class="group reveal">
+        <h3>Something sweet</h3>
+        <div class="item"><h4>Panikeke</h4><p>Samoan pancakes fried golden. Plain, Nutella or jam.</p></div>
+        <div class="item"><h4>Brownies</h4></div>
+      </div>
+      <div class="group reveal">
+        <h3>To drink</h3>
+        <div class="item"><h4>Vai Mago</h4><p>Mango otai, by the litre.</p></div>
+        <div class="item"><h4>Watermelon Vai Meleni</h4></div>
+        <div class="item"><h4>Soft drinks &amp; water</h4></div>
+      </div>
+    </div>
+    <p class="menu-foot">Staying in? <a href="https://www.doordash.com/en-AU/store/tausami-time-island-foodtruck-melton-31879059" target="_blank" rel="noopener">Order delivery on DoorDash</a>.</p>
+  </div>
+</section>
+
+<section id="find">
+  <div class="wrap">
+    <p class="eyebrow">Look for the lights</p>
+    <h2>Find the truck</h2>
+    <div class="find-grid">
+      <div class="reveal">
+        <table class="hours" id="hours">
+          <tr data-d="Mon" class="off"><td>Monday</td><td>Resting</td></tr>
+          <tr data-d="Tue" class="off"><td>Tuesday</td><td>Resting</td></tr>
+          <tr data-d="Wed"><td>Wednesday</td><td>12pm – 4pm, 5pm – 10pm</td></tr>
+          <tr data-d="Thu"><td>Thursday</td><td>12pm – 4pm, 5pm – 10pm</td></tr>
+          <tr data-d="Fri"><td>Friday</td><td>12pm – 4pm, 5pm – 10pm</td></tr>
+          <tr data-d="Sat"><td>Saturday</td><td>12pm – 10pm</td></tr>
+          <tr data-d="Sun" class="off"><td>Sunday</td><td>Resting</td></tr>
+        </table>
+        <p class="note">Hours can shift week to week for events and catering. We post each week's trading hours on <a href="https://www.instagram.com/tausamitime/" target="_blank" rel="noopener">Instagram</a>.</p>
+      </div>
+      <div class="spot reveal">
+        <p class="eyebrow">Parked at</p>
+        <p class="addr tube-o">156 High St<br>Melton</p>
+        <p>Victoria 3337. Pull up, order at the window, eat while it's hot.</p>
+        <div class="cta">
+          <a class="btn fill" href="https://www.google.com/maps/search/?api=1&query=156+High+Street+Melton+VIC+3337" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn line" href="tel:+61484360733">Call 0484 360 733</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cater" id="catering">
+  <div class="wrap cater-grid">
+    <div class="reveal">
+      <p class="eyebrow">We come to you</p>
+      <h2>Catering</h2>
+      <p class="lede">Feeding a crowd is what Samoan food is for. Tell us the date, the place and how many are coming, and we'll sort the spread.</p>
+      <ul class="occasions">
+        <li>Weddings</li><li>Birthdays</li><li>Church &amp; community</li><li>Work lunches</li><li>Sports clubs</li><li>Festivals &amp; markets</li>
+      </ul>
+    </div>
+    <div class="contact-card reveal">
+      <a href="mailto:tausamitime@gmail.com?subject=Catering%20enquiry"><small>Email your date</small><span>tausamitime@gmail.com</span></a>
+      <a href="tel:+61484360733"><small>Call or text</small><span>0484 360 733</span></a>
+      <a href="https://www.instagram.com/tausamitime/" target="_blank" rel="noopener"><small>Message us</small><span>@tausamitime</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="word">
+  <div class="wrap word-grid">
+    <div class="score reveal">
+      <p class="n tube-g">4.8</p>
+      <p>out of 5 from 50+ DoorDash ratings</p>
+    </div>
+    <div class="reveal">
+      <blockquote>“Tausami Time never disappoints!!”</blockquote>
+      <cite>Agnes T, regular at the truck</cite>
+      <ul class="facts">
+        <li>Ribs that customers describe as falling off the bone.</li>
+        <li>Portions big enough that leftovers are part of the plan.</li>
+        <li>Regulars who stop in on the way home from work.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap story-grid">
+    <figure class="crew reveal"><img src="img/crew.jpg" alt="The Tausami Time crew standing in front of the food truck" loading="lazy"></figure>
+    <div class="reveal">
+      <p class="eyebrow">Talofa</p>
+      <p>We're a small family-run truck sharing the food we grew up on. Warm Pacific flavours, served with the hospitality that comes with them.</p>
+      <p class="since">Serving Melton since 18 November 2023</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">TAUSAMI TIME</span>
+    <nav aria-label="Social">
+      <a href="https://www.instagram.com/tausamitime/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/Tausami.Time/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.doordash.com/en-AU/store/tausami-time-island-foodtruck-melton-31879059" target="_blank" rel="noopener">DoorDash</a>
+      <a href="mailto:tausamitime@gmail.com">Email</a>
+    </nav>
+    <span>156 High St, Melton VIC 3337</span>
+  </div>
+</footer>
+
+<script>
+/* ---- trading hours, Melbourne time ---- */
+const HOURS={Wed:[[12,16],[17,22]],Thu:[[12,16],[17,22]],Fri:[[12,16],[17,22]],Sat:[[12,22]]};
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const FULL={Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'};
+const fmtH=h=>(h%12||12)+(h<12?'am':'pm');
+function melb(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {day:p.weekday,h:+p.hour,m:+p.minute};
+}
+function tick(){
+  const {day,h,m}=melb(), t=h+m/60;
+  document.getElementById('clockTime').textContent=(h%12||12)+':'+String(m).padStart(2,'0')+(h<12?'am':'pm');
+  const today=HOURS[day]||[];
+  const cur=today.find(s=>t>=s[0]&&t<s[1]);
+  const st=document.getElementById('status'),note=document.getElementById('statusNote'),pill=document.getElementById('navPill');
+  if(cur){
+    st.className='status open';st.textContent="Open. It's Tausami Time";
+    note.textContent='Window closes at '+fmtH(cur[1])+'.';
+    pill.className='pill open';pill.lastElementChild.textContent='Open now';
+  }else{
+    let next=today.find(s=>s[0]>t), label;
+    if(next) label=fmtH(next[0])+' today';
+    else for(let i=1;i<=7;i++){const d=DAYS[(DAYS.indexOf(day)+i)%7];if(HOURS[d]){label=(i===1?'tomorrow':FULL[d])+' at '+fmtH(HOURS[d][0][0]);break}}
+    st.className='status closed';st.textContent='Closed right now';
+    note.textContent='Back '+(next?'at ':'')+label+'.';
+    pill.className='pill closed';pill.lastElementChild.textContent='Closed';
+  }
+  document.querySelectorAll('#hours tr').forEach(r=>r.classList.toggle('today',r.dataset.d===day));
+}
+tick();setInterval(tick,20000);
+
+/* ---- the plate ---- */
+const PARTS=[
+  ['Lamb ribs','Marinated, then cooked until they come away from the bone.'],
+  ['Chicken wings','Red seasoned wings, sticky and a little smoky.'],
+  ['Chop suey','Sapasui. Glass noodles in a dark, garlicky sauce.'],
+  ['Crab salad','Cool, creamy crabmeat salad to cut through the meat.'],
+  ['Rice or potato salad','Your call. Either one soaks up the sauce.']
+];
+const NS='http://www.w3.org/2000/svg',segs=document.getElementById('segs'),list=document.getElementById('plateList');
+const pt=(r,a)=>[(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)];
+let active=0,auto;
+PARTS.forEach((p,i)=>{
+  const a0=-Math.PI/2+i*2*Math.PI/5+.02,a1=-Math.PI/2+(i+1)*2*Math.PI/5-.02,R=236,r=86;
+  const d=`M${pt(R,a0)}A${R} ${R} 0 0 1 ${pt(R,a1)}L${pt(r,a1)}A${r} ${r} 0 0 0 ${pt(r,a0)}Z`;
+  const path=document.createElementNS(NS,'path');
+  path.setAttribute('d',d);path.setAttribute('class','seg');path.setAttribute('tabindex','0');path.setAttribute('role','button');path.setAttribute('aria-label',p[0]);
+  const [lx,ly]=pt(164,(a0+a1)/2),tx=document.createElementNS(NS,'text');
+  tx.setAttribute('class','seg-label');
+  const words=p[0].split(' or ');
+  if(words.length>1){tx.innerHTML=`<tspan x="${lx}" y="${ly-6}">${words[0]} or</tspan><tspan x="${lx}" y="${+ly+14}">${words[1]}</tspan>`}
+  else{tx.setAttribute('x',lx);tx.setAttribute('y',+ly+6);tx.textContent=p[0]}
+  segs.append(path,tx);
+  const li=document.createElement('li');
+  li.innerHTML=`<button type="button"><b>${p[0]}</b><span>${p[1]}</span></button>`;
+  list.append(li);
+  const pick=()=>{clearInterval(auto);show(i)};
+  [path,li.firstChild].forEach(el=>{el.addEventListener('click',pick);el.addEventListener('mouseenter',pick);el.addEventListener('focus',pick)});
+  path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+});
+function show(i){
+  active=i;
+  segs.querySelectorAll('.seg').forEach((s,n)=>s.classList.toggle('on',n===i));
+  segs.querySelectorAll('.seg-label').forEach((s,n)=>s.classList.toggle('on',n===i));
+  list.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('on',n===i));
+}
+show(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches) auto=setInterval(()=>show((active+1)%PARTS.length),2600);
+
+/* ---- nav + reveals ---- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
