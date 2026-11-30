@@ -173,6 +173,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .msg,.pic{animation:none;opacity:1;transform:none}
   .btn,.job{transition:none}
 }
+
+/* example photos */
+.eg{position:relative}
+.eg::after{content:"Example photo";position:absolute;left:10px;top:10px;background:rgba(255,255,255,.93);color:#2a2f3a;font:600 11px/1 system-ui,sans-serif;padding:5px 9px;border-radius:99px;pointer-events:none;z-index:2;letter-spacing:0;text-transform:none}
+.encphotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.encphotos figure{margin:0;border-radius:24px;overflow:hidden}
+.encphotos figure:first-child{grid-column:1/-1}
+.encphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ba figure{margin:0;background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(16,32,63,.14)}
+.ba .pair{position:relative}
+.ba img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.ba .tg{position:absolute;bottom:10px;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:99px;color:#fff;background:#10203f}
+.ba .tg.b{left:10px}
+.ba .tg.a{left:calc(50% + 10px);background:#1f4fb5}
+.ba figcaption{padding:14px 16px 16px;font-size:.95rem;color:#55607a}
+.ba figcaption b{display:block;color:#141821;font-size:1.02rem;margin-bottom:2px}
+.meet{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.meet figure{margin:0;border-radius:24px;overflow:hidden;position:relative}
+.meet img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.meet figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(8,16,36,.82));color:#fff;font-weight:600}
+.meet .play{position:absolute;left:50%;top:46%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#1f4fb5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.meet .play::after{content:"";position:absolute;left:30px;top:22px;border-left:24px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+@media (max-width:900px){.ba,.meet{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -251,12 +275,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="lede">New mesh in the screens and doors you already have. No need to buy a whole new door. <span class="note">each card links to a service page</span></p>
     </div>
     <div class="jobs">
-      <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2024/10/Melbournes-Mesh-Flyscreen-Replacement-Experts.jpg" alt="Flyscreen with new mesh"><div><h3>Flyscreens</h3><p>Holes, tears and loose mesh replaced.</p></div></a>
-      <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2024/02/Mesh-Replacement-for-Security-Doors-2.jpg" alt="Security door with new mesh"><div><h3>Security door mesh</h3><p>Stainless or aluminium mesh, refitted.</p></div></a>
-      <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/04/Gallery-2.jpg" alt="Sliding screen door"><div><h3>Sliding screen doors</h3><p>Remeshed at your place.</p></div></a>
-      <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2024/02/Mesh-Replacement-for-Windows.jpg" alt="Window flyscreen"><div><h3>Window screens</h3><p>One window or the whole house.</p></div></a>
-      <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/09/Timber-Flyscreen-Door-Remesh.jpg" alt="Timber screen door"><div><h3>Timber screen doors</h3><p>Old doors kept, new mesh fitted.</p></div></a>
-      <a class="job" href="#quote"><img loading="lazy" src="https://remeshdoctor.com.au/wp-content/uploads/2023/04/Gallery-4.jpg" alt="Door lock and hinge"><div><h3>Locks, hinges &amp; new doors</h3><p>Repairs, plus new doors supplied and fitted.</p></div></a>
+      <a class="job eg" href="#quote"><img loading="lazy" src="../img/ph/svc-flyscreen.jpg" alt="Flyscreen with new mesh"><div><h3>Flyscreens</h3><p>Holes, tears and loose mesh replaced.</p></div></a>
+      <a class="job eg" href="#quote"><img loading="lazy" src="../img/ph/svc-security-door.jpg" alt="Security door with new mesh"><div><h3>Security door mesh</h3><p>Stainless or aluminium mesh, refitted.</p></div></a>
+      <a class="job eg" href="#quote"><img loading="lazy" src="../img/ph/svc-sliding.jpg" alt="Sliding screen door"><div><h3>Sliding screen doors</h3><p>Remeshed at your place.</p></div></a>
+      <a class="job eg" href="#quote"><img loading="lazy" src="../img/ph/svc-window.jpg" alt="Window flyscreen"><div><h3>Window screens</h3><p>One window or the whole house.</p></div></a>
+      <a class="job eg" href="#quote"><img loading="lazy" src="../img/ph/svc-timber.jpg" alt="Timber screen door"><div><h3>Timber screen doors</h3><p>Old doors kept, new mesh fitted.</p></div></a>
+      <a class="job eg" href="#quote"><img loading="lazy" src="../img/ph/svc-lock.jpg" alt="Door lock and hinge"><div><h3>Locks, hinges &amp; new doors</h3><p>Repairs, plus new doors supplied and fitted.</p></div></a>
     </div>
   </div>
 </section>
@@ -275,22 +299,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <p style="margin-top:14px"><span class="note" style="margin-left:0">Adam to confirm types built (porch, patio, balcony), mesh used, and supply photos</span></p>
         <a class="btn btn-ink" href="#quote" style="margin-top:22px">Ask about an enclosure</a>
     </div>
-    <svg viewBox="0 0 480 300" role="img" aria-label="Drawing of a house with a mesh security enclosure across the front porch">
-          <defs><pattern id="encmesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 .5H6M.5 0V6" stroke="#10203f" stroke-width=".9" opacity=".55"/></pattern></defs>
-          <rect width="480" height="300" fill="#ffd23f"/>
-          <rect y="250" width="480" height="50" fill="#1d7a4f"/>
-          <rect x="40" y="92" width="400" height="158" fill="#fffdf6"/>
-          <polygon points="18,96 240,22 462,96" fill="#10203f"/>
-          <rect x="68" y="140" width="56" height="62" fill="#fff" stroke="#10203f" stroke-width="3"/>
-          <rect x="356" y="140" width="56" height="62" fill="#fff" stroke="#10203f" stroke-width="3"/>
-          <rect x="150" y="120" width="180" height="130" fill="#26324f"/>
-          <rect x="214" y="150" width="52" height="100" fill="#1f4fb5"/>
-          <circle cx="257" cy="204" r="3" fill="#fff"/>
-          <rect x="150" y="120" width="180" height="130" fill="url(#encmesh)"/>
-          <g fill="none" stroke="#10203f" stroke-width="5"><rect x="150" y="120" width="180" height="130"/><path d="M208 120V250M272 120V250"/></g>
-          <rect x="262" y="180" width="6" height="22" rx="3" fill="#10203f"/>
-          <path d="M196 250h88l14 50H182z" fill="#fff" opacity=".55"/>
-        </svg>
+    <div class="encphotos">
+      <figure class="eg"><img loading="lazy" src="../img/ph/enc-porch.jpg" alt="Front porch closed in with a black framed mesh security enclosure"></figure>
+      <figure class="eg"><img loading="lazy" src="../img/ph/enc-patio.jpg" alt="Back patio enclosed with mesh panels and a sliding door"></figure>
+      <figure class="eg"><img loading="lazy" src="../img/ph/enc-entry.jpg" alt="Townhouse entry alcove closed off with a mesh panel and door"></figure>
+    </div>
   </div>
 </section>
 
@@ -310,7 +323,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="section" id="prices">
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>See the difference</h2>
+      <p class="lede">The same screen, before we arrived and after we left. <span class="note">Adam: about ten pairs like these, shot from the same spot, each with the suburb, door type and mesh used</span></p>
+    </div>
+    <div class="ba">
+      <figure><div class="pair eg"><img loading="lazy" src="../img/ph/ba-flyscreen.jpg" alt="Window flyscreen with a torn hole, then with new mesh"><span class="tg b">Before</span><span class="tg a">After</span></div><figcaption><b>Torn window flyscreen</b>Suburb · window screen · fibreglass mesh</figcaption></figure>
+      <figure><div class="pair eg"><img loading="lazy" src="../img/ph/ba-sliding.jpg" alt="Sliding screen door shredded by a dog, then repaired"><span class="tg b">Before</span><span class="tg a">After</span></div><figcaption><b>The dog went through it</b>Suburb · sliding door · tougher mesh</figcaption></figure>
+      <figure><div class="pair eg"><img loading="lazy" src="../img/ph/ba-security.jpg" alt="Old security door with damaged mesh, then with new mesh"><span class="tg b">Before</span><span class="tg a">After</span></div><figcaption><b>Tired security door</b>Suburb · security door · stainless mesh</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="meet">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Meet Adam</h2>
+      <p class="lede">One person and one van, carrying everything needed to fix your screen on the spot. <span class="note">Adam: a photo of you with the van, a few lines about your background, and a 30-second clip of a remesh</span></p>
+    </div>
+    <div class="meet">
+      <figure class="eg"><img loading="lazy" src="../img/ph/tradie-van.jpg" alt="Tradesman standing beside his van holding a roll of mesh"><figcaption>Adam and the van</figcaption></figure>
+      <figure class="eg"><img loading="lazy" src="../img/ph/video-poster.jpg" alt="Hands rolling spline into a flyscreen frame"><span class="play" aria-hidden="true"></span><figcaption>Watch how a screen is remeshed <span class="note">video goes here</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="prices">
   <div class="wrap two">
     <div>
       <h2>Rough prices</h2>
