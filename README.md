@@ -26,7 +26,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | MITI | https://mockups.getsynca.com.au/miti/ |
 | Needle Drop: marketing site, demo app and Control Centre | https://mockups.getsynca.com.au/needle-drop/ |
 | Needle Drop: DJ setup wizard and fan quick-buy (mockup) | https://mockups.getsynca.com.au/needle-drop/wizard/ |
-| Palms Pacific Supermarket: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/palms-pacific/ |
+| Palms Pacific Supermarket: six homepage concepts (concept pitch) | https://mockups.getsynca.com.au/palms-pacific/ |
 | Powerhouse Socials | https://mockups.getsynca.com.au/powerhouse-socials/ |
 | Redeemer Visuals | https://mockups.getsynca.com.au/redeemer-visuals/ |
 | Revus: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/revus/ |

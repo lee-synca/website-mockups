@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Palms Pacific Supermarket, Bidwill — Everything from boysenberry ripple to yam (concept 6)</title>
+<meta name="description" content="Concept 6 for Palms Pacific Supermarket (Norms' Store), Bidwill NSW. An A to Z of what's in Sydney's largest Pacific Island and New Zealand store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;700;800;900&family=Schibsted+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF6;
+  --cobalt:#1B3BDB;     /* shelf-label blue */
+  --cobalt-deep:#11258F;
+  --sun:#FFC629;
+  --red:#E11F26;
+  --ink:#0E1330;
+  --display:"Darker Grotesque",system-ui,sans-serif;
+  --body:"Schibsted Grotesk",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --pad:clamp(1.1rem,4.5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--paper);color:var(--cobalt);font-family:var(--body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2{font-family:var(--display);font-weight:900;line-height:.82;letter-spacing:-.025em}
+.mono{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;padding:.85rem 1.35rem;font-weight:700;text-decoration:none;border-radius:.3rem;transition:transform .16s,background .16s,color .16s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--cobalt);color:var(--paper)}
+.btn-blue:hover{background:var(--red)}
+.btn-line{box-shadow:inset 0 0 0 2px currentColor}
+.btn-sun{background:var(--sun);color:var(--ink)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem var(--pad);background:var(--paper);border-bottom:2px solid var(--cobalt)}
+.logo{background:var(--red);padding:.4rem .75rem;border-radius:.3rem;display:block;color:#fff;font-weight:700;text-decoration:none}
+.logo img{height:2.5rem;width:auto}
+.nav ul{display:flex;gap:clamp(1rem,2.4vw,2rem);align-items:center}
+.nav li a{text-decoration:none;font-weight:700}
+.nav li a.l:hover{color:var(--red)}
+.nav .btn{padding:.55rem 1rem;font-size:.92rem}
+.open{display:inline-flex;align-items:center;gap:.5rem}
+.open i{width:.6rem;height:.6rem;border-radius:50%;background:#999}
+.open.is-open i{background:#11a64f;box-shadow:0 0 0 4px #11a64f2e}
+.open.is-shut i{background:var(--red)}
+@media(max-width:860px){.nav li.hide{display:none}}
+
+/* HERO */
+.hero{padding:clamp(2.2rem,5vw,4.5rem) var(--pad) clamp(1.5rem,3vw,2.5rem)}
+h1{font-size:clamp(3.4rem,11.5vw,11.5rem);max-width:13ch;line-height:.86}
+h1 mark{background:linear-gradient(#0000 48%,var(--sun) 48% 90%,#0000 90%);color:inherit;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 3rem;align-items:end;margin-top:clamp(1.5rem,3vw,2.5rem)}
+.hero-foot p{max-width:36rem;font-size:1.14rem;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* INDEX */
+.index{padding:0 var(--pad) clamp(3rem,7vw,6rem)}
+.filters{position:sticky;top:4.1rem;z-index:20;display:flex;gap:.4rem;overflow-x:auto;padding:.8rem 0;background:var(--paper);border-block:2px solid var(--cobalt);scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;padding:.45rem .9rem;border-radius:999px;box-shadow:inset 0 0 0 2px var(--cobalt);font-weight:700;font-size:.9rem;transition:background .15s,color .15s}
+.filters button[aria-pressed="true"]{background:var(--cobalt);color:var(--paper)}
+.filters .count{margin-left:auto;align-self:center;white-space:nowrap;padding-left:1rem}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:clamp(1.5rem,4vw,4rem);margin-top:1.5rem;align-items:start}
+.letter{display:grid;grid-template-columns:3.2rem minmax(0,1fr);border-bottom:2px solid #1b3bdb26;padding:.5rem 0}
+.letter > b{font-family:var(--mono);font-weight:500;font-size:1rem;padding-top:.9rem;color:var(--red)}
+.item{display:flex;align-items:baseline;gap:.9rem;width:100%;text-align:left;font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.2vw,4.6rem);line-height:.9;letter-spacing:-.02em;padding:.08em 0;transition:color .15s,padding .2s,opacity .2s}
+.item small{font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;white-space:nowrap}
+.item:hover,.item:focus-visible,.item.on{color:var(--red);padding-left:.25em}
+.item.dim{opacity:.13}
+.letter.empty{display:none}
+.card{position:sticky;top:8.6rem;background:var(--cobalt);color:var(--paper);border-radius:.6rem;overflow:hidden}
+.card figure{aspect-ratio:4/3.4;background:var(--cobalt-deep);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.card div{padding:1.1rem 1.2rem 1.3rem}
+.card .mono{color:var(--sun)}
+.card h3{font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:.9;margin:.3rem 0 .5rem}
+.card p{font-size:.95rem}
+
+/* HOT */
+.hot{background:var(--cobalt);color:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.hot h2{font-size:clamp(3.2rem,9vw,8rem)}
+.hot h2 em{font-style:normal;color:var(--sun)}
+.hot p{margin:1.3rem 0 1.6rem;font-size:1.13rem;max-width:30rem}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.shots figure{border-radius:.5rem;overflow:hidden;aspect-ratio:1;background:var(--cobalt-deep)}
+.shots figure:first-child{grid-column:span 2;aspect-ratio:16/9}
+.shots img{width:100%;height:100%;object-fit:cover}
+
+/* WORD + VISIT */
+.word{padding:clamp(3.5rem,8vw,6.5rem) var(--pad);display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.word p{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,4.4rem);line-height:.9;letter-spacing:-.02em}
+.word p mark{background:var(--sun);color:inherit;padding:0 .1em}
+.word .small p{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700;line-height:1}
+.word footer{margin-top:1rem;color:var(--red)}
+.visit{border-top:2px solid var(--cobalt);padding:clamp(3.5rem,8vw,6.5rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.visit h2{font-size:clamp(3.2rem,9vw,8rem)}
+.addr{margin:1.4rem 0;font-size:1.2rem;font-weight:700;font-style:normal;line-height:1.4;color:var(--ink)}
+.hours{width:100%;border-collapse:collapse;margin-top:2rem;font-family:var(--mono);font-size:.95rem}
+.hours td{padding:.6rem 0;border-bottom:2px solid #1b3bdb26}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--red);font-weight:500}
+.hours tr.today td:first-child::after{content:" (today)"}
+.map{border-radius:.6rem;overflow:hidden;aspect-ratio:4/3.4;border:2px solid var(--cobalt);background:#dde}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.small-note{font-size:.86rem;color:var(--ink);opacity:.75;margin-top:.9rem}
+footer.site{background:var(--cobalt);color:var(--paper);padding:2rem var(--pad) 4.5rem;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;font-size:.92rem}
+footer.site a{font-weight:700;text-decoration:none}
+footer.site a:hover{color:var(--sun)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+
+@media(max-width:900px){
+  .hero-foot,.hot,.word,.visit{grid-template-columns:1fr}
+  .book{grid-template-columns:1fr}
+  .card{position:fixed;top:auto;left:.6rem;right:.6rem;bottom:3.6rem;z-index:30;display:grid;grid-template-columns:5.5rem 1fr;box-shadow:0 6px 24px #0e133059;transform:translateY(160%);transition:transform .3s}
+  .card.show{transform:none}
+  .card figure{aspect-ratio:1}
+  .card div{padding:.6rem .8rem}
+  .card h3{font-size:1.5rem;margin:.1rem 0}
+  .card p{display:none}
+  .letter{grid-template-columns:2.2rem minmax(0,1fr)}
+  .item small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Palms Pacific Supermarket, home">
+    <img src="https://www.palmspacific.com.au/wp-content/uploads/2021/04/logo-palms.png" alt="Palms Pacific Supermarket" onerror="this.replaceWith('Palms Pacific')">
+  </a>
+  <ul>
+    <li class="hide"><span class="open mono" id="openNow"><i></i><span>Bidwill NSW</span></span></li>
+    <li class="hide"><a class="l" href="#index">The A to Y</a></li>
+    <li class="hide"><a class="l" href="#hot">Hot food</a></li>
+    <li><a class="btn btn-blue" href="#visit">Hours &amp; directions</a></li>
+  </ul>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <h1>Everything from <mark>boysenberry ripple</mark> to <mark>yam.</mark></h1>
+  <div class="hero-foot">
+    <p>Sydney's largest Pacific Island and New Zealand store keeps a lot on the shelf. Here's some of it, in order. If it's from the islands or from across the ditch, it's probably in Bidwill.</p>
+    <div class="cta">
+      <a class="btn btn-blue" href="#index">Browse the list</a>
+      <a class="btn btn-line" href="#visit">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<section class="index" id="index">
+  <div class="filters" id="filters" role="group" aria-label="Filter by department"></div>
+  <div class="book">
+    <div id="list"></div>
+    <aside class="card" id="card" aria-live="polite">
+      <figure><img id="cardImg" alt="" onerror="this.style.opacity=0"></figure>
+      <div><span class="mono" id="cardAisle"></span><h3 id="cardName"></h3><p id="cardNote"></p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="hot" id="hot">
+  <div>
+    <p class="mono" style="color:var(--sun);margin-bottom:1rem">Filed under H</p>
+    <h2>Hot food, <em>cooked fresh daily.</em></h2>
+    <p>The one part of the store you can't put on a shelf. Pork belly, chop suey, salt beef, raw fish and more, cooked in store every day. Point at what you want and we'll pack it.</p>
+    <a class="btn btn-sun" href="#visit">Come grab a feed</a>
+  </div>
+  <div class="shots">
+    <figure><img loading="lazy" src="https://www.palmspacific.com.au/wp-content/uploads/2021/12/Hot-Food-Bar-Pacific-Island-and-Kiwi-or-New-Zealand-Hot-Food-Favourites-3.jpeg" alt="Trays of hot island food" onerror="this.remove()"></figure>
+    <figure><img loading="lazy" src="https://www.palmspacific.com.au/wp-content/uploads/2021/11/meats.jpg" alt="Pork, vegetables and chop suey" onerror="this.remove()"></figure>
+    <figure><img loading="lazy" src="https://www.palmspacific.com.au/wp-content/uploads/2021/12/Hot-Food-Bar-Pacific-Island-and-Kiwi-or-New-Zealand-Hot-Food-Favourites-2.jpeg" alt="Taro and roast meats" onerror="this.remove()"></figure>
+  </div>
+</section>
+
+<section class="word">
+  <blockquote>
+    <p>Always clean, has everything in there. You could call it a <mark>one stop shop.</mark></p>
+    <footer class="mono">Lucy Z, customer review</footer>
+  </blockquote>
+  <blockquote class="small">
+    <p>Cooked food is the best. Pork belly, chop suey yummo, salty beef the best, raw fish.</p>
+    <footer class="mono">Charlita I, customer review</footer>
+  </blockquote>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <p class="mono" style="color:var(--red);margin-bottom:1rem">Norms' Store · 20+ years · 67K on Facebook</p>
+    <h2>Filed under B, for Bidwill.</h2>
+    <address class="addr">Shop 1, Bidwill Shopping Centre<br>Cnr Carlisle Ave &amp; Bidwill Square<br>Bidwill NSW 2770</address>
+    <div class="cta">
+      <a class="btn btn-blue" href="https://www.google.com/maps/dir/?api=1&destination=Palms+Pacific+Supermarket+Bidwill+NSW+2770" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-line" href="tel:+61298354924">Call (02) 9835 4924</a>
+    </div>
+    <table class="hours"><caption class="sr">Opening hours</caption><tbody id="hours"></tbody></table>
+    <p class="small-note">Hours can change on public holidays. Give us a ring if you're making a big trip.</p>
+  </div>
+  <div>
+    <div class="map"><iframe title="Map showing Palms Pacific Supermarket in Bidwill" loading="lazy" src="https://www.google.com/maps?q=Palms+Pacific+Supermarket+Bidwill+NSW+2770&output=embed"></iframe></div>
+    <p class="small-note">Plenty of parking at Bidwill Shopping Centre. Email <a href="mailto:info@palmspacific.com.au">info@palmspacific.com.au</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <span>© Palms Pacific Supermarket, Norms' Store. Bidwill NSW.</span>
+  <nav aria-label="Social">
+    <a href="https://www.facebook.com/palmspacific" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/palmspacificsupermarket/" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:info@palmspacific.com.au">Email</a>
+  </nav>
+  <span style="opacity:.6">Concept 6, not yet official.</span>
+</footer>
+
+<script>
+const UP='https://www.palmspacific.com.au/wp-content/uploads/';
+const HOTIMG='2021/12/Hot-Food-Bar-Pacific-Island-and-Kiwi-or-New-Zealand-Hot-Food-Favourites-3.jpeg';
+// name, department, image, note
+const ITEMS=[
+ ['Boysenberry ripple','NZ ice cream','2021/12/Imported-NZ-Ice-Cream.jpg','Imported NZ ice cream, in the freezer.'],
+ ['Breakfast crackers','Pantry','2021/12/Importe-NZ-Breakfast-Crackers.jpg','The big tin, imported.'],
+ ['Cassava','Frozen','2021/12/Frozen-Tongan-Cassava.jpg','From our frozen Tongan range.'],
+ ['Chop suey','Hot bar','2021/11/meats.jpg','On the hot bar, cooked fresh daily.'],
+ ['Coconut cream','Pantry','2021/12/Imported-Coconut-Cream.jpg','By the can.'],
+ ['Cream cakes','Bakery','2021/12/Donuts-Cream-Cakes.jpg','In the dessert case, next to the donuts.'],
+ ['Curlies','Snacks','2021/12/Imported-New-Zealand-Chips-Poppa-Jacks-Rashuns-Curlies.jpg','On the wall of NZ chips.'],
+ ['Donuts','Bakery','2021/12/Donuts-Cream-Cakes.jpg','In the dessert case.'],
+ ['Edmonds custard powder','Pantry','2021/11/imported-goods.jpg','A Kiwi pantry staple.'],
+ ['Giant taro','Frozen','2021/12/Frozen-Tongan-Giant-Taro.jpg','From our frozen Tongan range.'],
+ ['Hokey pokey','NZ ice cream','2021/12/Imported-NZ-Ice-Cream.jpg','People drive across Sydney for this freezer.'],
+ ['Island dresses','Island wear','2021/12/Traditonal-Pacific-Island-Ladies-Dresses.jpeg','Pacific Island dresses, on the rack.'],
+ ['Jerseys','Island wear','2021/12/Samoa-Jersey.jpeg','Wear your flag on game day.'],
+ ['Mackerel','Pantry','2021/12/Imported-Canned-Mackerel.jpg','Canned, for the pot.'],
+ ['Mussels','Seafood','2021/11/NZ-Mussels.jpg','NZ green-lipped mussels.'],
+ ['Pani popo','Bakery','2021/12/Pani-Popo-Trays.jpg','By the tray. Get two.'],
+ ['Peanut Slab','Snacks','2021/11/imported-goods.jpg','For the drive home.'],
+ ['Pineapple trays','Bakery','2021/12/Pineapple-Trays-Dessert.jpg','Dessert trays made for sharing.'],
+ ['Poppa Jacks','Snacks','2021/12/Imported-New-Zealand-Chips-Poppa-Jacks-Rashuns-Curlies.jpg','On the wall of NZ chips.'],
+ ['Pork belly','Hot bar',HOTIMG,'The crowd favourite on the hot bar.'],
+ ['Prawns','Seafood','2021/12/Frozen-Australian-Prawns.jpg','Frozen Australian prawns.'],
+ ['Print jumpers','Island wear','2021/12/Tonga-Print-Jumper.jpeg','Tonga, Samoa, Fiji, Cook Islands and New Zealand.'],
+ ['Raro','Pantry','2021/11/imported-goods.jpg','Drink sachets. Just add a jug.'],
+ ['Rashuns','Snacks','2021/12/Imported-New-Zealand-Chips-Poppa-Jacks-Rashuns-Curlies.jpg','On the wall of NZ chips.'],
+ ['Raw fish','Hot bar',HOTIMG,'At the hot bar counter.'],
+ ['Roast pig','Hot bar','2021/11/hot-food-counter.png','Whole roast pigs. Ask at the counter.'],
+ ['Salt beef','Hot bar',HOTIMG,'On the hot bar, cooked fresh daily.'],
+ ['Scarves','Island wear','2021/12/Pacific-Island-Scarves.jpeg','Pacific Island scarves.'],
+ ['Steamed bananas','Frozen','2021/12/Frozen-Tongan-Steamed-Bananas.jpg','From our frozen Tongan range.'],
+ ['Taro','Fresh','2022/02/Taro.jpeg','Fresh, all year round.'],
+ ['Taro leaves','Fresh','2021/12/taro-leaves-400-300.jpg','Fresh, all year round.'],
+ ['Tuna','Pantry','2021/12/Imported-Canned-Tuna-New-Zealand-Islands.jpg','Canned, imported.'],
+ ["Wattie's tomato sauce",'Pantry','2021/11/imported-goods.jpg','The real one.'],
+ ['Wooden ornaments','Island wear','2021/12/Pacific-Island-Wooden-Ornaments.jpeg','Pacific Island carvings and ornaments.'],
+ ['Yam','Frozen','2021/12/Frozen-Tongan-Yam.jpg','From our frozen Tongan range.']
+];
+const $=id=>document.getElementById(id);
+const letters=[...new Set(ITEMS.map(i=>i[0][0]))];
+$('list').innerHTML=letters.map(L=>`<div class="letter"><b>${L}</b><ul>${ITEMS.map((it,k)=>it[0][0]===L?`<li><button class="item" data-k="${k}">${it[0]}<small>${it[1]}</small></button></li>`:'').join('')}</ul></div>`).join('');
+const depts=['Everything',...new Set(ITEMS.map(i=>i[1]))];
+$('filters').innerHTML=depts.map((d,i)=>`<button aria-pressed="${i===0}" data-d="${d}">${d}</button>`).join('')+`<span class="mono count" id="count"></span>`;
+const card=$('card');
+function pick(k){
+  const it=ITEMS[k];
+  document.querySelectorAll('.item.on').forEach(e=>e.classList.remove('on'));
+  document.querySelector(`.item[data-k="${k}"]`).classList.add('on');
+  $('cardImg').style.opacity=0;
+  $('cardImg').onload=()=>$('cardImg').style.opacity=1;
+  $('cardImg').src=UP+it[2];$('cardImg').alt=it[0];
+  $('cardAisle').textContent=it[1];$('cardName').textContent=it[0];$('cardNote').textContent=it[3];
+}
+$('list').addEventListener('mouseover',e=>{const b=e.target.closest('.item');if(b)pick(+b.dataset.k)});
+$('list').addEventListener('focusin',e=>{const b=e.target.closest('.item');if(b)pick(+b.dataset.k)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b){pick(+b.dataset.k);card.classList.add('show')}});
+function filter(d){
+  let n=0;
+  document.querySelectorAll('.item').forEach(b=>{const hit=d==='Everything'||ITEMS[+b.dataset.k][1]===d;b.classList.toggle('dim',!hit);if(hit)n++});
+  $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+  $('count').textContent=n+' of '+ITEMS.length+' listed';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.d)});
+filter('Everything');pick(0);
+
+// hours (Sydney time). [open, close] in minutes, Sunday first
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const HRS=[[540,960],[540,1050],[540,1050],[540,1050],[540,1110],[540,1050],[540,1020]];
+const fmt=m=>{const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
+const syd=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',weekday:'long',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+const part=t=>syd.find(p=>p.type===t).value;
+const dIdx=DAYS.indexOf(part('weekday')),now=(+part('hour')%24)*60+ +part('minute');
+$('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===dIdx?'today':''}"><td>${DAYS[i]}</td><td>${fmt(HRS[i][0])} to ${fmt(HRS[i][1])}</td></tr>`).join('');
+const on=$('openNow'),[o,c]=HRS[dIdx];
+if(now>=o&&now<c){on.classList.add('is-open');on.lastElementChild.textContent=`Open now, until ${fmt(c)}`}
+else{const d=now<o?dIdx:(dIdx+1)%7;on.classList.add('is-shut');on.lastElementChild.textContent=`Closed. Opens ${now<o?'today':DAYS[d]} ${fmt(HRS[d][0])}`}
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
