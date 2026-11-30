@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McCarthy Plumbing Group | Concept 3: Your lifelong plumber</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/m.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept 3: the uniform. Navy polo, pale-blue piping, hi-vis for anything you can press. */
+:root{
+  --navy:#13203C;
+  --navy2:#1C2E55;
+  --pipe:#A8D0EC;
+  --hivis:#E3F22B;
+  --white:#fff;
+  --off:#F2F5FA;
+  --text:#1A2740;
+  --muted:#5D6B85;
+  --line:rgba(19,32,60,.16);
+  --line-d:rgba(168,208,236,.3);
+  --pad:clamp(18px,4.2vw,60px);
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--white);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p,h1,h2,h3,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--hivis)}
+.wrap{max-width:1480px;margin-inline:auto;padding-inline:var(--pad)}
+.cond{font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.eyebrow{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy2)}
+.dark{background:var(--navy);color:rgba(255,255,255,.8)}
+.dark .eyebrow{color:var(--pipe)}
+.dark h2,.dark h3{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;border:2px solid var(--navy);font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-hv{background:var(--hivis);color:var(--navy);border-color:var(--hivis)}
+.btn-hv:hover{box-shadow:0 0 0 6px rgba(227,242,43,.3)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-line{background:transparent;color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+.dark .btn-line{border-color:var(--pipe);color:#fff}
+.dark .btn-line:hover{background:var(--pipe);color:var(--navy)}
+/* the piping: two thin pale-blue lines, like the side panels on the polo */
+.piping{height:14px;border-block:3px solid var(--pipe);background:var(--navy)}
+
+.alert{background:var(--hivis);color:var(--navy);font-family:var(--cond);font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px var(--pad)}
+.alert a{text-decoration:underline;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--cond);font-weight:800;font-size:28px;letter-spacing:.04em;text-transform:uppercase;line-height:.9}
+.logo svg{width:44px;height:44px}
+.logo svg *{fill:none;stroke:#fff}
+.logo small{display:block;font-weight:600;font-size:12.5px;letter-spacing:.3em;color:var(--pipe)}
+.top nav{margin-left:auto;display:flex;gap:28px}
+.top nav a{font-family:var(--cond);font-weight:700;font-size:19px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.85)}
+.top nav a:hover{color:var(--hivis)}
+.top .btn{min-height:46px;padding:0 22px;font-size:20px}
+@media (max-width:1000px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:480px){.logo{font-size:22px}.logo small{font-size:10px}.top .btn{font-size:17px;padding:0 14px}}
+
+/* hero */
+.hero{padding:clamp(34px,5vw,80px) 0 clamp(50px,6vw,90px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,3.4vw,60px);align-items:end}
+.hero h1{font-size:clamp(70px,14.6vw,264px);color:var(--navy);letter-spacing:-.02em;line-height:.8}
+.hero h1 .ln{display:flex;align-items:center;gap:.14em;white-space:nowrap}
+.hero h1 .chip{display:inline-block;flex:none;width:1.25em;height:.62em;border-radius:999px;overflow:hidden;transform:translateY(-.02em)}
+.hero h1 .chip.two{width:.56em}
+@media (max-width:560px){.hero h1 .chip.two{display:none}}
+.hero h1 .chip img{width:100%;height:100%;object-fit:cover}
+.hero h1 .ln:nth-child(2){color:var(--navy2)}
+.hero h1 .dot{color:var(--hivis);-webkit-text-stroke:.02em var(--navy)}
+.hero .ln > *{opacity:0;transform:translateY(.25em);animation:in .8s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes in{to{opacity:1;transform:none}}
+.hero-side{display:grid;gap:18px}
+.hero-side figure{position:relative}
+.hero-side img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:38% center;border-radius:10px}
+.hero-side figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:var(--navy);color:#fff;border-radius:6px;padding:10px 14px;font-size:15px}
+.hero-side figcaption b{font-family:var(--cond);font-size:21px;letter-spacing:.05em;text-transform:uppercase;display:block}
+.hero-base{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,70px);align-items:center;margin-top:clamp(30px,4vw,56px);border-top:3px solid var(--navy);padding-top:clamp(22px,2.6vw,36px)}
+.hero-base blockquote{font-size:clamp(20px,1.9vw,28px);font-weight:500;line-height:1.3;color:var(--navy)}
+.hero-base cite{display:block;font-style:normal;font-size:15px;color:var(--muted);margin-top:10px}
+.hero-base .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media (max-width:900px){.hero h1{font-size:21.5vw}.hero-grid{grid-template-columns:1fr}.hero-side img{aspect-ratio:16/10}.hero-base{grid-template-columns:1fr}.hero-base .acts{justify-content:flex-start}}
+
+/* ticker */
+.tick{background:var(--hivis);color:var(--navy);overflow:hidden;padding:14px 0;border-block:3px solid var(--navy)}
+.tick div{display:flex;width:max-content;animation:slide 40s linear infinite}
+.tick span{font-family:var(--cond);font-weight:800;font-size:clamp(26px,3.2vw,46px);text-transform:uppercase;white-space:nowrap;padding-right:.9em;display:flex;align-items:center;gap:.9em}
+.tick span::after{content:"";width:.34em;height:.34em;border-radius:50%;background:var(--navy)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.sec{padding:clamp(70px,9vw,150px) 0}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(34px,4.4vw,70px);max-width:1100px}
+.sec-head h2{font-size:clamp(54px,9vw,150px)}
+.sec-head p{font-size:20px;max-width:52ch;color:var(--muted)}
+.dark .sec-head p{color:rgba(255,255,255,.74)}
+
+/* by name */
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,22px)}
+.name{background:var(--navy2);border-radius:10px;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:16px;min-height:360px;position:relative;overflow:hidden;transition:transform .3s,background .3s}
+.name:hover{transform:translateY(-6px);background:#243a6b}
+.name::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;border-inline:3px solid var(--pipe)}
+.name h3{font-size:clamp(60px,6.6vw,112px);padding-left:14px}
+.name p{font-size:18px;color:#fff;padding-left:14px;margin-top:auto}
+.name footer{font-size:14.5px;color:var(--pipe);padding-left:14px}
+.name.score{background:var(--hivis);color:var(--navy)}
+.name.score::before{border-color:var(--navy)}
+.name.score h3,.name.score p{color:var(--navy)}
+.name.score footer{color:var(--navy)}
+.name.score:hover{background:#eefb4d}
+@media (max-width:1100px){.names{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.names{grid-template-columns:1fr}.name{min-height:0}}
+
+/* services list with a photo that follows the cursor */
+.jobs{border-top:3px solid var(--navy);position:relative}
+.jobs a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26ch) auto;gap:20px;align-items:center;padding:clamp(12px,1.5vw,20px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,background .3s,color .3s}
+.jobs a b{font-family:var(--cond);font-weight:800;font-size:clamp(40px,6vw,96px);text-transform:uppercase;line-height:.9;color:var(--navy);transition:color .2s}
+.jobs a span{font-size:16px;color:var(--muted)}
+.jobs a i{font-style:normal;font-family:var(--cond);font-weight:700;font-size:26px;color:var(--navy);transition:transform .3s}
+.jobs a:hover,.jobs a:focus-visible{padding-inline:clamp(10px,2vw,28px);background:var(--navy)}
+.jobs a:hover b,.jobs a:focus-visible b{color:var(--hivis)}
+.jobs a:hover span,.jobs a:focus-visible span{color:rgba(255,255,255,.8)}
+.jobs a:hover i,.jobs a:focus-visible i{color:#fff;transform:translateX(6px)}
+.jobs .sub{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy2);padding:26px 0 8px;border-bottom:1px solid var(--line)}
+.peek{position:fixed;left:0;top:0;z-index:40;width:300px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.1,1);box-shadow:0 24px 50px rgba(19,32,60,.35);border:4px solid var(--white)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.jobs a{grid-template-columns:1fr auto}.jobs a span{display:none}}
+@media (hover:none){.peek{display:none}}
+
+/* lifelong line */
+.life{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:20px}
+.life::before{content:"";position:absolute;left:0;right:0;top:18px;height:14px;border-block:3px solid var(--pipe)}
+.life li{position:relative;padding:60px 20px 0 0}
+.life li::before{content:"";position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--hivis);border:4px solid var(--navy)}
+.life b{display:block;font-family:var(--cond);font-weight:800;font-size:clamp(46px,5vw,84px);line-height:.85;color:#fff}
+.life span{display:block;margin-top:12px;font-size:16.5px;max-width:24ch}
+@media (max-width:900px){.life{grid-template-columns:1fr;gap:26px}.life::before{left:8px;right:auto;top:0;bottom:0;width:14px;height:auto;border-block:0;border-inline:3px solid var(--pipe)}.life li{padding:0 0 0 54px}.life li::before{top:4px}}
+
+/* crew */
+.crewpic{position:relative}
+.crewpic img{width:100%;aspect-ratio:2400/890;object-fit:cover}
+@media (max-width:700px){.crewpic img{aspect-ratio:3/2}}
+.crew-copy{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,90px);align-items:end;padding-block:clamp(40px,5vw,80px)}
+.crew-copy h2{font-size:clamp(54px,9vw,150px);color:var(--navy)}
+.crew-copy p{font-size:20px;color:var(--muted)}
+.crew-copy ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.crew-copy li{border:2px solid var(--navy);border-radius:999px;padding:5px 14px;font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+@media (max-width:860px){.crew-copy{grid-template-columns:1fr}}
+
+/* price */
+.price{background:var(--off)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,22px)}
+.price-grid article{background:#fff;border-radius:10px;padding:clamp(22px,2.4vw,36px);border-top:10px solid var(--navy);display:grid;gap:12px;align-content:start}
+.price-grid h3{font-size:clamp(34px,3.4vw,54px);color:var(--navy)}
+.price-grid p{color:var(--muted)}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr}}
+
+/* save the number */
+.save{background:var(--hivis);color:var(--navy);text-align:center}
+.save h2{font-size:clamp(60px,12vw,210px);color:var(--navy)}
+.save a.tel{display:inline-block;font-family:var(--cond);font-weight:800;font-size:clamp(60px,12vw,210px);line-height:.86;text-decoration:none;color:var(--navy);border-bottom:.06em solid var(--navy);margin-top:.06em}
+.save p{font-size:20px;max-width:50ch;margin:28px auto 30px}
+.save .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.foot{background:var(--navy);color:rgba(255,255,255,.62);padding:26px 0 90px;font-size:14.5px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv,.hero .ln > *{opacity:1;transform:none}
+  .peek{display:none}
+}
+</style>
+</head>
+<body>
+
+<p class="alert">Burst pipe or gas leak? We're on site within 2 hours. <a href="tel:0399310905">Call 03 9931 0905</a></p>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="McCarthy Plumbing Group, home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke-width="6"/><path d="M25 28 L50 50 L74 28 V73" stroke-width="8"/></svg>
+      <span>McCarthy<small>Plumbing Group</small></span>
+    </a>
+    <nav aria-label="Main"><a href="#names">Reviews</a><a href="#jobs">What we fix</a><a href="#life">Our story</a><a href="#crew">The crew</a><a href="#price">Pricing</a></nav>
+    <a class="btn btn-hv" href="tel:0399310905">03 9931 0905</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1 class="cond" aria-label="Your lifelong plumber.">
+        <span class="ln" aria-hidden="true"><span style="--i:0">Your</span><span class="chip" style="--i:1"><img src="img/cat.jpg" alt=""></span><span class="chip two" style="--i:2"><img src="img/joking.jpg" alt=""></span></span>
+        <span class="ln" aria-hidden="true"><span style="--i:3">Lifelong</span></span>
+        <span class="ln" aria-hidden="true"><span style="--i:4">Plumber<span class="dot">.</span></span></span>
+      </h1>
+      <div class="hero-side">
+        <figure>
+          <img src="img/owners-ute.jpg" alt="Dave McCarthy holding a coil of copper pipe and Cat McCarthy with a tablet beside a McCarthy ute" width="1800" height="1071">
+          <figcaption><b>Dave and Cat McCarthy</b>Their name is on the ute. That keeps them honest.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="hero-base">
+      <div>
+        <blockquote>"We aim to provide a premium client experience to ensure we become their lifelong plumber."</blockquote>
+        <cite>Dave McCarthy, director. Family-run in Melbourne's west since 2013.</cite>
+      </div>
+      <div class="acts">
+        <a class="btn btn-hv" href="tel:0399310905">Call the office</a>
+        <a class="btn btn-line" href="#save">Save our number</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div>
+  <span>Happy, talented plumbers</span><span>We actually live here</span><span>No cowboys</span><span>Shoes off at the door</span><span>Family-run since 2013</span>
+  <span>Happy, talented plumbers</span><span>We actually live here</span><span>No cowboys</span><span>Shoes off at the door</span><span>Family-run since 2013</span>
+</div></div>
+
+<section class="sec dark" id="names">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">434 Google reviews</p>
+      <h2 class="cond">They know us by name.</h2>
+      <p>You don't remember the name of a plumber you never want to see again. These are from our Google reviews.</p>
+    </div>
+    <div class="names">
+      <article class="name rv"><h3 class="cond">Tee</h3><p>"He took his shoes off before coming inside, explained the repair to me."</p><footer>Maria, on Google</footer></article>
+      <article class="name rv"><h3 class="cond">Aaron</h3><p>"Offered different alternative solutions that didn't involve us spending unnecessarily."</p><footer>Jeff, on Google</footer></article>
+      <article class="name rv"><h3 class="cond">Kathy</h3><p>"Massive shout out to Kathy for the prompt response in getting a plumber to my house same day."</p><footer>Samantha, on Google</footer></article>
+      <article class="name score rv"><h3 class="cond">4.9</h3><p>Out of five, from 434 reviews in Point Cook. Dave replies to every one.</p><footer>Google, November 2026</footer></article>
+    </div>
+  </div>
+</section>
+<div class="piping" aria-hidden="true"></div>
+
+<section class="sec" id="jobs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">What we fix</p>
+      <h2 class="cond" style="color:var(--navy)">Pretty much all of it.</h2>
+      <p>From a $165 tap service to a $500,000 aged care hydronic package.</p>
+    </div>
+    <div class="jobs rv" id="joblist">
+      <p class="sub">At home</p>
+      <a href="residential.html#hot-water" data-img="rheem.jpg"><b>Hot water</b><span>Repairs and straight advice on a replacement. This is our jam.</span><i>→</i></a>
+      <a href="residential.html#drains" data-img="drain.jpg"><b>Blocked drains</b><span>Cleared, then inspected by camera so it stays clear.</span><i>→</i></a>
+      <a href="residential.html#burst" data-img="meter.jpg"><b>Burst pipes</b><span>On site within two hours, sooner if we're nearby.</span><i>→</i></a>
+      <a href="residential.html#gas" data-img="kitchen.jpg"><b>Gas fitting</b><span>Type A licensed. Leaks, servicing and new appliances.</span><i>→</i></a>
+      <a href="residential.html#roof" data-img="gutter.jpg"><b>Roof and gutters</b><span>Licensed roof plumbers, harnessed every time.</span><i>→</i></a>
+      <a href="residential.html#taps" data-img="toilet.jpg"><b>Taps and toilets</b><span>If it only needs a washer, we'll say so.</span><i>→</i></a>
+      <a href="residential.html#renovations" data-img="reno.jpg"><b>Renovations</b><span>Bathrooms, kitchens, laundries and accessible bathrooms.</span><i>→</i></a>
+      <p class="sub">At work</p>
+      <a href="commercial.html#maintenance" data-img="roofinspect.jpg"><b>Maintenance</b><span>Planned programs and 24/7 emergency response.</span><i>→</i></a>
+      <a href="commercial.html#projects" data-img="inglis.jpg"><b>Construction</b><span>From underground drainage to final fit-off.</span><i>→</i></a>
+      <a href="commercial.html#compliance" data-img="backflow.jpg"><b>Compliance</b><span>Backflow, TMV, CCTV and EPA, tested and written up.</span><i>→</i></a>
+    </div>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"><img src="img/rheem.jpg" alt=""></div>
+</section>
+
+<section class="sec dark" id="life">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Lifelong works both ways</p>
+      <h2 class="cond">Our first plumber never left.</h2>
+      <p>Paul Spiteri was the first full-time plumber Dave hired, in 2014. He now runs maintenance operations. That is roughly how long we plan on being your plumber, too.</p>
+    </div>
+    <ol class="life rv">
+      <li><b>2013</b><span>Dave starts out alone, one ute, after years running crews of 60 in London.</span></li>
+      <li><b>2014</b><span>A voicemail at the airport after the honeymoon: The Block Glasshouse wants a plumber.</span></li>
+      <li><b>2014</b><span>Cat joins the business. So does Paul.</span></li>
+      <li><b>2020</b><span>National Trades Business of the Year, for the second year running.</span></li>
+      <li><b>Now</b><span>Twenty people, two warehouses, and a 2026 award-winning apprentice.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="crew">
+  <figure class="crewpic"><img src="img/team-wide.jpg" alt="The McCarthy Plumbing Group team of eighteen in navy uniforms in front of their utes" loading="lazy" width="2400" height="890"></figure>
+  <div class="piping" aria-hidden="true"></div>
+  <div class="wrap crew-copy">
+    <h2 class="cond rv">Happy, talented plumbers.</h2>
+    <div class="rv">
+      <p>That line is on our Facebook page and in our values. Every one of us holds a Working with Children Check and a police clearance, and more than 100 people apply for each apprenticeship we advertise.</p>
+      <ul><li>Accountability</li><li>Team culture</li><li>Continuous improvement</li><li>Quality</li><li>Safety</li><li>Communication</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec price" id="price">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="cond" style="color:var(--navy)">Yes, there's a call-out fee.</h2>
+      <p>You don't keep a plumber for life by surprising people with the bill.</p>
+    </div>
+    <div class="price-grid">
+      <article class="rv"><h3 class="cond">The call-out</h3><p>Told to you up front. It covers travel and the first 30 minutes on site.</p></article>
+      <article class="rv"><h3 class="cond">The job</h3><p>A fixed price, or an hourly rate in 15-minute blocks. You'll know which before we start.</p></article>
+      <article class="rv"><h3 class="cond">The discounts</h3><p>10% off labour for aged pensioners, and discounts for veterans and Seniors Card holders.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec save" id="save">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--navy)">You'll want this at 2am one day</p>
+    <h2 class="cond">Save the number.</h2>
+    <a class="tel" href="tel:0399310905">03 9931 0905</a>
+    <p>Kathy, Lisa or Phoenix answer on weekdays from 7am to 5pm. After hours, weekends and public holidays, we come out for emergencies.</p>
+    <div class="acts">
+      <a class="btn btn-navy" id="vcard" download="McCarthy-Plumbing-Group.vcf" href="#">Add to my contacts</a>
+      <a class="btn btn-line" href="contact.html#quote">Ask for a quote</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>Homepage concept 3, not the live site. Photos and facts are from the current website and public listings.</span><span>Plumbing licence PL 47867 · Master Plumbers member</span></div>
+</footer>
+
+<script>
+(function () {
+  /* contact card, built in the browser */
+  var v = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:McCarthy Plumbing Group', 'ORG:McCarthy Plumbing Group', 'TEL;TYPE=WORK,VOICE:+61399310905',
+    'EMAIL:info@mccarthyplumbinggroup.com.au', 'URL:https://mccarthyplumbinggroup.com.au', 'NOTE:Your lifelong plumber. Emergencies after hours.', 'END:VCARD'].join('\r\n');
+  document.getElementById('vcard').href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(v);
+
+  /* photo that follows the cursor over the services list */
+  var list = document.getElementById('joblist'), peek = document.getElementById('peek'), pic = peek.querySelector('img');
+  if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    [].forEach.call(list.querySelectorAll('a'), function (a) {
+      new Image().src = 'img/' + a.dataset.img;
+      a.addEventListener('mouseenter', function () { pic.src = 'img/' + a.dataset.img; peek.classList.add('on'); });
+      a.addEventListener('mouseleave', function () { peek.classList.remove('on'); });
+    });
+    list.addEventListener('mouseleave', function () { peek.classList.remove('on'); });
+    addEventListener('scroll', function () { peek.classList.remove('on'); }, { passive: true });
+    list.addEventListener('mousemove', function (e) {
+      var x = Math.min(innerWidth - 170, Math.max(170, e.clientX + 190));
+      peek.style.left = x + 'px'; peek.style.top = e.clientY + 'px';
+    });
+  }
+
+  var els = document.querySelectorAll('.rv');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    [].forEach.call(els, function (e) { e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1 });
+    [].forEach.call(els, function (e) { io.observe(e); });
+  }
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
