@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IKON Music | Independent record label, Wellington. Home of The IKONICS.</title>
+<meta name="description" content="IKON Music is an independent record label from Wellington, Aotearoa New Zealand, and home of The IKONICS, an award-nominated music production team working with artists worldwide.">
+<!-- Homepage concept for approval: keep search engines away until launch. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f7f5">
+<link rel="icon" href="../assets/ikon-music-logo.webp">
+<link rel="preload" as="image" href="https://i.scdn.co/image/ab67616d0000b273039c1a6861187864ac21a4c8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Ms+Madi&display=swap" rel="stylesheet">
+<style>
+/* The label is black and white, like its two logos. All colour comes from the artists: sleeves and photos. */
+:root{
+  --ink:#0a0a0a;
+  --paper:#f7f7f5;
+  --grey:#7d7d79;
+  --display:"Archivo","Arial Black",sans-serif;
+  --body:"Archivo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --script:"Ms Madi","Brush Script MT",cursive;
+  --pad:clamp(1.25rem,4vw,4rem);
+  --lean:-15deg; /* the angle of the slashes in The IKONICS mark */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:var(--paper);padding:.7rem 1rem}
+.skip:focus{top:1rem}
+
+.light{--fg:var(--ink);--bg:var(--paper);background:var(--bg);color:var(--fg)}
+.dark{--fg:var(--paper);--bg:var(--ink);background:var(--bg);color:var(--fg)}
+
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
+.block{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.02em}
+.script{font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0}
+
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.5rem;border:2px solid var(--fg);font-stretch:112%;font-weight:700;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.btn-solid{background:var(--fg);color:var(--bg)}
+.btn-solid:hover{background:transparent;color:var(--fg)}
+.btn-line:hover{background:var(--fg);color:var(--bg)}
+.btn .sl{display:inline-block;width:.5rem;height:.95rem;background:currentColor;transform:skewX(var(--lean))}
+
+/* NAV: white with a difference blend, so it reads black on paper and white on ink */
+.nav{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--pad);color:#fff;mix-blend-mode:difference;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.nav.away{transform:translateY(-110%)}
+.nav:focus-within{transform:none}
+.nav-logo img{width:clamp(6.2rem,9vw,8.2rem);height:auto;filter:invert(1)}
+.nav ul{display:flex;align-items:center;gap:clamp(.9rem,2.4vw,2.2rem)}
+.nav a.l{font-stretch:112%;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:.4rem 0;border-bottom:2px solid transparent}
+.nav a.l:hover{border-color:currentColor}
+.nav a.cta{border:2px solid #fff;padding:.6rem .95rem}
+.nav a.cta:hover{background:#fff;color:#000}
+@media(max-width:760px){.nav li.opt{display:none}.nav a.l{letter-spacing:.09em;font-size:.68rem}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;padding:6.5rem var(--pad) 2.25rem;display:flex;flex-direction:column;justify-content:flex-end}
+.o-wrap{position:absolute;right:var(--pad);top:5rem;width:min(40vw,62svh)}
+.o{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;background:var(--ink);padding:13.5%}
+.o-art{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1c1c1c}
+.o-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.o-art img.on{opacity:1}
+.is-playing .o-art{animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.o-rings{position:absolute;inset:0;pointer-events:none}
+.o-rings i{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;opacity:0;animation:ring 6s cubic-bezier(.2,.6,.3,1) infinite}
+.o-rings i:nth-child(2){animation-delay:2s}
+.o-rings i:nth-child(3){animation-delay:4s}
+.is-playing .o-rings i{animation-duration:2.4s}
+.is-playing .o-rings i:nth-child(2){animation-delay:.8s}
+.is-playing .o-rings i:nth-child(3){animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.42);opacity:0}}
+.o-play{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%}
+.o-play span{display:grid;place-items:center;width:22%;aspect-ratio:1;border-radius:50%;background:var(--paper);transition:transform .25s}
+.o:hover .o-play span{transform:scale(1.12)}
+.o-play svg{width:34%;margin-left:8%;fill:var(--ink)}
+.is-playing .o-play span{opacity:0}
+
+.now{position:absolute;left:var(--pad);top:7.5rem;max-width:22rem}
+.now b{display:block;font-weight:500;color:var(--ink)}
+.now span{color:var(--grey)}
+.now .tt{display:block;font-family:var(--display);font-stretch:118%;font-weight:800;font-size:1.35rem;letter-spacing:-.01em;text-transform:none;line-height:1.15;color:var(--ink);margin:.35rem 0 .1rem}
+
+.hero h1{position:relative;z-index:2;color:#fff;mix-blend-mode:difference;pointer-events:none;font-size:clamp(3rem,10.4vw,12.5rem)}
+.hero h1 .script{display:block;font-size:.98em;line-height:.62;margin:-.2em 0 0 31%;rotate:-5deg;white-space:nowrap}
+.hero-foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;margin-top:clamp(2rem,5vw,4rem)}
+.hero-foot p{max-width:35rem;font-size:1.1rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
+@media(max-width:820px){
+  .hero{padding-top:5.5rem}
+  .o-wrap{position:relative;right:auto;top:auto;width:min(78vw,56svh);margin:0 auto 1.25rem}
+  .now{position:static;max-width:none;text-align:center;margin-bottom:1.75rem}
+  .hero h1{font-size:15.5vw}
+  .hero h1 .script{margin-left:14%}
+}
+
+/* PRODUCED FOR */
+.for{border-block:2px solid var(--ink);overflow:hidden;padding:.9rem 0 1rem}
+.for .mono{padding:0 var(--pad);margin-bottom:.35rem;color:var(--grey)}
+.run{display:flex;width:max-content;animation:slide 60s linear infinite}
+.run span{font-size:clamp(2rem,5.2vw,4.6rem);padding-right:.6em;white-space:nowrap;line-height:1.05}
+.run span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* THE IKONICS */
+.ikonics{position:relative;padding:clamp(7rem,13vw,12rem) var(--pad) clamp(4rem,8vw,7rem);margin-top:3rem;clip-path:polygon(0 6vw,100% 0,100% 100%,0 100%)}
+.ik-head{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+.ik-logo{width:min(30rem,78vw);filter:invert(1);mix-blend-mode:screen}
+.ik-head p{max-width:21rem;color:#b9b9b4}
+.ik-head h2{grid-column:1/-1;font-size:clamp(3.2rem,11vw,12rem);margin-top:1.5rem}
+.ik-head h2 .script{font-size:1.1em;line-height:.5;margin-left:.08em}
+@media(max-width:820px){.ik-head{grid-template-columns:1fr}}
+
+.crate{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.sleeve{position:sticky;top:5.5rem}
+.sleeve-art{aspect-ratio:1;background:#161616;overflow:hidden}
+.sleeve-art img{width:100%;height:100%;object-fit:cover}
+.sleeve-meta{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem}
+.sleeve-meta b{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:1.5rem;line-height:1.1}
+.sleeve-meta span{color:#b9b9b4;text-align:right}
+.sleeve .cta-row{margin-top:1.25rem}
+.tracks{border-top:2px solid var(--fg)}
+.tracks button{display:grid;grid-template-columns:2.4rem 1fr auto;align-items:center;gap:.4rem 1rem;width:100%;padding:.85rem .25rem;border-bottom:1px solid rgba(247,247,245,.2);transition:padding .25s,background .2s,color .2s}
+.tracks .n{font-family:var(--mono);font-size:.74rem;color:#8d8d88}
+.tracks .th{display:none;width:3rem;height:3rem;object-fit:cover}
+.tracks .t{display:block;font-family:var(--display);font-stretch:122%;font-weight:800;font-size:clamp(1.25rem,2.5vw,2.2rem);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
+.tracks .a{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#b9b9b4;margin-top:.3rem}
+.tracks button:hover,.tracks button:focus-visible,.tracks button[aria-current=true]{background:var(--paper);color:var(--ink);padding-left:1rem;padding-right:1rem}
+.tracks button:hover .a,.tracks button:hover .n,.tracks button:focus-visible .a,.tracks button:focus-visible .n,.tracks button[aria-current=true] .a,.tracks button[aria-current=true] .n{color:#4a4a47}
+/* three leaning bars, taken from the K mark */
+.eq{display:flex;gap:3px;align-items:flex-end;height:1.3rem;transform:skewX(var(--lean));opacity:0}
+.eq i{display:block;width:5px;height:100%;background:currentColor;transform-origin:bottom}
+.tracks button:hover .eq,.tracks button:focus-visible .eq,.tracks button[aria-current=true] .eq{opacity:1}
+.is-playing .tracks button[aria-current=true] .eq i{animation:eq .9s ease-in-out infinite alternate}
+.is-playing .tracks button[aria-current=true] .eq i:nth-child(2){animation-delay:-.3s}
+.is-playing .tracks button[aria-current=true] .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.crate-foot{margin-top:1.5rem;color:#b9b9b4}
+.crate-foot a{color:var(--paper);text-underline-offset:4px}
+@media(max-width:900px){
+  .crate{grid-template-columns:1fr}
+  .sleeve{display:none}
+  .tracks button{grid-template-columns:3rem 1fr auto}
+  .tracks .n{display:none}
+  .tracks .th{display:block}
+}
+
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,4rem);margin-top:clamp(4rem,9vw,8rem);padding-top:2rem;border-top:2px solid var(--fg)}
+.offer h3{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.1;margin-bottom:.7rem}
+.offer p{color:#c9c9c4;max-width:26rem}
+.offer-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;margin-top:clamp(2.5rem,5vw,4rem)}
+.offer-cta .mono{color:#b9b9b4}
+@media(max-width:820px){.offer{grid-template-columns:1fr}}
+
+/* ROSTER */
+.roster{padding:clamp(4.5rem,10vw,9rem) var(--pad) clamp(3rem,6vw,5rem)}
+.roster-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 3rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.roster-head h2{font-size:clamp(3.2rem,11vw,12rem)}
+.roster-head p{max-width:24rem}
+.artist{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:end;margin-bottom:clamp(4rem,10vw,9rem)}
+.artist:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.artist:nth-of-type(even) .shot{order:2}
+.shot{overflow:hidden;background:#ddd}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.artist:hover .shot img{transform:scale(1.03)}
+.artist h3{position:relative;z-index:2;color:#fff;mix-blend-mode:difference;font-size:clamp(2.8rem,8.4vw,9.5rem);white-space:nowrap;margin-bottom:1.25rem}
+.artist:nth-of-type(odd) h3{margin-left:-28%}
+.artist:nth-of-type(even) h3{margin-right:-28%;text-align:right;direction:rtl}
+.artist h3.long{font-size:clamp(2.4rem,5.7vw,6.6rem)}
+.artist p.what{font-size:1.15rem;max-width:26rem}
+.artist .won{margin:1.1rem 0 1.5rem;padding-top:1rem;border-top:2px solid var(--ink);max-width:26rem}
+.artist .links{display:flex;flex-wrap:wrap;gap:.6rem}
+@media(max-width:820px){
+  .artist,.artist:nth-of-type(even){grid-template-columns:1fr}
+  .artist:nth-of-type(even) .shot{order:0}
+  .artist h3,.artist:nth-of-type(odd) h3,.artist:nth-of-type(even) h3{margin:-.55em 0 1rem;text-align:left;direction:ltr;white-space:normal;font-size:15vw}
+  .artist h3.long{font-size:10.2vw}
+}
+
+/* STORY */
+.story{padding:0 var(--pad) clamp(5rem,11vw,10rem);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:end}
+.story .mono{grid-column:1/-1;color:var(--grey);border-top:2px solid var(--ink);padding-top:1rem}
+.story .big{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(1.7rem,3.9vw,3.6rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.story .big .script{font-size:1.5em;line-height:.4;letter-spacing:0;font-weight:400}
+.story p+p{margin-top:1rem}
+@media(max-width:820px){.story{grid-template-columns:1fr}}
+
+/* CONTACT */
+.contact{padding:clamp(5rem,11vw,10rem) var(--pad) clamp(3rem,6vw,5rem);clip-path:polygon(0 0,100% 6vw,100% 100%,0 100%);padding-top:calc(clamp(5rem,11vw,10rem) + 4vw)}
+.contact h2{font-size:clamp(3.2rem,12.5vw,14.5rem)}
+.contact h2 .script{display:block;font-size:1em;line-height:.6;margin:-.18em 0 0 22%;rotate:-5deg}
+.ways{display:grid;grid-template-columns:1.25fr 1fr;gap:1.25rem;margin-top:clamp(3rem,7vw,6rem)}
+.way{border:2px solid var(--fg);padding:clamp(1.5rem,3vw,2.75rem);display:flex;flex-direction:column;gap:1rem;text-decoration:none;min-height:17rem;transition:background .25s,color .25s}
+.way:hover{background:var(--paper);color:var(--ink)}
+.way h3{font-family:var(--display);font-stretch:122%;font-weight:900;font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:.95;text-transform:uppercase;letter-spacing:-.02em}
+.way p{max-width:27rem;opacity:.82}
+.way .go{margin-top:auto;font-stretch:112%;font-weight:700;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem}
+.way .go i{display:inline-block;width:.5rem;height:.95rem;background:currentColor;transform:skewX(var(--lean))}
+.other{margin-top:1.75rem;color:#b9b9b4;max-width:44rem}
+.other a{color:var(--paper);text-underline-offset:4px}
+@media(max-width:820px){.ways{grid-template-columns:1fr}.way{min-height:0}}
+
+/* FOOTER */
+footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem}
+.foot-logos{display:flex;align-items:center;gap:2rem}
+.foot-logos img:first-child{width:7.5rem;filter:invert(1)}
+.foot-logos img:last-child{width:11rem;filter:invert(1);mix-blend-mode:screen}
+.foot ul{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.foot a{text-decoration:none;border-bottom:1px solid transparent}
+.foot a:hover{border-color:currentColor}
+.small{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;color:#9a9a95}
+.concept{margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(247,247,245,.2);font-size:.8rem;color:#9a9a95;max-width:62rem}
+
+/* PLAYER DOCK */
+.dock{position:fixed;inset:auto 0 0 0;z-index:90;background:var(--ink);color:var(--paper);border-top:1px solid #3a3a37;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,26rem) auto;align-items:center;gap:1rem;padding:.6rem var(--pad);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.1,1)}
+.dock.open{transform:none}
+.dock>img{width:3.4rem;height:3.4rem;object-fit:cover}
+.dock b{display:block;font-family:var(--display);font-stretch:118%;font-weight:800;font-size:1rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .mono{display:block;color:#b9b9b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-embed{height:80px;overflow:hidden;background:#161616}
+.dock-embed iframe{display:block;width:100%;height:80px;border:0}
+.dock-x{width:2.6rem;height:2.6rem;display:grid;place-items:center;border:2px solid currentColor;font-size:1.1rem;line-height:1}
+.dock-x:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:820px){
+  .dock{grid-template-columns:minmax(0,1fr) auto;gap:.5rem .75rem;padding:.6rem 1rem}
+  .dock>img,.dock-txt{display:none}
+}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .run{flex-wrap:wrap;width:auto;padding:0 var(--pad)}
+  .run .dup{display:none}
+}
+
+/* ==== A3: charcoal ground, and burnt orange spent in one place: the O from the logo ==== */
+:root{--ink:#232220;--paper:#f4f2ee;--orange:#c8480f}
+/* menu: clear over the hero, charcoal once you scroll */
+.nav{mix-blend-mode:normal;color:var(--paper);transition:transform .35s cubic-bezier(.2,.7,.1,1),background .25s}
+.nav.solid{background:var(--ink)}
+.nav a.cta{border-color:var(--paper)}
+.nav a.cta:hover{background:var(--paper);color:var(--ink)}
+/* the O: a giant ring in the logo's proportions, rippling like the splash page */
+.big-o{--d:min(66vw,108svh);position:absolute;z-index:0;right:-10vw;top:50%;translate:0 -52%;width:var(--d);aspect-ratio:1;border-radius:50%;border:calc(var(--d)*.135) solid var(--orange);pointer-events:none}
+.big-o i{position:absolute;inset:calc(var(--d)*-.135);border:1.5px solid var(--orange);border-radius:50%;opacity:0;animation:ring 7.5s cubic-bezier(.2,.6,.3,1) infinite}
+.big-o i:nth-child(2){animation-delay:2.5s}
+.big-o i:nth-child(3){animation-delay:5s}
+.hero{overflow:hidden;min-height:calc(100svh - 8.6rem)}
+.hero h1{color:var(--paper);mix-blend-mode:normal}
+.hero .btn-solid{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.hero .btn-solid:hover{background:transparent;color:var(--paper)}
+.btn-solid{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn-solid:hover{background:transparent;color:var(--fg);border-color:var(--fg)}
+/* produced-for strip: each name carries its sleeve */
+.for{border-top:0}
+.run span{display:inline-flex;align-items:center}
+.run img{width:.8em;height:.8em;object-fit:cover;margin-left:.42em;flex:none}
+/* the track that is playing is the only orange row */
+.tracks button[aria-current=true],.tracks button[aria-current=true]:hover{background:var(--orange);color:#fff}
+.tracks button[aria-current=true] .a,.tracks button[aria-current=true] .n,.tracks button[aria-current=true]:hover .a,.tracks button[aria-current=true]:hover .n{color:#ffe3d3}
+/* contact: the O returns behind the headline */
+.contact{position:relative;overflow:hidden}
+.contact>*{position:relative;z-index:1}
+.contact .big-o{--d:46vw;z-index:0;position:absolute;top:-9vw;right:-11vw;translate:none}
+.contact .big-o i{display:none}
+.way:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+@media(max-width:820px){
+  .big-o{--d:124vw;right:-58vw;top:40%}
+  .contact .big-o{--d:86vw;top:-20vw;right:-34vw}
+}
+</style>
+</head>
+<body class="light">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav-logo" href="#top" aria-label="IKON Music, back to top"><img src="../assets/ikon-music-logo.webp" width="1200" height="608" alt="IKON Music"></a>
+  <nav aria-label="Main">
+    <ul>
+      <li class="opt"><a class="l" href="#story">About</a></li>
+      <li class="opt"><a class="l" href="#artists">Artists</a></li>
+      <li><a class="l" href="#ikonics">The IKONICS</a></li>
+      <li><a class="l cta" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO: the tagline opens the page; the ring is the O from the IKON logo -->
+<section class="hero dark" id="top">
+  <div class="big-o" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <h1 class="block">Built by<br>artists <span class="script">for artists.</span></h1>
+
+  <div class="hero-foot">
+    <p>IKON Music is an independent record label from Wellington, Aotearoa New Zealand. Our production team, The IKONICS, is award-nominated and makes records with artists across the Pacific and around the world.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#ikonics"><i class="sl"></i>Explore our productions</a>
+      <a class="btn btn-line" href="#contact">Work with The IKONICS</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCED FOR -->
+<section class="for light" aria-label="Artists we have produced for">
+  <p class="mono">Produced for</p>
+  <ul class="sr" id="forList"></ul>
+  <div class="run block" id="run" aria-hidden="true"></div>
+</section>
+
+<!-- THE IKONICS -->
+<section class="ikonics dark" id="ikonics">
+  <div class="ik-head">
+    <img class="ik-logo" src="../assets/ikonics-horizontal.webp" width="1400" height="363" alt="The IKONICS, music production">
+    <p class="mono">Award-nominated music production.<br>Reggae, R&amp;B, soul and Pacific music.<br>Wellington, working worldwide.</p>
+    <h2 class="block reveal">Press <span class="script">play.</span></h2>
+  </div>
+
+  <div class="crate">
+    <div class="sleeve" aria-hidden="true">
+      <div class="sleeve-art"><img id="sleeveImg" alt="" width="640" height="640"></div>
+      <div class="sleeve-meta"><b id="sleeveTitle"></b><span class="mono" id="sleeveArtist"></span></div>
+    </div>
+    <div>
+      <ol class="tracks" id="tracks" aria-label="Fifteen featured productions"></ol>
+      <p class="crate-foot mono">Fifteen of our productions. <a href="https://open.spotify.com/playlist/3qAg9ZNPQetKqXAUNA0vL5" target="_blank" rel="noopener">Hear the full catalogue on Spotify</a></p>
+    </div>
+  </div>
+
+  <div class="offer">
+    <div>
+      <h3>Production is what we do</h3>
+      <p>We take a song from the first idea to the finished record. Mixing and mastering are there if your project needs them.</p>
+    </div>
+    <div>
+      <h3>Work with us from anywhere</h3>
+      <p>We make records with artists in New Zealand, Australia, the Pacific, Hawaii and the US. You don't need to travel to Wellington.</p>
+    </div>
+    <div>
+      <h3>Quoted for your project</h3>
+      <p>Every project is different, so we don't publish prices. Tell us about your songs and we'll come back with a quote.</p>
+    </div>
+  </div>
+  <div class="offer-cta">
+    <p class="mono">Best Producer finalist, Pacific Music Awards 2022</p>
+    <a class="btn btn-solid" href="#contact"><i class="sl"></i>Start your project</a>
+  </div>
+</section>
+
+<!-- ROSTER -->
+<section class="roster light" id="artists">
+  <div class="roster-head">
+    <h2 class="block reveal">The roster</h2>
+    <p>Three artists are signed to and managed by IKON Music. We find our artists ourselves, and we stay with them for the long run.</p>
+  </div>
+
+  <article class="artist">
+    <div class="shot"><img src="../assets/art.jpg" width="1800" height="1200" loading="lazy" alt="A.R.T, three women seated on a black leather couch"></div>
+    <div>
+      <h3 class="block">A.R.T</h3>
+      <p class="what">A Wellington R&amp;B group known for vocal harmonies, with Pacific, soul and reggae running through the songs.</p>
+      <p class="won mono">Best Pacific Group, Pacific Music Awards 2025 and 2026</p>
+      <div class="links">
+        <a class="btn btn-solid" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Booking%20Enquiry%20%E2%80%94%20A.R.T">Book A.R.T</a>
+        <a class="btn btn-line" href="https://artmusic.co.nz/" target="_blank" rel="noopener">artmusic.co.nz</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="artist">
+    <div class="shot"><img src="../assets/miti.jpg" style="object-position:50% 10%" width="1400" height="1400" loading="lazy" alt="Tiana of MITI sitting on a deck at sunset holding a ukulele"></div>
+    <div>
+      <h3 class="block">MITI</h3>
+      <p class="what">Fronted by Tiana, with Sonny on songwriting and production. Country, soul and Pacific influences.</p>
+      <p class="won mono">Most Promising Pacific Artist, Pacific Music Awards 2024</p>
+      <div class="links">
+        <a class="btn btn-solid" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Booking%20Enquiry%20%E2%80%94%20MITI">Book MITI</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="artist">
+    <div class="shot"><img src="../assets/tomorrow-people.jpg" width="1800" height="1451" loading="lazy" alt="Tomorrow People, the band together"></div>
+    <div>
+      <h3 class="block long">Tomorrow<br>People</h3>
+      <p class="what">The New Zealand reggae band whose songs have gone Platinum and whose shows have travelled the country and overseas.</p>
+      <p class="won mono">Best Pacific Music Album and Best Pacific Roots/Reggae Artist, Pacific Music Awards 2022</p>
+      <div class="links">
+        <a class="btn btn-solid" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Booking%20Enquiry%20%E2%80%94%20Tomorrow%20People">Book Tomorrow People</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- STORY -->
+<section class="story light" id="story">
+  <p class="mono">Wellington, Aotearoa New Zealand. Established 2023.</p>
+  <p class="big reveal">IKON Music is built on a simple idea: artists <span class="script">helping</span> artists.</p>
+  <div>
+    <p>The label was founded by Avina Kelekolio, Tana Tupai and Hennie Tui, and its experience is rooted in Tomorrow People. It was created to open pathways for talented artists who don't yet have the knowledge, connections or experience to find their own way through the industry.</p>
+    <p>Since 2023, IKON Music has worked with artists including A.R.T, MITI, Tomorrow People and Mahina Lawrence.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact dark" id="contact">
+  <div class="big-o" aria-hidden="true"></div>
+  <h2 class="block reveal">Let's make <span class="script">music.</span></h2>
+  <div class="ways">
+    <a class="way" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Production%20Enquiry">
+      <p class="mono">The IKONICS</p>
+      <h3>Start your project</h3>
+      <p>Production, mixing or mastering for a single, an EP or an album. Send us links to your music and tell us what you're hearing.</p>
+      <span class="go"><i></i>Enquire about production</span>
+    </a>
+    <a class="way" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Booking%20Enquiry">
+      <p class="mono">IKON Music</p>
+      <h3>Book an artist</h3>
+      <p>A.R.T, MITI or Tomorrow People for your festival, venue or event.</p>
+      <span class="go"><i></i>Make a booking enquiry</span>
+    </a>
+  </div>
+  <p class="other">For music licensing or anything else, email <a href="mailto:ikonmusicnz@gmail.com">ikonmusicnz@gmail.com</a>. We don't accept unsolicited demos.</p>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="foot">
+    <div class="foot-logos">
+      <img src="../assets/ikon-music-logo.webp" width="1200" height="608" alt="IKON Music">
+      <img src="../assets/ikonics-horizontal.webp" width="1400" height="363" alt="The IKONICS">
+    </div>
+    <ul class="mono">
+      <li><a href="#story">About</a></li>
+      <li><a href="#artists">Artists</a></li>
+      <li><a href="#ikonics">The IKONICS</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:ikonmusicnz@gmail.com">ikonmusicnz@gmail.com</a></li>
+    </ul>
+  </div>
+  <p class="small mono"><span>Built by artists for artists.</span><span>&copy; <span id="yr">2026</span> IKON Music. Wellington, Aotearoa New Zealand.</span></p>
+  <p class="concept">Homepage concept A3, the directors' feedback redesigned, for approval. Award details and production credits are still to be verified, photos await sign-off from each artist, and the enquiry buttons open an email until the forms are built. Privacy and terms pages come with the full site.</p>
+</footer>
+
+<!-- PLAYER DOCK: loads Spotify only after the visitor presses play -->
+<aside class="dock" id="dock" aria-label="Player" aria-hidden="true">
+  <img id="dockImg" alt="" width="64" height="64">
+  <div class="dock-txt"><b id="dockTitle"></b><span class="mono" id="dockArtist"></span></div>
+  <div class="dock-embed"><div id="embed"></div></div>
+  <button class="dock-x" id="dockX" type="button" aria-label="Close the player">&times;</button>
+</aside>
+
+<!-- concept switcher (pitch only: remove for the real site) -->
+<style>
+.cswitch{position:fixed;left:0;bottom:0;z-index:85;display:flex;align-items:stretch;background:#101010;color:#f3f3f0;border:1px solid #f3f3f0;border-left:0;border-bottom:0;font:500 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;transition:bottom .4s}
+.cswitch span{padding:11px 10px 11px 12px}
+.cswitch a{padding:11px 13px;text-decoration:none;color:inherit;border-left:1px solid #55554f}
+.cswitch a:hover{background:#33332f}
+.cswitch a[aria-current]{background:#f3f3f0;color:#101010}
+.dock.open~.cswitch{bottom:96px}
+</style>
+<nav class="cswitch" aria-label="Homepage concepts"><span>Concept</span><a href="../index.html">A</a><a href="../d/index.html">A2</a><a href="index.html" aria-current="page">A3</a></nav>
+
+<script>
+/* ==== EDIT HERE: the 15 featured productions, in the approved order ====
+   [Spotify track id, title, artist credit, Spotify artwork id] */
+const F=[
+ ['3LruJ7aVUvereLj9KluIl7','One More Time','Fiji, Jsqze','039c1a6861187864ac21a4c8'],
+ ['5jhbQSry15MKfcQPmZ2DzG','Shake You Down','Siaosi, The IKONICS','3064c2361a33378938703d11'],
+ ['4B807ZO2CtcElOe3xaVJrw','Just A Little Bit','Tomorrow People','76dc1bbe50740d23e3c3307d'],
+ ['76D4xD3qCeikS4apkGTBaz','Kavoro','Paradise Rootz, Fiji','ebe4ab6b888ac676567be355'],
+ ['7CMIHLWeeJp2KCiBV2Qipx','Easy','A.R.T','50cc40c1724e93bf3b172c0f'],
+ ['7nFWQSXmkQK8LUNQSct4P4','La Vie Dansante','A.R.T','f8f632fa893449e457c92990'],
+ ['15XCHApLl5I48fYOOjgsEJ','7 Seas','Mahina Lawrence','569d9efbf6bea3b604ed6e4a'],
+ ['4ga2nIkBucYZK8O2VFhtq6','Let Me Be Yours','Swiss','ef282c7d9445b9c92c900137'],
+ ['4tSYTJMRzZev6sSnxVskyR','MAMA','Shane Walker','40dfd1217de4546b490153f8'],
+ ['3sCxLR3uRfcnJxDi0T1BfR','I Care About You','Hoseah Partsch','3b047f0d258cd7f7a94e53ec'],
+ ['6INwzydOIayqZGXtr732YW','Slow Up','Tomorrow People, Josh Wawa','2f2492ae8dee9d22a9716a2f'],
+ ['7cLIlvMootEU9vZ5nVJutV','Over Now','A.R.T','243347c0224abf5437360b4b'],
+ ['0GMjuFoCZG8cOrYP0kfeIj','Ia Manumalo','Signature Choir, Wayno, Hoseah Partsch','318db4892abd2ba1ddfa74bd'],
+ ['6kf8suP3hxzJnIUcVUwcOD',"It's On You",'A.R.T','bc2943917f38a6058d3b5d0a'],
+ ['1RzyUnUUka0sVC3W7t8uN5','Butterflies & Heebie Jeebies','Tree','68c919a0a22f2beb94531c1e']
+];
+/* ==== EDIT HERE: names in the "Produced for" strip ==== */
+const FOR=['Fiji','Tomorrow People','Swiss','Siaosi','A.R.T','Paradise Rootz','Tree','Hoseah Partsch','Mahina Lawrence','Finn Gruva','Shane Walker','Signature Choir'];
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const art=(i,big)=>'https://i.scdn.co/image/ab67616d0000'+(big?'b273':'1e02')+F[i][3];
+const esc=s=>s.replace(/&/g,'&amp;');
+
+// "Produced for" strip
+$('forList').innerHTML=FOR.map(n=>`<li>${esc(n)}</li>`).join('');
+const sleeveOf=n=>{const t=F.find(t=>t[2].split(', ')[0]===n);return t?`<img src="https://i.scdn.co/image/ab67616d00001e02${t[3]}" alt="" width="64" height="64">`:''};
+$('run').innerHTML=[0,1].map(k=>FOR.map(n=>`<span${k?' class="dup"':''}>${esc(n)}${sleeveOf(n)}</span>`).join('')).join('');
+
+let playingIdx=-1;
+
+// featured list
+const list=$('tracks');
+F.forEach((t,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<button type="button" aria-label="Play ${esc(t[1])} by ${esc(t[2])}"><span class="n">${String(i+1).padStart(2,'0')}</span><img class="th" src="${art(i)}" alt="" loading="lazy" width="48" height="48"><span><span class="t">${esc(t[1])}</span><span class="a">${esc(t[2])}</span></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
+  const b=li.firstChild;
+  b.onclick=()=>play(i);
+  b.onmouseenter=b.onfocus=()=>sleeve(i);
+  list.append(li);
+});
+list.onmouseleave=()=>sleeve(playingIdx<0?0:playingIdx);
+function sleeve(i){$('sleeveImg').src=art(i,true);$('sleeveTitle').textContent=F[i][1];$('sleeveArtist').textContent=F[i][2]}
+sleeve(0);
+
+// player: Spotify's own embed, created only when someone presses play
+let api=null,ctrl=null,apiWanted=false;
+window.onSpotifyIframeApiReady=x=>{api=x;if(playingIdx>=0)start(playingIdx)};
+function play(i){
+  playingIdx=i;sleeve(i);
+  [...list.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  $('dockImg').src=art(i);$('dockTitle').textContent=F[i][1];$('dockArtist').textContent=F[i][2];
+  const d=$('dock');d.classList.add('open');d.setAttribute('aria-hidden','false');
+  if(api)start(i);
+  else if(!apiWanted){
+    apiWanted=true;
+    const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;
+    s.onerror=()=>plain(i);document.head.append(s);
+    setTimeout(()=>{if(!api)plain(playingIdx)},5000);
+  }
+}
+function start(i){
+  const uri='spotify:track:'+F[i][0];
+  if(ctrl){ctrl.loadUri(uri);ctrl.play();return}
+  api.createController($('embed'),{uri,width:'100%',height:80},c=>{
+    ctrl=c;
+    c.addListener('ready',()=>c.play());
+    c.addListener('playback_update',e=>document.body.classList.toggle('is-playing',!e.data.isPaused));
+  });
+}
+// fallback when Spotify's player script can't load: a plain embed the visitor starts themselves
+function plain(i){if(i<0||ctrl)return;$('embed').innerHTML=`<iframe src="https://open.spotify.com/embed/track/${F[i][0]}?theme=0" title="${esc(F[i][1])} on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}
+$('dockX').onclick=()=>{
+  if(ctrl)ctrl.pause();else $('embed').innerHTML='';
+  playingIdx=-1;document.body.classList.remove('is-playing');
+  const d=$('dock');d.classList.remove('open');d.setAttribute('aria-hidden','true');
+  list.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));
+};
+
+// the menu steps aside while you scroll down and returns when you scroll up
+let lastY=0;const nav=document.querySelector('.nav');
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('away',y>lastY&&y>200);nav.classList.toggle('solid',y>60);lastY=y},{passive:true});
+
+// reveals and footer year
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+$('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
