@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en-AU" data-theme="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Instant quote demo · Door Remesh Doctor</title>
+<script>
+(function () {
+  var c = new URLSearchParams(location.search).get('c');
+  document.documentElement.dataset.theme = /^[abc]$/.test(c || '') ? c : 'a';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=DM+Sans:wght@400;500;700&family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;500;700&family=Public+Sans:wght@400;500;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+html[data-theme="a"]{--bg:#f1f2ee;--card:#fff;--ink:#141821;--muted:#5a6272;--head-bg:#0d1d3f;--head-ink:#fff;--accent:#ef4a1b;--accent-ink:#fff;--sel:#fff0ea;--line:#dde1e8;--r:8px;--hf:"Big Shoulders Display",sans-serif;--bf:"Instrument Sans",system-ui,sans-serif;--ht:uppercase;--hs:1.12}
+html[data-theme="b"]{--bg:#eef4fb;--card:#fff;--ink:#16203a;--muted:#5b6780;--head-bg:#fff;--head-ink:#122a5c;--accent:#d9342b;--accent-ink:#fff;--sel:#fdeeed;--line:#cfdcee;--r:14px;--hf:"Zilla Slab",serif;--bf:"Public Sans",system-ui,sans-serif;--ht:none;--hs:1}
+html[data-theme="c"]{--bg:#ffd23f;--card:#fffdf6;--ink:#10203f;--muted:#55607a;--head-bg:#ffd23f;--head-ink:#10203f;--accent:#10203f;--accent-ink:#fff;--sel:#dcebff;--line:#e4dcc2;--r:20px;--hf:"Gabarito",sans-serif;--bf:"DM Sans",system-ui,sans-serif;--ht:none;--hs:1}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--bf)}
+h1,h2,h3{font-family:var(--hf);text-transform:var(--ht);line-height:1.08;margin:0;letter-spacing:.005em}
+h1{font-size:calc(clamp(1.8rem,5vw,2.5rem)*var(--hs))}
+h2{font-size:calc(1.25rem*var(--hs))}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid #1f4fb5;outline-offset:2px}
+
+.pitchbar{background:#fff6d6;border-bottom:1px solid #ecd98a;font-size:.86rem;padding:8px 0;color:#141821}
+.pitchbar .wrap{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pitchbar a{font-weight:700;color:inherit}
+.pitchbar label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.note{display:inline-block;font:500 .72rem/1.35 ui-monospace,Consolas,monospace;background:#fff6d6;color:#6b5200;border:1px dashed #c9a400;border-radius:4px;padding:3px 8px;text-transform:none;letter-spacing:0}
+.notes-off .note,.notes-off .adamview{display:none}
+
+header.site{background:var(--head-bg);color:var(--head-ink)}
+html[data-theme="b"] header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{display:block;background:#fff;border-radius:10px;padding:4px 8px;line-height:0}
+.logo img{height:54px;width:auto}
+.head-call{color:inherit;text-decoration:none;font-weight:700;white-space:nowrap}
+.head-call small{display:block;font-weight:500;opacity:.75;font-size:.78rem}
+
+.intro{padding:34px 0 22px}
+.intro p{color:var(--muted);margin-top:10px;max-width:52ch}
+html[data-theme="c"] .intro p{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding-bottom:90px}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:26px}
+.progress{display:flex;gap:6px;margin-bottom:18px}
+.progress i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.progress i.on{background:var(--accent)}
+.stepname{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.95rem;margin-top:8px}
+
+.opts{display:grid;gap:12px;margin-top:20px}
+.opts.types{grid-template-columns:repeat(3,1fr)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--muted)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--sel)}
+.opt b{display:block;font-size:1.02rem}
+.opt span{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.opt .amt{float:right;font-weight:700;color:var(--ink);margin:0 0 0 12px;font-size:.98rem}
+.types .opt{padding:0;overflow:hidden}
+.types .opt img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.types .opt b{padding:10px 12px 12px;font-size:.96rem;line-height:1.25}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:var(--r);overflow:hidden}
+.qty button{width:48px;height:48px;border:0;background:none;font-size:1.4rem;font-weight:700;cursor:pointer}
+.qty output{min-width:44px;text-align:center;font-weight:700;font-size:1.1rem}
+.checks{display:grid;gap:10px;margin-top:10px}
+.checks label{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:var(--r);padding:12px 16px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--accent)}
+.checks .amt{margin-left:auto;font-weight:700}
+h3.sub{font-size:calc(1.05rem*var(--hs));margin-top:26px}
+
+.actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--r);font-weight:700;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.link{background:none;border-color:transparent;color:var(--muted);padding:0 6px;text-decoration:underline}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.items{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.items li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.items small{display:block;color:var(--muted)}
+.items button{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
+.photo{display:flex;gap:14px;align-items:center;margin-top:12px;border:2px dashed var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;position:relative;overflow:hidden}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fields label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.fields input{min-height:50px;border:2px solid var(--line);border-radius:var(--r);padding:0 14px;background:#fff;font-weight:400;width:100%}
+.fields .full{grid-column:1/-1}
+
+aside.sum{position:sticky;top:16px}
+.sum h2{margin-bottom:12px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sum li small{display:block;color:var(--muted)}
+.sum li.less span:last-child{color:#1d7a4f;font-weight:700}
+.sum .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-weight:700}
+.sum .total b{font-family:var(--hf);font-size:2.2rem;line-height:1}
+.sum .empty{color:var(--muted);font-size:.95rem}
+.sum .fine{color:var(--muted);font-size:.82rem;margin-top:10px}
+.eg{display:inline-block;background:#fff6d6;color:#6b5200;border:1px solid #ecd98a;border-radius:99px;font:700 .72rem/1 system-ui,sans-serif;padding:5px 10px;margin-bottom:12px;text-transform:none;letter-spacing:0}
+
+.bigprice{font-family:var(--hf);font-size:clamp(3.2rem,11vw,4.6rem);line-height:1;margin:8px 0 4px}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.done{background:var(--sel);border-radius:var(--r);padding:16px 18px;margin-top:20px;font-weight:600}
+.texts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.sms{background:#eef0f4;border-radius:18px;padding:14px;color:#141821}
+.sms h3{font:700 .8rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#5a6272;margin-bottom:10px}
+.sms p{background:#fff;border-radius:16px 16px 16px 4px;padding:11px 14px;font-size:.93rem;line-height:1.4;white-space:pre-line}
+.sms p + p{margin-top:8px}
+.sms p.me{background:#1f4fb5;color:#fff;border-radius:16px 16px 4px 16px;margin-left:22%}
+.adamview{border:1px dashed #c9a400;background:#fffbea}
+
+.bar{display:none}
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr;padding-bottom:110px}
+  aside.sum{position:static}
+  .card{padding:20px}
+  .opts.types{grid-template-columns:repeat(2,1fr)}
+  .fields,.texts,.days{grid-template-columns:1fr}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--head-bg);color:var(--head-ink);padding:12px 20px;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  html[data-theme="b"] .bar{border-top:1px solid var(--line)}
+  .bar b{font-family:var(--hf);font-size:1.7rem;line-height:1}
+  .bar.hide{display:none}
+  .head-call small{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="pitchbar">
+  <div class="wrap">
+    <span><a id="back" href="../">← Back to the homepage</a> &nbsp;·&nbsp; Instant quote demo. Prices are examples and nothing is sent.</span>
+    <label><input type="checkbox" id="notesToggle" checked> Show pitch notes</label>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" id="logo" href="../" aria-label="Door Remesh Doctor home"><img src="../img/logo.png" alt="Door Remesh Doctor"></a>
+    <a class="head-call" href="tel:0468499725"><small>Rather talk? Call Adam</small>0468 499 725</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Get your price in a minute</h1>
+    <p>Answer a few questions and see your price straight away. No waiting for a call back.</p>
+  </div>
+  <div class="layout">
+    <section class="card" id="wizard" aria-live="polite"></section>
+    <aside class="card sum" id="summary" aria-label="Your price so far"></aside>
+  </div>
+</main>
+
+<div class="bar" id="bar"><span>Price so far</span><b id="barTotal">$0</b></div>
+
+<script>
+/* ------------------------------------------------------------------
+   EXAMPLE PRICES. Every number here is a placeholder for the demo.
+   Swap in Adam's real price list and the whole calculator follows.
+------------------------------------------------------------------- */
+var PRICES = {
+  callout: 60,
+  bulk: { min: 5, pct: 10 },
+  types: {
+    window:   { label: 'Window flyscreen', img: 'svc-window',
+                sizes: { s: ['Small', 'Up to about 90 cm wide', 45], m: ['Medium', 'Up to about 1.5 m wide', 55], l: ['Large', 'Wider than 1.5 m', 75] },
+                mesh: ['fibre', 'ss316'], extras: [] },
+    sliding:  { label: 'Sliding screen door', img: 'svc-sliding',
+                sizes: { std: ['Standard', 'One normal sliding door', 95], big: ['Extra wide or tall', 'Stacker or oversized door', 130] },
+                mesh: ['fibre', 'ss316'], extras: ['rollers'] },
+    hinged:   { label: 'Hinged flyscreen door', img: 'svc-flyscreen',
+                sizes: { std: ['Standard', 'One normal door', 90], big: ['Extra wide or tall', 'Oversized or double door', 115] },
+                mesh: ['fibre', 'ss316'], extras: ['lock', 'hinges'] },
+    security: { label: 'Security door mesh', img: 'svc-security-door',
+                sizes: { std: ['Standard', 'One normal door', 190], big: ['Extra wide or tall', 'Oversized or double door', 240] },
+                mesh: ['perf', 'vision', 'woven'], extras: ['lock', 'hinges'] },
+    timber:   { label: 'Timber screen door', img: 'svc-timber',
+                sizes: { std: ['Standard', 'One normal door', 110], big: ['Extra wide or tall', 'Oversized or double door', 140] },
+                mesh: ['fibre', 'ss316'], extras: ['hinges'] },
+    enclosure:{ label: 'Porch or patio enclosure', img: 'enc-porch', visit: true }
+  },
+  mesh: {
+    fibre:  ['Standard fibreglass', 'The usual flyscreen mesh. Keeps insects out.', 0],
+    ss316:  ['316 marine grade stainless', 'Tougher, and resists rust near the coast.', 40],
+    perf:   ['Perforated aluminium', 'Aluminium sheet with small round holes.', 0],
+    vision: ['Limited vision aluminium', 'You see out; people outside see less in.', 40],
+    woven:  ['Woven stainless steel', 'The strongest option, with a clear view out.', 110]
+  },
+  extras: { lock: ['New lock', 85], hinges: ['New hinges', 40], rollers: ['New rollers', 45] }
+};
+
+var theme = document.documentElement.dataset.theme;
+var home = { a: '../', b: '../b/', c: '../c/' }[theme];
+document.getElementById('back').href = home;
+document.getElementById('logo').href = home;
+document.getElementById('notesToggle').addEventListener('change', function (e) {
+  document.body.classList.toggle('notes-off', !e.target.checked);
+});
+
+var state = { step: 'type', items: [], draft: null, photo: null, who: { name: '', suburb: '', mobile: '' }, day: null, booked: false };
+var wiz = document.getElementById('wizard');
+var sum = document.getElementById('summary');
+var $ = function (n) { return '$' + n.toLocaleString('en-AU'); };
+
+function unit(it) {
+  var t = PRICES.types[it.type];
+  if (t.visit) return 0;
+  var u = t.sizes[it.size][2] + PRICES.mesh[it.mesh][2];
+  it.extras.forEach(function (x) { u += PRICES.extras[x][1]; });
+  return u;
+}
+function describe(it) {
+  var t = PRICES.types[it.type];
+  if (t.visit) return 'Measured and quoted on site';
+  var d = t.sizes[it.size][0] + ' · ' + PRICES.mesh[it.mesh][0];
+  it.extras.forEach(function (x) { d += ' · ' + PRICES.extras[x][0].toLowerCase(); });
+  return d;
+}
+function calc() {
+  var list = state.items.slice();
+  if (state.draft && (state.step === 'size' || state.step === 'mesh')) list.push(state.draft);
+  var sub = 0, screens = 0, visit = false;
+  var lines = list.map(function (it) {
+    var t = PRICES.types[it.type];
+    if (t.visit) { visit = true; return { name: t.label, desc: describe(it), amt: null }; }
+    var a = unit(it) * it.qty; sub += a; screens += it.qty;
+    return { name: (it.qty > 1 ? it.qty + ' × ' : '') + t.label, desc: describe(it), amt: a };
+  });
+  var less = screens >= PRICES.bulk.min ? Math.round(sub * PRICES.bulk.pct / 100) : 0;
+  var callout = sub > 0 ? PRICES.callout : 0;
+  return { lines: lines, sub: sub, less: less, callout: callout, total: sub - less + callout, visit: visit, screens: screens };
+}
+
+function renderSummary() {
+  var c = calc(), h = '<span class="eg">Example prices</span><h2>Your price</h2>';
+  if (!c.lines.length) {
+    h += '<p class="empty">Pick what needs fixing and your price builds here as you go.</p>';
+  } else {
+    h += '<ul>';
+    c.lines.forEach(function (l) {
+      h += '<li><span>' + l.name + '<small>' + l.desc + '</small></span><span>' + (l.amt === null ? 'On site' : $(l.amt)) + '</span></li>';
+    });
+    if (c.less) h += '<li class="less"><span>' + PRICES.bulk.min + ' or more screens<small>' + PRICES.bulk.pct + '% off</small></span><span>−' + $(c.less) + '</span></li>';
+    if (c.callout) h += '<li><span>Call-out<small>We come to you</small></span><span>' + $(c.callout) + '</span></li>';
+    h += '</ul>';
+    if (c.sub) h += '<div class="total"><span>Total inc. GST</span><b>' + $(c.total) + '</b></div>';
+    if (c.visit) h += '<p class="fine">Enclosures are measured and quoted at a free visit.</p>';
+  }
+  h += '<p class="fine"><span class="note">Adam: every price here is made up. Give us your price list and these become real.</span></p>';
+  sum.innerHTML = h;
+  document.getElementById('barTotal').textContent = $(c.total);
+  document.getElementById('bar').classList.toggle('hide', state.step === 'result' || !c.sub);
+}
+
+var STEPS = ['type', 'size', 'mesh', 'review', 'details'];
+function head(name, title, hint) {
+  var i = STEPS.indexOf(state.step), p = '<div class="progress">';
+  STEPS.forEach(function (s, n) { p += '<i' + (n <= i ? ' class="on"' : '') + '></i>'; });
+  return p + '</div><p class="stepname">' + name + '</p><h2>' + title + '</h2>' + (hint ? '<p class="hint">' + hint + '</p>' : '');
+}
+function go(step) { state.step = step; render(); wiz.scrollIntoView({ block: 'nearest' }); }
+
+var views = {
+  type: function () {
+    var h = head('Step 1 of 5', 'What needs fixing?', state.items.length ? 'Add the next screen or door.' : 'Pick one. You can add more after.');
+    h += '<div class="opts types">';
+    Object.keys(PRICES.types).forEach(function (k) {
+      var t = PRICES.types[k];
+      h += '<button class="opt" type="button" data-type="' + k + '"><img src="../img/ph/' + t.img + '.jpg" alt=""><b>' + t.label + '</b></button>';
+    });
+    h += '</div>';
+    if (state.items.length) h += '<div class="actions"><button class="btn link" type="button" data-go="review">Back to my list</button></div>';
+    wiz.innerHTML = h;
+  },
+  size: function () {
+    var d = state.draft, t = PRICES.types[d.type];
+    var h = head('Step 2 of 5', 'How big, and how many?', 'Not sure of the size? Pick the closest. Adam checks it against your photo.');
+    h += '<div class="opts">';
+    Object.keys(t.sizes).forEach(function (k) {
+      var s = t.sizes[k];
+      h += '<button class="opt" type="button" data-size="' + k + '" aria-pressed="' + (d.size === k) + '"><span class="amt">' + $(s[2]) + ' each</span><b>' + s[0] + '</b><span>' + s[1] + '</span></button>';
+    });
+    h += '</div><div class="row"><b>How many like this?</b><span class="qty"><button type="button" data-qty="-1" aria-label="One fewer">−</button><output>' + d.qty + '</output><button type="button" data-qty="1" aria-label="One more">+</button></span></div>';
+    h += '<div class="actions"><button class="btn" type="button" data-go="mesh">Next: choose mesh</button><button class="btn link" type="button" data-go="type">Back</button></div>';
+    wiz.innerHTML = h;
+  },
+  mesh: function () {
+    var d = state.draft, t = PRICES.types[d.type];
+    var h = head('Step 3 of 5', 'Which mesh?', 'The first option suits most homes.');
+    h += '<div class="opts">';
+    t.mesh.forEach(function (k) {
+      var m = PRICES.mesh[k];
+      h += '<button class="opt" type="button" data-mesh="' + k + '" aria-pressed="' + (d.mesh === k) + '"><span class="amt">' + (m[2] ? '+' + $(m[2]) : 'Included') + '</span><b>' + m[0] + '</b><span>' + m[1] + '</span></button>';
+    });
+    h += '</div>';
+    if (t.extras.length) {
+      h += '<h3 class="sub">Anything else on this door?</h3><div class="checks">';
+      t.extras.forEach(function (k) {
+        var x = PRICES.extras[k];
+        h += '<label><input type="checkbox" data-extra="' + k + '"' + (d.extras.indexOf(k) > -1 ? ' checked' : '') + '>' + x[0] + '<span class="amt">+' + $(x[1]) + '</span></label>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="actions"><button class="btn" type="button" data-add>Add to my quote</button><button class="btn link" type="button" data-go="size">Back</button></div>';
+    wiz.innerHTML = h;
+  },
+  review: function () {
+    var h = head('Step 4 of 5', 'Anything else?', 'Add every screen and door you want done in the one visit.');
+    h += '<ul class="items">';
+    state.items.forEach(function (it, i) {
+      var t = PRICES.types[it.type];
+      h += '<li><span><b>' + (it.qty > 1 ? it.qty + ' × ' : '') + t.label + '</b><small>' + describe(it) + '</small></span><button type="button" data-remove="' + i + '">Remove</button></li>';
+    });
+    h += '</ul><div class="actions" style="margin-top:14px"><button class="btn ghost" type="button" data-go="type">+ Add another screen or door</button></div>';
+    h += '<h3 class="sub">Add a photo</h3><label class="photo">' + (state.photo ? '<img src="' + state.photo + '" alt="Your photo">' : '') + '<span><b>' + (state.photo ? 'Photo added. Tap to change.' : 'Take or choose a photo of the damage') + '</b><br><span class="hint">Optional. It lets Adam confirm the price without a visit.</span></span><input type="file" accept="image/*" id="photo"></label>';
+    h += '<div class="actions"><button class="btn" type="button" data-go="details"' + (state.items.length ? '' : ' disabled') + '>Next: your details</button></div>';
+    wiz.innerHTML = h;
+  },
+  details: function () {
+    var w = state.who;
+    var h = head('Step 5 of 5', 'Where do we send your price?', 'We text and email it so you have it in writing.');
+    h += '<form id="who"><div class="fields"><label>First name<input name="name" autocomplete="given-name"></label><label>Suburb<input name="suburb" autocomplete="address-level2"></label><label class="full">Mobile<input name="mobile" type="tel" inputmode="tel" autocomplete="tel"></label></div>';
+    h += '<p class="hint">This is a demo. Nothing you type is saved or sent, so you can leave these blank.</p>';
+    h += '<p style="margin-top:10px"><span class="note">Can be set so the price only shows after they enter a mobile number</span></p>';
+    h += '<div class="actions"><button class="btn" type="submit">Show my price</button><button class="btn link" type="button" data-go="review">Back</button></div></form>';
+    wiz.innerHTML = h;
+    ['name', 'suburb', 'mobile'].forEach(function (k) { wiz.querySelector('[name=' + k + ']').value = w[k]; });
+  },
+  result: function () {
+    var c = calc(), h = '<span class="eg">Example prices</span>';
+    if (c.sub) {
+      h += '<p class="stepname">Your price</p><div class="bigprice">' + $(c.total) + '</div><p class="hint">Including GST and call-out. The price holds if the job matches your photo.' + (c.visit ? ' Your enclosure is quoted separately at a free visit.' : '') + '</p>';
+    } else {
+      h += '<p class="stepname">Next step</p><h2>A free measure-up visit</h2><p class="hint">Enclosures are built to fit, so Adam measures your porch or patio and gives you a fixed price on the spot.</p>';
+    }
+    if (!state.booked) {
+      h += '<h3 class="sub">Pick a time that suits</h3><div class="days">';
+      slots().forEach(function (s) { h += '<button class="opt" type="button" data-day="' + s + '" aria-pressed="' + (state.day === s) + '"><b>' + s + '</b></button>'; });
+      h += '</div><p style="margin-top:10px"><span class="note">Example times. The real version can read Adam\'s calendar.</span></p>';
+      h += '<div class="actions"><button class="btn" type="button" data-book' + (state.day ? '' : ' disabled') + '>' + (c.sub ? 'Book this job' : 'Book my visit') + '</button><button class="btn link" type="button" data-go="review">Change my quote</button></div>';
+    } else {
+      h += '<p class="done">Requested: ' + state.day + '. Adam confirms by text.<br><span class="hint">Demo only, so nothing was sent.</span></p>';
+      h += '<div class="actions"><button class="btn ghost" type="button" data-restart>Start again</button></div>';
+    }
+    h += '<div class="texts"><div class="sms"><h3>The text the customer gets</h3><p id="smsCust"></p>' + (state.booked ? '<p class="me">YES</p><p id="smsConf"></p>' : '') + '</div>';
+    h += '<div class="sms adamview"><h3>What Adam gets on his phone</h3><p id="smsAdam"></p></div></div>';
+    wiz.innerHTML = h;
+    var name = state.who.name.trim() || 'Sam', suburb = state.who.suburb.trim() || 'Epping', mobile = state.who.mobile.trim() || '04xx xxx xxx';
+    var list = c.lines.map(function (l) { return '• ' + l.name + ' (' + l.desc + ')' + (l.amt === null ? '' : ' ' + $(l.amt)); }).join('\n');
+    var extra = (c.less ? '\n• Multi-screen discount −' + $(c.less) : '') + (c.callout ? '\n• Call-out ' + $(c.callout) : '');
+    document.getElementById('smsCust').textContent = 'Hi ' + name + ', Adam from Door Remesh Doctor here. Your quote:\n' + list + extra + (c.sub ? '\nTotal ' + $(c.total) + ' inc. GST.' : '') + '\nReply YES to book, or text a photo if anything looks different.';
+    document.getElementById('smsAdam').textContent = 'NEW QUOTE · ' + name + ' · ' + suburb + ' · ' + mobile + '\n' + list + (c.sub ? '\nQuoted ' + $(c.total) : '\nNeeds a measure-up') + '\n' + (state.photo ? 'Photo attached. ' : 'No photo yet. ') + (state.booked ? 'Wants ' + state.day + '. Reply 1 to confirm, 2 to suggest another time.' : 'Not booked yet. We follow up tomorrow if they go quiet.');
+    if (state.booked) document.getElementById('smsConf').textContent = 'Thanks ' + name + '. Adam will confirm ' + state.day + ' shortly.';
+  }
+};
+
+function slots() {
+  var out = [], d = new Date(), parts = ['morning', 'afternoon'];
+  while (out.length < 4) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) continue;
+    out.push(d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'short' }) + ', ' + parts[out.length % 2]);
+  }
+  return out;
+}
+function render() { views[state.step](); renderSummary(); }
+
+wiz.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var d = state.draft, ds = b.dataset;
+  if (ds.type) {
+    var t = PRICES.types[ds.type];
+    if (t.visit) {
+      if (!state.items.some(function (i) { return i.type === ds.type; })) state.items.push({ type: ds.type, qty: 1, extras: [] });
+      return go('review');
+    }
+    state.draft = { type: ds.type, size: Object.keys(t.sizes)[0], qty: 1, mesh: t.mesh[0], extras: [] };
+    return go('size');
+  }
+  if (ds.size) { d.size = ds.size; return render(); }
+  if (ds.qty) { d.qty = Math.max(1, Math.min(20, d.qty + Number(ds.qty))); return render(); }
+  if (ds.mesh) { d.mesh = ds.mesh; return render(); }
+  if ('add' in ds) { state.items.push(d); state.draft = null; return go('review'); }
+  if (ds.remove) { state.items.splice(Number(ds.remove), 1); return state.items.length ? render() : go('type'); }
+  if (ds.day) { state.day = ds.day; return render(); }
+  if ('book' in ds) { state.booked = true; return render(); }
+  if ('restart' in ds) { state.items = []; state.draft = null; state.day = null; state.booked = false; return go('type'); }
+  if (ds.go) { if (ds.go === 'type' || ds.go === 'review') state.draft = ds.go === 'review' ? null : state.draft; return go(ds.go); }
+});
+wiz.addEventListener('change', function (e) {
+  var el = e.target;
+  if (el.dataset.extra) {
+    var x = state.draft.extras, i = x.indexOf(el.dataset.extra);
+    if (el.checked && i < 0) x.push(el.dataset.extra);
+    if (!el.checked && i > -1) x.splice(i, 1);
+    renderSummary();
+  }
+  if (el.id === 'photo' && el.files[0]) {
+    if (state.photo) URL.revokeObjectURL(state.photo);
+    state.photo = URL.createObjectURL(el.files[0]);
+    render();
+  }
+});
+wiz.addEventListener('submit', function (e) {
+  e.preventDefault();
+  ['name', 'suburb', 'mobile'].forEach(function (k) { state.who[k] = e.target.elements[k].value; });
+  state.day = null; state.booked = false;
+  go('result');
+});
+
+render();
+</script>
+</body>
+</html>
