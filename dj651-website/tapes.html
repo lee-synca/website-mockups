@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tapes · DJ651 · Six.5.One</title>
+<meta name="description" content="Every DJ651 mixtape since The Swagtape in 2020. Browse all 72 by year or series, read the tracklists and play them.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07070c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the tapes</a>
+
+<header class="nav solid" id="nav">
+  <a class="nav-logo" href="index.html" aria-label="DJ651 home"><img src="img/logo-six5one.png" alt="Six.5.One" width="1005" height="540"></a>
+  <nav aria-label="Main">
+    <a href="tapes.html" aria-current="page">Tapes</a>
+    <a href="sessions.html">Sessions</a>
+    <a href="index.html#story">Story</a>
+    <a href="index.html#app">App</a>
+    <a class="nav-cta" href="index.html#bookings">Book 651</a>
+  </nav>
+</header>
+
+<main>
+  <section class="phead red">
+    <div class="wrap">
+      <p class="eyebrow red">The Tapes</p>
+      <h1>All <em>seventy-two.</em></h1>
+      <p class="lede">Every mixtape since The Swagtape in August 2020, newest first. Pick a year or a series, or search for a tape by name.</p>
+    </div>
+  </section>
+
+  <div class="tbar">
+    <div class="wrap tbar-in">
+      <div class="years" role="group" aria-label="Filter by year" id="years"></div>
+      <label class="sr" for="series">Series</label>
+      <select id="series"><option value="">Every series</option></select>
+      <label class="sr" for="q">Search tapes</label>
+      <input id="q" type="search" placeholder="Search tapes" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="tcount" id="count" aria-live="polite"></p>
+    <div class="tgrid" id="grid"></div>
+    <p class="tnone" id="none" hidden>No tapes match that. <button id="reset">Show all 72</button></p>
+  </div>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle">
+  <button class="sheet-x" id="shClose" aria-label="Close">&times;</button>
+  <div class="sheet-in">
+    <div class="sheet-art"><img id="shArt" alt=""></div>
+    <div class="sheet-body">
+      <p class="tcard-date" id="shDate"></p>
+      <h2 id="shTitle"></h2>
+      <p class="sheet-meta" id="shMeta"></p>
+      <div class="sheet-acts">
+        <button class="arrow" id="shPrev" aria-label="Newer tape">&larr;</button>
+        <a class="btn red" id="shLink" href="#" target="_blank" rel="noopener">Play it on SoundCloud</a>
+        <button class="arrow" id="shNext" aria-label="Older tape">&rarr;</button>
+      </div>
+      <div id="shTracks"></div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <img src="img/logo-six5one.png" alt="Six.5.One" width="1005" height="540" loading="lazy">
+  <p>DJ651 · West Auckland, Aotearoa · Leauva'a &amp; Faleula, Samoa</p>
+  <p class="foot-small">Fa'afetai tele lava for listening.</p>
+</footer>
+
+<script src="js/tapes.js"></script>
+<script src="js/tapes-page.js"></script>
+</body>
+</html>

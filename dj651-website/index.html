@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ651 · Six.5.One · Mixtapes and island sessions out of West Auckland</title>
+<meta name="description" content="DJ651 (Six.5.One). 72 mixtapes since 2020 and the 651 Artist Sessions with Pacific artists. West Auckland based, from Leauva'a and Faleula, Samoa.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07070c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#tapes">Skip to the tapes</a>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="DJ651 home"><img src="img/logo-six5one.png" alt="Six.5.One" width="1005" height="540"></a>
+  <nav aria-label="Main">
+    <a href="tapes.html">Tapes</a>
+    <a href="sessions.html">Sessions</a>
+    <a href="#story">Story</a>
+    <a href="#app">App</a>
+    <a class="nav-cta" href="#bookings">Book 651</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO: the crossfader ============ -->
+<section class="hero" id="hero" style="--x:50">
+  <div class="hero-wash" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <p class="hero-place"><span>West Auckland, NZ</span><span>Leauva'a &amp; Faleula, Samoa</span></p>
+
+  <h1 class="hero-num" aria-label="DJ 651">
+    <span class="reel"><b>6</b></span><span class="reel"><b>5</b></span><span class="reel"><b>1</b></span>
+  </h1>
+
+  <div class="hero-plate" aria-hidden="true"><i></i><span>VI.V.I</span><i></i></div>
+
+  <div class="fader">
+    <a class="fader-side fader-a" href="#tapes">
+      <strong>The Tapes</strong>
+      <small>72 mixtapes, 2020 to now</small>
+    </a>
+    <div class="fader-track">
+      <label class="sr" for="xfade">Crossfader: slide between the tapes and the sessions</label>
+      <input id="xfade" type="range" min="0" max="100" value="50" step="1">
+      <div class="fader-ticks" aria-hidden="true"></div>
+    </div>
+    <a class="fader-side fader-b" href="#sessions">
+      <strong>The Sessions</strong>
+      <small>Originals with Pacific artists</small>
+    </a>
+  </div>
+  <p class="hero-hint" aria-hidden="true">Slide the crossfader</p>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Plays and views">
+  <div class="ticker-run">
+    <span>We Are 685 <b>379K plays</b></span>
+    <span>The Tongan / Fijian Anthem <b>497K views in a month</b></span>
+    <span>The Fix Session <b>209K plays</b></span>
+    <span>Teine Tama with Mr Tee <b>154K views</b></span>
+    <span>Era Bini Tu mashup <b>114K plays</b></span>
+    <span>Taeao Samoa with Mr Tee <b>170K views</b></span>
+    <span aria-hidden="true">We Are 685 <b>379K plays</b></span>
+    <span aria-hidden="true">The Tongan / Fijian Anthem <b>497K views in a month</b></span>
+    <span aria-hidden="true">The Fix Session <b>209K plays</b></span>
+    <span aria-hidden="true">Teine Tama with Mr Tee <b>154K views</b></span>
+    <span aria-hidden="true">Era Bini Tu mashup <b>114K plays</b></span>
+    <span aria-hidden="true">Taeao Samoa with Mr Tee <b>170K views</b></span>
+  </div>
+</div>
+
+<!-- ============ THE TAPES ============ -->
+<section class="tapes" id="tapes">
+  <div class="wrap head">
+    <p class="eyebrow red">The Tapes</p>
+    <h2>Seventy-two tapes deep.</h2>
+    <p class="lede">R&amp;B, hip hop, reggae, gospel and island jams, blended the 651 way since The Swagtape in August 2020. Flick through the crate.</p>
+  </div>
+
+  <div class="years wrap" role="group" aria-label="Jump to a year" id="years"></div>
+
+  <div class="crate" id="crate" tabindex="0" aria-label="Mixtape crate. Use the left and right arrow keys to flick through."></div>
+
+  <div class="wrap now" aria-live="polite">
+    <p class="now-date" id="nowDate"></p>
+    <h3 class="now-title" id="nowTitle"></h3>
+    <div class="now-acts">
+      <button class="arrow" id="prev" aria-label="Previous tape">&larr;</button>
+      <a class="btn red" id="nowLink" href="#" target="_blank" rel="noopener">Play it on SoundCloud</a>
+      <button class="arrow" id="next" aria-label="Next tape">&rarr;</button>
+    </div>
+    <p class="now-count" id="nowCount"></p>
+    <p class="more"><a class="link" href="tapes.html">See all 72 tapes</a></p>
+  </div>
+</section>
+
+<!-- ============ THE SESSIONS ============ -->
+<section class="sessions" id="sessions">
+  <div class="wrap head">
+    <p class="eyebrow blue">The 651 Artist Sessions</p>
+    <h2>One artist. One session. Their songs, his sound.</h2>
+    <p class="lede">Away from the tapes, 651 gets Pacific singers in a room and builds a whole release around them. These are originals, out everywhere you stream.</p>
+  </div>
+
+  <div class="wrap feature">
+    <button class="yt" id="yt" data-id="75FB_uogsOM" aria-label="Play The Tongan / Fijian Anthem">
+      <img src="https://i.ytimg.com/vi/75FB_uogsOM/maxresdefault.jpg" alt="" loading="lazy">
+      <span class="yt-play" aria-hidden="true"></span>
+    </button>
+    <div class="feature-copy">
+      <p class="tag">Latest single · October 2026</p>
+      <h3>The Tongan / Fijian Anthem</h3>
+      <p>Two minutes, two flags, and close to half a million views in its first month. It follows The Samoan Anthem and The Kiwi Anthem.</p>
+      <a class="link" href="https://www.youtube.com/@DJ651Official" target="_blank" rel="noopener">More on YouTube</a>
+    </div>
+  </div>
+
+  <ul class="wrap slist">
+    <li><a href="sessions.html#mr-tee"><span class="s-year">2026</span><span class="s-name">The <em>Mr Tee</em> Session</span><span class="s-note">Teine Tama, Taeao Samoa, Beautiful Samoa</span></a></li>
+    <li><a href="sessions.html#mesha-fretton"><span class="s-year">2026</span><span class="s-name">The <em>Mesha Fretton</em> Session Pt. 1</span><span class="s-note">Someone Loves You Honey, La Vie Dansante</span></a></li>
+    <li><a href="sessions.html#penina-o-tiafau"><span class="s-year">2026</span><span class="s-name">The <em>Penina o Tiafau</em> Session Pt. 1</span><span class="s-note">Fa'afofoga Maia Samoa, Siva Maia Oe La Tausala</span></a></li>
+    <li><a href="sessions.html#fiji"><span class="s-year">2025</span><span class="s-name"><em>Fiji</em>: The Legacy Mixtape Vol. 1</span><span class="s-note">With Wayno, Swiss, TJ Taotua, BLKB3RY</span></a></li>
+    <li><a href="sessions.html#mautoatasi-asuao"><span class="s-year">2025</span><span class="s-name">The <em>Mautoatasi Asuao</em> Session</span><span class="s-note">Le Rosa Ua Matala, Answer Machine</span></a></li>
+    <li><a href="sessions.html#more"><span class="s-year">2025</span><span class="s-name">The <em>PukaRu</em> Session</span><span class="s-note">Full session</span></a></li>
+    <li><a href="sessions.html#more"><span class="s-year">2025</span><span class="s-name">This Is <em>6 Eighty 5</em> Music Vol 2</span><span class="s-note">La'u Pele Ea, Fiafiaga Motusia</span></a></li>
+    <li><a href="sessions.html#more"><span class="s-year">2023</span><span class="s-name"><em>Sons of Samoa</em>: The Official Mixtape Vol. 1</span><span class="s-note">24 tracks with Vaniah Toloa, Zipso, Mr Tee</span></a></li>
+  </ul>
+  <p class="more"><a class="link" href="sessions.html">Hear every session</a></p>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-big" aria-hidden="true">
+      <span>685</span><i>&rarr;</i><span>09</span>
+    </div>
+    <div class="story-copy">
+      <p class="eyebrow">The story</p>
+      <h2>From Leauva'a and Faleula. Loud in West Auckland.</h2>
+      <p>DJ651 started in 2019 flipping Samoan songs into remixes and tagging every one <strong>651RMX</strong>. A year later he dropped The Swagtape, and the tapes haven't stopped since: 90's and 2000's R&amp;B, reggae, Sunday gospel on Risen, and island music on We Are 685.</p>
+      <p>The tapes play at the BBQ, in the car and in the garage. The sessions put Pacific voices on record. Both come out of the same room in West Auckland.</p>
+      <dl class="facts">
+        <div><dt>Tapes</dt><dd>72</dd></div>
+        <div><dt>SoundCloud</dt><dd>26.8K</dd></div>
+        <div><dt>Instagram</dt><dd>20K</dd></div>
+        <div><dt>YouTube</dt><dd>18.3K</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section class="app" id="app">
+  <div class="wrap app-grid">
+    <div class="app-copy">
+      <p class="eyebrow gold">The Six.5.One app</p>
+      <h2>The whole crate, in your pocket.</h2>
+      <p>Every tape in one place, in an app that's his. Hear the first ten minutes of any tape free. Get the pass and play them all, start to finish, with new tapes landing there first.</p>
+      <a class="btn gold" href="https://mockups.getsynca.com.au/dj651/" target="_blank" rel="noopener">Open the app</a>
+    </div>
+    <div class="app-stack" id="appStack" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ BOOKINGS ============ -->
+<section class="book" id="bookings">
+  <div class="wrap book-grid">
+    <div>
+      <p class="eyebrow">Bookings</p>
+      <h2>Get 651 on the decks.</h2>
+      <p class="lede">21sts, weddings, club nights, church and community events, festivals. Tell him the date and the vibe.</p>
+      <ul class="socials">
+        <li><a href="https://www.instagram.com/dj651_kmk/" target="_blank" rel="noopener">Instagram <span>@dj651_kmk</span></a></li>
+        <li><a href="https://www.youtube.com/@DJ651Official" target="_blank" rel="noopener">YouTube <span>@DJ651Official</span></a></li>
+        <li><a href="https://soundcloud.com/user-873092393" target="_blank" rel="noopener">SoundCloud <span>DJ651 Official</span></a></li>
+        <li><a href="https://music.apple.com/nz/artist/dj651/1693177568" target="_blank" rel="noopener">Apple Music <span>DJ651</span></a></li>
+      </ul>
+    </div>
+    <form class="form" id="bookForm" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Email or phone<input name="contact" autocomplete="email" required></label>
+      <div class="row">
+        <label>Date<input name="date" type="date"></label>
+        <label>Where<input name="where" placeholder="Henderson, Māngere, Sydney…"></label>
+      </div>
+      <label>What's the occasion?<textarea name="msg" rows="4" placeholder="Wedding, 21st, club night…"></textarea></label>
+      <button class="btn red" type="submit">Send booking request</button>
+      <p class="form-note" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img src="img/logo-six5one.png" alt="Six.5.One" width="1005" height="540" loading="lazy">
+  <p>DJ651 · West Auckland, Aotearoa · Leauva'a &amp; Faleula, Samoa</p>
+  <p class="foot-small">Fa'afetai tele lava for listening.</p>
+</footer>
+
+<script src="js/tapes.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
