@@ -254,13 +254,15 @@ footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2
 .nav.solid{background:var(--ink)}
 .nav a.cta{border-color:var(--paper)}
 .nav a.cta:hover{background:var(--paper);color:var(--ink)}
-/* the O: a giant ring in the logo's proportions, rippling like the splash page */
-.big-o{--d:min(66vw,108svh);position:absolute;z-index:0;right:-10vw;top:50%;translate:0 -52%;width:var(--d);aspect-ratio:1;border-radius:50%;border:calc(var(--d)*.135) solid var(--orange);pointer-events:none}
-.big-o i{position:absolute;inset:calc(var(--d)*-.135);border:1.5px solid var(--orange);border-radius:50%;opacity:0;animation:ring 7.5s cubic-bezier(.2,.6,.3,1) infinite}
+/* the O: cut from the IKON logo, headphones and all, rippling like the splash page */
+.big-o{--d:min(66vw,108svh);position:absolute;z-index:0;right:-10vw;top:50%;translate:0 -52%;width:var(--d);aspect-ratio:1;border-radius:50%;pointer-events:none}
+.big-o::before{content:"";position:absolute;inset:0;background:var(--orange);-webkit-mask:url(../assets/ikon-o.webp) center/100% 100% no-repeat;mask:url(../assets/ikon-o.webp) center/100% 100% no-repeat}
+.big-o i{position:absolute;inset:0;border:1.5px solid var(--orange);border-radius:50%;opacity:0;animation:ring 7.5s cubic-bezier(.2,.6,.3,1) infinite}
 .big-o i:nth-child(2){animation-delay:2.5s}
 .big-o i:nth-child(3){animation-delay:5s}
 .hero{overflow:hidden;min-height:calc(100svh - 8.6rem)}
 .hero h1{color:var(--paper);mix-blend-mode:normal}
+.kicker{position:relative;z-index:2;color:var(--paper);font-size:.82rem;letter-spacing:.16em;margin:0 0 1.1rem .25rem}
 .hero .btn-solid{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .hero .btn-solid:hover{background:transparent;color:var(--paper)}
 .btn-solid{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -305,6 +307,7 @@ footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2
 <section class="hero dark" id="top">
   <div class="big-o" aria-hidden="true"><i></i><i></i><i></i></div>
 
+  <p class="mono kicker">An indie label</p>
   <h1 class="block">Built by<br>artists <span class="script">for artists.</span></h1>
 
   <div class="hero-foot">
@@ -337,8 +340,8 @@ footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2
       <div class="sleeve-meta"><b id="sleeveTitle"></b><span class="mono" id="sleeveArtist"></span></div>
     </div>
     <div>
-      <ol class="tracks" id="tracks" aria-label="Fifteen featured productions"></ol>
-      <p class="crate-foot mono">Fifteen of our productions. <a href="https://open.spotify.com/playlist/3qAg9ZNPQetKqXAUNA0vL5" target="_blank" rel="noopener">Hear the full catalogue on Spotify</a></p>
+      <ol class="tracks" id="tracks" aria-label="Featured productions"></ol>
+      <p class="crate-foot mono">Sixteen of our productions. <a href="https://open.spotify.com/playlist/3qAg9ZNPQetKqXAUNA0vL5" target="_blank" rel="noopener">Hear the full catalogue on Spotify</a></p>
     </div>
   </div>
 
@@ -477,7 +480,7 @@ footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2
 <nav class="cswitch" aria-label="Homepage concepts"><span>Concept</span><a href="../index.html">A</a><a href="../d/index.html">A2</a><a href="index.html" aria-current="page">A3</a></nav>
 
 <script>
-/* ==== EDIT HERE: the 15 featured productions, in the approved order ====
+/* ==== EDIT HERE: the featured productions, in order (the brief's approved 15, plus Ain't Enough added by Ikon) ====
    [Spotify track id, title, artist credit, Spotify artwork id] */
 const F=[
  ['3LruJ7aVUvereLj9KluIl7','One More Time','Fiji, Jsqze','039c1a6861187864ac21a4c8'],
@@ -494,7 +497,8 @@ const F=[
  ['7cLIlvMootEU9vZ5nVJutV','Over Now','A.R.T','243347c0224abf5437360b4b'],
  ['0GMjuFoCZG8cOrYP0kfeIj','Ia Manumalo','Signature Choir, Wayno, Hoseah Partsch','318db4892abd2ba1ddfa74bd'],
  ['6kf8suP3hxzJnIUcVUwcOD',"It's On You",'A.R.T','bc2943917f38a6058d3b5d0a'],
- ['1RzyUnUUka0sVC3W7t8uN5','Butterflies & Heebie Jeebies','Tree','68c919a0a22f2beb94531c1e']
+ ['1RzyUnUUka0sVC3W7t8uN5','Butterflies & Heebie Jeebies','Tree','68c919a0a22f2beb94531c1e'],
+ ['1UwTHswFKUDVUhvdu7a0bd',"Ain't Enough",'STNDRD, Dillon Pakele','9abf482d5a2fa3e4626145b1']
 ];
 /* ==== EDIT HERE: names in the "Produced for" strip ==== */
 const FOR=['Fiji','Tomorrow People','Swiss','Siaosi','A.R.T','Paradise Rootz','Tree','Hoseah Partsch','Mahina Lawrence','Finn Gruva','Shane Walker','Signature Choir'];
