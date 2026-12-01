@@ -262,7 +262,8 @@ footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2
 .big-o i:nth-child(3){animation-delay:5s}
 .hero{overflow:hidden;min-height:calc(100svh - 8.6rem)}
 .hero h1{color:var(--paper);mix-blend-mode:normal}
-.kicker{position:relative;z-index:2;color:var(--paper);font-size:.82rem;letter-spacing:.16em;margin:0 0 1.1rem .25rem}
+.kicker{position:relative;z-index:2;display:flex;align-items:center;gap:.7em;color:var(--paper);font-family:var(--display);font-stretch:120%;font-weight:800;font-size:clamp(1.05rem,1.7vw,1.75rem);letter-spacing:.2em;line-height:1;margin:0 0 1.1rem .15rem}
+.kicker::before{content:"";width:.42em;height:.95em;background:var(--orange);transform:skewX(var(--lean))}
 .hero .btn-solid{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .hero .btn-solid:hover{background:transparent;color:var(--paper)}
 .btn-solid{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -373,6 +374,18 @@ footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2
   </div>
 
   <article class="artist">
+    <div class="shot"><img src="../assets/tomorrow-people.jpg" width="1800" height="1451" loading="lazy" alt="Tomorrow People, the band together"></div>
+    <div>
+      <h3 class="block long">Tomorrow<br>People</h3>
+      <p class="what">The New Zealand reggae band whose songs have gone Platinum and whose shows have travelled the country and overseas.</p>
+      <p class="won mono">Best Pacific Music Album and Best Pacific Roots/Reggae Artist, Pacific Music Awards 2022</p>
+      <div class="links">
+        <a class="btn btn-solid" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Booking%20Enquiry%20%E2%80%94%20Tomorrow%20People">Book Tomorrow People</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="artist">
     <div class="shot"><img src="../assets/art.jpg" width="1800" height="1200" loading="lazy" alt="A.R.T, three women seated on a black leather couch"></div>
     <div>
       <h3 class="block">A.R.T</h3>
@@ -393,18 +406,6 @@ footer{padding:2.5rem var(--pad) 7.5rem;border-top:1px solid rgba(247,247,245,.2
       <p class="won mono">Most Promising Pacific Artist, Pacific Music Awards 2024</p>
       <div class="links">
         <a class="btn btn-solid" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Booking%20Enquiry%20%E2%80%94%20MITI">Book MITI</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="artist">
-    <div class="shot"><img src="../assets/tomorrow-people.jpg" width="1800" height="1451" loading="lazy" alt="Tomorrow People, the band together"></div>
-    <div>
-      <h3 class="block long">Tomorrow<br>People</h3>
-      <p class="what">The New Zealand reggae band whose songs have gone Platinum and whose shows have travelled the country and overseas.</p>
-      <p class="won mono">Best Pacific Music Album and Best Pacific Roots/Reggae Artist, Pacific Music Awards 2022</p>
-      <div class="links">
-        <a class="btn btn-solid" href="mailto:ikonmusicnz@gmail.com?subject=IKON%20Music%20%E2%80%94%20Booking%20Enquiry%20%E2%80%94%20Tomorrow%20People">Book Tomorrow People</a>
       </div>
     </div>
   </article>
