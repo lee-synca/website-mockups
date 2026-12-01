@@ -378,6 +378,7 @@ dialog::backdrop{background:rgba(10,9,12,.55)}
   .trk .t-time{width:70px}
 }
 @media (prefers-reduced-motion:reduce){.side,.toast,.switch span,.switch span::after,.bar i{transition:none}}
+[hidden]{display:none!important}#pr-code::placeholder{text-transform:none}
 </style>
 
 </head>
@@ -570,9 +571,31 @@ const FANS = Array.from({length: 148}, (_, i) => {
     months: plan === 'listen' || plan === 'grace' ? 1 + Math.floor(rnd() * Math.min(14, joined / 30)) : plan === 'cancelled' ? 1 + Math.floor(rnd() * 4) : 0, gifts: []};
 });
 FANS.forEach((f, i) => { f.tier = (i * 7) % 10 < 3 ? 'premium' : 'standard'; });   // about 3 in 10 members on Premium (example)
+/* There's no automatic free trial. DJ 651 gives free access by hand (ticked per fan), gives one fan an offer
+   (free time or money off), or runs promos for set dates (Drops & marketing > Offers & promos). Saved on this
+   device and shared with the fan app here (demo). The fan app on this device is the fan called "You".
+   Promo: {id, name, kind: 'free' (days, no card) | 'off' (pct for months, 0 = as long as they stay), code ('' = shows
+   in the app by itself), who: 'new' | 'all', start, end ('' = no end), on, uses}.
+   Offer: {id, fan, kind, days | pct + months, note, claimBy, at, used}. */
+const CCKEY = KEY + '-cc';
+const CC = Object.assign({free: ['f9', 'f23'], offers: [{id: 'x1', fan: 'f40', kind: 'free', days: 30, months: 0, pct: 0, note: 'Thanks for coming to the Auckland show', claimBy: '', at: iso(dayOf(3)), used: false}],
+  promos: [
+    {id: 'launch', name: 'Launch week', kind: 'off', pct: 50, months: 1, days: 0, code: '', who: 'new', start: iso(dayOf(2)), end: iso(dayOf(-5)), on: true, uses: 41},
+    {id: 'gig', name: 'Gig night', kind: 'free', days: 30, pct: 0, months: 0, code: '651LIVE', who: 'new', start: iso(dayOf(9)), end: iso(dayOf(-21)), on: true, uses: 23},
+    {id: 'founding', name: 'Founding fans', kind: 'off', pct: 20, months: 0, days: 0, code: 'FOUNDING651', who: 'all', start: iso(dayOf(20)), end: '', on: true, uses: 64},
+  ]}, loadJSON(CCKEY) || {});
+delete CC.trialDays;
+const saveCC = () => { try { const now = loadJSON(CCKEY) || {}; CC.promos.forEach(x => { const y = (now.promos || []).find(z => z.id === x.id); if (y && y.uses > x.uses) x.uses = y.uses; });
+  (now.offers || []).forEach(y => { const x = CC.offers.find(z => z.id === y.id); if (x && y.used) x.used = true; });   // keep what the fan app used
+  localStorage.setItem(CCKEY, JSON.stringify(CC)); } catch (e) {} };
+const isFree = f => !!f && CC.free.includes(f.id);
+const lenText = d => d % 30 === 0 ? (d === 30 ? '1 month' : `${d / 30} months`) : d % 7 === 0 ? (d === 7 ? '1 week' : `${d / 7} weeks`) : `${d} days`;
+const dealText = o => o.kind === 'free' ? `${lenText(o.days)} free, no card` : `${o.pct}% off ${o.months ? (o.months === 1 ? 'the first month' : `the first ${o.months} months`) : 'for as long as they stay'}`;
+FANS.forEach((f, i) => { if (f.plan === 'ppm' && i % 13 === 4) { f.plan = 'freeoffer'; f.freeLeft = 2 + (i * 7) % 27; } });   // example fans in a free period from an offer or promo
+saveCC();   // so the fan app on this device sees the same promos
 const passPrice = f => f && f.tier === 'premium' ? PREMIUM_PRICE : PASS_PRICE;
 const fanBy = id => FANS.find(f => f.id === id);
-const isMember = f => f.plan === 'listen' || f.plan === 'grace';
+const isMember = f => f.plan === 'listen' || f.plan === 'grace' || f.plan === 'freeoffer' || isFree(f);
 
 /* orders over the last 45 days */
 const ORDERS = [];
@@ -599,6 +622,10 @@ for (let d = 44; d >= 0; d--) {
 }
 ORDERS.reverse();
 ORDERS.forEach(o => o.mixes.forEach(id => { if (o.status === 'paid') fanBy(o.fan).owned.add(id); }));
+{ const d = loadJSON(KEY + '-demo') || {}, on = d.plan === 'listen' || d.plan === 'premium', fr = !on && d.freeUntil && d.freeUntil >= iso(TODAY);
+  FANS.unshift({id: 'me', name: 'You (the fan app on this device)', email: 'fan@example.com', phone: '', city: 'This device', plan: fr ? 'freeoffer' : on ? 'listen' : 'ppm',
+    tier: d.plan === 'premium' ? 'premium' : 'standard', freeLeft: fr ? Math.max(1, Math.round((new Date(d.freeUntil + 'T12:00:00') - new Date(iso(TODAY) + 'T12:00:00')) / 864e5)) : 0, deal: on && d.deal ? d.deal : null,
+    joined: 0, last: 0, owned: new Set(), plays: 0, sms: false, smsAt: null, stop: false, billDay: new Date().getDate(), graceDay: 0, months: 0, gifts: []}); }
 const fanSpent = f => ORDERS.filter(o => o.fan === f.id && o.status === 'paid').reduce((a, o) => a + o.amount, 0) + f.owned.size * 3 + f.months * 29;
 
 /* marketing */
@@ -654,7 +681,7 @@ function sums(from, to = 0){
   const listen = os.filter(o => o.kind === 'listen').reduce((a, o) => a + o.amount, 0);
   return {mixes, listen, total: mixes + listen, count: os.length};
 }
-const members = () => FANS.filter(f => f.plan === 'listen').length;
+const members = () => FANS.filter(f => f.plan === 'listen' && !isFree(f)).length;
 const graceFans = () => FANS.filter(f => f.plan === 'grace');
 const alerts = () => {
   const a = [];
@@ -706,7 +733,7 @@ function applyTheme(c){
 const curTheme = () => document.documentElement.getAttribute('data-theme') || 'auto';
 const mixCell = m => `<div class="cell"><img class="thumb" src="${cover(m.id)}" alt="" loading="lazy"><div><b>${esc(m.t)}</b><span>${esc(m.genre)}</span></div></div>`;
 const statusTag = s => `<span class="tag tag--${s}">${s}</span>`;
-const planTag = (p, f) => p === 'listen' && f && f.tier === 'premium' ? '<span class="tag tag--listen">Premium</span>' : ({listen:`<span class="tag tag--listen">${PASS_ONLY ? 'Standard' : 'Pass'}</span>`, grace:'<span class="tag tag--grace">Payment failed</span>', cancelled:'<span class="tag tag--cancelled">Cancelled</span>', ppm:`<span class="tag">${PASS_ONLY ? 'Free' : 'Pay per mix'}</span>`})[p];
+const planTag = (p, f) => isFree(f) ? '<span class="tag tag--paid">Free access</span>' : p === 'freeoffer' ? '<span class="tag tag--gold">Free offer</span>' : p === 'listen' && f && f.tier === 'premium' ? '<span class="tag tag--listen">Premium</span>' : ({listen:`<span class="tag tag--listen">${PASS_ONLY ? 'Standard' : 'Pass'}</span>`, grace:'<span class="tag tag--grace">Payment failed</span>', cancelled:'<span class="tag tag--cancelled">Cancelled</span>', ppm:`<span class="tag">${PASS_ONLY ? 'Free' : 'Pay per mix'}</span>`})[p];
 const switchEl = (attrs, on) => `<label class="switch"><input type="checkbox" ${attrs} ${on ? 'checked' : ''}><span></span></label>`;
 
 /* ---------- charts ---------- */
@@ -1275,7 +1302,7 @@ const audiences = mx => {
 };
 function marketing(sub){
   sub = sub || 'drop';
-  const tabs = `<nav class="tabs">${[['drop','Drop announcement'],['offers','Offers & codes'],['triggers','Automatic messages'],['home','Home page']].map(([k, l]) => `<a href="#marketing/${k}" ${sub === k ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+  const tabs = `<nav class="tabs">${[['drop','Drop announcement'],['offers', PASS_ONLY ? 'Offers & promos' : 'Offers & codes'],['triggers','Automatic messages'],['home','Home page']].map(([k, l]) => `<a href="#marketing/${k}" ${sub === k ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
   let body = '';
   if (sub === 'drop') {
     const A = audiences(blast.mix), aud = A[blast.aud] || A.everyone, m = mixBy(blast.mix);
@@ -1294,7 +1321,16 @@ function marketing(sub){
         ${blast.ch.email ? `<div class="notif"><div class="from"><span>Mail · DJ 651</span><span>now</span></div><b>${esc(m.t)} is here</b><span>Open the app to listen.</span></div>` : ''}</div></div>
       <div class="panel"><div class="panel__h"><h2>Sent before</h2></div>${BLASTS.map(b => `<div class="row"><div class="row__main"><img class="thumb" src="${cover(b.mix)}" alt=""><div><b>${esc(mixBy(b.mix)?.t || b.mix)}</b><span>${fmtDY(b.when)} · ${esc(b.audience)} · ${b.opened}% opened</span></div></div><div class="row__side"><span class="tag tag--paid">${b.sales} ${PASS_ONLY ? 'new passes' : 'sales'}</span></div></div>`).join('')}</div></div></div>`;
   }
-  if (sub === 'offers') {
+  if (sub === 'offers' && PASS_ONLY) {
+    const runs = x => `${fmtDY(x.start)}${x.end ? ` – ${fmtDY(x.end)}` : ' – no end'}`;
+    const live = x => x.on && x.start <= iso(TODAY) && (!x.end || x.end >= iso(TODAY));
+    const given = CC.offers.filter(o => fanBy(o.fan));
+    body = `<div class="head" style="margin-bottom:12px"><p class="muted">Promos run for set dates. Money off comes off the pass when a fan picks it. Free time needs no card, and when it ends the fan is back to previews. Each fan can use a promo once.</p><button class="btn btn--gold btn--sm" data-act="newOffer">${ic('plus')}New promo</button></div>
+    <div class="tablewrap"><table><thead><tr><th>Promo</th><th>For</th><th>Runs</th><th>How fans get it</th><th class="num">Used</th><th>On</th><th></th></tr></thead><tbody>
+    ${CC.promos.map(x => `<tr><td><b>${esc(x.name)}</b><div class="muted" style="font-size:13px">${esc(dealText(x))}</div></td><td>${x.who === 'new' ? 'New fans' : 'Everyone'}</td><td class="tab">${runs(x)}${x.on && !live(x) ? `<div class="muted" style="font-size:12.5px">${x.start > iso(TODAY) ? 'Not started yet' : 'Ended'}</div>` : ''}</td><td>${x.code ? `Code <code>${esc(x.code)}</code>` : 'Shows in the app'}</td><td class="num">${x.uses || 0}</td><td>${switchEl(`data-promo="${x.id}" aria-label="Turn ${esc(x.name)} on or off"`, x.on)}</td><td><button class="btn btn--soft btn--sm" data-act="editPromo" data-id="${x.id}">Edit</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">No promos yet.</td></tr>'}</tbody></table></div>
+    <div class="panel" style="margin-top:16px"><div class="panel__h"><h2>Offers given to one fan</h2><p>Give one from a fan's page. It pops up in their app and waits until they claim it.</p></div>
+      ${given.map(o => { const f = fanBy(o.fan); return `<div class="row"><div class="row__main"><div><b><a href="#fans/${f.id}">${esc(f.name)}</a>: ${esc(dealText(o))}</b><span>${o.note ? esc(o.note) + ' · ' : ''}given ${fmtDY(o.at)}</span></div></div><div class="row__side">${o.used ? '<span class="tag tag--paid">Claimed</span>' : '<span class="tag tag--gold">Waiting</span>'}</div></div>`; }).join('') || '<div class="empty">None yet.</div>'}</div>`;
+  } else if (sub === 'offers') {
     body = `<div class="head" style="margin-bottom:12px"><p class="muted">${PASS_ONLY ? 'Codes are typed in when a fan starts the pass.' : 'Deals show in the cart and in the app\'s offer pop-ups. Codes are typed in at checkout.'}</p><button class="btn btn--gold btn--sm" data-act="newOffer">${ic('plus')}New offer</button></div>
     <div class="tablewrap"><table><thead><tr><th>Offer</th><th>Type</th><th>Runs</th><th>Code</th><th class="num">Used</th><th>On</th></tr></thead><tbody>
     ${OFFERS.map(o => `<tr><td><b>${esc(o.name)}</b><div class="muted" style="font-size:13px">${esc(o.detail)}</div></td><td>${({bundle:'Bundle', sale:'Mix sale', code:'Pass code'})[o.type]}</td><td class="tab">${fmtDY(o.start)}${o.end ? ` – ${fmtDY(o.end)}` : ' – ongoing'}</td><td>${o.code ? `<code>${esc(o.code)}</code>` : '—'}</td><td class="num">${o.uses}</td><td>${switchEl(`data-offer="${o.id}" aria-label="Turn ${esc(o.name)} on or off"`, o.on)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -1319,6 +1355,45 @@ function marketing(sub){
   return `<div class="head"><div><h1>Drops & marketing</h1><p>Announce new mixes, run deals and control the automatic offers.</p></div></div>${tabs}${body}`;
 }
 
+/* ---------- promos and offers (pass-only) ---------- */
+const sel = (id, opts, v) => `<select id="${id}">${opts.map(([k, l]) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+const PCTS = [10, 15, 20, 25, 30, 40, 50, 60, 75, 100].map(v => [v, v + '% off']);
+const MONTHS = [[1, 'The first month'], [2, 'The first 2 months'], [3, 'The first 3 months'], [6, 'The first 6 months'], [12, 'The first 12 months'], [0, 'For as long as they stay']];
+const DAYS = [[7, '1 week'], [14, '2 weeks'], [30, '1 month'], [60, '2 months'], [90, '3 months']];
+function promoDlg(x){
+  x = x || {id: '', name: '', kind: 'off', pct: 50, months: 1, days: 30, code: '', who: 'new', start: iso(TODAY), end: iso(dayOf(-14)), on: true};
+  openDlg(`<h2>${x.id ? 'Edit promo' : 'New promo'}</h2><p>Runs between the dates you pick. Each fan can use it once.</p>
+    <div class="field"><label for="pr-name">Name fans see</label><input id="pr-name" value="${esc(x.name)}" placeholder="e.g. Summer launch"></div>
+    <div class="field"><label for="pr-kind">Deal</label>${sel('pr-kind', [['off', 'Money off the pass'], ['free', 'Free time (no card needed)']], x.kind)}</div>
+    <div class="grid2" data-prk="off" ${x.kind === 'off' ? '' : 'hidden'}><div class="field"><label for="pr-pct">How much</label>${sel('pr-pct', PCTS, x.pct || 50)}</div><div class="field"><label for="pr-months">For how long</label>${sel('pr-months', MONTHS, x.months || 0)}</div></div>
+    <div class="field" data-prk="free" ${x.kind === 'free' ? '' : 'hidden'}><label for="pr-days">How long free</label>${sel('pr-days', DAYS, x.days || 30)}<div class="hint">Every tape plays in full. No card is asked for. When it ends, tapes go back to previews unless they pick a pass.</div></div>
+    <div class="field"><label for="pr-who">For</label>${sel('pr-who', [['new', 'New fans only (never had the pass or free time)'], ['all', 'Everyone']], x.who)}</div>
+    <div class="field"><label for="pr-code">Code</label><input id="pr-code" value="${esc(x.code)}" placeholder="Leave blank to show it in the app by itself" style="text-transform:uppercase" maxlength="30"><div class="hint">With a code, only fans who type it get the deal (put it on a flyer or the screen at a gig). Without one, every fan it's for sees it in the app.</div></div>
+    <div class="grid2"><div class="field"><label for="pr-start">Starts</label><input id="pr-start" type="date" value="${x.start}"></div><div class="field"><label for="pr-end">Ends</label><input id="pr-end" type="date" value="${x.end}"><div class="hint">Leave blank for no end date.</div></div></div>
+    <input type="hidden" id="pr-id" value="${x.id}">
+    <div class="form__actions"><button class="btn btn--gold" data-act="promoDo">${x.id ? 'Save' : 'Start the promo'}</button><button class="btn btn--soft" data-act="closeDlg">Cancel</button>${x.id ? `<button class="btn btn--danger btn--sm" style="margin-left:auto" data-act="promoDel" data-id="${x.id}">Delete</button>` : ''}</div>`);
+}
+function promoFromDlg(){
+  const name = $('pr-name').value.trim(), kind = $('pr-kind').value, code = $('pr-code').value.trim().toUpperCase().replace(/\s+/g, ''), id = $('pr-id').value;
+  if (!name) { toast('Give the promo a name'); return null; }
+  if (code && !/^[A-Z0-9-]{2,30}$/.test(code)) { toast('Codes are letters, numbers or dashes'); return null; }
+  if (code && CC.promos.some(y => y.code === code && y.id !== id)) { toast('Another promo already uses that code'); return null; }
+  const start = $('pr-start').value || iso(TODAY), end = $('pr-end').value;
+  if (end && end < start) { toast('The end date is before the start'); return null; }
+  return {id: id || 'p' + Date.now().toString(36), name, kind, pct: kind === 'off' ? +$('pr-pct').value : 0, months: kind === 'off' ? +$('pr-months').value : 0, days: kind === 'free' ? +$('pr-days').value : 0,
+    code, who: $('pr-who').value, start, end, on: true, uses: id ? undefined : 0};
+}
+function giveDlg(f){
+  openDlg(`<h2>Give ${esc(f.name)} an offer</h2><p>It pops up in their app and waits until they claim it. Nothing is charged for free time, and no card is asked for.</p>
+    <div class="field"><label for="go-kind">Offer</label>${sel('go-kind', [['free', 'Free time'], ['off', 'Money off the pass'], ['always', 'Free access, for good']], 'free')}</div>
+    <div class="field" data-gok="free"><label for="go-days">How long</label>${sel('go-days', DAYS, 30)}<div class="hint">When it ends, tapes go back to previews unless they pick a pass.</div></div>
+    <div class="grid2" data-gok="off" hidden><div class="field"><label for="go-pct">How much</label>${sel('go-pct', PCTS, 50)}</div><div class="field"><label for="go-months">For how long</label>${sel('go-months', MONTHS, 3)}</div></div>
+    <div class="field" data-gok="always" hidden><div class="hint" style="margin-top:0">Every tape, new ones included, never charged. Same as ticking Free access. Untick it to take it away.</div></div>
+    <div class="field"><label for="go-note">Note to them (optional)</label><input id="go-note" maxlength="120" placeholder="e.g. Thanks for coming to the Auckland show"></div>
+    <div class="field"><label for="go-by">Claim by (optional)</label><input id="go-by" type="date"></div>
+    <div class="form__actions"><button class="btn btn--gold" data-act="giveDo" data-id="${f.id}">Give the offer</button><button class="btn btn--soft" data-act="closeDlg">Cancel</button></div>`);
+}
+
 /* ---------- fans ---------- */
 let fanQ = '', fanPlan = 'all', fanSeg = 'all', fanPage = 0;
 const SEGMENTS_ALL = [
@@ -1332,23 +1407,23 @@ const SEGMENTS_ALL = [
 const SEGMENTS = PASS_ONLY ? SEGMENTS_ALL.filter(x => !['big','near'].includes(x.id)) : SEGMENTS_ALL;
 function fanList(){
   const seg = SEGMENTS.find(s => s.id === fanSeg) || SEGMENTS[0];
-  return FANS.filter(f => (fanPlan === 'all' || f.plan === fanPlan) && seg.test(f) && (f.name + ' ' + f.email + ' ' + f.city).toLowerCase().includes(fanQ.toLowerCase()))
-    .sort((a, b) => a.last - b.last);
+  return FANS.filter(f => (fanPlan === 'all' || (fanPlan === 'free' ? isFree(f) : f.plan === fanPlan)) && seg.test(f) && (f.name + ' ' + f.email + ' ' + f.city).toLowerCase().includes(fanQ.toLowerCase()))
+    .sort((a, b) => (b.id === 'me') - (a.id === 'me') || a.last - b.last);
 }
 function fanRows(){
   const list = fanList(), per = 20, pages = Math.max(1, Math.ceil(list.length / per)); fanPage = Math.min(fanPage, pages - 1);
-  const rows = list.slice(fanPage * per, fanPage * per + per).map(f => `<tr class="click" data-href="#fans/${f.id}"><td><b>${esc(f.name)}</b><div class="muted" style="font-size:12.5px">${esc(f.city)}</div></td><td>${planTag(f.plan, f)}</td><td class="num">${f.owned.size}</td><td class="num">${num(f.plays)}</td><td class="tab">${ago(f.last)}</td><td>${f.sms ? '<span class="tag tag--yes">Yes</span>' : f.stop ? '<span class="tag tag--cancelled">Replied STOP</span>' : '<span class="tag">No</span>'}</td><td class="num">${money(fanSpent(f))}</td></tr>`).join('') || `<tr><td colspan="7" class="empty">No fans match.</td></tr>`;
+  const rows = list.slice(fanPage * per, fanPage * per + per).map(f => `<tr class="click" data-href="#fans/${f.id}"><td><b>${esc(f.name)}</b><div class="muted" style="font-size:12.5px">${esc(f.city)}</div></td><td>${planTag(f.plan, f)}</td><td class="num">${f.owned.size}</td><td class="num">${num(f.plays)}</td><td class="tab">${ago(f.last)}</td><td>${f.sms ? '<span class="tag tag--yes">Yes</span>' : f.stop ? '<span class="tag tag--cancelled">Replied STOP</span>' : '<span class="tag">No</span>'}</td><td class="num">${money(fanSpent(f))}</td><td onclick="event.stopPropagation()"><label class="check" style="margin:0"><input type="checkbox" data-free="${f.id}" ${isFree(f) ? 'checked' : ''} aria-label="Free access for ${esc(f.name)}"></label></td></tr>`).join('') || `<tr><td colspan="8" class="empty">No fans match.</td></tr>`;
   return {rows, pager: `<span>${list.length} fans${list.length > per ? ` · page ${fanPage + 1} of ${pages}` : ''}</span><span style="display:flex;gap:6px"><button class="btn btn--soft btn--sm" data-act="fanPrev" ${fanPage ? '' : 'disabled'}>Previous</button><button class="btn btn--soft btn--sm" data-act="fanNext" ${fanPage < pages - 1 ? '' : 'disabled'}>Next</button></span>`};
 }
 function fans(){
   const r = fanRows();
-  return `<div class="head"><div><h1>Fans</h1><p>${FANS.length} fans · ${members()} on the pass · ${FANS.filter(f => f.sms).length} get texts</p></div><div class="head__actions"><button class="btn btn--soft" data-act="exportFans">${ic('dl')}Export</button></div></div>
+  return `<div class="head"><div><h1>Fans</h1><p>${FANS.length} fans · ${members()} on the pass · ${FANS.filter(f => f.plan === 'freeoffer' && !isFree(f)).length} on a free offer · ${CC.free.length} with free access</p></div><div class="head__actions"><button class="btn btn--soft" data-act="exportFans">${ic('dl')}Export</button></div></div>
   <div class="toolbar"><input id="fanQ" type="search" placeholder="Search by name, email or city" value="${esc(fanQ)}" aria-label="Search fans">
-    <select id="fanPlan" aria-label="Plan">${[['all','All plans'],['listen','Pass'],['grace','Payment failed'],['ppm', PASS_ONLY ? 'Free' : 'Pay per mix'],['cancelled','Cancelled']].map(([k, l]) => `<option value="${k}" ${fanPlan === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <select id="fanPlan" aria-label="Plan">${[['all','All plans'],['listen','Pass'],['freeoffer','Free offer'],['free','Free access'],['grace','Payment failed'],['ppm', PASS_ONLY ? 'Free' : 'Pay per mix'],['cancelled','Cancelled']].map(([k, l]) => `<option value="${k}" ${fanPlan === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   <div class="chips" style="margin-bottom:14px" role="group" aria-label="Segments">${SEGMENTS.map(s => `<button class="chip" data-act="seg" data-id="${s.id}" aria-pressed="${fanSeg === s.id}">${esc(s.name)} <span class="muted tab">${FANS.filter(s.test).length}</span></button>`).join('')}</div>
-  <div class="tablewrap"><table><thead><tr><th>Fan</th><th>Plan</th><th class="num">${PASS_ONLY ? 'Downloads' : 'Owns'}</th><th class="num">Plays</th><th>Last active</th><th>Texts</th><th class="num">Spent</th></tr></thead><tbody id="fanRows">${r.rows}</tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th>Fan</th><th>Plan</th><th class="num">${PASS_ONLY ? 'Downloads' : 'Owns'}</th><th class="num">Plays</th><th>Last active</th><th>Texts</th><th class="num">Spent</th><th>Free access</th></tr></thead><tbody id="fanRows">${r.rows}</tbody></table></div>
   <div class="pager" id="fanPager">${r.pager}</div>
-  <div class="note" style="margin-top:16px">Segments can be picked as the audience for a drop announcement. Use “Close to the pass” for a members' offer.</div>`;
+  <div class="note" style="margin-top:16px"><b>Free access:</b> tick a fan and they get every tape, new ones included, and are never charged. Untick to put them back on their normal plan. The top fan, “You”, is the fan app on this device, so you can try it. Segments can be picked as the audience for a drop announcement.</div>`;
 }
 function fanDetail(id){
   const f = fanBy(id); if (!f) return `<div class="empty">Fan not found. <a href="#fans">Back to fans</a></div>`;
@@ -1356,11 +1431,12 @@ function fanDetail(id){
   const joined = dayOf(f.joined), smsDay = f.smsAt != null ? dayOf(f.smsAt) : null;
   return `<a class="back" href="#fans">${ic('back')}All fans</a>
   <div class="head"><div><h1>${esc(f.name)}</h1><p>${esc(f.email)}${f.phone ? ` · ${esc(f.phone)}` : ''} · ${esc(f.city)} · joined ${fmtDY(joined)}</p></div>
-    <div class="head__actions"><button class="btn btn--soft btn--sm" data-act="gift" data-id="${f.id}">${ic('gift')}Gift a mix</button><button class="btn btn--soft btn--sm" data-act="refund" data-id="${f.id}">Refund</button>${isMember(f) || f.plan === 'cancelled' ? `<button class="btn btn--soft btn--sm" data-act="extend" data-id="${f.id}">Add 30 days of the pass</button>` : ''}<button class="btn btn--soft btn--sm" data-act="receipt" data-id="${f.id}">Resend last receipt</button></div></div>
-  <div class="tiles"><div class="tile"><div class="tile__num">${planTag(f.plan, f)}</div><div class="tile__cap">${f.plan === 'grace' ? `Day ${f.graceDay} of ${SETTINGS.grace}. Card being retried` : f.plan === 'listen' ? `Renews on the ${f.billDay}${['th','st','nd','rd'][f.billDay % 10 > 3 || [11,12,13].includes(f.billDay) ? 0 : f.billDay % 10]}` : f.plan === 'cancelled' ? 'Pass ended' : (PASS_ONLY ? 'Free, previews only' : 'Buys single mixes')}</div></div>
+    <div class="head__actions"><label class="check" style="margin:0 6px 0 0"><input type="checkbox" data-free="${f.id}" ${isFree(f) ? 'checked' : ''}>Free access</label>${PASS_ONLY ? `<button class="btn btn--gold btn--sm" data-act="giveOffer" data-id="${f.id}">${ic('gift')}Give an offer</button>` : ''}<button class="btn btn--soft btn--sm" data-act="gift" data-id="${f.id}">${ic('gift')}Gift a mix</button><button class="btn btn--soft btn--sm" data-act="refund" data-id="${f.id}">Refund</button>${isMember(f) || f.plan === 'cancelled' ? `<button class="btn btn--soft btn--sm" data-act="extend" data-id="${f.id}">Add 30 days of the pass</button>` : ''}<button class="btn btn--soft btn--sm" data-act="receipt" data-id="${f.id}">Resend last receipt</button></div></div>
+  <div class="tiles"><div class="tile"><div class="tile__num">${planTag(f.plan, f)}</div><div class="tile__cap">${isFree(f) ? 'Given free by DJ 651. Every tape, never charged' : f.plan === 'freeoffer' ? `${f.freeLeft} day${f.freeLeft === 1 ? '' : 's'} left. No card, then back to previews` : f.deal ? `${f.deal.pct}% off ${f.deal.until ? `until ${fmtDY(f.deal.until)}` : 'while they stay'}` : f.plan === 'grace' ? `Day ${f.graceDay} of ${SETTINGS.grace}. Card being retried` : f.plan === 'listen' ? `Renews on the ${f.billDay}${['th','st','nd','rd'][f.billDay % 10 > 3 || [11,12,13].includes(f.billDay) ? 0 : f.billDay % 10]}` : f.plan === 'cancelled' ? 'Pass ended' : (PASS_ONLY ? 'Free, previews only' : 'Buys single mixes')}</div></div>
     <div class="tile"><div class="tile__num tab">${f.owned.size}</div><div class="tile__cap">Mixes owned</div></div>
     <div class="tile"><div class="tile__num tab">${num(f.plays)}</div><div class="tile__cap">Plays · last ${ago(f.last).toLowerCase()}</div></div>
     <div class="tile"><div class="tile__num tab">${money(fanSpent(f))}</div><div class="tile__cap">Spent in total</div></div></div>
+  ${PASS_ONLY && CC.offers.some(o => o.fan === f.id) ? `<div class="panel"><div class="panel__h"><h2>Offers you've given</h2></div>${CC.offers.filter(o => o.fan === f.id).map(o => `<div class="row"><div class="row__main"><div><b>${esc(dealText(o))}</b><span>${o.note ? esc(o.note) + ' · ' : ''}given ${fmtDY(o.at)}${o.claimBy ? ` · claim by ${fmtDY(o.claimBy)}` : ''}</span></div></div><div class="row__side">${o.used ? '<span class="tag tag--paid">Claimed</span>' : `<span class="tag tag--gold">Waiting</span> <button class="btn btn--soft btn--sm" data-act="takeOffer" data-id="${o.id}">Take back</button>`}</div></div>`).join('')}</div>` : ''}
   <div class="cols"><div>
     <div class="panel"><div class="panel__h"><h2>Owns</h2></div>${[...f.owned].map(mid => { const m = mixBy(mid); return m ? `<div class="row"><div class="row__main"><img class="thumb" src="${cover(m.id)}" alt=""><div><b>${esc(m.t)}</b><span>${f.gifts.includes(mid) ? 'Gift from DJ 651' : 'Bought'}</span></div></div></div>` : ''; }).join('') || '<div class="empty">Doesn’t own any mixes yet.</div>'}</div>
     <div class="panel"><div class="panel__h"><h2>Orders</h2></div>${os.length ? `<div class="tablewrap" style="border:0;border-radius:0"><table><thead><tr><th>Order</th><th>When</th><th>What</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${os.map(o => `<tr><td class="tab">${o.id}</td><td>${ago(o.day)}</td><td>${o.kind === 'listen' ? 'Pass month' : o.mixes.map(x => esc(mixBy(x)?.t)).join(', ')}</td><td class="num">${money(o.amount)}</td><td>${statusTag(o.status)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No orders in the last 45 days.</div>'}</div>
@@ -1492,6 +1568,7 @@ ${PASS_ONLY ? `<div class="grid3"><div class="field"><label for="s-listen">Stand
         <div class="field"><label for="s-bm">Bundle for members</label><input id="s-bm" type="number" data-s="bundleMember" value="\${SETTINGS.bundleMember}"></div>`}</div></div>
     <div class="panel"><div class="panel__h"><h2>Previews and payments</h2></div>
       <div class="field"><label for="s-prev">Preview length</label><select id="s-prev" data-s="preview">${[5,10,15,20].map(v => `<option value="${v}" ${SETTINGS.preview === v ? 'selected' : ''}>First ${v} minutes</option>`).join('')}</select><div class="hint">Changing this is instant for every mix. Nothing is re-uploaded. Single mixes can override it.</div></div>
+      ${PASS_ONLY ? `<div class="field"><label>Free time and discounts</label><div class="hint" style="margin-top:0">There's no automatic free trial. Run a promo for set dates under <a href="#marketing/offers">Drops & marketing › Offers & promos</a>, or give one fan an offer from their page.</div></div>` : ''}
       <div class="field"><label for="s-grace">Grace period after a missed pass payment</label><select id="s-grace" data-s="grace">${[7,10,14,21].map(v => `<option value="${v}" ${SETTINGS.grace === v ? 'selected' : ''}>${v} days</option>`).join('')}</select></div></div></div>
     <div class="form__actions"><button class="btn btn--gold" data-act="saveSettings">Save settings</button></div>`;
   if (sub === 'messages') body = `<div class="panel"><div class="panel__h"><h2>Wording fans see</h2><p>The automatic offers have their own wording under Drops & marketing.</p></div>
@@ -1629,7 +1706,22 @@ document.addEventListener('click', e => {
       if (!chs.length) { toast('Pick at least one way to send it'); break; }
       openDlg(`<h2>${blast.when === 'now' ? 'Send it now?' : 'Schedule it?'}</h2><p>${esc(m.t)} to about ${A.length} fans by ${chs.map(c => ({app:'app notification', text:'text', email:'email'})[c]).join(', ')}.</p><div class="form__actions"><button class="btn btn--gold" data-act="blastDo">${blast.when === 'now' ? 'Send' : 'Schedule'}</button><button class="btn btn--soft" data-act="closeDlg">Cancel</button></div>`); break; }
     case 'blastDo': { const A = audiences(blast.mix)[blast.aud]; BLASTS.unshift({mix: blast.mix, when: TODAY, audience: ({everyone:'Everyone', similar:'Similar listeners', series:'Series fans', members:'Pass members'})[blast.aud], push: blast.ch.app ? A.length : 0, text: blast.ch.text ? A.filter(f => f.sms).length : 0, email: blast.ch.email ? A.length : 0, opened: 0, sales: 0}); LOG.unshift([0, 'DJ 651', `${blast.when === 'now' ? 'Sent' : 'Scheduled'} the ${mixBy(blast.mix).t} announcement`]); closeDlg(); toast(`${blast.when === 'now' ? 'Sent' : 'Scheduled'}. Demo only, nothing went out.`); blast.msg = ''; render(true); break; }
-    case 'newOffer': openDlg(`<h2>New offer</h2><p>Shows in the cart and the app's offer pop-ups.</p><div class="field"><label for="no-type">Type</label><select id="no-type"><option value="bundle">Bundle (a few mixes for one price)</option><option value="sale">Sale on one mix</option><option value="code">Promo code</option></select></div><div class="field"><label for="no-name">Name</label><input id="no-name" placeholder="e.g. Summer Days weekend"></div><div class="field"><label for="no-detail">Deal</label><input id="no-detail" placeholder="e.g. Summer Days Vol 5 for $12"></div><div class="grid2"><div class="field"><label for="no-code">Code (for promo codes)</label><input id="no-code" placeholder="e.g. SUMMER5" style="text-transform:uppercase"></div><div class="field"><label for="no-end">Ends</label><input id="no-end" type="date" value="${iso(dayOf(-7))}"></div></div><div class="form__actions"><button class="btn btn--gold" data-act="offerDo">Create offer</button><button class="btn btn--soft" data-act="closeDlg">Cancel</button></div>`); break;
+    case 'newOffer': if (PASS_ONLY) { promoDlg(); break; } openDlg(`<h2>New offer</h2><p>Shows in the cart and the app's offer pop-ups.</p><div class="field"><label for="no-type">Type</label><select id="no-type"><option value="bundle">Bundle (a few mixes for one price)</option><option value="sale">Sale on one mix</option><option value="code">Promo code</option></select></div><div class="field"><label for="no-name">Name</label><input id="no-name" placeholder="e.g. Summer Days weekend"></div><div class="field"><label for="no-detail">Deal</label><input id="no-detail" placeholder="e.g. Summer Days Vol 5 for $12"></div><div class="grid2"><div class="field"><label for="no-code">Code (for promo codes)</label><input id="no-code" placeholder="e.g. SUMMER5" style="text-transform:uppercase"></div><div class="field"><label for="no-end">Ends</label><input id="no-end" type="date" value="${iso(dayOf(-7))}"></div></div><div class="form__actions"><button class="btn btn--gold" data-act="offerDo">Create offer</button><button class="btn btn--soft" data-act="closeDlg">Cancel</button></div>`); break;
+    case 'editPromo': promoDlg(CC.promos.find(x => x.id === b.dataset.id)); break;
+    case 'promoDo': { const x = promoFromDlg(); if (!x) break; const i = CC.promos.findIndex(y => y.id === x.id);
+      if (x.uses === undefined) delete x.uses; if (i >= 0) CC.promos[i] = {...CC.promos[i], ...x}; else CC.promos.unshift(x);
+      saveCC(); LOG.unshift([0, 'DJ 651', `${i >= 0 ? 'Changed' : 'Started'} the ${x.name} promo`]); closeDlg(); toast(i >= 0 ? 'Promo saved' : 'Promo started', x.code ? `Fans type ${x.code}.` : 'It shows in the app by itself.');
+      if (location.hash !== '#marketing/offers') location.hash = '#marketing/offers'; else render(true); break; }
+    case 'promoDel': { const x = CC.promos.find(y => y.id === b.dataset.id); CC.promos = CC.promos.filter(y => y !== x); saveCC(); LOG.unshift([0, 'DJ 651', `Deleted the ${x.name} promo`]); closeDlg(); toast('Promo deleted'); render(true); break; }
+    case 'giveOffer': giveDlg(fanBy(b.dataset.id)); break;
+    case 'giveDo': { const f = fanBy(b.dataset.id), k = $('go-kind').value;
+      if (k === 'always') { CC.free = [...new Set([...CC.free, f.id])]; saveCC(); LOG.unshift([0, 'DJ 651', `Gave free access to ${f.name}`]); closeDlg(); toast(`${f.id === 'me' ? 'You have' : f.name + ' has'} free access`); render(true); break; }
+      const o = {id: 'x' + Date.now().toString(36), fan: f.id, kind: k, days: k === 'free' ? +$('go-days').value : 0, pct: k === 'off' ? +$('go-pct').value : 0, months: k === 'off' ? +$('go-months').value : 0,
+        note: $('go-note').value.trim().slice(0, 120), claimBy: $('go-by').value, at: iso(TODAY), used: false};
+      if (k === 'off' && !(o.pct >= 1 && o.pct <= 100)) { toast('Pick how much off, 1 to 100%'); break; }
+      CC.offers.unshift(o); saveCC(); LOG.unshift([0, 'DJ 651', `Gave ${f.name} ${dealText(o)}`]); closeDlg();
+      toast(`Offer sent to ${f.id === 'me' ? 'you' : f.name}`, f.id === 'me' ? 'Open the fan app on this device to see it pop up.' : 'It pops up in their app. Demo only, nothing was sent.'); render(true); break; }
+    case 'takeOffer': { const o = CC.offers.find(x => x.id === b.dataset.id); CC.offers = CC.offers.filter(x => x !== o); saveCC(); LOG.unshift([0, 'DJ 651', `Took back an offer from ${fanBy(o.fan).name}`]); toast('Offer taken back'); render(true); break; }
     case 'offerDo': { const name = $('no-name').value.trim(); if (!name) { toast('Give the offer a name'); break; } OFFERS.unshift({id: 'o' + Date.now(), name, type: $('no-type').value, detail: $('no-detail').value.trim() || name, code: $('no-code').value.trim().toUpperCase(), start: iso(TODAY), end: $('no-end').value, uses: 0, on: true}); closeDlg(); toast('Offer created. Demo only.'); if (location.hash !== '#marketing/offers') location.hash = '#marketing/offers'; else render(true); break; }
     case 'saveTrig': { const t = TRIGGERS.find(x => x.id === b.dataset.id); t.msg = document.querySelector(`[data-tmsg="${t.id}"]`).value; const p = document.querySelector(`[data-tprice="${t.id}"]`), p2 = document.querySelector(`[data-tprice2="${t.id}"]`); if (p) t.price = p.value; if (p2) t.price2 = p2.value; toast(`${t.name} saved. Demo only.`); break; }
     case 'shelfUp': [HOME.shelves[i - 1], HOME.shelves[i]] = [HOME.shelves[i], HOME.shelves[i - 1]]; render(true); break;
@@ -1691,6 +1783,12 @@ document.addEventListener('change', e => {
   if (t.id === 'statMix') { statMix = t.value; $('dropOff').innerHTML = dropOff(statMix); }
   if (t.dataset.s) { const k = t.dataset.s; SETTINGS[k] = t.type === 'checkbox' ? t.checked : t.type === 'number' || t.tagName === 'SELECT' ? Number(t.value) : t.value; }
   if (t.dataset.acc) SETTINGS.accent = t.dataset.acc;
+  if (t.dataset.promo) { const x = CC.promos.find(y => y.id === t.dataset.promo); x.on = t.checked; saveCC(); LOG.unshift([0, 'DJ 651', `Turned ${x.on ? 'on' : 'off'} the ${x.name} promo`]); toast(`${x.name} is ${x.on ? 'on' : 'off'}`); }
+  if (t.id === 'pr-kind' || t.id === 'go-kind') { const k = t.value, pre = t.id.slice(0, 2); document.querySelectorAll(`[data-${pre}k]`).forEach(el => { el.hidden = el.dataset[pre + 'k'] !== k; }); }
+  if (t.dataset.free) { const f = fanBy(t.dataset.free); CC.free = t.checked ? [...new Set([...CC.free, f.id])] : CC.free.filter(x => x !== f.id); saveCC();
+    LOG.unshift([0, 'DJ 651', `${t.checked ? 'Gave' : 'Took away'} free access ${t.checked ? 'to' : 'from'} ${f.name}`]);
+    toast(t.checked ? `${f.id === 'me' ? 'You have' : f.name + ' has'} free access` : `${f.id === 'me' ? 'You are' : f.name + ' is'} back on ${f.id === 'me' ? 'your' : 'their'} normal plan`, f.id === 'me' ? 'Open the fan app to see it.' : '');
+    if (location.hash.startsWith('#fans/')) render(true); else { const r = fanRows(); $('fanRows').innerHTML = r.rows; $('fanPager').innerHTML = r.pager; document.querySelector('.head p').innerHTML = `${FANS.length} fans · ${members()} on the pass · ${FANS.filter(x => x.plan === 'freeoffer' && !isFree(x)).length} on a free offer · ${CC.free.length} with free access`; } }
   if (t.dataset.lic) { const m = mixBy(t.dataset.lic); m.licence = t.value; toast(`${m.t}: ${t.options[t.selectedIndex].text}`); }
   if (t.dataset.licn) mixBy(t.dataset.licn).licNote = t.value;
   if (t.dataset.role) { TEAM[+t.dataset.role].role = t.value; toast(`${TEAM[+t.dataset.role].name} is now ${ROLES[t.value][0]}`); }

@@ -764,6 +764,7 @@ a.btn{text-decoration:none}
 .yr-vote.down{border:1px solid var(--line);color:var(--muted)}
 
 /* choosing a pass */
+.trial-banner{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:var(--rad);background:var(--elev);border:1.5px solid var(--accent, var(--gold, currentColor))}.trial-banner span{color:var(--muted);font-size:13.5px}.trial-note{margin:0 0 12px;color:var(--muted);font-size:13.5px}
 .pass-opt{border:1.5px solid var(--line);border-radius:var(--rad);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .pass-opt.gold{border-color:var(--gold)}
 .pass-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -1014,9 +1015,9 @@ const DJ = {
      bought one at a time, and pass holders can download tapes into the app to play offline (never a file). */
   sell: 'pass',
   premiumDays: 30,                  // new tapes are Premium-only for this many days after they drop (0 = no Premium)
-  rateWord: 'Chur',
-  reports: 'https://dj651-reports.flat-union-a317.workers.dev/report',                      // where "Report a problem" sends test reports (the reports inbox). Empty = off
-                 // the word on the rating button (fans rate the song or the blend)
+  rateWord: 'Chur',                 // the word on the rating button (fans rate the song or the blend)
+  reports: 'https://dj651-reports.flat-union-a317.workers.dev/report',   // where "Report a problem" sends test reports (the reports inbox). Empty = off
+  api: '',                          // the engine ('/api' in the real app): real sign-in, passes and ratings. Empty = the demo, kept on this phone
   /* Tapes with real audio. Each tape is cut into 10-second chunks (HLS, 192 kbps) at <base><id>/full.m3u8, with the free
      preview at <base><id>/preview.m3u8. Tapes not listed here play silently in the demo. */
   media: {
@@ -1092,27 +1093,156 @@ function fresh(){
     owned:new Set(PASS_ONLY ? [] : ['90s5']), saved:new Set(), offline:new Set(), spent:PASS_ONLY ? 0 : 19, cart:[], plays:{}, recent:[],
     streak:0, last:null, now:DJ.media ? DJ.media.tapes[0] : '90s5', progress:0, playing:false, preview:false, curTrack:-1,
     full:false, stack:[], device:'phone', shuffle:false, repeat:false,
-    fired:{}, repeatFired:new Set(), offerB2B:false, released:false, billing:'ok', lapsed:false};
+    fired:{}, repeatFired:new Set(), offerB2B:false, released:false, billing:'ok', lapsed:false, free:false, email:'',
+    freeUntil:null, freeNote:'', deal:null, had:false, offers:[], waiting:[], redeemed:[], seenOffers:[]};
 }
 /* The demo remembers sign-in, the pass, downloads and ratings on this phone, so it reopens as the fan left it,
    including with no signal. "Start again" clears it. */
 const KEEP = DJ.key + '-demo';
 function restore(st){
   try { const k = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (!k) return st;
-    Object.assign(st, {signedIn: !!k.signedIn, plan: k.plan || st.plan, offline: new Set(k.offline || []), saved: new Set(k.saved || []), churs: k.churs || st.churs});
+    Object.assign(st, {signedIn: !!k.signedIn, plan: k.plan || st.plan, offline: new Set(k.offline || []), saved: new Set(k.saved || []), churs: k.churs || st.churs,
+      freeUntil: k.freeUntil || null, freeNote: k.freeNote || '', deal: k.deal || null, had: !!k.had,
+      waiting: k.waiting || [], redeemed: k.redeemed || [], seenOffers: k.seenOffers || []});
   } catch (e) {}
   return st;
 }
 function saveDemo(){
-  try { localStorage.setItem(KEEP, JSON.stringify({signedIn: S.signedIn, plan: S.plan, offline: [...S.offline], saved: [...S.saved], churs: S.churs})); } catch (e) {}
+  try { localStorage.setItem(KEEP, JSON.stringify({signedIn: S.signedIn, plan: S.plan, offline: [...S.offline], saved: [...S.saved], churs: S.churs,
+    freeUntil: S.freeUntil, freeNote: S.freeNote, deal: S.deal, had: S.had, waiting: S.waiting, redeemed: S.redeemed, seenOffers: S.seenOffers})); } catch (e) {}
 }
 let S = restore(fresh());
 
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const vis = () => MIXES.filter(m => m.id !== 'mrmrsslick' || S.released);
-const member = () => S.plan === 'listen' || S.plan === 'premium';
-const premiumMember = () => S.plan === 'premium';
+/* Set by the DJ in the Control Centre: fans given free access, offers for one fan, and promos. In the demo
+   they're shared on this device; 'me' is this fan. Free access is everything Premium has, never charged. */
+const ccSet = () => { let c = {}; try { c = JSON.parse(localStorage.getItem(DJ.key + '-cc') || '{}') || {}; } catch (e) {}
+  if (!c.promos) c.promos = demoPromos();   // the Control Centre's example promos, until it's opened on this device
+  return c; };
+const demoPromos = () => { const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+  return [{id: 'launch', name: 'Launch week', kind: 'off', pct: 50, months: 1, days: 0, code: '', who: 'new', start: d(-2), end: d(5), on: true, uses: 41},
+    {id: 'gig', name: 'Gig night', kind: 'free', days: 30, pct: 0, months: 0, code: '651LIVE', who: 'new', start: d(-9), end: d(21), on: true, uses: 23},
+    {id: 'founding', name: 'Founding fans', kind: 'off', pct: 20, months: 0, days: 0, code: 'FOUNDING651', who: 'all', start: d(-20), end: '', on: true, uses: 64}]; };
+const saveCcSet = c => { try { localStorage.setItem(DJ.key + '-cc', JSON.stringify(c)); } catch (e) {} };
+const freeAccess = () => DJ.api ? !!S.free : (ccSet().free || []).includes('me');
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const freeNow = () => !!S.freeUntil && S.freeUntil >= todayISO();   // a free period from an offer or promo: everything plays, no card
+const paying = () => S.plan === 'listen' || S.plan === 'premium';
+const member = () => paying() || freeAccess() || freeNow();
+const premiumMember = () => S.plan === 'premium' || freeAccess() || freeNow();
+
+/* ---------- offers and promos ----------
+   There's no automatic free trial. In the Control Centre the DJ gives one fan an offer, or runs a promo for set
+   dates. Either is a free period (no card asked; when it ends, tapes go back to previews) or money off the pass.
+   Promos with a code are typed in; ones without show up in the app by themselves, for new fans or everyone.
+   Each fan can use a promo once. Money off is taken when the fan picks a pass (or straight away if they're on one).
+   The real app gets all this from the engine; the demo works it out from the Control Centre on this device. */
+const escH = v => String(v == null ? '' : v).replace(/[<>&"]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;'})[c]);
+const isoOf = ms => ms ? new Date(ms).toISOString().slice(0, 10) : null;
+const addDays = (n, from) => { const d = from ? new Date(from + 'T12:00:00') : new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const lenWord = d => d % 30 === 0 ? (d === 30 ? 'a month' : `${d / 30} months`) : d % 7 === 0 ? (d === 7 ? 'a week' : `${d / 7} weeks`) : `${d} days`;
+const monthsWord = n => n === 1 ? 'your first month' : `your first ${n} months`;
+const dealWords = o => o.kind === 'free' ? `${lenWord(o.days)} free` : `${o.pct}% off ${o.months ? monthsWord(o.months) : 'for as long as you stay'}`;
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const offPrice = (price, pct) => { const v = Math.round(price * (100 - pct)) / 100; return Number.isInteger(v) ? String(v) : v.toFixed(2); };
+function demoOffers(){
+  const c = ccSet(), t = todayISO();
+  const own = (c.offers || []).filter(o => o.fan === 'me' && !o.used && (!o.claimBy || o.claimBy >= t))
+    .map(o => ({id: 'o' + o.id, kind: o.kind, pct: o.pct || 0, days: o.days || 0, months: o.months || 0, name: o.note || '', ends: o.claimBy || null, from: 'dj'}));
+  const typed = (S.waiting || []).map(o => ({...o, from: 'code'}));
+  const promos = (c.promos || []).filter(x => x.on && !x.code && (!x.start || x.start <= t) && (!x.end || x.end >= t) && !(S.redeemed || []).includes(x.id) && (x.who !== 'new' || !S.had))
+    .map(x => ({id: 'p' + x.id, kind: x.kind, pct: x.pct || 0, days: x.days || 0, months: x.months || 0, name: x.name, ends: x.end || null, from: 'promo', who: x.who}));
+  return [...own, ...typed, ...promos];
+}
+const offers = () => DJ.api ? (S.offers || []) : demoOffers();
+const freeOffers = () => offers().filter(o => o.kind === 'free');
+const bestOff = () => paying() ? null : offers().filter(o => o.kind === 'off').sort((a, b) => b.pct - a.pct)[0] || null;
+const dealNow = () => S.deal && paying() && (!S.deal.until || S.deal.until >= todayISO()) ? S.deal : null;
+// demo: money off starts on the pass, and the offer or promo is used up
+function demoUseDeal(o){
+  const c = ccSet();
+  S.deal = {pct: o.pct, until: o.months ? addDays(30 * o.months) : null, note: o.name || ''};
+  if (o.id[0] === 'o') { const x = (c.offers || []).find(y => 'o' + y.id === o.id); if (x) x.used = true; }
+  if (o.id[0] === 'p') { const x = (c.promos || []).find(y => 'p' + y.id === o.id); if (x) x.uses = (x.uses || 0) + 1; S.redeemed = [...(S.redeemed || []), o.id.slice(1)]; }
+  if (o.id[0] === 'c') S.waiting = (S.waiting || []).filter(w => w.id !== o.id);
+  saveCcSet(c); S.had = true; saveDemo();
+}
+function demoClaim(x){
+  const c = ccSet(), t = todayISO();
+  let o;
+  if (x.code != null) {
+    const code = String(x.code).trim().toUpperCase().replace(/\s+/g, '');
+    const pr = (c.promos || []).find(y => y.code && y.code.toUpperCase() === code);
+    if (!pr || !pr.on || (pr.start && pr.start > t)) return {error: 'That code isn’t right. Check it and try again.'};
+    if (pr.end && pr.end < t) return {error: 'That offer has ended.'};
+    if (pr.who === 'new' && S.had) return {error: 'That one is for new fans.'};
+    if ((S.redeemed || []).includes(pr.id)) return {error: 'You’ve already used that one.'};
+    if (pr.kind === 'off' && dealNow() && dealNow().pct >= pr.pct) return {error: `You already have ${dealNow().pct}% off your pass.`};
+    S.redeemed = [...(S.redeemed || []), pr.id]; pr.uses = (pr.uses || 0) + 1; saveCcSet(c);
+    o = {id: 'c' + pr.id, kind: pr.kind, pct: pr.pct || 0, days: pr.days || 0, months: pr.months || 0, name: pr.name};
+    if (o.kind === 'off') S.waiting = [...(S.waiting || []), o];
+  } else {
+    o = offers().find(y => y.id === x.id);
+    if (!o) return {error: 'That offer has ended.'};
+    if (o.kind === 'off' && dealNow() && dealNow().pct >= o.pct) return {error: `You already have ${dealNow().pct}% off your pass.`};
+    if (o.kind === 'free') {
+      if (o.id[0] === 'o') { const y = (c.offers || []).find(z => 'o' + z.id === o.id); if (y) y.used = true; }
+      if (o.id[0] === 'p') { const y = (c.promos || []).find(z => 'p' + z.id === o.id); if (y) y.uses = (y.uses || 0) + 1; S.redeemed = [...(S.redeemed || []), o.id.slice(1)]; }
+      saveCcSet(c);
+    }
+  }
+  if (o.kind === 'free') {
+    S.freeUntil = addDays(o.days, freeNow() ? S.freeUntil : null); S.freeNote = o.name || ''; S.had = true; saveDemo();
+    return {ok: true, kind: 'free'};
+  }
+  if (paying()) demoUseDeal(o); else saveDemo();
+  return {ok: true, kind: 'off', pct: o.pct, months: o.months, waiting: !paying()};
+}
+async function claimDeal(x){
+  const r = DJ.api ? await api('/claim', x) : demoClaim(x);
+  if (r.error) { toast('Couldn’t use that', r.error); return; }
+  closeSheet();
+  if (DJ.api) await syncMe();
+  if (canPlay(S.now)) S.preview = false;
+  render();
+  if (r.kind === 'free') toast(`You're in, free until ${fmtDate(S.freeUntil)}`, 'Every tape plays in full. No card needed. When it ends, tapes go back to previews unless you pick a pass.');
+  else if (r.waiting) toast(`${r.pct}% off is yours`, `It comes off ${r.months ? monthsWord(r.months) : 'every month, for as long as you stay'} when you pick a pass.`);
+  else toast(`${r.pct}% off your pass`, `It comes off ${r.months ? monthsWord(r.months) : 'every month, for as long as you stay'}, starting with your next payment.`);
+}
+// One offer or promo, as a card. Free ones have a Claim button; money off is shown on the pass prices.
+function dealCard(o){
+  const head = o.from === 'dj' ? `A gift from ${DJ.name}` : o.name || 'An offer for you';
+  const sub = o.from === 'dj' && o.name ? `${escH(o.name)}. ` : '';
+  const ends = o.ends ? ` Claim it by ${fmtDate(o.ends)}.` : '';
+  if (o.kind === 'free') return `<div class="trial-banner"><b>${escH(head)}: ${dealWords(o)}</b><span>${sub}Every tape in full, no card needed. It starts when you claim it.${ends}</span>
+    <button class="btn gold" style="margin-top:8px;align-self:flex-start" data-act="claimoffer" data-id="${o.id}">Claim ${lenWord(o.days)} free</button></div>`;
+  return `<div class="trial-banner"><b>${escH(head)}: ${dealWords(o)}</b><span>${sub}${paying() ? 'Use it on the pass you have now.' : 'It comes off when you pick a pass.'}${o.from === 'promo' && o.ends ? ` Ends ${fmtDate(o.ends)}.` : ''}</span>
+    ${paying() ? `<button class="btn gold" style="margin-top:8px;align-self:flex-start" data-act="claimoffer" data-id="${o.id}">Use it</button>` : ''}</div>`;
+}
+const priceTag = p => { const o = bestOff(); return o ? `<s style="opacity:.5;font-weight:400">$${p}</s> $${offPrice(p, o.pct)}` : `$${p}`; };
+function codeSheet(){
+  openSheet(`<h2>Have a promo code?</h2><p>Type the code from ${DJ.name}.</p>
+    <label class="field" for="promo">Code<input id="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" style="text-transform:uppercase;letter-spacing:.08em"></label>
+    <button class="btn gold wide" data-act="usecode">Use code</button>
+    <button class="btn ghost wide" data-act="closesheet">Cancel</button>`);
+  const c = $('promo'); if (c) { c.focus(); c.addEventListener('keydown', e => { if (e.key === 'Enter') claimDeal({code: c.value}); }); }
+}
+// A new offer from the DJ pops up once.
+function offerNudge(){
+  if (!S.signedIn || !$('sheet') || !$('sheet').hidden) return;
+  const o = offers().find(y => y.from === 'dj' && !(S.seenOffers || []).includes(y.id));
+  if (!o) return;
+  S.seenOffers = [...(S.seenOffers || []), o.id]; saveDemo();
+  openSheet(`<span class="tag">From ${escH(DJ.name)}</span><h2>${o.kind === 'free' ? `${cap(lenWord(o.days))} on the house` : `${o.pct}% off the pass`}</h2>
+    ${o.name ? `<p>${escH(o.name)}</p>` : ''}
+    ${o.kind === 'free' ? `<p>Every tape in full for ${lenWord(o.days)}. Nothing to pay and no card needed. It starts when you claim it.</p>
+      <button class="btn gold wide" data-act="claimoffer" data-id="${o.id}">Claim ${lenWord(o.days)} free</button>`
+    : `<p>${cap(dealWords(o))}. ${paying() ? 'Use it on the pass you have now.' : 'It comes off when you pick a pass.'}</p>
+      ${paying() ? `<button class="btn gold wide" data-act="claimoffer" data-id="${o.id}">Use it</button>` : `<button class="btn gold wide" data-act="plan" data-plan="listen">See the passes</button>`}`}
+    <button class="btn ghost wide" data-act="closesheet">Not now</button>`);
+}
 /* Premium: Standard plus new tapes the day they drop. A tape is Premium-only for its first DJ.premiumDays days. */
 const PREMIUM = DJ.prices.premium, PREMIUM_DAYS = DJ.premiumDays || 0;
 const daysOld = id => (Date.now() - new Date(byId[id].d + 'T12:00:00').getTime()) / 864e5;
@@ -1150,6 +1280,7 @@ function starts(id){
 const blockLen = (id, st, i) => (i + 1 < st.length ? st[i + 1] : toSecs(byId[id].len)) - st[i];
 const idxAt = (id, sec) => { const st = starts(id); let k = 0; for (let i = 0; i < st.length; i++) if (st[i] <= sec + 0.01) k = i; return k; };
 const trackAt = (id, pct) => tracks(id).length ? idxAt(id, pct / 100 * toSecs(byId[id].len)) : -1;
+addEventListener('storage', e => { if (e.key === DJ.key + '-cc') { if (canPlay(S.now)) S.preview = false; render(); } });
 addEventListener('storage', e => { if (e.key === DJ.key + '-times') { try { TIMES = JSON.parse(e.newValue || '{}'); } catch (err) {} S.curTrack = -2; render(); } });
 const topPage = () => S.stack[S.stack.length - 1];
 /* Missed payment: Listen keeps working for a 14-day grace period while the card is retried */
@@ -1218,13 +1349,18 @@ const upgradeOffer = id => offer('New tape', 'Premium hears it first', `${byId[i
 const passOffer = (tag, title) => member() ? upgradeOffer(S.now) : !PREMIUM ? offer(tag, title, `The pass plays every tape in full for $${PASS} a month, and lets you download them to play offline.`,
   [{act:'plan', plan:'standard', label:`Get the pass $${PASS}/mth`}, {act:'closesheet', label:'Not now'}]) : passChoice(tag, title);
 function passChoice(tag, title){
-  const opt = (k, name, price, lines, gold) => `<div class="pass-opt ${gold ? 'gold' : ''}"><div class="pass-h"><b>${name}</b><span><b>$${price}</b> a month</span></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul><button class="btn ${gold ? 'gold' : 'ghost'} wide" data-act="plan" data-plan="${k}">${gold ? 'Go Premium' : 'Choose Standard'}</button></div>`;
+  const o = bestOff(), fr = freeAccess() || freeNow() ? null : freeOffers()[0];
+  const opt = (k, name, price, lines, gold) => `<div class="pass-opt ${gold ? 'gold' : ''}"><div class="pass-h"><b>${name}</b><span><b>${priceTag(price)}</b> a month</span></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul><button class="btn ${gold ? 'gold' : 'ghost'} wide" data-act="plan" data-plan="${k}">${gold ? 'Go Premium' : 'Choose Standard'}</button></div>`;
   openSheet(`${tag ? `<span class="tag">${tag}</span>` : ''}<h2>${title || 'Pick your pass'}</h2>
+    ${fr ? dealCard(fr) : ''}
+    ${o ? `<p class="trial-note"><b>${escH(o.from === 'dj' ? `A gift from ${DJ.name}` : o.name || 'Your offer')}:</b> ${dealWords(o)}. It comes off whichever pass you pick${o.months ? `, then it's the normal price` : ''}. Cancel any time.</p>` : ''}
     ${opt('premium', 'Premium', PREMIUM, ['Every tape in full', 'New tapes the day they drop', 'Download to play offline', 'Cancel any time'], true)}
     ${opt('standard', 'Standard', PASS, ['Every tape in full', `New tapes ${PREMIUM_DAYS} days after they drop`, 'Download to play offline', 'Cancel any time'])}
+    <button class="btn ghost wide" data-act="havecode">Have a promo code?</button>
     <button class="btn ghost wide" data-act="closesheet">Not now</button>`);
 }
-const passLabel = () => PREMIUM ? `Get the pass from $${PASS}/mth` : `Get the pass $${PASS}/mth`;
+const passLabel = () => { const f = member() ? null : freeOffers()[0], o = bestOff();
+  return f ? `Get ${lenWord(f.days)} free` : o ? `Get the pass, ${o.pct}% off` : PREMIUM ? `Get the pass from $${PASS}/mth` : `Get the pass $${PASS}/mth`; };
 const passCta = id => { const has = S.offline.has(id);
   if (member() && !canPlay(id)) return `<div class="card plain"><h3>New tape: Premium first</h3><p style="margin:0;color:var(--muted);font-size:13.5px">This one is Premium-only until ${premiumUntil(id)}, then it's on your Standard pass too. Premium gets every new tape the day it drops.</p><div class="cta"><button class="btn gold" data-act="plan" data-plan="premium">Go Premium $${PREMIUM}/mth</button></div></div>`;
   return member()
@@ -1252,10 +1388,11 @@ function signin(){
     <div class="sp-word">${DJ.splash.word.split('.').join('<i>.</i>')}</div>
     <div class="sp-form">
     <p style="margin:0;color:var(--muted);font-size:15px">Every ${DJ.name} mix in one player. ${PASS_ONLY ? DJ.taglinePass : DJ.tagline}</p>
-    <label class="field" for="email">Email<input id="email" type="email" value="fan@example.com" autocomplete="off"></label>
+    ${PASS_ONLY ? (o => o ? `<p style="margin:0;font-size:14.5px;font-weight:700;color:var(--accent, var(--gold, #f5c542))">${escH(o.name)}: ${dealWords(o)}${o.ends ? `, until ${fmtDate(o.ends)}` : ''}</p>` : '')(offers().find(o => o.from === 'promo')) : ''}
+    <label class="field" for="email">Email<input id="email" type="email" ${DJ.api ? 'placeholder="you@example.com" autocomplete="email"' : 'value="fan@example.com" autocomplete="off"'}></label>
     <label class="consent" for="smsopt"><input id="smsopt" type="checkbox" ${S.sms?'checked':''}> <span>Text me offers and new mix alerts. Reply STOP any time.</span></label>
-    <button class="btn gold wide" data-act="signin">Send me a sign-in link</button>
-    <p style="margin:0;color:var(--dim);font-size:12.5px">Demo: this signs you straight in. Nothing is charged and no real texts are sent.</p>
+    <button class="btn gold wide" data-act="signin">${DJ.api ? 'Email me a sign-in code' : 'Send me a sign-in link'}</button>
+    <p style="margin:0;color:var(--dim);font-size:12.5px">${DJ.api ? 'We email you a 6-digit code to type in here. No password to remember.' : 'Demo: this signs you straight in. Nothing is charged and no real texts are sent.'}</p>
     </div>
     <div class="sp-skip">Tap to skip</div>
   </div>`;
@@ -1482,15 +1619,21 @@ function plans(){
   const card = (k, name, price, bullets) => { const cur = S.plan === (k === 'standard' ? 'listen' : k);
     return `<div class="plan ${cur?'cur':''}"><div class="plan-h"><b>${name}</b><span class="plan-p">${price}</span></div>
       <ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-      <button class="btn ${cur?'':'gold'}" data-act="plan" data-plan="${k}" ${cur?'disabled':''} style="align-self:flex-start">${cur ? 'Your plan' : k === 'none' ? (PASS_ONLY ? 'Cancel the pass' : 'Cancel Listen') : k === 'premium' ? 'Go Premium' : k === 'standard' ? (premiumMember() ? 'Switch to Standard' : 'Choose Standard') : 'Start Listen'}</button></div>`; };
+      <button class="btn ${cur?'':'gold'}" data-act="plan" data-plan="${k}" ${cur?'disabled':''} style="align-self:flex-start">${cur ? (k === 'none' && freeNow() ? 'After your free time' : 'Your plan') : k === 'none' ? (PASS_ONLY ? 'Cancel the pass' : 'Cancel Listen') : k === 'premium' ? 'Go Premium' : k === 'standard' ? (premiumMember() ? 'Switch to Standard' : 'Choose Standard') : 'Start Listen'}</button></div>`; };
+  const planNote = freeAccess() ? `<div class="trial-banner"><b>You've got free access</b><span>${DJ.name} has given you every tape, new ones included, with nothing to pay.</span></div>`
+    : [freeNow() ? `<div class="trial-banner"><b>Free until ${fmtDate(S.freeUntil)}</b><span>${S.freeNote ? escH(S.freeNote) + '. ' : ''}Every tape plays in full, no card needed. When it ends, tapes go back to previews unless you pick a pass.</span></div>` : '',
+       dealNow() ? (d => `<div class="trial-banner"><b>${d.pct}% off your pass</b><span>${d.note ? escH(d.note) + '. ' : ''}You pay $${offPrice(planPrice(), d.pct)} a month ${d.until ? `until ${fmtDate(d.until)}, then $${planPrice()}` : 'for as long as you stay'}.</span></div>`)(dealNow()) : '',
+       ...offers().filter(o => !(o.kind === 'off' && paying() && dealNow())).map(dealCard)].join('')
+      + (PASS_ONLY ? `<button class="btn ghost" style="align-self:flex-start" data-act="havecode">Have a promo code?</button>` : '');
   return `<div class="g">
     <div class="hd"><div class="avatar">F</div><div class="h-title">Plans</div>${cartIcon()}</div>
     <p style="margin:0;color:var(--muted)">fan@example.com</p>
     ${payBanner()}
-    ${PASS_ONLY && PREMIUM ? card('premium', 'Premium pass', '$' + PREMIUM + '<small>/mth</small>', ['Every tape in full', 'New tapes the day they drop', 'Download tapes into the app to play offline', 'Cancel any time'])
-      + card('standard', 'Standard pass', '$' + PASS + '<small>/mth</small>', ['Every tape in full', `New tapes ${PREMIUM_DAYS} days after they drop`, 'Download tapes into the app to play offline', 'Cancel any time'])
+    ${planNote}
+    ${freeAccess() ? '' : PASS_ONLY && PREMIUM ? card('premium', 'Premium pass', priceTag(PREMIUM) + '<small>/mth</small>', ['Every tape in full', 'New tapes the day they drop', 'Download tapes into the app to play offline', 'Cancel any time'])
+      + card('standard', 'Standard pass', priceTag(PASS) + '<small>/mth</small>', ['Every tape in full', `New tapes ${PREMIUM_DAYS} days after they drop`, 'Download tapes into the app to play offline', 'Cancel any time'])
       + card('none', 'No pass', 'Free', [`${PV} previews of every tape`, 'No downloads'])
-    : PASS_ONLY ? card('listen', 'Listen pass', '$' + PASS + '<small>/mth</small>', ['Play every tape in full', 'Download tapes into the app to play offline', 'New tapes the day they drop', 'Cancel any time'])
+    : PASS_ONLY ? card('listen', 'Listen pass', priceTag(PASS) + '<small>/mth</small>', ['Play every tape in full', 'Download tapes into the app to play offline', 'New tapes the day they drop', 'Cancel any time'])
       + card('none', 'No pass', 'Free', [`${PV} previews of every tape`, 'No downloads'])
     : card('listen', 'Listen', '$' + PASS + '<small>/mth</small>', ['Stream every mix on the shelf', 'Add mixes to your library and download them in the app', `Buy any mix to keep for $${MEMBER_PRICE}`, 'New mixes the day they drop'])}
     ${PASS_ONLY ? '' : card('none', 'Pay per mix', `$${PRICE}<small> a mix</small>`, ['Buy the mixes you want', 'Keep and download the MP3s forever', `${PV} previews of everything else`])}
@@ -1951,7 +2094,7 @@ async function downloadTape(id){
     let done = 0;
     for (let i = 0; i < urls.length; i += 6) {
       await Promise.all(urls.slice(i, i + 6).map(async u => {
-        if (!(await cache.match(u))) { const r = await fetch(u); if (!r.ok) throw new Error(r.status); await cache.put(u, r); }
+        if (!(await cache.match(u))) { const r = await fetch(u, {headers: {'X-Purpose': 'download'}}); if (!r.ok) throw new Error(r.status); await cache.put(u, r); }
         done++; DL[id] = done / urls.length;
       }));
       paintDL(id);
@@ -2018,7 +2161,11 @@ function loadReal(){
     if (realKey !== src || !window.Hls || !Hls.isSupported()) return;
     hls = new Hls({maxBufferLength: 30, startPosition: S.progress / 100 * dur()});
     hls.attachMedia(audio);
-    hls.on(Hls.Events.ERROR, (e, d) => { rec('stream-error', {type: d.type, details: d.details, fatal: d.fatal}); if (d.fatal) streamTrouble(); });
+    hls.on(Hls.Events.ERROR, (e, d) => {
+      rec('stream-error', {type: d.type, details: d.details, fatal: d.fatal, code: d.response && d.response.code});
+      if (d.response && d.response.code === 409) { streamBeat(); return; }     // another device took the pass
+      if (d.fatal) streamTrouble();
+    });
     hls.loadSource(src);
     if (S.playing) audio.play().catch(() => {});
   };
@@ -2187,6 +2334,7 @@ audio.addEventListener('timeupdate', () => { if (softPaused && Date.now() - soft
 audio.addEventListener('ended', () => { if (softPaused) endSoftPause('stop'); }, true);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && softPaused) { endSoftPause('stop'); render(); } });
 function lockResume(){
+  if (!S.preview) claimStream();             // pressing play on the lock screen counts as pressing play
   if (softPaused) {
     endSoftPause('resume'); S.playing = true;
     if (audio.paused) { audioSync = true; startAudio(); audioSync = false; }
@@ -2216,6 +2364,7 @@ function upNext(){
 }
 function play(id, opts = {}){
   playSeq++;
+  if (canPlay(id)) claimStream();
   endSoftPause('drop');
   const can = canPlay(id);
   if (!S.last) S.streak = 1; else if (S.last !== id) S.streak++;
@@ -2372,6 +2521,7 @@ document.addEventListener('click', e => {
       S.churs = S.churs.filter(c => c !== prev);
       const undo = prev && prev.vote === vote;
       if (!undo) S.churs.unshift({id: S.now, kind, i: k, vote, at});
+      if (DJ.api) api('/churs', {id: S.now, kind, i: k, vote: undo ? 0 : vote, at});
       S.churs = S.churs.slice(0, 50);
       try { if (navigator.vibrate) navigator.vibrate(30); } catch (err) {}
       render(); churSheet();
@@ -2386,8 +2536,14 @@ document.addEventListener('click', e => {
       notify(DJ.app, 'New skin from ' + DJ.name, `${(SKINS.find(s => s.release && DJ.skins.includes(s.id)) || {name:'A new look'}).name} just landed for everyone. Find it under Skin in Yours.`, 300);
       toast('Skin released', 'Every fan sees it the next time they open the app.');
       break;
-    case 'signin': S.signedIn = true; S.full = false; S.tab = 'home'; break;
-    case 'signout': splashDone = false; S.signedIn = false; S.playing = false; S.stack = []; S.full = false; closeSheet(); break;
+    case 'verifycode': apiVerify(); return;
+    case 'claimoffer': claimDeal({id: b.dataset.id}); return;
+    case 'havecode': codeSheet(); return;
+    case 'usecode': claimDeal({code: ($('promo') || {}).value || ''}); return;
+    case 'listenhere': claimStream(); closeSheet(); if (!S.playing) togglePlay(); return;
+    case 'signin': if (DJ.api) { apiSignin(); return; } S.signedIn = true; S.full = false; S.tab = 'home'; setTimeout(offerNudge, 1500); break;
+    case 'signout': if (DJ.api) { fetch(DJ.api + '/logout', {method: 'POST'}).catch(() => {}); S.plan = 'none'; S.free = false; S.freeUntil = null; S.deal = null; S.offers = []; S.churs = []; S.email = ''; }
+      splashDone = false; S.signedIn = false; S.playing = false; S.stack = []; S.full = false; closeSheet(); break;
     case 'tab': S.tab = b.dataset.tab; S.stack = []; closeSheet(); render(); $('screen').scrollTop = 0; return;
     case 'hfilter': S.homeFilter = b.dataset.f; break;
     case 'lfilter': S.libFilter = b.dataset.f; break;
@@ -2464,13 +2620,17 @@ document.addEventListener('click', e => {
     case 'download': closeSheet(); toast('Downloading MP3', `${byId[id].t}. Demo only.`); return;
     case 'plan': {
       let p = b.dataset.plan;
-      if (PASS_ONLY && PREMIUM && p === 'listen' && !member()) { passChoice(); return; }
+      if (PASS_ONLY && PREMIUM && p === 'listen' && !paying() && !freeAccess()) { passChoice(); return; }
       if (p === 'standard') p = 'listen';
       if (p === S.plan) { closeSheet(); break; }
       S.billing = 'ok'; S.lapsed = false;
+      const starting = p !== 'none' && !paying(), o = starting ? bestOff() : null;
       closeSheet(); S.plan = p;
+      if (DJ.api) api('/pass', {plan: p}).then(syncMe);   // test mode; Stripe checkout replaces this (the offer becomes a coupon)
+      else { if (starting) { S.had = true; if (o) demoUseDeal(o); } if (p === 'none') S.deal = null; saveDemo(); }
       if (canPlay(S.now)) S.preview = false;
       else if (!S.preview) { S.preview = true; S.playing = false; S.progress = 0; }
+      if (o) { const full = p === 'premium' ? PREMIUM : PASS; toast(`${p === 'premium' ? 'Premium' : 'Standard'} is on, ${o.pct}% off`, `You pay $${offPrice(full, o.pct)} a month ${o.months ? `for ${o.months === 1 ? 'the first month' : `the first ${o.months} months`}, then $${full}` : 'for as long as you stay'}. ${DJ.api ? 'Test mode, nothing charged.' : 'Demo only, nothing charged.'}`); break; }
       toast(p === 'none' ? (PASS_ONLY ? 'Pass cancelled' : 'Listen cancelled') : p === 'premium' ? 'Welcome to Premium' : PASS_ONLY ? 'Standard pass on' : 'Welcome to Listen', p === 'none' ? (PASS_ONLY ? 'Tapes are back to free previews. Your downloads unlock if you come back.' : 'You keep every mix you bought.') : 'Every mix is unlocked. Demo only, nothing charged.'); break; }
     case 'closesheet': closeSheet(); return;
     case 'payfail': {
@@ -2617,6 +2777,7 @@ function togglePlay(){
   if (S.progress >= 100 || (!S.playing && atEnd())) { play(S.now); return; }
   if (!S.playing && S.last !== S.now) { play(S.now, {keep:true}); return; }
   S.playing = !S.playing;
+  if (S.playing && !S.preview) claimStream();
   if (!S.playing) seekTarget = -1;
   if (S.playing && !timer) timer = setInterval(tick, 120);
   if (S.playing && realKey && audio.paused) { audioSync = true; startAudio(); audioSync = false; }
@@ -2749,6 +2910,84 @@ addEventListener('unhandledrejection', e => { const m = String(e.reason && (e.re
   if (prev && Date.now() - prev < 60000) { rec('restarted-unexpectedly', {secondsAgo: Math.round((Date.now() - prev) / 1000)}); setTimeout(() => autoReport('The app restarted unexpectedly'), 1500); }
   setInterval(() => { if (document.visibilityState === 'visible') try { localStorage.setItem(DJ.key + '-alive', String(Date.now())); } catch (e) {} }, 5000);
 })();
+/* ---------- the real app: the engine ----------
+   Who's signed in, their pass, free access, the free month and their ratings come from the engine. What was
+   last known is kept on the phone too, so downloaded tapes still play with no signal. */
+const api = (path, body) => fetch(DJ.api + path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {cache: 'no-store'})
+  .then(r => r.json()).catch(() => ({error: 'Check your connection and try again.'}));
+async function syncMe(){
+  if (!DJ.api) return;
+  const me = await api('/me');
+  if (me.error) return;                                  // offline: keep what the phone knew
+  const was = S.signedIn;
+  if (me.reason === 'devices' && was) setTimeout(() => toast('Signed out on this device', `Your pass was signed in on another device. It works on up to ${me.maxDevices || 3} at a time. Sign in again to use it here.`), 400);
+  S.signedIn = !!me.signedIn;
+  if (me.signedIn) {
+    S.email = me.email; S.free = !!me.free; S.had = !!me.had;
+    // the paid pass on its own; free access and a free period count on top (member())
+    S.plan = me.free ? 'premium' : me.paid === 'premium' ? 'premium' : me.paid === 'listen' ? 'listen' : 'none';
+    S.freeUntil = isoOf(me.freeUntil); S.freeNote = me.freeNote || '';
+    S.deal = me.deal ? {pct: me.deal.pct, until: isoOf(me.deal.until), note: me.deal.note || ''} : null;
+    S.churs = me.churs || [];
+    if (!was) { splashDone = true; S.tab = 'home'; S.full = false; }
+  } else { S.plan = 'none'; S.free = false; S.freeUntil = null; S.deal = null; }
+  S.offers = (me.offers || []).map(o => ({...o, ends: isoOf(o.ends)}));
+  if (canPlay(S.now)) S.preview = false;
+  else if (!S.preview) { S.preview = true; S.playing = false; S.progress = 0; }
+  render(); setTimeout(offerNudge, 900);
+}
+/* Sign-in: the engine emails a 6-digit code (and a link). Both only work on the phone or computer that asked,
+   so a forwarded email is no use to anyone else. */
+async function apiSignin(){
+  const email = (($('email') || {}).value || '').trim(), sms = !!($('smsopt') || {}).checked;
+  if (!email) { toast('Add your email', 'We email you a code to sign in.'); return; }
+  const r = await api('/login', {email, sms});
+  if (r.error) { toast('Couldn’t send the code', r.error); return; }
+  const safe = email.replace(/[<>&"]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;'})[c]);
+  openSheet(`<h2>Check your email</h2><p>We sent a 6-digit code to <b>${safe}</b>. Type it here.</p>
+    <label class="field" for="code">Code<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456" style="font-size:24px;letter-spacing:.3em"></label>
+    <button class="btn gold wide" data-act="verifycode">Sign in</button>
+    ${r.code ? `<p style="font-size:12.5px;color:var(--dim)">Test version: your code is <b>${r.code}</b> (it isn't emailed yet). <a href="${r.link}">Or use the link</a>.</p>` : '<p style="font-size:12.5px;color:var(--dim)">It only works on this phone or computer, for 20 minutes.</p>'}
+    <button class="btn ghost wide" data-act="closesheet">Cancel</button>`);
+  const c = $('code');
+  if (c) { c.focus(); c.addEventListener('input', () => { if (/^\d{6}$/.test(c.value)) apiVerify(); }); c.addEventListener('keydown', e => { if (e.key === 'Enter') apiVerify(); }); }
+}
+let verifying = false;
+async function apiVerify(){
+  const c = $('code'); if (!c || verifying) return;
+  verifying = true;
+  const r = await api('/verify', {code: c.value});
+  verifying = false;
+  if (r.error) { toast('Couldn’t sign in', r.error); c.select(); return; }
+  closeSheet(); await syncMe();
+}
+/* One stream at a time: pressing play claims the pass for this device. While it plays, a heartbeat checks
+   nobody has claimed it elsewhere; if they have, the music stops here and says why. */
+function claimStream(){ if (DJ.api && S.signedIn && navigator.onLine) api('/play', {claim: true}); }
+async function streamBeat(){
+  if (!DJ.api || !S.signedIn || !S.playing || S.preview || !navigator.onLine) return;
+  const r = await api('/play', {});
+  if (!r.taken || !S.playing) return;
+  rec('stream-taken');
+  endSoftPause('drop'); S.playing = false; seekTarget = -1; audio.pause(); render();
+  openSheet(`<h2>Playing on another device</h2><p>Your pass is playing somewhere else right now. A pass plays on one device at a time.</p>
+    <button class="btn gold wide" data-act="listenhere">Listen here instead</button>
+    <button class="btn ghost wide" data-act="closesheet">OK</button>`);
+}
+setInterval(streamBeat, 20000);
+addEventListener('storage', e => { if (!DJ.api && e.key === DJ.key + '-cc') { render(); offerNudge(); } });
+if (!DJ.api) setTimeout(offerNudge, 2500);
+if (DJ.api) {
+  const q = new URLSearchParams(location.search);
+  if (q.has('signedin') || q.has('signin')) {
+    if (q.get('signin') === 'expired') setTimeout(() => toast('That link has expired', 'Ask for a new code. They work once, for 20 minutes.'), 600);
+    if (q.get('signin') === 'otherdevice') setTimeout(() => toast('Open it where you asked', 'Sign-in links only work on the phone or computer that asked. Type the 6-digit code from the email into the app instead.'), 600);
+    history.replaceState(null, '', location.pathname);
+  }
+  syncMe();
+  api('/times').then(t => { if (t && !t.error) { TIMES = Object.assign({}, TIMES, t); S.curTrack = -2; render(); } });
+  addEventListener('online', syncMe);
+}
 render();
 </script>
 
