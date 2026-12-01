@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a090c">
+<title>Six.5.One · Getting started</title>
+<!-- Getting started page for DJ 651: the deal (20%), his steps with ticks, who does what, FAQs.
+     Same words as for-dj651/onepager.html. No Synca name, no contract talk, no APRA AMCOS. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  :root { --night:#0a090c; --bg:#121016; --elev:#1f1c23; --line:#36313d; --muted:#b4adba; --dim:#8a8390; --gold:#f5c542; --gold-ink:#1d1504; --brand:"Archivo Black","Arial Black",sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--night); }
+  body { font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; background: var(--bg); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 44px 0 8px; }
+  h2 { font-family: var(--brand); font-weight: 400; font-size: 26px; line-height: 1.15; }
+  .lead { color: var(--muted); margin-top: 8px; max-width: 60ch; }
+  .eyebrow { font-weight: 800; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+
+  header { background: var(--night); padding: 40px 0 36px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: var(--brand); font-size: 56px; line-height: .85; color: var(--gold); }
+  .word { font-family: var(--brand); font-size: 12px; letter-spacing: .5em; margin-top: 8px; }
+  .word i { font-style: normal; color: var(--gold); }
+  header h1 { font-family: var(--brand); font-weight: 400; font-size: clamp(32px, 7vw, 48px); line-height: 1.05; margin-top: 26px; }
+  header p { color: var(--muted); margin-top: 12px; max-width: 56ch; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; background: var(--gold); color: var(--gold-ink); }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid var(--line); }
+  .btn:focus-visible, .step label:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .deal { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; margin-top: 20px; }
+  .card { background: var(--elev); border-radius: 14px; padding: 20px; }
+  .big { font-family: var(--brand); font-size: 64px; line-height: 1; color: var(--gold); }
+  .card .sub { color: var(--muted); margin-top: 6px; }
+  .rows { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 18px; font-size: 16px; }
+  .rows b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rows .h { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 800; }
+  .rows .tot { color: var(--gold); font-weight: 800; border-top: 1px solid var(--line); padding-top: 6px; }
+  .small { font-size: 13px; color: var(--dim); margin-top: 10px; }
+  .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .terms div { color: rgba(255,255,255,.86); font-size: 15.5px; }
+  .terms b { color: #fff; display: block; }
+
+  .progress { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-weight: 700; font-size: 14px; color: var(--muted); }
+  .bar { flex: 1; height: 6px; background: var(--elev); border-radius: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+  ol.steps { list-style: none; margin-top: 14px; display: grid; gap: 12px; }
+  .step { background: var(--elev); border-radius: 14px; padding: 18px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; border: 1px solid transparent; transition: border-color .2s, opacity .2s; }
+  .step.done { border-color: rgba(245,197,66,.35); }
+  .step.done .body { opacity: .6; }
+  .num { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-weight: 800; display: grid; place-items: center; }
+  .step.done .num { font-size: 0; }
+  .step.done .num::after { content: "✓"; font-size: 18px; }
+  .step h3 { font-size: 19px; font-weight: 800; line-height: 1.3; padding-top: 5px; }
+  .step .who { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-left: 8px; vertical-align: 2px; }
+  .step .body { grid-column: 2; color: rgba(255,255,255,.86); font-size: 16px; }
+  .step .body p + p, .step .body ul { margin-top: 8px; }
+  .step ul { padding-left: 20px; }
+  .step li { margin-top: 3px; }
+  .step .btns { margin-top: 12px; }
+  .step label { grid-column: 2; display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 700; font-size: 15px; cursor: pointer; width: fit-content; border-radius: 8px; }
+  .step input { width: 22px; height: 22px; accent-color: var(--gold); cursor: pointer; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  .two h3 { font-size: 19px; font-weight: 800; }
+  ul.bar-list { list-style: none; margin-top: 10px; display: grid; gap: 9px; }
+  ul.bar-list li { position: relative; padding-left: 22px; color: rgba(255,255,255,.86); font-size: 16px; }
+  ul.bar-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 5px; border-radius: 4px; background: var(--gold); }
+  ul.bar-list b { color: #fff; }
+
+  .faq { margin-top: 18px; display: grid; gap: 8px; }
+  details { background: var(--elev); border-radius: 12px; padding: 0 20px; }
+  summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font-weight: 800; font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: rgba(255,255,255,.82); padding-bottom: 16px; margin-top: -4px; }
+
+  footer { margin-top: 48px; padding: 30px 0 46px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+  footer .btns { margin-top: 0; margin-bottom: 18px; }
+
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .deal, .terms, .two { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; padding: 16px; }
+    .step .body, .step label { grid-column: 1; }
+    .num { width: 32px; height: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">651</div>
+    <div class="word">SIX<i>.</i>5<i>.</i>ONE</div>
+    <h1>Getting started</h1>
+    <p>Everything to get from the demo to your real app in fans' hands: the deal, what's on your list, what's on ours, and the questions people ask. Tick things off as you go.</p>
+    <div class="btns">
+      <a class="btn" href="../">Open the fan app (demo)</a>
+      <a class="btn ghost" href="../control/">Your Control Centre (demo)</a>
+      <a class="btn ghost" href="onepager.pdf" download>Download as PDF</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="deal">
+    <p class="eyebrow">The deal</p>
+    <h2>Nothing upfront. We take 20% of sales.</h2>
+    <div class="deal">
+      <div class="card">
+        <div class="big">20%</div>
+        <p class="sub">of each pass payment, after card fees. That's our share. No setup cost and no monthly fee.</p>
+      </div>
+      <div class="card">
+        <div class="rows">
+          <span></span><b class="h">Standard</b><b class="h">Premium</b>
+          <span>Fan pays a month</span><b>$14.99</b><b>$19.99</b>
+          <span>Card fee (about)</span><b>−$0.70</b><b>−$0.84</b>
+          <span>Our 20%</span><b>−$2.86</b><b>−$3.83</b>
+          <span class="tot">To you, per fan</span><b class="tot">$11.43</b><b class="tot">$15.32</b>
+        </div>
+        <p class="small">NZ dollars. Card fees are an estimate and depend on the card.</p>
+      </div>
+    </div>
+    <div class="terms">
+      <div><b>Your money</b>Goes from fans straight into your own Stripe account, then your bank, usually weekly. Our share comes off automatically, so there are no invoices.</div>
+      <div><b>What's yours</b>Your mixes, name, covers and fans. Grab your fan list any time.</div>
+      <div><b>Music rights are yours</b>The songs in your mixes belong to other artists, so making sure your mixes are OK to stream is your responsibility.</div>
+      <div><b>Either of us can end it</b>With a month's notice. Fans keep the month they paid for, and your fan list goes with you.</div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <p class="eyebrow">Your steps</p>
+    <h2>Six steps to launch</h2>
+    <p class="lead">Roughly 6 to 8 weeks, mostly depending on how quickly Stripe and the music come together. Your ticks are saved on this phone or computer.</p>
+    <div class="progress"><span id="count">0 of 6 done</span><div class="bar"><i id="fill"></i></div></div>
+
+    <ol class="steps">
+      <li class="step" data-step="yes">
+        <div class="num">1</div>
+        <h3>Say yes</h3>
+        <div class="body">
+          <p>To the 20% and the prices. A few things we'll decide together on a quick call:</p>
+          <ul>
+            <li>Pass prices: Standard $14.99 and Premium $19.99 a month, or something else.</li>
+            <li>Whether new tapes are Premium-only at first, and for how long.</li>
+            <li>A free first month for new fans, or not.</li>
+            <li>A rough launch date.</li>
+          </ul>
+        </div>
+        <label><input type="checkbox"> Done</label>
+      </li>
+
+      <li class="step" data-step="domain">
+        <div class="num">2</div>
+        <h3>Buy your web address</h3>
+        <div class="body">
+          <p>Something like <b>651music.co.nz</b>, bought at Crazy Domains in your own name. The app will sit at <b>app.651music.co.nz</b>, so your main website and email aren't touched.</p>
+          <p>Then add us as the <b>Tech contact</b> on it. We'll send you our details for that. No need to share your password, and we do the rest.</p>
+          <div class="btns"><a class="btn" href="https://www.crazydomains.co.nz/" target="_blank" rel="noopener">Go to Crazy Domains</a></div>
+        </div>
+        <label><input type="checkbox"> Done</label>
+      </li>
+
+      <li class="step" data-step="stripe">
+        <div class="num">3</div>
+        <h3>Open your Stripe account</h3>
+        <div class="body">
+          <p>It's free, and it's where fans' payments land before going to your bank. Have ready your bank account, photo ID, and your NZBN and GST number if you have them.</p>
+          <p>Once it's open, we send you a link to connect it to the app. It takes a couple of minutes. Worth asking your accountant how they want the income recorded; the Control Centre exports every payment.</p>
+          <div class="btns"><a class="btn" href="https://stripe.com/nz" target="_blank" rel="noopener">Go to Stripe</a></div>
+        </div>
+        <label><input type="checkbox"> Done</label>
+      </li>
+
+      <li class="step" data-step="look">
+        <div class="num">4</div>
+        <h3>Send your look</h3>
+        <div class="body">
+          <p>For the app icon, the sign-in screen and your About section:</p>
+          <ul>
+            <li>Your logo in high quality (a PNG or the original file).</li>
+            <li>A few photos of you or your gigs.</li>
+            <li>A line or two of bio.</li>
+            <li>An email fans can write to for help.</li>
+          </ul>
+        </div>
+        <label><input type="checkbox"> Done</label>
+      </li>
+
+      <li class="step" data-step="tapes">
+        <div class="num">5</div>
+        <h3>Load your tapes</h3>
+        <div class="body">
+          <p>The rest of your mixes, in the best quality you have (320 kbps MP3 or WAV), with a cover and song list for each. Send them as you go; no need to wait for everything. We convert every upload automatically.</p>
+          <p>Song start times are a bonus. Mark them in the Control Centre, or we can help.</p>
+        </div>
+        <label><input type="checkbox"> Done</label>
+      </li>
+
+      <li class="step" data-step="launch">
+        <div class="num">6</div>
+        <h3>Test, then launch</h3>
+        <div class="body">
+          <p>You and 5 to 10 fans use it on your own phones for a week or two. Anything odd goes through <b>Report a problem</b> in the app's ⋯ menu, and we fix it.</p>
+          <p>Then launch: the link in your Instagram, TikTok and Facebook bios, the QR code we make you for gigs, and a new tape as the first drop.</p>
+        </div>
+        <label><input type="checkbox"> Done</label>
+      </li>
+    </ol>
+  </section>
+
+  <section id="who">
+    <p class="eyebrow">Who does what</p>
+    <h2>You make the music. We run the tech.</h2>
+    <div class="two">
+      <div class="card">
+        <h3>What you do</h3>
+        <ul class="bar-list">
+          <li><b>Load your tapes:</b> your mixes, covers and song lists, and new tapes when you drop them.</li>
+          <li><b>Your Stripe account,</b> so fans' payments go straight to you.</li>
+          <li><b>Your web address,</b> in your name.</li>
+          <li><b>Telling your fans:</b> the link in your bios, the QR code at gigs.</li>
+          <li><b>Music rights:</b> making sure your mixes are OK to stream is your responsibility.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What we do</h3>
+        <ul class="bar-list">
+          <li><b>Build and run the app</b> and your Control Centre, including sign-in and the checkout, receipts and monthly renewals. The money itself goes straight to your Stripe.</li>
+          <li><b>Look after the servers:</b> hosting, streaming, security, backups and keeping it all running.</li>
+          <li><b>Convert every upload</b> automatically, so downloads stay small on fans' phones.</li>
+          <li><b>Fix things fast,</b> handle the tech questions, and keep it updated.</li>
+          <li><b>Extras:</b> new skins, small changes, and help with drops.</li>
+          <li><b>Anything big and new,</b> we'd chat about first.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">Questions</p>
+    <h2>Questions you'll get asked</h2>
+    <div class="faq">
+      <details><summary>How do fans get the app?</summary><p>They open your link and add it to their home screen. No App Store, so Apple and Google don't take 15 to 30%.</p></details>
+      <details><summary>What do fans pay?</summary><p>Free 10-minute previews. Standard $14.99 or Premium $19.99 a month for every tape in full. Premium gets new tapes the day they drop.</p></details>
+      <details><summary>Can fans download the mixes?</summary><p>Only inside the app, to play offline. There's no file to copy or re-upload. If their pass ends, downloads lock.</p></details>
+      <details><summary>Can fans share a pass?</summary><p>It's tied to their email, and signing in needs a link sent to that email, so sharing isn't easy.</p></details>
+      <details><summary>Can I change the prices?</summary><p>Yes, any time, in your Control Centre. You can also run codes, like a free month at a gig.</p></details>
+      <details><summary>Can I add new mixes myself?</summary><p>Yes. Upload the mix, cover and song list in the Control Centre and pick the drop date. Fans get a notification.</p></details>
+      <details><summary>Do I need to be techy?</summary><p>No. If you can post on Instagram, you can run it. We're a message away.</p></details>
+      <details><summary>How do I see how it's going?</summary><p>The Control Centre shows fans, money, plays, and every Chur rating song by song.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="btns">
+      <a class="btn" href="../">Open the fan app (demo)</a>
+      <a class="btn ghost" href="onepager.pdf" download>Download as PDF</a>
+    </div>
+    Six.5.One · Getting started. Questions? Just message us.
+  </div>
+</footer>
+
+<script>
+  // Ticks are kept on this device only.
+  const KEY = 'six51-start';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const steps = [...document.querySelectorAll('.step')];
+  function update() {
+    const done = steps.filter(s => s.classList.contains('done')).length;
+    document.getElementById('count').textContent = done + ' of ' + steps.length + ' done';
+    document.getElementById('fill').style.width = (done / steps.length * 100) + '%';
+  }
+  steps.forEach(s => {
+    const box = s.querySelector('input');
+    box.checked = !!saved[s.dataset.step];
+    s.classList.toggle('done', box.checked);
+    box.addEventListener('change', () => {
+      saved[s.dataset.step] = box.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      s.classList.toggle('done', box.checked);
+      update();
+    });
+  });
+  update();
+</script>
+</body>
+</html>

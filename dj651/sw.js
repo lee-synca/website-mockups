@@ -19,6 +19,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
+  // Only the app page itself; other pages under this folder (control/, start/) pass straight through.
+  if (req.mode === 'navigate' && url.pathname.replace(/index.html$/, '') !== new URL('./', self.location).pathname) return;
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'})
