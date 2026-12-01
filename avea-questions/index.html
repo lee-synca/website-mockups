@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>AVEA Day to Day Questions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Montserrat:wght@600;700&display=swap">
+</head>
+<body>
+<style>
+/* Layout: one narrow column on AVEA's deep ocean ground, questions grouped in seven numbered parts, send-back panel at the end. Single dark look, matching weareavea.com. */
+:root{
+  color-scheme:dark;
+  --abyss:#021824;
+  --ocean:#04273b;
+  --deep:#0a3349;
+  --line:#1d4a61;
+  --mist:#a9bcc6;
+  --foam:#f8f4ec;
+  --gold:#f0b565;
+  --ink:#06202e;
+  --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--abyss);color:var(--foam);font-family:var(--font);font-size:1.0625rem;line-height:1.55}
+.wrap{max-width:44rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2.5rem}
+.label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;line-height:1.12}
+h1{font-size:clamp(2rem,6vw,3rem)}
+h2{font-size:1.375rem}
+p{margin:0}
+.intro{display:flex;flex-direction:column;gap:1rem}
+.intro p{color:var(--mist);max-width:36rem}
+.who{display:flex;flex-direction:column;gap:.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:.6rem 1.1rem;border:1px solid var(--line);border-radius:999px;color:var(--foam)}
+.chips input:checked + span{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
+.chips input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+section.part{display:flex;flex-direction:column;gap:1.25rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.part-head{display:flex;flex-direction:column;gap:.35rem}
+.q{display:flex;flex-direction:column;gap:.5rem}
+.q label{font-weight:500}
+.q .n{color:var(--gold);font-variant-numeric:tabular-nums;margin-right:.4rem}
+.q .key{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-left:.5rem;white-space:nowrap}
+textarea,input[type=text]{width:100%;background:var(--ocean);color:var(--foam);border:1px solid var(--line);border-radius:6px;padding:.75rem .85rem;font:inherit;line-height:1.45}
+textarea{min-height:5.5rem;resize:vertical}
+textarea:focus-visible,input[type=text]:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+::placeholder{color:#6f8997}
+.send{background:var(--deep);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.send p{color:var(--mist)}
+.send ol{margin:0;padding-left:1.25rem;color:var(--foam);display:flex;flex-direction:column;gap:.35rem}
+button{font:inherit;font-weight:500;background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:.85rem 1.6rem;cursor:pointer;align-self:flex-start}
+button:disabled{opacity:.6;cursor:default}
+#status{color:var(--foam);min-height:1.5em}
+#progress{font-variant-numeric:tabular-nums}
+#fallback{min-height:12rem}
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="label">AVEA · for your CRM</span>
+    <h1>How AVEA runs, day to day</h1>
+    <p>These 20 questions are for building your CRM. They cover how the work gets done now, so it can be built around what you do. Answer them together as a team. Short, honest answers are best, and "not sure" or "we don't do that" is a useful answer. It takes about 15 minutes.</p>
+    <p>Your answers save on this device as you type, so you can stop and come back. Nothing is sent until you choose to send it at the end.</p>
+  </header>
+
+  <form id="form" novalidate></form>
+
+  <div class="send">
+    <span class="label">Send it back</span>
+    <h2 id="send-title">Copy your answers and send them back</h2>
+    <p id="progress"></p>
+    <ol id="copy-steps">
+      <li>Tap the button below. It copies all your answers.</li>
+      <li>Reply to the message this link came in and paste.</li>
+    </ol>
+    <button type="button" id="send" hidden>Send answers</button>
+    <button type="button" id="copy">Copy my answers</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <textarea id="fallback" hidden readonly aria-label="Your answers, ready to copy"></textarea>
+  </div>
+</div>
+
+<script>
+var PARTS = [
+  ["The team", [
+    ["What does each of you look after at AVEA?", ""],
+    ["What did each of you do for AVEA yesterday, or the last day you worked on it?", "List everything, even the small jobs.", true],
+    ["Which services do you offer artists today, and which are planned for later?", "Distribution, YouTube channel management, Content ID, publishing or APRA registrations, neighbouring rights, videos and artwork, marketing, merch, touring."]
+  ]],
+  ["Artists coming in", [
+    ["How many artists apply in a month, and how many do you sign?", "A rough guess is fine."],
+    ["Who reads a new application, and what happens next, step by step?", ""],
+    ["What do you send an artist when you sign them?", "Agreement, welcome info, forms to fill in."]
+  ]],
+  ["Releases", [
+    ["How many signed artists do you have, and how many releases go out a month?", ""],
+    ["Walk through one release, from the artist sending a song to it being live in stores.", "Who does each step, and where.", true],
+    ["Which distributor or delivery platform do you upload through?", ""],
+    ["What does that platform already do for you and your artists?", "Artist logins, release uploads, analytics, royalty statements, payments. Say what you use and what you don't.", true],
+    ["Where do you keep track of release dates, artwork, credits and splits right now?", "Spreadsheet, the distributor's portal, email, memory."],
+    ["What has gone wrong on a release in the last six months?", ""]
+  ]],
+  ["YouTube and rights", [
+    ["Who handles Content ID claims and disputes, and how many come up a month?", ""],
+    ["Do you register songs with APRA or Recorded Music NZ for artists, or do they do it themselves?", ""]
+  ]],
+  ["Money", [
+    ["How do artists get paid: who works out what's owed, how often, and what do you send them?", "", true]
+  ]],
+  ["Talking to artists", [
+    ["Where do artists contact you?", "Email, Instagram, WhatsApp, phone."],
+    ["What do artists ask for most often?", ""]
+  ]],
+  ["Tools and pain points", [
+    ["List everything you open in a normal week for AVEA.", "Apps, spreadsheets, portals, inboxes.", true],
+    ["What job do you dread, keep putting off, or do over and over?", ""],
+    ["If one thing was fixed in three months, what would make the biggest difference?", ""]
+  ]]
+];
+
+var KEY = "avea-questions-v3";
+var saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+var form = document.getElementById("form");
+form.style.display = "flex";
+form.style.flexDirection = "column";
+form.style.gap = "2.5rem";
+var total = 0;
+PARTS.forEach(function (part, pi) {
+  var sec = document.createElement("section");
+  sec.className = "part";
+  var head = document.createElement("div");
+  head.className = "part-head";
+  var lab = document.createElement("span");
+  lab.className = "label";
+  lab.textContent = "Part " + (pi + 1) + " of " + PARTS.length;
+  var h = document.createElement("h2");
+  h.textContent = part[0];
+  head.appendChild(lab); head.appendChild(h); sec.appendChild(head);
+  part[1].forEach(function (q) {
+    total++;
+    var id = "q" + total;
+    var box = document.createElement("div");
+    box.className = "q";
+    var l = document.createElement("label");
+    l.htmlFor = id;
+    var n = document.createElement("span");
+    n.className = "n";
+    n.textContent = total + ".";
+    l.appendChild(n);
+    l.appendChild(document.createTextNode(q[0]));
+    if (q[2]) {
+      var k = document.createElement("span");
+      k.className = "key";
+      k.textContent = "Most useful";
+      l.appendChild(k);
+    }
+    var t = document.createElement("textarea");
+    t.id = id; t.name = id; t.placeholder = q[1];
+    t.value = saved[id] || "";
+    box.appendChild(l); box.appendChild(t); sec.appendChild(box);
+  });
+  form.appendChild(sec);
+});
+
+function collect() {
+  var out = {};
+  for (var i = 1; i <= total; i++) {
+    var v = document.getElementById("q" + i).value.trim();
+    if (v) out["q" + i] = v;
+  }
+  return out;
+}
+function answered(data) {
+  var c = 0;
+  for (var i = 1; i <= total; i++) if (data["q" + i]) c++;
+  return c;
+}
+function showProgress() {
+  var c = answered(collect());
+  document.getElementById("progress").textContent = c + " of " + total + " answered. You can send it with gaps.";
+}
+var timer;
+function save() {
+  clearTimeout(timer);
+  timer = setTimeout(function () {
+    try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {}
+    showProgress();
+  }, 400);
+}
+form.addEventListener("input", save);
+form.addEventListener("submit", function (e) { e.preventDefault(); });
+showProgress();
+
+function asText() {
+  var d = collect();
+  var lines = ["AVEA CRM questions", ""];
+  var n = 0;
+  PARTS.forEach(function (part) {
+    lines.push("== " + part[0] + " ==");
+    part[1].forEach(function (q) {
+      n++;
+      lines.push(n + ". " + q[0]);
+      lines.push(d["q" + n] || "(no answer)");
+      lines.push("");
+    });
+  });
+  return lines.join("\n");
+}
+
+/* Email sending. Empty key = copy and paste only (the Claude artifact version, where outside requests are blocked).
+   The mockups build fills this in with a Web3Forms key. */
+var SEND_KEY = "";
+var sendBtn = document.getElementById("send");
+var copyBtn = document.getElementById("copy");
+if (SEND_KEY) {
+  document.getElementById("send-title").textContent = "Send your answers";
+  document.getElementById("copy-steps").hidden = true;
+  sendBtn.hidden = false;
+  copyBtn.hidden = true;
+  sendBtn.addEventListener("click", function () {
+    var status = document.getElementById("status");
+    if (!answered(collect())) {
+      status.textContent = "Answer at least one question before sending.";
+      return;
+    }
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending…";
+    status.textContent = "";
+    function failed() {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Try sending again";
+      copyBtn.hidden = false;
+      document.getElementById("copy-steps").hidden = false;
+      status.textContent = "It didn't send. Check your connection and try again, or copy your answers and send them yourself.";
+    }
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: SEND_KEY,
+        subject: "AVEA CRM questions: answers",
+        from_name: "AVEA questionnaire",
+        answered: answered(collect()) + " of " + total,
+        message: asText()
+      })
+    }).then(function (res) { return res.json(); }).then(function (out) {
+      if (!out || !out.success) return failed();
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send again";
+      status.textContent = "Sent. Thank you. If you add more later, you can send it again.";
+    }).catch(failed);
+  });
+}
+
+copyBtn.addEventListener("click", function () {
+  var status = document.getElementById("status");
+  var fb = document.getElementById("fallback");
+  var text = asText();
+  function manual() {
+    fb.hidden = false;
+    fb.value = text;
+    fb.focus();
+    fb.select();
+    status.textContent = "Copying isn't allowed here. Your answers are in the box below: select all of it, copy, then paste it into a reply to the message this link came in.";
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      status.textContent = "Copied. Now paste it into a reply to the message this link came in.";
+    }, manual);
+  } else {
+    manual();
+  }
+});
+</script>
+</body>
+</html>

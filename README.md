@@ -8,6 +8,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Alpine Riverside Cottages | https://mockups.getsynca.com.au/alpine-riverside-cottages/ |
 | AVEA | https://mockups.getsynca.com.au/avea/ |
 | AVEA Control Centre (demo) | https://mockups.getsynca.com.au/avea-control/ |
+| AVEA CRM questionnaire | https://mockups.getsynca.com.au/avea-questions/ |
 | Bradmac Heating & Cooling | https://mockups.getsynca.com.au/bradmac/ |
 | DJ 651: Six.5.One fan app (demo) | https://mockups.getsynca.com.au/dj651/ |
 | DJ 651: Control Centre (demo) | https://mockups.getsynca.com.au/dj651/control/ |
