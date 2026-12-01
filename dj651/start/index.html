@@ -67,6 +67,12 @@
   .step label { grid-column: 2; display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 700; font-size: 15px; cursor: pointer; width: fit-content; border-radius: 8px; }
   .step input { width: 22px; height: 22px; accent-color: var(--gold); cursor: pointer; }
 
+  ol.how { list-style: none; counter-reset: h; margin-top: 10px; padding: 0; display: grid; gap: 8px; }
+  ol.how li { counter-increment: h; position: relative; padding-left: 32px; margin: 0; }
+  ol.how li::before { content: counter(h); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 12px; display: grid; place-items: center; }
+  .step h4 { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-top: 16px; }
+  .code { font-family: ui-monospace, Consolas, monospace; background: var(--night); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--gold); font-weight: 700; }
+  .tip { margin-top: 12px; background: rgba(245,197,66,.08); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 15px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
   .two h3 { font-size: 19px; font-weight: 800; }
   ul.bar-list { list-style: none; margin-top: 10px; display: grid; gap: 9px; }
@@ -101,12 +107,7 @@
     <div class="logo">651</div>
     <div class="word">SIX<i>.</i>5<i>.</i>ONE</div>
     <h1>Getting started</h1>
-    <p>Everything to get from the demo to your real app in fans' hands: the deal, what's on your list, what's on ours, and the questions people ask. Tick things off as you go.</p>
-    <div class="btns">
-      <a class="btn" href="../">Open the fan app (demo)</a>
-      <a class="btn ghost" href="../control/">Your Control Centre (demo)</a>
-      <a class="btn ghost" href="onepager.pdf" download>Download as PDF</a>
-    </div>
+    <p>Everything to get from the demo to your real app in fans' hands: the deal, what's on your list, what's on ours, and the FAQ. Tick things off as you go.</p>
   </div>
 </header>
 
@@ -114,11 +115,11 @@
 
   <section id="deal">
     <p class="eyebrow">The deal</p>
-    <h2>Nothing upfront. We take 20% of sales.</h2>
+    <h2>Nothing upfront. 20% of sales covers the IT side.</h2>
     <div class="deal">
       <div class="card">
         <div class="big">20%</div>
-        <p class="sub">of each pass payment, after card fees. That's our share. No setup cost and no monthly fee.</p>
+        <p class="sub">of each pass payment, after card fees. It covers all the IT side: hosting, maintenance, updates and support. No setup cost and no monthly fee.</p>
       </div>
       <div class="card">
         <div class="rows">
@@ -163,10 +164,25 @@
 
       <li class="step" data-step="domain">
         <div class="num">2</div>
-        <h3>Buy your web address</h3>
+        <h3>Register your web address</h3>
         <div class="body">
-          <p>Something like <b>651music.co.nz</b>, bought at Crazy Domains in your own name. The app will sit at <b>app.651music.co.nz</b>, so your main website and email aren't touched.</p>
-          <p>Then add us as the <b>Tech contact</b> on it. We'll send you our details for that. No need to share your password, and we do the rest.</p>
+          <p>Something like <b>651music.co.nz</b>, in your own name, so it's always yours. The app will sit at <b>app.651music.co.nz</b>, so a website or email on the main address isn't touched. Around $30 a year.</p>
+          <h4>Buy it at Crazy Domains</h4>
+          <ol class="how">
+            <li>Go to <a href="https://www.crazydomains.co.nz/" target="_blank" rel="noopener">crazydomains.co.nz</a> and type the name you want (e.g. <b>651music</b>) in the search box.</li>
+            <li>Pick the <b>.co.nz</b> (or <b>.nz</b>) one that's free and add it to your cart.</li>
+            <li>Skip the extras: no hosting, email or website builder needed. We look after all of that.</li>
+            <li>Check out, creating your account in your own name with an email you check. Two years or more saves renewing every year.</li>
+          </ol>
+          <h4>Then add us to it</h4>
+          <ol class="how">
+            <li>Log in to Crazy Domains and open your new domain from <b>My Domains</b>.</li>
+            <li>Go to the domain's <b>Administration</b> (contacts) section.</li>
+            <li>Next to the <b>Tech</b> contact, click <b>Assign New</b>, then choose <b>Existing Customer</b>.</li>
+            <li>Enter our Customer ID <span class="code">11521187</span> and click <b>Send Assign Request</b>.</li>
+            <li>Message us. We accept it on our side (the request lasts 48 hours) and set up the app's address.</li>
+          </ol>
+          <p class="tip">You stay the owner. Being the Tech contact just lets us point the app's address at our servers. No passwords shared.</p>
           <div class="btns"><a class="btn" href="https://www.crazydomains.co.nz/" target="_blank" rel="noopener">Go to Crazy Domains</a></div>
         </div>
         <label><input type="checkbox"> Done</label>
@@ -176,8 +192,24 @@
         <div class="num">3</div>
         <h3>Open your Stripe account</h3>
         <div class="body">
-          <p>It's free, and it's where fans' payments land before going to your bank. Have ready your bank account, photo ID, and your NZBN and GST number if you have them.</p>
-          <p>Once it's open, we send you a link to connect it to the app. It takes a couple of minutes. Worth asking your accountant how they want the income recorded; the Control Centre exports every payment.</p>
+          <p>Stripe is where fans' payments land before going to your bank. It's free to open; Stripe just takes its card fee on each payment. Takes about 15 minutes.</p>
+          <h4>Have ready</h4>
+          <ul>
+            <li>Your NZ bank account number, for payouts.</li>
+            <li>Photo ID (driver licence or passport).</li>
+            <li>Your NZBN and GST number, if you have them. Not needed if you're a sole trader without them.</li>
+          </ul>
+          <h4>Steps</h4>
+          <ol class="how">
+            <li>Go to <a href="https://stripe.com/nz" target="_blank" rel="noopener">stripe.com/nz</a> and click <b>Start now</b>. Enter your email, full name and a password, with <b>New Zealand</b> as the country.</li>
+            <li>Confirm your email from the message Stripe sends.</li>
+            <li>Click <b>Activate payments</b> (or <b>Complete your profile</b>). For business type, <b>Individual / sole trader</b> is fine if you don't have a company.</li>
+            <li>Fill in your details. For what you sell, put something like <i>music streaming subscriptions</i>. For the website, your Instagram is fine for now.</li>
+            <li>Set the name on fans' bank statements to <b>DJ 651</b>, so they know what the payment is.</li>
+            <li>Add your bank account and verify your ID when asked. Turn on two-step login.</li>
+            <li>Tell us it's done. We send you a link to connect it to the app: click it, log in to Stripe, and approve. That's it.</li>
+          </ol>
+          <p class="tip">Worth asking your accountant how they want the income recorded. The Control Centre exports every payment.</p>
           <div class="btns"><a class="btn" href="https://stripe.com/nz" target="_blank" rel="noopener">Go to Stripe</a></div>
         </div>
         <label><input type="checkbox"> Done</label>
@@ -200,10 +232,11 @@
 
       <li class="step" data-step="tapes">
         <div class="num">5</div>
-        <h3>Load your tapes</h3>
+        <h3>Send us your tapes</h3>
         <div class="body">
-          <p>The rest of your mixes, in the best quality you have (320 kbps MP3 or WAV), with a cover and song list for each. Send them as you go; no need to wait for everything. We convert every upload automatically.</p>
-          <p>Song start times are a bonus. Mark them in the Control Centre, or we can help.</p>
+          <p>We load the first lot for you. Send us the rest of your mixes in the best quality you have (320 kbps MP3 or WAV), with a cover and a tracklist for each. Send them as you go; no need to wait for everything.</p>
+          <p>If you have them, add the <b>timecodes</b> for each track (when each song starts, e.g. <span class="code">12:45</span>). That makes playing better for fans: they can see what's on and skip straight to a song.</p>
+          <p>After launch, new tapes go up in your Control Centre.</p>
         </div>
         <label><input type="checkbox"> Done</label>
       </li>
@@ -227,7 +260,7 @@
       <div class="card">
         <h3>What you do</h3>
         <ul class="bar-list">
-          <li><b>Load your tapes:</b> your mixes, covers and song lists, and new tapes when you drop them.</li>
+          <li><b>Your tapes:</b> send us your mixes, covers and tracklists (with timecodes if you have them). New tapes after launch go up in your Control Centre.</li>
           <li><b>Your Stripe account,</b> so fans' payments go straight to you.</li>
           <li><b>Your web address,</b> in your name.</li>
           <li><b>Telling your fans:</b> the link in your bios, the QR code at gigs.</li>
@@ -238,6 +271,7 @@
         <h3>What we do</h3>
         <ul class="bar-list">
           <li><b>Build and run the app</b> and your Control Centre, including sign-in.</li>
+          <li><b>Load your first lot of tapes</b> from the files you send.</li>
           <li><b>Look after the servers:</b> hosting, streaming, security, backups and keeping it all running.</li>
           <li><b>Convert every upload</b> automatically, so downloads stay small on fans' phones.</li>
           <li><b>Fix things fast,</b> handle the tech questions, and keep it updated.</li>
@@ -250,7 +284,7 @@
 
   <section id="faq">
     <p class="eyebrow">Questions</p>
-    <h2>Questions you'll get asked</h2>
+    <h2>FAQ</h2>
     <div class="faq">
       <details><summary>How do fans get the app?</summary><p>They open your link and add it to their home screen. No App Store, so Apple and Google don't take 15 to 30%.</p></details>
       <details><summary>What do fans pay?</summary><p>Free 10-minute previews. Standard $14.99 or Premium $19.99 a month for every tape in full. Premium gets new tapes the day they drop.</p></details>
@@ -267,10 +301,6 @@
 
 <footer>
   <div class="wrap">
-    <div class="btns">
-      <a class="btn" href="../">Open the fan app (demo)</a>
-      <a class="btn ghost" href="onepager.pdf" download>Download as PDF</a>
-    </div>
     Six.5.One · Getting started. Questions? Just message us.
   </div>
 </footer>
