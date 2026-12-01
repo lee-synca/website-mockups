@@ -22,6 +22,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Ikon Music: Ikon Studio (demo) | https://mockups.getsynca.com.au/ikon-music/ |
 | Ikon Music: website homepage, concept A (concept pitch) | https://mockups.getsynca.com.au/ikon-music/website/ |
 | Ikon Music: website homepage, concept B, closer to the brief | https://mockups.getsynca.com.au/ikon-music/website/b/ |
+| Ikon Music: website homepage, concept C, a blend of A and B | https://mockups.getsynca.com.au/ikon-music/website/c/ |
 | Jaedyn Randell: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/jaedyn-randell/ |
 | JP Electrical & Airconditioning | https://mockups.getsynca.com.au/jp-electrical/ |
 | Le Makete | https://mockups.getsynca.com.au/le-makete/ |
