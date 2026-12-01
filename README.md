@@ -19,6 +19,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Fia: link-in-bio page | https://mockups.getsynca.com.au/fia/links.html |
 | Harlan & Light Photography: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/harlan-and-light/ |
 | Ikon Music: Ikon Studio (demo) | https://mockups.getsynca.com.au/ikon-music/ |
+| Ikon Music: website homepage (concept pitch) | https://mockups.getsynca.com.au/ikon-music/website/ |
 | Jaedyn Randell: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/jaedyn-randell/ |
 | JP Electrical & Airconditioning | https://mockups.getsynca.com.au/jp-electrical/ |
 | Le Makete | https://mockups.getsynca.com.au/le-makete/ |
