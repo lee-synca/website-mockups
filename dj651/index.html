@@ -2306,9 +2306,37 @@ document.addEventListener('visibilitychange', () => {
 audio.addEventListener('playing', () => { if (MS && S.playing) MS.playbackState = 'playing'; });
 audio.addEventListener('pause', () => { if (MS) MS.playbackState = S.playing && !switching ? MS.playbackState : 'paused'; });
 /* iPhone can pause the audio itself (a call, another app, the lock-screen button): follow it */
-audio.addEventListener('pause', () => { if (!audioSync && !switching && S.playing && !atEnd()) { S.playing = false; render(); } });
+audio.addEventListener('pause', () => { if (!audioSync && !switching && S.playing && !atEnd()) { noteInterruption(); S.playing = false; render(); } });
+/* Another app's sound (a reel, a video, a call) paused the music. Spotify is told when that sound stops and
+   carries on; a web app isn't, so the music carries on from the same spot as soon as you're back in the app.
+   If the phone itself hands the sound back, the 'play' listener below already follows it. Pausing it yourself
+   doesn't count, and nor does unplugging headphones (the music shouldn't come back out of the speaker). */
+let interrupted = 0, lastDeviceChange = 0;
+const INTERRUPT_MAX = 3 * 3600000;                  // after a few hours, coming back shouldn't start the music
+function noteInterruption(){
+  if (Date.now() - lastDeviceChange < 2000) { rec('paused-by-device-change'); return; }
+  interrupted = Date.now(); rec('interrupted');
+}
+try { navigator.mediaDevices.addEventListener('devicechange', () => {
+  lastDeviceChange = Date.now();
+  if (interrupted && lastDeviceChange - interrupted < 2000) { interrupted = 0; rec('paused-by-device-change'); }
+}); } catch (e) {}
+async function resumeAfterInterruption(){
+  if (!interrupted || document.visibilityState !== 'visible') return;
+  const age = Date.now() - interrupted; interrupted = 0;
+  if (age > INTERRUPT_MAX || !S.signedIn || S.playing || !S.now || atEnd()) return;
+  if (DJ.api && !S.preview && navigator.onLine) {      // the fan may have started it on another device meanwhile
+    const r = await api('/play', {}); if (r.taken || S.playing) return;
+  }
+  rec('resume-after-interruption', {after: Math.round(age / 1000)});
+  audioSync = true; S.playing = true; startAudio(); audioSync = false;
+  if (!timer) timer = setInterval(tick, 120); updatePosition(true); render();
+}
+document.addEventListener('visibilitychange', resumeAfterInterruption);
+addEventListener('focus', resumeAfterInterruption);
+addEventListener('pageshow', resumeAfterInterruption);
 ['playing', 'loadedmetadata', 'error'].forEach(ev => audio.addEventListener(ev, () => { if (ev !== 'loadedmetadata' || !S.playing) switching = false; }));
-audio.addEventListener('play', () => { if (!audioSync && !S.playing && S.signedIn) { S.playing = true; render(); } });
+audio.addEventListener('play', () => { interrupted = 0; if (!audioSync && !S.playing && S.signedIn) { S.playing = true; render(); } });
 /* Soft pause. On iPhone, a home-screen app that really pauses while the phone is locked often gets no sound
    back when play is pressed: the phone says it's playing, the time doesn't move, nothing is heard (seen in the
    test reports). So the lock-screen pause button mutes the mix and remembers the spot instead; play goes back
@@ -2348,7 +2376,7 @@ if (MS) {
   const h = (a, f) => { try { MS.setActionHandler(a, d => { rec('lock-screen', {button: a}); f(d); }); } catch (e) {} };
   h('play', lockResume);
   /* the phone may still show the pause button while soft-paused (the sound is technically running), so a second press resumes */
-  h('pause', () => { if (softPaused) { lockResume(); return; } if (realKey && !blobLoading && !audio.paused) { softPause(); return; } S.playing = false; seekTarget = -1; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
+  h('pause', () => { interrupted = 0; if (softPaused) { lockResume(); return; } if (realKey && !blobLoading && !audio.paused) { softPause(); return; } S.playing = false; seekTarget = -1; audio.pause(); if (MS) MS.playbackState = 'paused'; render(); });
   h('nexttrack', () => { endSoftPause('drop'); skip(1); });
   h('previoustrack', () => { if (S.progress > 8) { if (softPaused) softPaused.at = 0; S.progress = 0; updateProgress(); updatePosition(true); } else { endSoftPause('drop'); skip(-1); } });
   h('seekto', d => { if (softPaused) softPaused.at = d.seekTime; S.progress = Math.max(0, Math.min(99.9, d.seekTime / dur() * 100)); S.curTrack = -2; updateProgress(); updatePosition(true); });
@@ -2968,7 +2996,7 @@ async function streamBeat(){
   if (!DJ.api || !S.signedIn || !S.playing || S.preview || !navigator.onLine) return;
   const r = await api('/play', {});
   if (!r.taken || !S.playing) return;
-  rec('stream-taken');
+  rec('stream-taken'); interrupted = 0;
   endSoftPause('drop'); S.playing = false; seekTarget = -1; audio.pause(); render();
   openSheet(`<h2>Playing on another device</h2><p>Your pass is playing somewhere else right now. A pass plays on one device at a time.</p>
     <button class="btn gold wide" data-act="listenhere">Listen here instead</button>
