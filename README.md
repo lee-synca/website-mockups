@@ -21,6 +21,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Harlan & Light Photography: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/harlan-and-light/ |
 | Ikon Music: Ikon Studio (demo) | https://mockups.getsynca.com.au/ikon-music/ |
 | Ikon Music: website homepage, concept A (concept pitch) | https://mockups.getsynca.com.au/ikon-music/website/ |
+| Ikon Music: website homepage, concept A2, revised A in burnt orange and charcoal | https://mockups.getsynca.com.au/ikon-music/website/d/ |
 | Ikon Music: website homepage, concept B, closer to the brief | https://mockups.getsynca.com.au/ikon-music/website/b/ |
 | Ikon Music: website homepage, concept C, a blend of A and B | https://mockups.getsynca.com.au/ikon-music/website/c/ |
 | Jaedyn Randell: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/jaedyn-randell/ |
