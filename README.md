@@ -40,7 +40,8 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Revus: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/revus/ |
 | Stan Walker: Kāinga (concept pitch) | https://mockups.getsynca.com.au/stan-walker/ |
 | Tausami Time: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tausami-time/ |
-| Tee-Lish Brownies (concept pitch) | https://mockups.getsynca.com.au/tee-lish-brownies/ |
+| Tee-Lish Brownies: concept A, the brownie bar (concept pitch) | https://mockups.getsynca.com.au/tee-lish-brownies/ |
+| Tee-Lish Brownies: concept B, the counter | https://mockups.getsynca.com.au/tee-lish-brownies/b/ |
 | Tenelle: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tenelle/ |
 | TheWesternGuide (concept pitch) | https://mockups.getsynca.com.au/the-western-guide/ |
 | Tomorrow People | https://mockups.getsynca.com.au/tomorrow-people/ |
