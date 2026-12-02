@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hudzo Studio | Your website is on mute</title>
+<meta name="description" content="Push the faders and hear what your website could sound like. Then see everything Hudzo Studio has built: websites, apps, CRMs and AI tools.">
+<link rel="icon" href="hudzo-ball.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@87.5,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D10;--graphite:#1B1F26;--line:#2A3039;--lime:#C6F432;--paper:#F2F4EF;--steel:#8A93A0;--soft:#C9CEC6;
+  --sans:"Instrument Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-weight:600;font-stretch:76%;letter-spacing:-.03em;line-height:.92}
+h1 em,h2 em{font-style:normal;color:var(--lime)}
+.label{font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:15px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;border:0;background:var(--lime);color:var(--ink);transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:none;color:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}
+
+/* ---------- top ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(18px,3vh,30px)}
+.top svg{height:28px;width:auto;display:block}
+.top nav{display:flex;gap:clamp(16px,2.4vw,30px);align-items:center}
+.top nav a:not(.btn){font-size:15px;color:var(--soft);text-decoration:none}
+.top nav a:not(.btn):hover{color:var(--paper)}
+.top .btn{padding:12px 18px}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(20px,5vh,56px) clamp(64px,9vw,120px)}
+.said{display:grid;gap:14px}
+.said .label{color:var(--steel)}
+h1{font-size:clamp(52px,8.2vw,150px);margin-left:-.04em}
+h1 em{white-space:nowrap}
+.sub{font-size:clamp(18px,1.6vw,23px);color:var(--soft)}
+
+.console{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2vw,28px);margin-top:clamp(26px,5vh,54px);align-items:stretch}
+
+/* the site being mixed: starts beige and forgettable, ends up ours */
+.screen{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--graphite);display:grid;grid-template-rows:auto minmax(0,1fr);min-height:420px}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;font:500 11px/1 var(--mono);color:var(--steel)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.chrome span{margin-left:10px;background:var(--ink);padding:7px 14px;border-radius:999px;flex:1;max-width:340px}
+.site{--c:0;--s:0;--m:0;container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  background:color-mix(in srgb,var(--lime) calc(var(--c)*100%),#E6E4DE);
+  color:color-mix(in srgb,var(--ink) calc(var(--c)*100%),#716F69);
+  font-family:Georgia,"Times New Roman",serif;text-align:center}
+.site.bold{font-family:var(--sans);text-align:left}
+.snav{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px clamp(16px,4cqw,44px);font-size:13px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.snav b{font-weight:600}
+.snav span{display:flex;gap:14px}
+.sbody{padding:clamp(22px,5cqw,60px) clamp(16px,4cqw,44px);display:grid;align-content:center;gap:calc(12px + var(--s)*10px);justify-items:center}
+.site.bold .sbody{justify-items:start}
+.sbody h2{font-size:calc(21px + var(--s)*8.4cqw);font-weight:calc(400 + var(--s)*200);font-stretch:calc(100% - var(--s)*24%);letter-spacing:calc(var(--s)*-.035em);line-height:calc(1.25 - var(--s)*.33);max-width:15ch;text-wrap:balance}
+.sbody p{font-size:calc(14px + var(--s)*5px);max-width:38ch;line-height:1.4}
+.sbtn{display:inline-block;font-family:Arial,sans-serif;font-size:calc(13px + var(--s)*3px);font-weight:600;padding:calc(9px + var(--s)*6px) calc(16px + var(--s)*8px);
+  border-radius:calc(3px + var(--c)*40px);background:color-mix(in srgb,var(--ink) calc(var(--c)*100%),#A3A19B);color:color-mix(in srgb,var(--lime) calc(var(--c)*100%),#fff);
+  animation:thump 1.1s var(--ease) infinite}
+.site.bold .sbtn{font-family:var(--sans)}
+@keyframes thump{50%{transform:scale(calc(1 + var(--m)*.09))}}
+.tick{overflow:hidden;white-space:nowrap;height:calc(var(--m)*34px);opacity:var(--m);background:var(--ink);color:var(--lime);font:500 11px/34px var(--mono);letter-spacing:.09em;text-transform:uppercase;text-align:left}
+.tick span{display:inline-block;padding-right:2em;animation:roll 12s linear infinite}
+@keyframes roll{to{transform:translateX(-100%)}}
+
+/* the desk */
+.desk{background:var(--graphite);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,1.6vw,22px);display:grid;gap:16px;align-content:space-between}
+.dhead{display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--steel)}
+.meter{display:flex;gap:3px}
+.meter i{width:9px;height:16px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--lime)}
+.meter i.on:nth-last-child(-n+2){background:var(--paper)}
+.strips{display:flex;gap:clamp(6px,1vw,14px);justify-content:center}
+.strip{display:grid;justify-items:center;gap:8px;padding:10px 6px 12px;border-radius:10px;background:var(--ink);min-width:58px}
+.strip output{font:500 12px/1 var(--mono);color:var(--lime);background:#000;padding:6px 0;width:44px;text-align:center;border-radius:4px}
+.strip label{color:var(--soft)}
+.strip.master{background:#000;box-shadow:inset 0 0 0 1px var(--line)}
+.strip.master label{color:var(--lime)}
+.fad{position:relative;width:46px;height:210px;background:repeating-linear-gradient(to bottom,transparent 0 9.4px,var(--line) 9.4px 10.4px) center/100% calc(100% - 22px) no-repeat}
+.fad::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:7px;translate:-50%;background:#000;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.fad input{position:absolute;left:50%;top:50%;width:210px;height:46px;margin:0;translate:-50% -50%;rotate:-90deg;-webkit-appearance:none;appearance:none;background:none;cursor:grab;touch-action:none}
+.fad input:active{cursor:grabbing}
+.fad input::-webkit-slider-runnable-track{height:46px;background:none}
+.fad input::-moz-range-track{height:46px;background:none}
+.fad input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:40px;margin-top:3px;border-radius:5px;border:0;
+  background:linear-gradient(90deg,#59616d,#e3e6de 46%,#0B0D10 47%,#0B0D10 53%,#e3e6de 54%,#8A93A0);box-shadow:0 0 0 1px #000,-5px 0 10px rgba(0,0,0,.55)}
+.fad input::-moz-range-thumb{width:24px;height:40px;border-radius:5px;border:0;
+  background:linear-gradient(90deg,#59616d,#e3e6de 46%,#0B0D10 47%,#0B0D10 53%,#e3e6de 54%,#8A93A0);box-shadow:0 0 0 1px #000}
+.master .fad input::-webkit-slider-thumb{background:linear-gradient(90deg,#8fb800,var(--lime) 46%,#0B0D10 47%,#0B0D10 53%,var(--lime) 54%,#9BC400)}
+.master .fad input::-moz-range-thumb{background:linear-gradient(90deg,#8fb800,var(--lime) 46%,#0B0D10 47%,#0B0D10 53%,var(--lime) 54%,#9BC400)}
+.fad input:focus-visible{outline-offset:-2px}
+.read{display:grid;gap:8px}
+.read b{font:600 clamp(28px,2.6vw,40px)/.95 var(--sans);font-stretch:76%;letter-spacing:-.02em;color:var(--lime)}
+.read p{color:var(--soft);font-size:15px;line-height:1.35;max-width:32ch;min-height:2.7em}
+.read .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.read .btn{padding:12px 16px;font-size:14px}
+
+/* ---------- sections ---------- */
+section{padding-block:0 clamp(64px,9vw,130px)}
+.head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 40px;align-items:end;margin-bottom:clamp(22px,3.4vw,44px)}
+.head h2{font-size:clamp(44px,7vw,116px);margin-left:-.03em}
+.head p{color:var(--soft);max-width:44ch}
+.head p a{color:var(--lime)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.filters .label{color:var(--steel);margin-right:6px}
+.filters button{font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:12px 15px;border-radius:6px;border:1px solid var(--line);background:var(--graphite);color:var(--soft)}
+.filters button:hover{color:var(--paper);border-color:var(--steel)}
+.filters button[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.job{background:var(--graphite);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;display:grid;grid-template-rows:auto auto 1fr;transition:border-color .25s,transform .25s var(--ease)}
+.job[hidden]{display:none}
+.job:hover{border-color:var(--lime);transform:translateY(-3px)}
+.job .trk{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;color:var(--steel)}
+.job .trk span:last-child{display:flex;align-items:center;gap:6px}
+.job .trk span:last-child::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line)}
+.job[data-live=true] .trk span:last-child{color:var(--lime)}
+.job[data-live=true] .trk span:last-child::before{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.job img{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top}
+.job div:last-child{padding:14px 14px 18px;display:grid;gap:8px;align-content:start}
+.job h3{font-size:clamp(22px,1.9vw,28px)}
+.job p{color:var(--soft);font-size:15px;line-height:1.4}
+
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.svc a{background:var(--ink);padding:clamp(18px,2vw,28px);display:grid;gap:10px;align-content:start;text-decoration:none;transition:background .3s,color .3s;min-height:190px}
+.svc a:hover{background:var(--lime);color:var(--ink)}
+.svc small{font:500 11px/1.5 var(--mono);letter-spacing:.09em;color:var(--lime);transition:color .3s}
+.svc b{font:600 clamp(24px,2.3vw,36px)/.95 var(--sans);font-stretch:76%;letter-spacing:-.02em}
+.svc span{color:var(--soft);font-size:15px;transition:color .3s}
+.svc a:hover span,.svc a:hover small{color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nums div{background:var(--ink);padding:clamp(24px,4vw,56px) clamp(18px,3vw,44px);display:grid;gap:12px;align-content:start}
+.nums strong{font:600 clamp(52px,7.4vw,124px)/.9 var(--sans);font-stretch:76%;letter-spacing:-.04em;color:var(--lime)}
+.nums span{color:var(--soft);max-width:26ch}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--paper);padding-top:16px;display:grid;gap:10px;align-content:start}
+.steps li::before{content:"In " counter(s) " →";font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}
+.steps h3{font-size:clamp(26px,2.5vw,38px)}
+.steps p{color:var(--soft);font-size:16px}
+
+.close{background:var(--lime);color:var(--ink);text-align:center;padding-block:clamp(64px,9vw,130px)}
+.close h2{font-size:clamp(60px,13vw,230px);margin-left:-.03em}
+.close p{font-size:clamp(18px,1.7vw,23px);font-weight:500;max-width:34ch;margin:clamp(14px,2vw,24px) auto 0}
+.close .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.close .btn{background:var(--ink);color:var(--lime)}
+.close .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.close :focus-visible{outline-color:var(--ink)}
+footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--steel)}
+footer a{text-decoration:none}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){
+  .console{grid-template-columns:1fr}
+  .screen{min-height:0;position:sticky;top:8px;z-index:2;box-shadow:0 20px 40px -10px #000}
+  .sbody{padding-block:18px}
+  .said,.head,.nums{grid-template-columns:1fr}
+  .top nav a:not(.btn){display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .grid,.svc,.steps{grid-template-columns:1fr}.svc a{min-height:0}
+  .snav span{display:none}.chrome{display:none}
+  .strip{min-width:0;padding-inline:3px}.strips{gap:5px}.fad{height:170px}.fad input{width:170px}
+  .strip label{font-size:9.5px;letter-spacing:.04em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="top">
+  <div class="top">
+    <a href="#top" aria-label="Hudzo Studio, back to top">
+      <svg viewBox="0 0 540 106.5" role="img" aria-label="Hudzo">
+        <rect width="22" height="106.5" fill="#F2F4EF"/><rect x="66" width="22" height="106.5" fill="#F2F4EF"/>
+        <rect x="22" y="51.25" width="44" height="4" fill="#8A93A0"/><circle cx="52" cy="53.25" r="9.5" fill="#C6F432"/>
+        <g transform="translate(138.5 0)" fill="none" stroke="#F2F4EF" stroke-width="13">
+          <path d="M0,0 V106.5 M0,64 A28,28 0 0 1 56,64 V106.5"/><path d="M85,29.5 V72 A28,28 0 0 0 141,72 M141,29.5 V106.5"/>
+          <circle cx="199" cy="68" r="32"/><path d="M231,0 V106.5"/>
+          <polygon stroke="none" fill="#F2F4EF" points="252,29.5 304,29.5 304,42.5 268,93.5 304,93.5 304,106.5 252,106.5 252,93.5 288,42.5 252,42.5"/>
+          <circle cx="356.5" cy="68" r="32"/>
+        </g>
+      </svg>
+    </a>
+    <nav aria-label="Main"><a href="#work">The tracks</a><a href="#services">Channels</a><a href="#deal">Signal chain</a><a class="btn" href="#start">Unmute</a></nav>
+  </div>
+
+  <header class="hero">
+    <div class="said">
+      <p class="label">Hudzo Studio · the control room</p>
+      <h1>Your website is <em>on mute.</em></h1>
+      <p class="sub">Push the faders. Hear what it could sound like.</p>
+    </div>
+
+    <div class="console">
+      <div class="screen" aria-label="A sample website that changes as you move the faders">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com.au</span></div>
+        <div class="site" id="site" aria-live="polite">
+          <div class="snav"><b>Your Business Pty Ltd</b><span><i>Home</i><i>About</i><i>Contact</i></span></div>
+          <div class="sbody"><h2 id="sh"></h2><p id="sp"></p><span class="sbtn" id="sb"></span></div>
+          <div class="tick" aria-hidden="true"><span>Open today · Booked out most weeks · 5 stars on Google · Ring before someone else does ·</span><span>Open today · Booked out most weeks · 5 stars on Google · Ring before someone else does ·</span><span>Open today · Booked out most weeks · 5 stars on Google · Ring before someone else does ·</span></div>
+        </div>
+      </div>
+
+      <div class="desk">
+        <div class="dhead label"><span>HZ-5 website desk</span><span class="meter" id="meter" aria-hidden="true"></span></div>
+        <div class="strips" id="strips"></div>
+        <div class="read" aria-live="polite">
+          <b id="lvl">On mute</b>
+          <p id="say"></p>
+          <div class="row"><button type="button" class="btn" id="max">Just max it</button><a class="btn line" id="keep" href="#start">I want this mix</a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2><span id="count">37</span> tracks. <em>None on mute.</em></h2>
+        <p>Everything here is ours. Concept means we mixed it before anyone asked, then played it to them.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter the work"><span class="label">Solo</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>Five channels. <em>One desk.</em></h2>
+        <p>Start with one. Most people end up running all five through us.</p>
+      </div>
+      <div class="svc">
+        <a href="https://hudzo.com.au/websites"><small>CH 1</small><b>Websites</b><span>Designed around your story, not around somebody's template.</span></a>
+        <a href="https://hudzo.com.au/apps"><small>CH 2</small><b>Apps &amp; CRMs</b><span>Software that fits how you work, so you can stop working around it.</span></a>
+        <a href="https://hudzo.com.au/ai"><small>CH 3</small><b>AI &amp; automation</b><span>The busywork, done before you get to it.</span></a>
+        <a href="https://hudzo.com.au/search"><small>CH 4</small><b>Search &amp; AI search</b><span>Be the name people get when they ask Google or ChatGPT who to call.</span></a>
+        <a href="https://hudzo.com.au/brand"><small>CH 5</small><b>Brand</b><span>A look nobody will mistake for the place next door.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <div class="head">
+        <h2>What loud <em>gets you.</em></h2>
+        <p>Otway Tree Care, measured October 2026. <a href="https://hudzo.com.au/work-otway-tree-care">Read how we got there</a>.</p>
+      </div>
+      <div class="nums">
+        <div><strong>#1</strong><span>on Google Maps for Apollo Bay</span></div>
+        <div><strong>15/20</strong><span>AI answers named the business when asked for a local arborist</span></div>
+        <div><strong>3rd</strong><span>of 12 local competitors across six marketing channels</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deal">
+    <div class="wrap">
+      <div class="head">
+        <h2>The signal <em>chain.</em></h2>
+        <p>Four steps from quiet to loud. No discovery workshops, no sticky notes, no 40-page proposal.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>We listen first.</h3><p>Your site, your socials, your reviews and the people you're up against. We learn how you sound before we design a thing.</p></li>
+        <li><h3>We cut a demo.</h3><p>You get a working prototype in a browser, in your voice, with your real content in it.</p></li>
+        <li><h3>You give notes.</h3><p>Tell us what's wrong with it. We change it until it's right.</p></li>
+        <li><h3>We release it and stay.</h3><p>It goes live with a control centre behind it, so you can change things yourself. Or leave that to us.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" id="start">
+    <div class="wrap">
+      <h2>Unmute.</h2>
+      <p>Send us the quiet one. We'll send back the mix.</p>
+      <div class="cta">
+        <a class="btn" id="mail" href="mailto:hello@hudzo.com.au?subject=Unmute%20my%20website">hello@hudzo.com.au</a>
+        <a class="btn line" href="tel:+61455587562">0455 587 562</a>
+        <a class="btn line" href="https://www.instagram.com/hudzo.studio/" target="_blank" rel="noopener">@hudzo.studio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="label"><span>© Hudzo Studio</span><span>No websites were muted in the making of this one.</span><a href="#top">Back to the top ↑</a></footer>
+
+<script src="studio-work.js"></script>
+<script>
+/* ---------- the desk ---------- */
+const $ = id => document.getElementById(id);
+const CH = [['voice','Voice'],['colour','Colour'],['type','Type'],['motion','Motion'],['master','Master']];
+const VOICE = [
+ ['Welcome to our website', 'We are a leading provider of quality solutions for all your needs.', 'Learn more'],
+ ['Good work, done properly.', 'Family owned. On time. Fair prices.', 'Get a quote'],
+ ['Booked out for a reason.', 'Ask anyone on your street who they\'d call.', 'Grab a spot'],
+ ['You\'ve scrolled past ten of us. Stop here.', 'We answer the phone, we turn up, and you\'ll tell your mates. That\'s the whole pitch.', 'Call the good ones']
+];
+const LEVEL = [
+ [0,   'On mute',       'Technically a website. Nobody\'s listening.'],
+ [1,   'Audible',       'Someone in the back row just looked up.'],
+ [35,  'Getting loud',  'Now it sounds like a business with a pulse.'],
+ [70,  'Loud',          'The place next door can hear this. Good.'],
+ [100, 'That\'s the mix', 'This is the bit we do for real. On your actual website.']
+];
+$('strips').innerHTML = CH.map(([k, l]) => `<div class="strip${k === 'master' ? ' master' : ''}"><output id="o-${k}" for="f-${k}">00</output>
+  <div class="fad"><input type="range" id="f-${k}" min="0" max="100" value="0" aria-label="${l}"></div><label class="label" for="f-${k}">${l}</label></div>`).join('');
+$('meter').innerHTML = '<i></i>'.repeat(12);
+const F = Object.fromEntries(CH.map(([k]) => [k, $('f-' + k)]));
+const PARTS = ['voice','colour','type','motion'], site = $('site');
+let voiceAt = -1;
+function mix(){
+  const v = Object.fromEntries(PARTS.map(k => [k, +F[k].value]));
+  const avg = Math.round(PARTS.reduce((n, k) => n + v[k], 0) / PARTS.length);
+  F.master.value = avg;
+  CH.forEach(([k]) => $('o-' + k).textContent = String(F[k].value).padStart(2, '0'));
+  site.style.setProperty('--c', v.colour / 100);
+  site.style.setProperty('--s', v.type / 100);
+  site.style.setProperty('--m', v.motion / 100);
+  site.classList.toggle('bold', v.type >= 30);
+  const step = v.voice >= 90 ? 3 : v.voice >= 55 ? 2 : v.voice >= 20 ? 1 : 0;
+  if (step !== voiceAt){ voiceAt = step; $('sh').textContent = VOICE[step][0]; $('sp').textContent = VOICE[step][1]; $('sb').textContent = VOICE[step][2]; }
+  [...$('meter').children].forEach((s, i) => s.classList.toggle('on', i < Math.round(avg / 100 * 12)));
+  const L = LEVEL.filter(x => avg >= x[0]).pop();
+  $('lvl').textContent = L[1]; $('say').textContent = L[2];
+  $('max').textContent = avg === 100 ? 'Mute it again' : 'Just max it';
+  $('mail').href = 'mailto:hello@hudzo.com.au?subject=' + encodeURIComponent(avg ? `Unmute my website (I got it to ${avg})` : 'Unmute my website');
+}
+PARTS.forEach(k => F[k].addEventListener('input', mix));
+F.master.addEventListener('input', () => { PARTS.forEach(k => F[k].value = F.master.value); mix(); });
+let run = 0;
+$('max').addEventListener('click', () => {            // ride every fader up (or back down) rather than jumping
+  const to = +F.master.value === 100 ? 0 : 100, from = PARTS.map(k => +F[k].value), t0 = performance.now(), id = ++run;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches){ PARTS.forEach(k => F[k].value = to); return mix(); }
+  (function ride(t){
+    if (id !== run) return;
+    const p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+    PARTS.forEach((k, i) => F[k].value = Math.round(from[i] + (to - from[i]) * e)); mix();
+    if (p < 1) requestAnimationFrame(ride);
+  })(t0);
+});
+mix();
+
+/* ---------- the tracks ---------- */
+const grid = $('grid'); $('count').textContent = WORK.length;
+grid.innerHTML = WORK.map((w, i) => {
+  const href = w.page || w.url, tag = href ? 'a' : 'article', n = w.n.replace(/&/g, '&amp;');
+  return `<${tag} class="job" data-c="${w.c}" data-live="${w.s === 'Live'}"${href ? ` href="${href}"${w.page ? '' : ' target="_blank" rel="noopener"'}` : ''}>
+    <div class="trk label"><span>Trk ${String(i + 1).padStart(2, '0')}</span><span>${w.s}</span></div>
+    <img src="assets/${w.img}.jpg" alt="Screenshot of ${n}" loading="lazy">
+    <div><h3>${n}</h3><p>${w.d}</p></div></${tag}>`;
+}).join('');
+const FILTERS = [['all','Everything'],['music','Music'],['biz','Local business'],['apps','Apps & systems'],['live','Live right now']];
+const fbox = $('filters');
+fbox.insertAdjacentHTML('beforeend', FILTERS.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join(''));
+fbox.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.f;
+  [...grid.children].forEach(r => r.hidden = !(k === 'all' || (k === 'live' ? r.dataset.live === 'true' : r.dataset.c === k)));
+  fbox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+</script>
+<script src="studio-switch.js"></script>
+</body>
+</html>

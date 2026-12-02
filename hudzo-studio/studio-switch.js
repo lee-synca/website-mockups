@@ -11,7 +11,7 @@
     },true);
     return;
   }
-  var items=[["studio-1.html","1","Fine is the problem"],["studio-2.html","2","Nothing boring on"],["studio-3.html","3","We need to talk"],["studio-4.html","4","In your DMs"],["studio-5.html","5","You've been booked"]];
+  var items=[["studio-1.html","1","Fine is the problem"],["studio-2.html","2","Nothing boring on"],["studio-3.html","3","We need to talk"],["studio-4.html","4","In your DMs"],["studio-5.html","5","You've been booked"],["studio-6.html","6","On mute"],["studio-7.html","7","I can do that"]];
   var here=(location.pathname.split("/").pop()||"studio-1").replace(/\.html$/,"");
   var s=document.createElement("style");
   s.textContent=".cs{position:fixed;right:14px;bottom:16px;z-index:999;display:flex;gap:8px;font:600 13px/1 system-ui,sans-serif}"+

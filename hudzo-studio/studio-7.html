@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hudzo Studio | I can do that</title>
+<meta name="description" content="Ask Hudzo Studio if we can build it. The answer is yes, and here's the proof: websites, apps, CRMs and AI tools we've already made.">
+<link rel="icon" href="hudzo-ball.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@87.5,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D10;--graphite:#1B1F26;--line:#2A3039;--lime:#C6F432;--paper:#F2F4EF;--steel:#8A93A0;--soft:#C9CEC6;--mute:#4A515A;
+  --sans:"Instrument Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-weight:600;font-stretch:76%;letter-spacing:-.03em;line-height:.92}
+h2 em{font-style:normal;color:var(--lime)}
+.label{font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:15px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;border:0;background:var(--lime);color:var(--ink);transition:transform .25s var(--ease),background .4s,color .4s}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:none;color:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}
+
+/* ---------- the question: paper while you're asking, lights go down when we answer ---------- */
+.ask{--bg:var(--paper);--fg:var(--ink);--dim:var(--mute);background:var(--bg);color:var(--fg);transition:background .45s var(--ease),color .45s var(--ease);min-height:100svh;display:grid}
+.ask.yes{--bg:var(--ink);--fg:var(--paper);--dim:var(--steel)}
+.ask :focus-visible{outline-color:var(--fg)}
+.ask > .wrap{width:100%;display:grid;grid-template-rows:auto 1fr;padding-bottom:clamp(40px,7vh,80px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(18px,3vh,30px)}
+.top svg{height:28px;width:auto;display:block}
+.top nav{display:flex;gap:clamp(16px,2.4vw,30px);align-items:center}
+.top nav a:not(.btn){font-size:15px;color:var(--dim);text-decoration:none}
+.top nav a:not(.btn):hover{color:var(--fg)}
+.top .btn,.go .btn:first-child{padding:12px 18px;background:var(--fg);color:var(--bg)}
+.ask.yes .top .btn{background:var(--lime);color:var(--ink)}
+.stage{display:grid;align-content:center;gap:clamp(18px,3.4vh,34px);padding-top:clamp(12px,3vh,36px)}
+.stage > .label{color:var(--dim)}
+h1{font-size:clamp(42px,8.6vw,150px);margin-left:-.04em;max-width:13.5em;transition:font-size .5s var(--ease),color .45s}
+.ask.yes h1{font-size:clamp(24px,3.1vw,48px);color:var(--dim);line-height:1.05}
+.slot{display:inline;border:0;padding:0 .1em;margin:0 -.02em;border-radius:.07em;background:var(--lime);color:var(--ink);font:inherit;letter-spacing:inherit;line-height:inherit;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .3s,color .3s}
+.slot:hover{background:var(--ink);color:var(--lime)}
+.ask.yes .slot{background:none;color:var(--lime);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.ask.yes .slot:hover{color:var(--paper)}
+.slot span{display:inline-block}
+.slot.roll span{animation:roll .32s var(--ease)}
+@keyframes roll{from{transform:translateY(.45em);opacity:0}}
+.go{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go .btn:first-child{padding:17px 26px;font-size:17px}
+.ask.yes .go .btn:first-child{display:none}
+.go .btn.line{color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.go .hint{color:var(--dim);margin-left:6px}
+
+.ans{display:grid;gap:clamp(14px,2.4vh,24px)}
+.ans[hidden]{display:none}
+.yesline{font:600 clamp(64px,14.6vw,260px)/.84 var(--sans);font-stretch:76%;letter-spacing:-.045em;color:var(--lime);margin-left:-.04em}
+.yesline.hit{animation:slam .5s var(--ease)}
+@keyframes slam{from{transform:scale(1.14) translateY(.06em);opacity:0;letter-spacing:.02em}}
+.quip{font-size:clamp(19px,1.9vw,27px);font-weight:500;max-width:40ch}
+.ans > .label{color:var(--steel)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.proof .job{animation:up .5s var(--ease) backwards}
+.proof .job:nth-child(2){animation-delay:.07s}.proof .job:nth-child(3){animation-delay:.14s}
+@keyframes up{from{transform:translateY(22px);opacity:0}}
+.tally{color:var(--steel)}.tally b{color:var(--lime);font-weight:500}
+
+.own{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:clamp(14px,2.4vh,24px);border-top:1.5px solid color-mix(in srgb,var(--fg) 22%,transparent)}
+.own label{font-weight:600;font-size:clamp(19px,1.8vw,24px);font-stretch:76%;letter-spacing:-.01em}
+.own .field{display:flex;flex:1 1 300px;max-width:620px;border-bottom:2px solid var(--fg)}
+.own input{flex:1;min-width:0;border:0;background:none;padding:10px 4px;font-size:clamp(17px,1.5vw,20px);outline-offset:4px}
+.own input::placeholder{color:var(--dim);opacity:1}
+.own button{border:0;background:none;font-weight:600;padding:10px 6px 10px 14px;white-space:nowrap}
+
+/* ---------- cards & sections ---------- */
+.job{background:var(--graphite);color:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;display:grid;grid-template-rows:auto 1fr;transition:border-color .25s,transform .25s var(--ease)}
+.job[hidden]{display:none}
+.job:hover{border-color:var(--lime);transform:translateY(-3px)}
+.job img{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top}
+.job div{padding:14px 14px 18px;display:grid;gap:8px;align-content:start}
+.job .q{color:var(--lime)}
+.job h3{font-size:clamp(22px,1.9vw,28px);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.job h3 small{font:500 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--steel);white-space:nowrap}
+.job p{color:var(--soft);font-size:15px;line-height:1.4}
+
+section{padding-block:clamp(64px,9vw,130px) 0}
+.head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 40px;align-items:end;margin-bottom:clamp(22px,3.4vw,44px)}
+.head h2{font-size:clamp(44px,7vw,116px);margin-left:-.03em}
+.head p{color:var(--soft);max-width:44ch}
+.head p a{color:var(--lime)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:500 14.5px/1 var(--sans);padding:12px 17px;border-radius:999px;border:0;background:var(--graphite);color:var(--soft)}
+.filters button:hover{color:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}
+.filters button[aria-pressed=true]{background:var(--lime);color:var(--ink);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+
+.svc{border-top:1px solid var(--line)}
+.svc a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:8px 30px;align-items:center;padding:clamp(16px,2vw,26px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s var(--ease),background .3s,color .3s}
+.svc a:hover{background:var(--lime);color:var(--ink);padding-inline:clamp(12px,2vw,28px)}
+.svc b{font:600 clamp(28px,4vw,62px)/.95 var(--sans);font-stretch:76%;letter-spacing:-.03em}
+.svc b::before{content:"Can you do ";color:var(--steel);transition:color .3s}
+.svc b::after{content:"?"}
+.svc span{color:var(--soft);font-size:16px;transition:color .3s}
+.svc i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);white-space:nowrap;transition:color .3s}
+.svc a:hover span,.svc a:hover i,.svc a:hover b::before{color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nums div{background:var(--ink);padding:clamp(24px,4vw,56px) clamp(18px,3vw,44px);display:grid;gap:12px;align-content:start}
+.nums strong{font:600 clamp(52px,7.4vw,124px)/.9 var(--sans);font-stretch:76%;letter-spacing:-.04em;color:var(--lime)}
+.nums span{color:var(--soft);max-width:26ch}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--paper);padding-top:16px;display:grid;gap:10px;align-content:start}
+.steps li::before{content:"Step " counter(s);font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}
+.steps h3{font-size:clamp(26px,2.5vw,38px)}
+.steps p{color:var(--soft);font-size:16px}
+
+.close{background:var(--lime);color:var(--ink);text-align:center;padding-block:clamp(64px,9vw,130px);margin-top:clamp(64px,9vw,130px)}
+.close h2{font-size:clamp(60px,13vw,230px);margin-left:-.03em}
+.close p{font-size:clamp(18px,1.7vw,23px);font-weight:500;max-width:34ch;margin:clamp(14px,2vw,24px) auto 0}
+.close .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.close .btn{background:var(--ink);color:var(--lime)}
+.close .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.close :focus-visible{outline-color:var(--ink)}
+footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--steel)}
+footer a{text-decoration:none}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .top nav a:not(.btn){display:none}
+  .head,.nums{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc a{grid-template-columns:1fr}
+  .go .hint{flex-basis:100%;margin-left:0}
+}
+@media(max-width:560px){
+  .grid,.steps,.proof{grid-template-columns:1fr}
+  .proof .job{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto}
+  .proof .job img{aspect-ratio:auto;height:100%}
+  .proof .job p{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="ask" id="top">
+  <div class="wrap">
+    <div class="top">
+      <a href="#top" aria-label="Hudzo Studio, back to top">
+        <svg viewBox="0 0 540 106.5" role="img" aria-label="Hudzo">
+          <rect width="22" height="106.5" fill="currentColor"/><rect x="66" width="22" height="106.5" fill="currentColor"/>
+          <rect x="22" y="51.25" width="44" height="4" fill="#8A93A0"/><circle cx="52" cy="53.25" r="9.5" fill="#C6F432" stroke="currentColor" stroke-width="1.5"/>
+          <g transform="translate(138.5 0)" fill="none" stroke="currentColor" stroke-width="13">
+            <path d="M0,0 V106.5 M0,64 A28,28 0 0 1 56,64 V106.5"/><path d="M85,29.5 V72 A28,28 0 0 0 141,72 M141,29.5 V106.5"/>
+            <circle cx="199" cy="68" r="32"/><path d="M231,0 V106.5"/>
+            <polygon stroke="none" fill="currentColor" points="252,29.5 304,29.5 304,42.5 268,93.5 304,93.5 304,106.5 252,106.5 252,93.5 288,42.5 252,42.5"/>
+            <circle cx="356.5" cy="68" r="32"/>
+          </g>
+        </svg>
+      </a>
+      <nav aria-label="Main"><a href="#work">Proof</a><a href="#services">What to ask for</a><a href="#deal">What happens next</a><a class="btn" href="#start">Ask us</a></nav>
+    </div>
+
+    <div class="stage">
+      <p class="label">Hudzo Studio · go on, ask</p>
+      <h1 id="q">Can you build <button type="button" class="slot" data-k="what"><span></span></button> for <button type="button" class="slot" data-k="who"><span></span></button> that <button type="button" class="slot" data-k="that"><span></span></button>?</h1>
+      <div class="go">
+        <button type="button" class="btn" id="askbtn">Ask Hudzo</button>
+        <button type="button" class="btn line" id="shuffle">Shuffle the question</button>
+        <span class="label hint">Tap a green bit to change it</span>
+      </div>
+
+      <div class="ans" id="ans" hidden>
+        <p class="yesline" id="yes" aria-live="assertive">I can do that.</p>
+        <p class="quip" id="quip" aria-live="polite"></p>
+        <p class="label" id="plabel">The closest we've already built</p>
+        <div class="proof" id="proof"></div>
+        <p class="label tally">Questions asked: <b id="asked">0</b> · Times we said no: <b>0</b></p>
+      </div>
+
+      <form class="own" id="own">
+        <label for="owni">Or ask your own. Can you</label>
+        <div class="field"><input id="owni" type="text" maxlength="120" autocomplete="off" placeholder="make my nan a recipe app?"><button type="submit">Ask →</button></div>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2><span id="count">37</span> times we <em>said it.</em></h2>
+        <p>Then did it. Concept means nobody asked. We said it anyway, built the thing and sent it over.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter the work"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>Things people <em>ask for.</em></h2>
+        <p>Same answer to all five. You've probably guessed it.</p>
+      </div>
+      <div class="svc">
+        <a href="https://hudzo.com.au/websites"><b>websites</b><span>Designed around your story, not around somebody's template.</span><i>I can do that →</i></a>
+        <a href="https://hudzo.com.au/apps"><b>apps &amp; CRMs</b><span>Software that fits how you work, so you can stop working around it.</span><i>I can do that →</i></a>
+        <a href="https://hudzo.com.au/ai"><b>AI &amp; automation</b><span>The busywork, done before you get to it.</span><i>I can do that →</i></a>
+        <a href="https://hudzo.com.au/search"><b>search &amp; AI search</b><span>Be the name people get when they ask Google or ChatGPT who to call.</span><i>I can do that →</i></a>
+        <a href="https://hudzo.com.au/brand"><b>brand</b><span>A look nobody will mistake for the place next door.</span><i>I can do that →</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <div class="head">
+        <h2>"Yes, but does <em>it work?</em>"</h2>
+        <p>Otway Tree Care, measured October 2026. <a href="https://hudzo.com.au/work-otway-tree-care">Read how we got there</a>.</p>
+      </div>
+      <div class="nums">
+        <div><strong>#1</strong><span>on Google Maps for Apollo Bay</span></div>
+        <div><strong>15/20</strong><span>AI answers named the business when asked for a local arborist</span></div>
+        <div><strong>3rd</strong><span>of 12 local competitors across six marketing channels</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deal">
+    <div class="wrap">
+      <div class="head">
+        <h2>What happens <em>after yes.</em></h2>
+        <p>Four steps. No discovery workshops, no sticky notes, no 40-page proposal.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>We look you up.</h3><p>Your site, your socials, your reviews and the people you're up against. We learn how you sound before we design a thing.</p></li>
+        <li><h3>We build first.</h3><p>You get a working prototype in a browser, in your voice, with your real content in it.</p></li>
+        <li><h3>You pull it apart.</h3><p>Tell us what's wrong with it. We change it until it's right.</p></li>
+        <li><h3>We launch it and stay.</h3><p>It goes live with a control centre behind it, so you can change things yourself. Or leave that to us.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" id="start">
+    <div class="wrap">
+      <h2>Go on. Ask.</h2>
+      <p>Start the email with "Can you". We'll finish it.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hello@hudzo.com.au?subject=Can%20you...">hello@hudzo.com.au</a>
+        <a class="btn line" href="tel:+61455587562">0455 587 562</a>
+        <a class="btn line" href="https://www.instagram.com/hudzo.studio/" target="_blank" rel="noopener">@hudzo.studio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="label"><span>© Hudzo Studio</span><span>Still haven't said no.</span><a href="#top">Back to the top ↑</a></footer>
+
+<script src="studio-work.js"></script>
+<script>
+/* ---------- the question ---------- */
+/* Each choice names the builds that back it up, so the proof under "I can do that" is always real work. */
+const SLOTS = {
+ what: [
+  ['a website',        ['Otway Tree Care','Nesian FM','A.R.T']],
+  ['an app',           ['Six.5.One app','Family trip apps','SargeVB']],
+  ['a CRM',            ['Oceania Work Link']],
+  ['a music store',    ['DJ Manchoo','Needle Drop']],
+  ['a booking page',   ['Alpine Riverside Cottages','Talanoa Fales']],
+  ['an AI assistant',  ['Oceania Work Link']],
+  ['a brand',          ['Otway Tree Care']]
+ ],
+ who: [
+  ['a DJ',               ['DJ Manchoo','DJ Kelly Kay','DJ651']],
+  ['a tradie',           ['Otway Tree Care','McCarthy Plumbing','JP Electrical']],
+  ['a band',             ['A.R.T','Tomorrow People','Miti']],
+  ['a food truck',       ['Tausami Time','Kiwi Pacific Store','Tee-Lish Brownies']],
+  ['a record label',     ['IKON Music','AVEA','Tracks on Track']],
+  ['a family of eleven', ['Family trip apps']],
+  ['a choir',            ['Signature Choir']],
+  ['a volleyball club',  ['SargeVB']]
+ ],
+ that: [
+  ['looks expensive',       ['Stan Walker','Harlan & Light']],
+  ['updates itself',        ['A.R.T']],
+  ['sells while I sleep',   ['DJ Manchoo','Needle Drop']],
+  ['nobody else has',       ['Jaedyn Randell','Bradmac','Palms Pacific Supermarket']],
+  ['ranks #1 on Google',    ['Otway Tree Care']],
+  ['ChatGPT recommends',    ['Otway Tree Care']],
+  ['I can change myself',   ['Six.5.One app','DJ651']]
+ ]
+};
+const QUIPS = [
+ 'Next question.',
+ 'Near enough to something we\'ve already made. Look.',
+ 'That\'s it? Ask a harder one.',
+ 'Easy. Here\'s the proof.',
+ 'You\'ll run out of questions before we run out of yes.',
+ 'Did that one before lunch.',
+ 'We were hoping you\'d ask.'
+];
+const $ = id => document.getElementById(id), esc = s => s.replace(/&/g, '&amp;');
+const at = {what:0, who:0, that:0}, hero = $('top'), btns = [...document.querySelectorAll('.slot')];
+let asked = 0, quipAt = -1;
+const card = (w, tagline) => {
+  const href = w.page || w.url, tag = href ? 'a' : 'article';
+  return `<${tag} class="job" data-c="${w.c}" data-live="${w.s === 'Live'}"${href ? ` href="${href}"${w.page ? '' : ' target="_blank" rel="noopener"'}` : ''}>
+    <img src="assets/${w.img}.jpg" alt="Screenshot of ${esc(w.n)}" loading="lazy">
+    <div>${tagline ? `<span class="label q">${tagline}</span>` : ''}<h3>${esc(w.n)}<small>${w.s}</small></h3><p>${w.d}</p></div></${tag}>`;
+};
+function paint(k, roll){
+  const b = btns.find(x => x.dataset.k === k), [text] = SLOTS[k][at[k]];
+  b.firstElementChild.textContent = text;
+  b.setAttribute('aria-label', `${text}. Press to change.`);
+  if (roll){ b.classList.remove('roll'); void b.offsetWidth; b.classList.add('roll'); }
+}
+function proofFor(){
+  // one build for who, one for what, one for the "that", then top up so there are always three
+  const lists = ['who','what','that'].map(k => SLOTS[k][at[k]]), picks = [];
+  const take = (name, why) => { if (picks.length < 3 && !picks.some(p => p[0] === name)) picks.push([name, why]); };
+  lists.forEach(([why, names]) => take(names.find(n => !picks.some(p => p[0] === n)) || names[0], why));
+  for (let i = 1; picks.length < 3 && i < 3; i++) lists.forEach(([why, names]) => names[i] && take(names[i], why));
+  return picks.map(([name, why]) => [WORK.find(w => w.n === name), why]).filter(p => p[0]);
+}
+function answer(own){
+  hero.classList.add('yes'); $('ans').hidden = false;
+  const y = $('yes'); y.classList.remove('hit'); void y.offsetWidth; y.classList.add('hit');
+  $('asked').textContent = ++asked;
+  if (own){
+    $('quip').textContent = 'Nobody\'s asked us that one yet. Still yes. Send it over and we\'ll show you how.';
+    $('plabel').hidden = true;
+    $('proof').innerHTML = `<a class="btn" href="mailto:hello@hudzo.com.au?subject=${encodeURIComponent('Can you ' + own)}">Send that question to Hudzo →</a>`;
+    $('proof').style.display = 'block';
+  } else {
+    quipAt = (quipAt + 1) % QUIPS.length;
+    $('quip').textContent = QUIPS[quipAt];
+    $('plabel').hidden = false; $('proof').style.display = '';
+    $('proof').innerHTML = proofFor().map(([w, why]) => card(w, why)).join('');
+  }
+}
+btns.forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.k; at[k] = (at[k] + 1) % SLOTS[k].length; paint(k, true);
+  if (hero.classList.contains('yes')) answer();
+}));
+$('shuffle').addEventListener('click', () => {
+  Object.keys(at).forEach(k => { let n; do n = Math.floor(Math.random() * SLOTS[k].length); while (n === at[k]); at[k] = n; paint(k, true); });
+  if (hero.classList.contains('yes')) answer();
+});
+$('askbtn').addEventListener('click', () => { answer(); $('shuffle').textContent = 'Ask another'; $('shuffle').focus({preventScroll:true}); });
+$('own').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('owni').value.trim().replace(/\?+$/, ''); if (!t) return $('owni').focus();
+  answer(t + '?'); $('shuffle').textContent = 'Ask another';
+  $('yes').scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+});
+Object.keys(at).forEach(k => paint(k));
+
+/* ---------- the proof ---------- */
+const grid = $('grid'); $('count').textContent = WORK.length;
+grid.innerHTML = WORK.map(w => card(w)).join('');
+const FILTERS = [['all','Everything'],['music','Music'],['biz','Local business'],['apps','Apps & systems'],['live','Live right now']];
+const fbox = $('filters');
+fbox.innerHTML = FILTERS.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('');
+fbox.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.f;
+  [...grid.children].forEach(r => r.hidden = !(k === 'all' || (k === 'live' ? r.dataset.live === 'true' : r.dataset.c === k)));
+  fbox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+</script>
+<script src="studio-switch.js"></script>
+</body>
+</html>

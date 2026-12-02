@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Hudzo Studio | Five homepage concepts</title>
+<title>Hudzo Studio | Seven homepage concepts</title>
 <link rel="icon" href="hudzo-ball.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,14 +34,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .step button:hover,.step a:hover{background:var(--lime);color:var(--ink)}
 iframe{width:100%;height:100%;border:0;display:block;background:var(--ink)}
 @media(max-width:1180px){.who span{display:none}}
-@media(max-width:900px){.tabs button:not([aria-selected=true]){padding:0 5px}.tabs button:not([aria-selected=true]) span{display:none}}
+@media(max-width:1560px){.tabs button:not([aria-selected=true]){padding:0 5px}.tabs button:not([aria-selected=true]) span{display:none}}
 @media(max-width:560px){.who b{display:none}.bar{gap:8px;padding:0 8px}.step a{display:none}}
 </style>
 </head>
 <body>
 
 <header class="bar">
-  <div class="who"><i aria-hidden="true"></i><b>Hudzo Studio</b><span>Five homepage concepts</span></div>
+  <div class="who"><i aria-hidden="true"></i><b>Hudzo Studio</b><span>Seven homepage concepts</span></div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Choose a concept"></div>
   <div class="step">
     <button type="button" id="prev" aria-label="Previous concept">←</button>
@@ -58,7 +58,9 @@ const CONCEPTS = [
   ["studio-2.html", "Nothing boring on"],
   ["studio-3.html", "We need to talk"],
   ["studio-4.html", "In your DMs"],
-  ["studio-5.html", "You've been booked"]
+  ["studio-5.html", "You've been booked"],
+  ["studio-6.html", "On mute"],
+  ["studio-7.html", "I can do that"]
 ];
 const tabs = document.getElementById('tabs'), view = document.getElementById('view'), solo = document.getElementById('solo');
 tabs.innerHTML = CONCEPTS.map(([, name], i) => `<button type="button" role="tab" data-i="${i}" aria-selected="false"><b>${i + 1}</b><span>${name}</span></button>`).join('');
