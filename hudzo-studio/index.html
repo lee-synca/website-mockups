@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hudzo Studio | Your website is fine. Fine is the problem.</title>
+<meta name="description" content="Hudzo Studio builds custom websites, apps, CRMs and AI tools. We look you up, build a working prototype, then launch it. See everything we've built.">
+<link rel="icon" href="hudzo-ball.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@87.5,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D10;--graphite:#1B1F26;--line:#2A3039;--lime:#C6F432;--lime-deep:#A9D61C;--paper:#F2F4EF;--steel:#8A93A0;--soft:#C9CEC6;
+  --sans:"Instrument Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.on-lime :focus-visible,.on-paper :focus-visible{outline-color:var(--ink)}
+h1,h2,h3{font-weight:600;font-stretch:76%;letter-spacing:-.03em;line-height:.9}
+.label{font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:15px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;border:0;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ink{background:var(--ink);color:var(--lime)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.line{box-shadow:inset 0 0 0 2px currentColor;background:none}
+
+/* tone swap */
+[data-t]{transition:opacity .22s,transform .22s var(--ease)}
+[data-t].swap{opacity:0;transform:translateY(.18em)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--lime);color:var(--ink);position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:clamp(18px,3vh,30px)}
+.top svg{height:28px;width:auto;display:block}
+.top nav{display:flex;gap:clamp(16px,2.4vw,30px);align-items:center}
+.top nav a:not(.btn){font-size:15px;font-weight:500;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:not(.btn):hover{border-color:var(--ink)}
+.top .btn{padding:12px 18px}
+.pitch{padding-block:clamp(48px,9vh,110px) clamp(34px,5vh,60px)}
+.pitch > .label{display:flex;gap:10px;align-items:center}
+.pitch > .label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+h1{font-size:clamp(50px,9.6vw,172px);margin:clamp(14px,2vh,24px) 0 0 -.04em;max-width:13ch;text-wrap:balance;line-height:1.02}
+h1 em,h2 em{font-style:normal}
+h1 em{background:var(--ink);color:var(--lime);padding:0 .14em .03em;margin-left:-.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,80px);align-items:end;margin-top:clamp(26px,4vh,46px)}
+.sub{font-size:clamp(18px,1.7vw,24px);line-height:1.38;font-weight:500;max-width:36ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* the tone slider: the crossbar from the logo, made real */
+.tone{display:grid;gap:10px}
+.tone .ask{display:flex;justify-content:space-between;gap:12px}
+.tone input{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;cursor:pointer;display:block}
+.tone input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--ink)}
+.tone input::-moz-range-track{height:6px;border-radius:3px;background:var(--ink)}
+.tone input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-15px;border-radius:50%;background:var(--ink);border:9px solid var(--lime);box-shadow:0 0 0 3px var(--ink);transition:transform .2s var(--ease)}
+.tone input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:9px solid var(--lime);box-shadow:0 0 0 3px var(--ink)}
+.tone input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.tone .stops{display:flex;justify-content:space-between}
+.tone .stops button{background:none;border:0;padding:4px 0;opacity:.55;font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.tone .stops button[aria-pressed=true]{opacity:1;font-weight:600}
+
+/* the wall that rolls under the hero */
+.wall{background:linear-gradient(var(--lime) 46%,var(--ink) 46%);overflow:hidden;padding-block:6px 0}
+.row{display:flex;width:max-content;gap:clamp(12px,1.4vw,22px);animation:roll 80s linear infinite}
+.row + .row{margin-top:clamp(12px,1.4vw,22px);animation-direction:reverse;animation-duration:96s}
+.wall:hover .row{animation-play-state:paused}
+.row img{width:clamp(220px,25vw,430px);aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--ink);background:var(--graphite)}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding-block:clamp(72px,9vw,140px)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.head h2{font-size:clamp(40px,6.4vw,104px);text-wrap:balance}
+.head p{font-size:clamp(17px,1.5vw,21px);color:var(--soft);max-width:44ch}
+.on-paper .head p{color:#4A515A}
+
+/* ---------- work ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:clamp(22px,3vw,36px)}
+.filters button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500;color:var(--soft);transition:background .2s,color .2s}
+.filters button:hover{color:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}
+.filters button[aria-pressed=true]{background:var(--lime);color:var(--ink);box-shadow:none}
+.filters .count{margin-left:auto;color:var(--steel)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,46px) clamp(16px,2vw,30px)}
+.job{display:grid;gap:12px;align-content:start;text-decoration:none}
+.job[hidden]{display:none}
+.frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--graphite);transition:transform .45s var(--ease),border-color .3s}
+.job:hover .frame{transform:translateY(-6px) rotate(-.6deg);border-color:var(--lime)}
+.job:nth-child(even):hover .frame{transform:translateY(-6px) rotate(.6deg)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;font:400 10.5px var(--mono);color:var(--steel)}
+.bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.bar b{font-weight:400;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.job h3{font-size:clamp(24px,2.1vw,32px)}
+.chip{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;border:1px solid var(--line);color:var(--steel)}
+.chip.live{color:var(--paper);border-color:var(--steel)}
+.chip.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:7px}
+.job p{color:var(--soft);font-size:15.5px;max-width:42ch}
+.job .more{font-size:14px;color:var(--lime);font-weight:500}
+.legend{margin-top:clamp(30px,4vw,52px);padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;color:var(--steel);font-size:14.5px}
+.legend b{display:block;color:var(--paper);font-weight:600}
+
+/* ---------- services ---------- */
+.on-paper{background:var(--paper);color:var(--ink)}
+.svc{border-top:2px solid var(--ink)}
+.svc a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px clamp(16px,3vw,48px);align-items:center;padding:clamp(16px,2.2vw,30px) 6px;border-bottom:1px solid #C4C9BF;text-decoration:none;transition:background .3s,padding .3s var(--ease)}
+.svc a:hover{background:var(--ink);color:var(--lime);padding-inline:clamp(14px,2vw,30px)}
+.svc b{font:600 clamp(34px,5.4vw,88px)/.92 var(--sans);font-stretch:76%;letter-spacing:-.03em}
+.svc span{font-size:clamp(16px,1.4vw,20px);color:#4A515A;max-width:34ch;transition:color .3s}
+.svc a:hover span{color:var(--paper)}
+.svc i{font-style:normal;font-size:clamp(22px,2.4vw,36px);transition:transform .3s var(--ease)}
+.svc a:hover i{transform:translateX(6px)}
+
+/* ---------- numbers ---------- */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nums div{background:var(--ink);padding:clamp(24px,4vw,56px) clamp(18px,3vw,44px);display:grid;gap:12px;align-content:start}
+.nums strong{font:600 clamp(52px,7.4vw,124px)/.9 var(--sans);font-stretch:76%;letter-spacing:-.04em;color:var(--lime)}
+.nums span{color:var(--soft);max-width:26ch}
+
+/* ---------- how ---------- */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--paper);padding-top:16px;display:grid;gap:10px;align-content:start}
+.steps li::before{content:"Step " counter(s);font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}
+.steps h3{font-size:clamp(26px,2.5vw,38px)}
+.steps p{color:var(--soft);font-size:16px}
+
+/* ---------- close ---------- */
+.close{background:var(--lime);color:var(--ink);text-align:center}
+.close h2{font-size:clamp(64px,14vw,250px);margin-left:-.04em}
+.close p{font-size:clamp(18px,1.7vw,23px);font-weight:500;max-width:34ch;margin:clamp(14px,2vw,24px) auto 0}
+.close .cta{justify-content:center;margin-top:28px}
+footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--steel)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--paper)}
+
+/* ---------- tone dock: follows you down the page ---------- */
+.dock{position:fixed;left:50%;bottom:16px;z-index:40;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(11,13,16,.9);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .4s var(--ease),opacity .3s;transform:translateY(90px);opacity:0}
+.dock.show{transform:none;opacity:1}
+.dock span{padding:0 8px 0 12px;color:var(--steel)}
+.dock button{background:none;border:0;border-radius:999px;padding:9px 13px;color:var(--soft);font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.dock button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .top nav a:not(.btn){display:none}
+  .lower,.head,.nums{grid-template-columns:1fr}
+  .grid,.steps{grid-template-columns:1fr}
+  .svc a{grid-template-columns:1fr auto}.svc span{grid-column:1;grid-row:2}
+  .filters .count{margin-left:0;width:100%}
+  .dock span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .wall{overflow-x:auto}
+}
+</style>
+</head>
+<body data-tone="2">
+
+<header class="hero on-lime" id="top">
+  <div class="wrap">
+    <div class="top">
+      <a href="#top" aria-label="Hudzo Studio, back to top">
+        <svg viewBox="0 0 540 106.5" role="img" aria-label="Hudzo">
+          <rect width="22" height="106.5" fill="#0B0D10"/><rect x="66" width="22" height="106.5" fill="#0B0D10"/>
+          <rect x="22" y="51.25" width="44" height="4" fill="#0B0D10"/><circle cx="52" cy="53.25" r="9.5" fill="#F2F4EF" stroke="#0B0D10" stroke-width="3"/>
+          <g transform="translate(138.5 0)" fill="none" stroke="#0B0D10" stroke-width="13">
+            <path d="M0,0 V106.5 M0,64 A28,28 0 0 1 56,64 V106.5"/><path d="M85,29.5 V72 A28,28 0 0 0 141,72 M141,29.5 V106.5"/>
+            <circle cx="199" cy="68" r="32"/><path d="M231,0 V106.5"/>
+            <polygon stroke="none" fill="#0B0D10" points="252,29.5 304,29.5 304,42.5 268,93.5 304,93.5 304,106.5 252,106.5 252,93.5 288,42.5 252,42.5"/>
+            <circle cx="356.5" cy="68" r="32"/>
+          </g>
+        </svg>
+      </a>
+      <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#how">How it goes</a><a class="btn ink" href="#start">Start something</a></nav>
+    </div>
+
+    <div class="pitch">
+      <p class="label">Hudzo Studio · websites, apps, CRMs, AI</p>
+      <h1 data-t="h1" aria-live="polite"></h1>
+      <div class="lower">
+        <div>
+          <p class="sub" data-t="sub"></p>
+          <div class="cta"><a class="btn ink" href="#work">See the work</a><a class="btn line" href="#start">Start something</a></div>
+        </div>
+        <div class="tone" id="tone">
+          <div class="ask label"><span>How blunt do you want it?</span><span aria-hidden="true">Drag me</span></div>
+          <input type="range" min="0" max="2" step="1" value="2" aria-label="How blunt do you want this page: polite, sassy or no filter">
+          <div class="stops"><button type="button" data-tone="0">Polite</button><button type="button" data-tone="1">Sassy</button><button type="button" data-tone="2">No filter</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"><div class="row" id="row1"></div><div class="row" id="row2"></div></div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 data-t="workH"></h2>
+        <p data-t="workP"></p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter the work"></div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <div><b>Live</b>Out in the world. Go and click on it.</div>
+        <div><b>In build · Trial · Preview</b>A real client, not launched yet.</div>
+        <div><b>Concept</b>We built it to pitch. Not a client, yet.</div>
+        <div><b>Prototype · In use</b>Working software, on sample or private data.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-paper" id="services">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 data-t="svcH"></h2>
+        <p data-t="svcP"></p>
+      </div>
+      <div class="svc rv">
+        <a href="https://hudzo.com.au/websites"><b>Websites</b><span>Designed around your story, not around somebody's template.</span><i aria-hidden="true">→</i></a>
+        <a href="https://hudzo.com.au/apps"><b>Apps &amp; CRMs</b><span>Software that fits how you work, so you can stop working around it.</span><i aria-hidden="true">→</i></a>
+        <a href="https://hudzo.com.au/ai"><b>AI &amp; automation</b><span>The busywork, done before you get to it.</span><i aria-hidden="true">→</i></a>
+        <a href="https://hudzo.com.au/search"><b>Search &amp; AI search</b><span>Be the name people get when they ask Google or ChatGPT who to call.</span><i aria-hidden="true">→</i></a>
+        <a href="https://hudzo.com.au/brand"><b>Brand</b><span>A look nobody will mistake for the place next door.</span><i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 data-t="numH"></h2>
+        <p>Otway Tree Care, measured October 2026. <a href="https://hudzo.com.au/work-otway-tree-care">Read how we got there</a>.</p>
+      </div>
+      <div class="nums rv">
+        <div><strong>#1</strong><span>on Google Maps for Apollo Bay</span></div>
+        <div><strong>15/20</strong><span>AI answers named the business when asked for a local arborist</span></div>
+        <div><strong>3rd</strong><span>of 12 local competitors across six marketing channels</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 data-t="howH"></h2>
+        <p data-t="howP"></p>
+      </div>
+      <ol class="steps rv">
+        <li><h3>We look you up.</h3><p>Your site, your socials, your reviews and the people you're up against. We learn how you sound before we design a thing.</p></li>
+        <li><h3>We build first.</h3><p>You get a working prototype in a browser, in your voice, with your real content in it.</p></li>
+        <li><h3>You pull it apart.</h3><p>Tell us what's wrong with it. We change it until it's right.</p></li>
+        <li><h3>We launch it and stay.</h3><p>It goes live with a control centre behind it, so you can change things yourself. Or leave that to us.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close on-lime" id="start">
+    <div class="wrap">
+      <h2 data-t="endH"></h2>
+      <p data-t="endP"></p>
+      <div class="cta">
+        <a class="btn ink" href="mailto:hello@hudzo.com.au?subject=Start%20something">hello@hudzo.com.au</a>
+        <a class="btn line" href="tel:+61455587562">0455 587 562</a>
+        <a class="btn line" href="https://www.instagram.com/hudzo.studio/" target="_blank" rel="noopener">@hudzo.studio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="label"><span>© Hudzo Studio</span><span>Custom-built in Australia</span><a href="#top">Back to the top ↑</a></footer>
+
+<div class="dock" id="dock" role="group" aria-label="How blunt do you want this page">
+  <span class="label">Tone</span>
+  <button type="button" data-tone="0">Polite</button><button type="button" data-tone="1">Sassy</button><button type="button" data-tone="2">No filter</button>
+</div>
+
+<script src="studio-work.js"></script>
+<script>
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- the work ---------- */
+const esc = s => s.replace(/&/g,'&amp;');
+const grid = document.getElementById('grid');
+grid.innerHTML = WORK.map(w => {
+  const host = w.url ? w.url.replace(/^https?:\/\/(www\.)?/,'') : w.host;
+  const href = w.page || w.url, tag = href ? 'a' : 'article';
+  const attrs = href ? ` href="${href}"${w.page ? '' : ' target="_blank" rel="noopener"'}` : '';
+  const more = w.page ? 'Read the story →' : (w.url ? `Visit ${host} ↗` : '');
+  return `<${tag} class="job" data-c="${w.c}" data-live="${w.s === 'Live'}"${attrs}>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><b>${host}</b></div><img src="assets/${w.img}.jpg" alt="Screenshot of ${esc(w.n)}" loading="lazy"></div>
+    <div class="name"><h3>${esc(w.n)}</h3><span class="chip${w.s === 'Live' ? ' live' : ''}">${w.s}</span></div>
+    <p>${w.d}</p>${more ? `<span class="more">${more}</span>` : ''}</${tag}>`;
+}).join('');
+
+const FILTERS = [['all','Everything'],['music','Music'],['biz','Local business'],['apps','Apps & systems'],['live','Live right now']];
+const fbox = document.getElementById('filters');
+fbox.innerHTML = FILTERS.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('') + '<span class="count label" id="count" aria-live="polite"></span>';
+const jobs = [...grid.children], count = document.getElementById('count');
+function filter(k){
+  let n = 0;
+  jobs.forEach(j => { const on = k === 'all' || (k === 'live' ? j.dataset.live === 'true' : j.dataset.c === k); j.hidden = !on; n += on; });
+  fbox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === k));
+  count.textContent = `${n} of ${jobs.length} builds`;
+}
+fbox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) filter(b.dataset.f); });
+filter('all');
+
+/* ---------- the wall ---------- */
+const pick = ['shots/tenelle','work-manchoo','shots/kiwi-pacific','shots/dj651-site','shots/jaedyn','work-otway','shots/palms-pacific','shots/western-guide','shots/tausami-time','work-art',
+              'shots/wayno','shots/needle-drop','shots/mccarthy','shots/revus','shots/tee-lish','shots/ikon','shots/bradmac','shots/fia','shots/tracks-on-track','shots/miti','shots/harlan-light','shots/dj651-app'];
+const strip = a => a.concat(a).map(s => `<img src="assets/${s}.jpg" alt="">`).join('');
+document.getElementById('row1').innerHTML = strip(pick.slice(0, 11));
+document.getElementById('row2').innerHTML = strip(pick.slice(11));
+
+/* ---------- tone: polite, sassy, no filter ---------- */
+const N = WORK.length;
+const TONE = {
+ h1:   ['Websites, apps and systems. <em>Built properly.</em>',
+        'Your website is fine. <em>Fine is the problem.</em>',
+        'Your website is boring. <em>We checked.</em>'],
+ sub:  ['Hudzo Studio designs and builds custom websites, apps, CRMs and AI tools. We research your business first, then show you a working prototype.',
+        'We read your site, your socials and your reviews, then build the version you should have had all along. You get a working prototype, not a slide deck.',
+        'We\'ve already looked you up. Your site, your socials, your reviews. Say the word and we\'ll show you what it should look like, working, in a browser.'],
+ workH:['Selected <em>work.</em>', 'Don\'t take <em>our word for it.</em>', 'Go on. <em>Judge us.</em>'],
+ workP:[`${N} projects, all designed and built by Hudzo. Filter by what you need.`,
+        `${N} builds, all ours. The ones marked Concept, we built before anyone asked.`,
+        `Yes, all ${N}. Concept means we built it uninvited and pitched it. Some people send emails.`],
+ svcH: ['What we <em>build.</em>', 'Yeah, we can <em>do that.</em>', 'The answer is yes. <em>What was the question?</em>'],
+ svcP: ['Five kinds of work, usually combined in one project.',
+        'Five things we do. Most projects end up needing three of them.',
+        'Pick one. You\'ll be back for the other four.'],
+ numH: ['Results we can <em>measure.</em>', 'The humble <em>brag.</em>', 'We\'d be modest, but <em>the numbers won\'t let us.</em>'],
+ howH: ['How it <em>works.</em>', 'How this <em>goes.</em>', 'Here\'s <em>the deal.</em>'],
+ howP: ['Four steps from first contact to launch.',
+        'Four steps. The second one is where most studios send you a proposal instead.',
+        'Four steps. No discovery workshops, no sticky notes, no 40-page proposal.'],
+ endH: ['Let\'s talk.', 'Go on then.', 'Still here?'],
+ endP: ['Tell us about your business and what you need built.',
+        'Tell us what you need built. Or just send your current site and we\'ll take it from there.',
+        'You scrolled the whole page. Send the email.']
+};
+const slots = document.querySelectorAll('[data-t]'), range = document.querySelector('#tone input'), dock = document.getElementById('dock');
+function setTone(t, quick){
+  t = +t; document.body.dataset.tone = t; range.value = t;
+  document.querySelectorAll('[data-tone]').forEach(b => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', +b.dataset.tone === t));
+  const fill = () => slots.forEach(el => { el.innerHTML = TONE[el.dataset.t][t]; el.classList.remove('swap'); });
+  if (quick || calm) return fill();
+  slots.forEach(el => el.classList.add('swap')); setTimeout(fill, 220);
+}
+range.addEventListener('input', () => setTone(range.value));
+document.addEventListener('click', e => { const b = e.target.closest('button[data-tone]'); if (b) setTone(b.dataset.tone); });
+setTone(2, true);
+
+/* ---------- reveals and the dock ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+const hero = document.querySelector('.hero'), end = document.getElementById('start');
+addEventListener('scroll', () => {
+  const y = scrollY; dock.classList.toggle('show', y > hero.offsetHeight * .7 && y + innerHeight < end.offsetTop + 200);
+}, {passive:true});
+</script>
+<script src="studio-switch.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hudzo Studio | Nothing boring on</title>
+<meta name="description" content="Hudzo Studio builds custom websites, apps, CRMs and AI tools. Flick through everything we've built, one channel at a time.">
+<link rel="icon" href="hudzo-ball.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@87.5,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D10;--graphite:#1B1F26;--line:#2A3039;--lime:#C6F432;--paper:#F2F4EF;--steel:#8A93A0;--soft:#C9CEC6;
+  --sans:"Instrument Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-weight:600;font-stretch:76%;letter-spacing:-.03em;line-height:.92}
+h1 em,h2 em{font-style:normal;color:var(--lime)}
+.label{font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:15px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;border:0;background:var(--lime);color:var(--ink);transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:none;color:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}
+
+/* ---------- top ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(18px,3vh,30px)}
+.top svg{height:28px;width:auto;display:block}
+.top nav{display:flex;gap:clamp(16px,2.4vw,30px);align-items:center}
+.top nav a:not(.btn){font-size:15px;color:var(--soft);text-decoration:none}
+.top nav a:not(.btn):hover{color:var(--paper)}
+.top .btn{padding:12px 18px}
+
+/* ---------- hero: the set ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(16px,4vh,48px) clamp(56px,8vh,100px)}
+.onair{display:inline-flex;align-items:center;gap:9px;color:var(--soft)}
+.onair::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(46px,6.6vw,118px);margin:16px 0 0 -.03em}
+.sub{font-size:clamp(17px,1.5vw,21px);color:var(--soft);max-width:34ch;margin-top:clamp(16px,2.4vh,26px)}
+.remote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:360px;margin-top:clamp(22px,3.4vh,36px)}
+.remote button{background:var(--graphite);border:1px solid var(--line);border-radius:12px;padding:16px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;transition:background .2s,border-color .2s,transform .1s}
+.remote button:hover{border-color:var(--steel)}
+.remote button:active{transform:translateY(2px);background:var(--lime);color:var(--ink)}
+.remote button b{font:600 20px/1 var(--sans)}
+.remote .wide{grid-column:1/-1}
+.hint{color:var(--steel);margin-top:12px}
+
+.tv{background:linear-gradient(#232831,#15181d);border:1px solid var(--line);border-radius:clamp(16px,2vw,28px);padding:clamp(10px,1.3vw,20px);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -40px rgba(198,244,50,.25)}
+.screen{position:relative;border-radius:clamp(8px,1vw,14px);overflow:hidden;background:#000;aspect-ratio:16/10}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0;pointer-events:none}
+.screen.flip canvas{opacity:1}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.4) 100%)}
+.osd{position:absolute;z-index:2;right:clamp(10px,1.4vw,20px);top:clamp(8px,1.2vw,16px);font:600 clamp(18px,2.4vw,38px)/1 var(--mono);color:var(--lime);text-shadow:0 0 12px rgba(198,244,50,.7),0 2px 0 #000;letter-spacing:.04em}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:clamp(12px,1.4vw,18px) 6px 4px}
+.strip h2{font-size:clamp(24px,2.6vw,40px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strip p{grid-column:1/-1;color:var(--soft);font-size:15.5px;min-height:3em;max-width:70ch}
+.strip a{color:var(--lime);font-size:14.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.strip a:hover{text-decoration:underline}
+.chip{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;border:1px solid var(--line);color:var(--steel);white-space:nowrap}
+.chip.live{color:var(--paper);border-color:var(--steel)}
+.chip.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:7px}
+
+/* ---------- sections ---------- */
+section{padding-block:clamp(64px,8vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(26px,3.6vw,48px)}
+.head h2{font-size:clamp(40px,6.2vw,100px);text-wrap:balance}
+.head p{font-size:clamp(17px,1.5vw,21px);color:var(--soft);max-width:44ch}
+
+/* ---------- the guide ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500;color:var(--soft)}
+.filters button[aria-pressed=true]{background:var(--lime);color:var(--ink);box-shadow:none}
+.guide{border-top:2px solid var(--paper)}
+.guide button{display:grid;grid-template-columns:64px minmax(0,3fr) minmax(0,5fr) 130px 110px;gap:16px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 8px;transition:background .2s,padding .3s var(--ease)}
+.guide button[hidden]{display:none}
+.guide button:hover,.guide button.on{background:var(--graphite);padding-inline:16px}
+.guide .n{font:500 13px var(--mono);color:var(--steel)}
+.guide button.on .n,.guide button:hover .n{color:var(--lime)}
+.guide .t{font:600 clamp(20px,2vw,30px)/1 var(--sans);font-stretch:76%;letter-spacing:-.02em}
+.guide .d{color:var(--soft);font-size:15px}
+.guide .c{color:var(--steel)}
+.guide .chip{justify-self:start}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.svc a{background:var(--ink);padding:clamp(18px,2vw,28px);display:grid;gap:10px;align-content:start;text-decoration:none;transition:background .3s,color .3s;min-height:210px}
+.svc a:hover{background:var(--lime);color:var(--ink)}
+.svc b{font:600 clamp(24px,2.3vw,36px)/.95 var(--sans);font-stretch:76%;letter-spacing:-.02em}
+.svc span{color:var(--soft);font-size:15px;transition:color .3s}
+.svc a:hover span{color:var(--ink)}
+.svc .label{color:var(--steel)}
+.svc a:hover .label{color:var(--ink)}
+
+/* ---------- ratings + deal ---------- */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nums div{background:var(--ink);padding:clamp(24px,4vw,56px) clamp(18px,3vw,44px);display:grid;gap:12px;align-content:start}
+.nums strong{font:600 clamp(52px,7.4vw,124px)/.9 var(--sans);font-stretch:76%;letter-spacing:-.04em;color:var(--lime)}
+.nums span{color:var(--soft);max-width:26ch}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--paper);padding-top:16px;display:grid;gap:10px;align-content:start}
+.steps li::before{content:"Step " counter(s);font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}
+.steps h3{font-size:clamp(26px,2.5vw,38px)}
+.steps p{color:var(--soft);font-size:16px}
+
+/* ---------- close ---------- */
+.close{text-align:center;background:var(--lime);color:var(--ink)}
+.close h2{font-size:clamp(60px,13vw,230px);margin-left:-.03em}
+.close p{font-size:clamp(18px,1.7vw,23px);font-weight:500;max-width:34ch;margin:clamp(14px,2vw,24px) auto 0}
+.close .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.close .btn{background:var(--ink);color:var(--lime)}
+.close .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.close :focus-visible{outline-color:var(--ink)}
+footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--steel)}
+footer a{text-decoration:none}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .remote{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.remote .wide{grid-column:span 2}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide button{grid-template-columns:44px minmax(0,1fr) auto}.guide .d,.guide .c{display:none}
+}
+@media(max-width:760px){
+  .top nav a:not(.btn){display:none}
+  .head,.nums,.steps,.svc{grid-template-columns:1fr}
+  .remote{grid-template-columns:repeat(2,minmax(0,1fr))}.remote .wide{grid-column:1/-1}
+  .svc a{min-height:0}
+  .strip{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="top">
+  <div class="top">
+    <a href="#top" aria-label="Hudzo Studio, back to top">
+      <svg viewBox="0 0 540 106.5" role="img" aria-label="Hudzo">
+        <rect width="22" height="106.5" fill="#F2F4EF"/><rect x="66" width="22" height="106.5" fill="#F2F4EF"/>
+        <rect x="22" y="51.25" width="44" height="4" fill="#8A93A0"/><circle cx="52" cy="53.25" r="9.5" fill="#C6F432"/>
+        <g transform="translate(138.5 0)" fill="none" stroke="#F2F4EF" stroke-width="13">
+          <path d="M0,0 V106.5 M0,64 A28,28 0 0 1 56,64 V106.5"/><path d="M85,29.5 V72 A28,28 0 0 0 141,72 M141,29.5 V106.5"/>
+          <circle cx="199" cy="68" r="32"/><path d="M231,0 V106.5"/>
+          <polygon stroke="none" fill="#F2F4EF" points="252,29.5 304,29.5 304,42.5 268,93.5 304,93.5 304,106.5 252,106.5 252,93.5 288,42.5 252,42.5"/>
+          <circle cx="356.5" cy="68" r="32"/>
+        </g>
+      </svg>
+    </a>
+    <nav aria-label="Main"><a href="#guide">The guide</a><a href="#services">Services</a><a href="#deal">The deal</a><a class="btn" href="#start">Start something</a></nav>
+  </div>
+
+  <header class="hero">
+    <div>
+      <p class="label onair">Hudzo Studio · on air</p>
+      <h1><span id="count">37</span> channels. <em>Nothing boring on.</em></h1>
+      <p class="sub">Websites, apps, CRMs and AI tools. We built every one of them. Grab the remote and judge for yourself.</p>
+      <div class="remote" role="group" aria-label="Remote control">
+        <button type="button" id="prev" aria-label="Previous channel"><b aria-hidden="true">−</b>CH</button>
+        <button type="button" id="next" aria-label="Next channel">CH<b aria-hidden="true">+</b></button>
+        <button type="button" class="wide" id="lucky">Surprise me<b aria-hidden="true">↯</b></button>
+      </div>
+      <p class="label hint">Or use your arrow keys. We're not precious.</p>
+    </div>
+
+    <div class="tv">
+      <div class="screen" id="screen">
+        <img id="pic" alt="">
+        <canvas id="snow" width="160" height="100" aria-hidden="true"></canvas>
+        <span class="osd" id="osd" aria-hidden="true">CH 01</span>
+      </div>
+      <div class="strip" aria-live="polite">
+        <h2><span id="name"></span><span class="chip" id="chip"></span></h2>
+        <a id="link" href="#"></a>
+        <p id="desc"></p>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main>
+  <section id="guide" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>What's on. <em>All of it.</em></h2>
+        <p>Pick a row and it plays on the big screen. Concept means we built it uninvited and pitched it. Some people send emails.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter the guide"></div>
+      <div class="guide" id="rows"></div>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>The answer is yes. <em>What was the question?</em></h2>
+        <p>Pick one. You'll be back for the other four.</p>
+      </div>
+      <div class="svc">
+        <a href="https://hudzo.com.au/websites"><span class="label">Dept 1</span><b>Websites</b><span>Designed around your story, not around somebody's template.</span></a>
+        <a href="https://hudzo.com.au/apps"><span class="label">Dept 2</span><b>Apps &amp; CRMs</b><span>Software that fits how you work, so you can stop working around it.</span></a>
+        <a href="https://hudzo.com.au/ai"><span class="label">Dept 3</span><b>AI &amp; automation</b><span>The busywork, done before you get to it.</span></a>
+        <a href="https://hudzo.com.au/search"><span class="label">Dept 4</span><b>Search &amp; AI search</b><span>Be the name people get when they ask Google or ChatGPT who to call.</span></a>
+        <a href="https://hudzo.com.au/brand"><span class="label">Dept 5</span><b>Brand</b><span>A look nobody will mistake for the place next door.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ratings" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>The <em>ratings.</em></h2>
+        <p>We'd be modest, but the numbers won't let us. Otway Tree Care, measured October 2026. <a href="https://hudzo.com.au/work-otway-tree-care">Read how we got there</a>.</p>
+      </div>
+      <div class="nums">
+        <div><strong>#1</strong><span>on Google Maps for Apollo Bay</span></div>
+        <div><strong>15/20</strong><span>AI answers named the business when asked for a local arborist</span></div>
+        <div><strong>3rd</strong><span>of 12 local competitors across six marketing channels</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deal" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>Here's <em>the deal.</em></h2>
+        <p>Four steps. No discovery workshops, no sticky notes, no 40-page proposal.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>We look you up.</h3><p>Your site, your socials, your reviews and the people you're up against. We learn how you sound before we design a thing.</p></li>
+        <li><h3>We build first.</h3><p>You get a working prototype in a browser, in your voice, with your real content in it.</p></li>
+        <li><h3>You pull it apart.</h3><p>Tell us what's wrong with it. We change it until it's right.</p></li>
+        <li><h3>We launch it and stay.</h3><p>It goes live with a control centre behind it, so you can change things yourself. Or leave that to us.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" id="start">
+    <div class="wrap">
+      <h2>Seen enough?</h2>
+      <p>You flicked through the lot. Send the email.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hello@hudzo.com.au?subject=Start%20something">hello@hudzo.com.au</a>
+        <a class="btn line" href="tel:+61455587562">0455 587 562</a>
+        <a class="btn line" href="https://www.instagram.com/hudzo.studio/" target="_blank" rel="noopener">@hudzo.studio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="label"><span>© Hudzo Studio</span><span>Custom-built in Australia</span><a href="#top">Back to the top ↑</a></footer>
+
+<script src="studio-work.js"></script>
+<script>
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CAT = {music:'Music', biz:'Local business', apps:'Apps & systems'};
+const N = WORK.length, pad = n => String(n + 1).padStart(2, '0');
+const $ = id => document.getElementById(id);
+$('count').textContent = N;
+
+/* ---------- the guide ---------- */
+const rows = $('rows');
+rows.innerHTML = WORK.map((w, i) => `<button type="button" data-i="${i}" data-c="${w.c}" data-live="${w.s === 'Live'}">
+  <span class="n">CH ${pad(i)}</span><span class="t">${w.n.replace(/&/g,'&amp;')}</span><span class="d">${w.d}</span>
+  <span class="c label">${CAT[w.c]}</span><span class="chip${w.s === 'Live' ? ' live' : ''}">${w.s}</span></button>`).join('');
+const FILTERS = [['all','Everything'],['music','Music'],['biz','Local business'],['apps','Apps & systems'],['live','Live right now']];
+const fbox = $('filters');
+fbox.innerHTML = FILTERS.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('');
+fbox.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.f;
+  [...rows.children].forEach(r => r.hidden = !(k === 'all' || (k === 'live' ? r.dataset.live === 'true' : r.dataset.c === k)));
+  fbox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+
+/* ---------- the set ---------- */
+const screen = $('screen'), pic = $('pic'), snow = $('snow'), ctx = snow.getContext('2d');
+let ch = -1, timer = null, hands = false, flick = null;
+function noise(){
+  const im = ctx.createImageData(160, 100), d = im.data;
+  for (let i = 0; i < d.length; i += 4){ const v = Math.random() * 255; d[i] = d[i+1] = d[i+2] = v; d[i+3] = 255; }
+  ctx.putImageData(im, 0, 0);
+}
+function tune(i){
+  ch = (i + N) % N; const w = WORK[ch];
+  const show = () => { pic.src = `assets/${w.img}.jpg`; pic.alt = `Screenshot of ${w.n}`; };
+  if (calm || !pic.src) show();
+  else { clearInterval(flick); screen.classList.add('flip'); noise(); flick = setInterval(noise, 40); show();
+         setTimeout(() => { clearInterval(flick); screen.classList.remove('flip'); }, 240); }
+  $('osd').textContent = 'CH ' + pad(ch);
+  $('name').textContent = w.n; $('desc').textContent = w.d;
+  const chip = $('chip'); chip.textContent = w.s; chip.className = 'chip' + (w.s === 'Live' ? ' live' : '');
+  const a = $('link'), href = w.page || w.url;
+  a.hidden = !href;
+  if (href){ a.href = href; a.textContent = w.page ? 'Read the story →' : 'Visit the site ↗'; a.target = w.page ? '' : '_blank'; a.rel = w.page ? '' : 'noopener'; }
+  [...rows.children].forEach(r => r.classList.toggle('on', +r.dataset.i === ch));
+  new Image().src = `assets/${WORK[(ch + 1) % N].img}.jpg`;
+}
+function grab(){ hands = true; clearInterval(timer); }
+$('prev').onclick = () => { grab(); tune(ch - 1); };
+$('next').onclick = () => { grab(); tune(ch + 1); };
+$('lucky').onclick = () => { grab(); let r; do r = Math.floor(Math.random() * N); while (r === ch); tune(r); };
+rows.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; grab(); tune(+b.dataset.i); document.querySelector('.tv').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'}); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight'){ grab(); tune(ch + 1); } else if (e.key === 'ArrowLeft'){ grab(); tune(ch - 1); }
+});
+tune(0);
+if (!calm) timer = setInterval(() => { if (!hands && !document.hidden) tune(ch + 1); }, 3800);
+</script>
+<script src="studio-switch.js"></script>
+</body>
+</html>

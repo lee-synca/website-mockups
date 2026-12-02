@@ -19,6 +19,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Fia: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/fia/ |
 | Fia: link-in-bio page | https://mockups.getsynca.com.au/fia/links.html |
 | Harlan & Light Photography: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/harlan-and-light/ |
+| Hudzo Studio: five homepage concepts, 1 to 5 switcher bottom right | https://mockups.getsynca.com.au/hudzo-studio/ |
 | Ikon Music: Ikon Studio (demo) | https://mockups.getsynca.com.au/ikon-music/ |
 | Ikon Music: website homepage, concept A (concept pitch) | https://mockups.getsynca.com.au/ikon-music/website/ |
 | Ikon Music: website homepage, concept A2, revised A in burnt orange and charcoal | https://mockups.getsynca.com.au/ikon-music/website/d/ |

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hudzo Studio | Your website has been booked</title>
+<meta name="description" content="Tick what your website is guilty of and Hudzo Studio will write the ticket. Then see everything we've built: websites, apps, CRMs and AI tools.">
+<link rel="icon" href="hudzo-ball.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@87.5,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D10;--graphite:#1B1F26;--line:#2A3039;--lime:#C6F432;--paper:#F2F4EF;--steel:#8A93A0;--soft:#C9CEC6;--rule:#B9BEB3;--mute:#4A515A;
+  --sans:"Instrument Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-weight:600;font-stretch:76%;letter-spacing:-.03em;line-height:.92}
+h1 em,h2 em{font-style:normal;color:var(--lime)}
+.label{font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:15px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;border:0;background:var(--lime);color:var(--ink);transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:none;color:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}
+
+/* ---------- top ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(18px,3vh,30px)}
+.top svg{height:28px;width:auto;display:block}
+.top nav{display:flex;gap:clamp(16px,2.4vw,30px);align-items:center}
+.top nav a:not(.btn){font-size:15px;color:var(--soft);text-decoration:none}
+.top nav a:not(.btn):hover{color:var(--paper)}
+.top .btn{padding:12px 18px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start;padding-block:clamp(24px,6vh,70px) clamp(64px,9vw,120px)}
+.hero .said{position:sticky;top:40px}
+.hero .label{color:var(--steel)}
+h1{font-size:clamp(52px,8vw,140px);margin:16px 0 0 -.04em}
+.sub{font-size:clamp(18px,1.6vw,23px);color:var(--soft);max-width:30ch;margin-top:clamp(18px,3vh,30px)}
+.hand{margin-top:clamp(22px,4vh,40px);color:var(--lime);display:flex;gap:10px;align-items:center}
+
+/* the notice: a paper ticket, slightly crooked, like it was slapped on */
+.ticket{background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.5;border-radius:4px;rotate:1.2deg;box-shadow:0 40px 80px -30px #000;position:relative;transition:rotate .5s var(--ease)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,var(--ink) 5px,transparent 5.5px) 0 0/16px 10px repeat-x}
+.ticket::before{top:0}.ticket::after{bottom:0;transform:scaleY(-1)}
+.ticket.booked{rotate:-.8deg}
+.ticket > *{padding-inline:clamp(16px,2.4vw,34px)}
+.thead{padding-block:30px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;border-bottom:2px solid var(--ink)}
+.thead b{font:600 clamp(26px,3vw,44px)/.95 var(--sans);font-stretch:76%;letter-spacing:-.02em;grid-column:1/-1}
+.thead span{letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.ticket fieldset{border:0;margin:0;padding-block:8px}
+.ticket legend{float:left;width:100%;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--mute);padding:8px 0 4px}
+.off{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--rule);cursor:pointer;clear:both}
+.off input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:3px;margin:0;display:grid;place-items:center;cursor:pointer;background:#fff}
+.off input::after{content:"✕";font:700 17px/1 var(--sans);opacity:0;transform:scale(1.8) rotate(-12deg);transition:.18s var(--ease)}
+.off input:checked{background:var(--lime)}
+.off input:checked::after{opacity:1;transform:none}
+.off span{font-family:var(--sans);font-size:16.5px;font-weight:500;line-height:1.25}
+.off:has(input:checked) span{text-decoration:line-through;text-decoration-thickness:1.5px}
+.off em{font-style:normal;color:var(--mute);white-space:nowrap}
+.tfoot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:end;padding-block:16px 34px;border-top:2px solid var(--ink)}
+.tfoot .pts{font:600 clamp(54px,6vw,92px)/.8 var(--sans);font-stretch:76%;letter-spacing:-.04em;text-align:right}
+.tfoot .pts small{display:block;font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.stamp{display:inline-block;font:600 clamp(22px,2.4vw,34px)/1 var(--sans);font-stretch:76%;text-transform:uppercase;letter-spacing:.01em;border:3px solid var(--ink);padding:8px 12px 9px;rotate:-4deg;background:var(--lime);transition:scale .3s var(--ease)}
+.stamp.hit{scale:1.12}
+.verdict{font-family:var(--sans);font-size:16px;margin-top:14px;max-width:34ch}
+.tfoot a{grid-column:1/-1;justify-self:start;font-family:var(--sans);font-weight:600;font-size:15px;background:var(--ink);color:var(--lime);padding:14px 20px;border-radius:999px;text-decoration:none}
+.tfoot a:focus-visible,.off input:focus-visible{outline-color:var(--ink)}
+
+/* ---------- sections ---------- */
+section{padding-block:clamp(64px,8vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(26px,3.6vw,48px)}
+.head h2{font-size:clamp(40px,6.2vw,100px);text-wrap:balance}
+.head p{font-size:clamp(17px,1.5vw,21px);color:var(--soft);max-width:44ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:clamp(20px,2.6vw,32px)}
+.filters button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500;color:var(--soft)}
+.filters button[aria-pressed=true]{background:var(--lime);color:var(--ink);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.6vw,38px) clamp(14px,1.6vw,24px)}
+.job{display:grid;gap:10px;align-content:start;text-decoration:none;position:relative}
+.job[hidden]{display:none}
+.job img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%;transition:transform .4s var(--ease),border-color .3s}
+.job:hover img{transform:translateY(-5px);border-color:var(--lime)}
+.job::after{content:"No offences";position:absolute;right:8px;top:8px;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:var(--ink);padding:6px 8px;border-radius:3px;rotate:4deg;opacity:0;transition:opacity .2s}
+.job:hover::after{opacity:1}
+.job .n{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.job h3{font-size:clamp(21px,1.8vw,27px)}
+.job p{font-size:14.5px;color:var(--soft)}
+.chip{font:500 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid var(--line);color:var(--steel);white-space:nowrap}
+.chip.live{color:var(--paper);border-color:var(--steel)}
+.chip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:6px}
+
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.svc a{background:var(--ink);padding:clamp(18px,2vw,28px);display:grid;gap:10px;align-content:start;text-decoration:none;transition:background .3s,color .3s;min-height:190px}
+.svc a:hover{background:var(--lime);color:var(--ink)}
+.svc b{font:600 clamp(24px,2.3vw,36px)/.95 var(--sans);font-stretch:76%;letter-spacing:-.02em}
+.svc span{color:var(--soft);font-size:15px;transition:color .3s}
+.svc a:hover span{color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nums div{background:var(--ink);padding:clamp(24px,4vw,56px) clamp(18px,3vw,44px);display:grid;gap:12px;align-content:start}
+.nums strong{font:600 clamp(52px,7.4vw,124px)/.9 var(--sans);font-stretch:76%;letter-spacing:-.04em;color:var(--lime)}
+.nums span{color:var(--soft);max-width:26ch}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--paper);padding-top:16px;display:grid;gap:10px;align-content:start}
+.steps li::before{content:"Step " counter(s);font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}
+.steps h3{font-size:clamp(26px,2.5vw,38px)}
+.steps p{color:var(--soft);font-size:16px}
+
+.close{background:var(--lime);color:var(--ink);text-align:center}
+.close h2{font-size:clamp(60px,13vw,230px);margin-left:-.03em}
+.close p{font-size:clamp(18px,1.7vw,23px);font-weight:500;max-width:34ch;margin:clamp(14px,2vw,24px) auto 0}
+.close .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.close .btn{background:var(--ink);color:var(--lime)}
+.close .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.close :focus-visible{outline-color:var(--ink)}
+footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--steel)}
+footer a{text-decoration:none}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}.hero .said{position:static}
+  .top nav a:not(.btn){display:none}
+  .head,.nums{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){.grid,.svc,.steps{grid-template-columns:1fr}.svc a{min-height:0}.tfoot{grid-template-columns:1fr}.tfoot .pts{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="top">
+  <div class="top">
+    <a href="#top" aria-label="Hudzo Studio, back to top">
+      <svg viewBox="0 0 540 106.5" role="img" aria-label="Hudzo">
+        <rect width="22" height="106.5" fill="#F2F4EF"/><rect x="66" width="22" height="106.5" fill="#F2F4EF"/>
+        <rect x="22" y="51.25" width="44" height="4" fill="#8A93A0"/><circle cx="52" cy="53.25" r="9.5" fill="#C6F432"/>
+        <g transform="translate(138.5 0)" fill="none" stroke="#F2F4EF" stroke-width="13">
+          <path d="M0,0 V106.5 M0,64 A28,28 0 0 1 56,64 V106.5"/><path d="M85,29.5 V72 A28,28 0 0 0 141,72 M141,29.5 V106.5"/>
+          <circle cx="199" cy="68" r="32"/><path d="M231,0 V106.5"/>
+          <polygon stroke="none" fill="#F2F4EF" points="252,29.5 304,29.5 304,42.5 268,93.5 304,93.5 304,106.5 252,106.5 252,93.5 288,42.5 252,42.5"/>
+          <circle cx="356.5" cy="68" r="32"/>
+        </g>
+      </svg>
+    </a>
+    <nav aria-label="Main"><a href="#work">Clean records</a><a href="#services">Services</a><a href="#deal">The deal</a><a class="btn" href="#start">Settle up</a></nav>
+  </div>
+
+  <header class="hero">
+    <div class="said">
+      <p class="label">Hudzo Studio · department of boring websites</p>
+      <h1>Your website has been <em>booked.</em></h1>
+      <p class="sub">Tick everything it's guilty of. Be honest. We'll write up the ticket.</p>
+      <p class="label hand"><span aria-hidden="true">→</span> Start ticking</p>
+    </div>
+
+    <form class="ticket" id="ticket" onsubmit="return false">
+      <div class="thead">
+        <b>Infringement notice</b>
+        <span>Notice no. <span id="no"></span></span><span id="date"></span>
+        <span>Issued to: the owner of this website</span><span>Officer: Hudzo</span>
+      </div>
+      <fieldset>
+        <legend>Offences. Tick all that apply.</legend>
+        <div id="offs"></div>
+      </fieldset>
+      <div class="tfoot" aria-live="polite">
+        <div><span class="stamp" id="stamp">Clean record</span><p class="verdict" id="verdict"></p></div>
+        <div class="pts"><span id="pts">0</span><small>demerit points</small></div>
+        <a id="settle" href="mailto:hello@hudzo.com.au">Settle this with Hudzo →</a>
+      </div>
+    </form>
+  </header>
+</div>
+
+<main>
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2><span id="count">37</span> builds. <em>Zero offences.</em></h2>
+        <p>Everything here is ours. Concept means we built it uninvited and pitched it. Some people send emails.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter the work"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>How we get you <em>off the hook.</em></h2>
+        <p>Five things we do. Pick one. You'll be back for the other four.</p>
+      </div>
+      <div class="svc">
+        <a href="https://hudzo.com.au/websites"><b>Websites</b><span>Designed around your story, not around somebody's template.</span></a>
+        <a href="https://hudzo.com.au/apps"><b>Apps &amp; CRMs</b><span>Software that fits how you work, so you can stop working around it.</span></a>
+        <a href="https://hudzo.com.au/ai"><b>AI &amp; automation</b><span>The busywork, done before you get to it.</span></a>
+        <a href="https://hudzo.com.au/search"><b>Search &amp; AI search</b><span>Be the name people get when they ask Google or ChatGPT who to call.</span></a>
+        <a href="https://hudzo.com.au/brand"><b>Brand</b><span>A look nobody will mistake for the place next door.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>A clean record <em>pays.</em></h2>
+        <p>Otway Tree Care, measured October 2026. <a href="https://hudzo.com.au/work-otway-tree-care">Read how we got there</a>.</p>
+      </div>
+      <div class="nums">
+        <div><strong>#1</strong><span>on Google Maps for Apollo Bay</span></div>
+        <div><strong>15/20</strong><span>AI answers named the business when asked for a local arborist</span></div>
+        <div><strong>3rd</strong><span>of 12 local competitors across six marketing channels</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deal" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>Here's <em>the deal.</em></h2>
+        <p>Four steps. No discovery workshops, no sticky notes, no 40-page proposal.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>We look you up.</h3><p>Your site, your socials, your reviews and the people you're up against. We learn how you sound before we design a thing.</p></li>
+        <li><h3>We build first.</h3><p>You get a working prototype in a browser, in your voice, with your real content in it.</p></li>
+        <li><h3>You pull it apart.</h3><p>Tell us what's wrong with it. We change it until it's right.</p></li>
+        <li><h3>We launch it and stay.</h3><p>It goes live with a control centre behind it, so you can change things yourself. Or leave that to us.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" id="start">
+    <div class="wrap">
+      <h2>Settle up.</h2>
+      <p>You can't pay this one online. You can only fix it. Send us the site.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hello@hudzo.com.au?subject=Settling%20my%20ticket">hello@hudzo.com.au</a>
+        <a class="btn line" href="tel:+61455587562">0455 587 562</a>
+        <a class="btn line" href="https://www.instagram.com/hudzo.studio/" target="_blank" rel="noopener">@hudzo.studio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="label"><span>© Hudzo Studio</span><span>Not a real fine. A real problem.</span><a href="#top">Back to the top ↑</a></footer>
+
+<script src="studio-work.js"></script>
+<script>
+/* ---------- the notice ---------- */
+const OFF = [
+ ['The headline is "Welcome to our website"', 2],
+ ['A stock photo of strangers shaking hands', 2],
+ ['A slideshow nobody waits for', 1],
+ ['You have to pinch and zoom on a phone', 3],
+ ['The latest news is from 2021', 2],
+ ['It looks the same as your competitor\'s', 3],
+ ['You can\'t change a word without calling someone', 2],
+ ['A "coming soon" page that\'s had a birthday', 3],
+ ['The copyright year in the footer is wrong', 1],
+ ['ChatGPT has never heard of you', 3]
+];
+const VERDICT = [
+ [0,  'Clean record',       'Either you\'re fibbing or you\'re already a client.'],
+ [1,  'Caution issued',     'Fixable in an afternoon. Not by you.'],
+ [6,  'Licence suspended',  'Park it before anyone else sees it.'],
+ [13, 'Unroadworthy',       'Tow it. We\'ll bring the truck.']
+];
+const $ = id => document.getElementById(id);
+$('no').textContent = 'HZ-' + String(Math.floor(Math.random() * 9000) + 1000);
+$('date').textContent = new Date().toLocaleDateString('en-AU', {day:'numeric', month:'short', year:'numeric'});
+$('offs').innerHTML = OFF.map(([t, p], i) => `<label class="off"><input type="checkbox" value="${p}" id="o${i}"><span>${t}</span><em>${p} pt${p > 1 ? 's' : ''}</em></label>`).join('');
+const boxes = [...document.querySelectorAll('.off input')];
+function tally(){
+  const on = boxes.filter(b => b.checked), pts = on.reduce((n, b) => n + +b.value, 0);
+  const v = VERDICT.filter(x => pts >= x[0]).pop();
+  $('pts').textContent = pts;
+  const stamp = $('stamp');
+  if (stamp.textContent !== v[1]){ stamp.textContent = v[1]; stamp.classList.add('hit'); setTimeout(() => stamp.classList.remove('hit'), 220); }
+  $('verdict').textContent = v[2];
+  $('ticket').classList.toggle('booked', pts > 0);
+  const lines = on.map(b => '- ' + b.nextElementSibling.textContent).join('\n');
+  $('settle').href = 'mailto:hello@hudzo.com.au?subject=' + encodeURIComponent(`My website got ${pts} demerit points`) +
+    (lines ? '&body=' + encodeURIComponent(`Guilty of:\n${lines}\n\nMy site: `) : '');
+}
+$('offs').addEventListener('change', tally); tally();
+
+/* ---------- clean records ---------- */
+const grid = $('grid'); $('count').textContent = WORK.length;
+grid.innerHTML = WORK.map(w => {
+  const href = w.page || w.url, tag = href ? 'a' : 'article';
+  return `<${tag} class="job" data-c="${w.c}" data-live="${w.s === 'Live'}"${href ? ` href="${href}"${w.page ? '' : ' target="_blank" rel="noopener"'}` : ''}>
+    <img src="assets/${w.img}.jpg" alt="Screenshot of ${w.n.replace(/&/g,'&amp;')}" loading="lazy">
+    <div class="n"><h3>${w.n.replace(/&/g,'&amp;')}</h3><span class="chip${w.s === 'Live' ? ' live' : ''}">${w.s}</span></div><p>${w.d}</p></${tag}>`;
+}).join('');
+const FILTERS = [['all','Everything'],['music','Music'],['biz','Local business'],['apps','Apps & systems'],['live','Live right now']];
+const fbox = $('filters');
+fbox.innerHTML = FILTERS.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('');
+fbox.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.f;
+  [...grid.children].forEach(r => r.hidden = !(k === 'all' || (k === 'live' ? r.dataset.live === 'true' : r.dataset.c === k)));
+  fbox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+</script>
+<script src="studio-switch.js"></script>
+</body>
+</html>
