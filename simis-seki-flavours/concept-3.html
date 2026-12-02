@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simi's Seki Flavours | Hope you're hungry</title>
+<meta name="description" content="Big island feeds in Werribee. Samoan and Polynesian takeaway and catering: lamb flaps, palusami, oka, panikeke. Shop 3, 167-179 Shaws Road.">
+<meta name="theme-color" content="#f5e61b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#f5e61b; --k:#0d0c0b; --r:#e3262d; --w:#fffdf2; --p:#ff8fb8;
+  --disp:"Bowlby One",Impact,sans-serif; --body:"DM Sans",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace; --script:"Yellowtail",cursive;
+  --pad:clamp(18px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--y);color:var(--k);font:500 17px/1.55 var(--body);overflow-x:clip}
+svg,iframe{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--r);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.88;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.script{font-family:var(--script);text-transform:none;letter-spacing:0}
+.btn{display:inline-block;font:400 17px/1 var(--disp);text-transform:uppercase;text-decoration:none;padding:17px 24px;background:var(--k);color:var(--y);border:3px solid var(--k);border-radius:14px;box-shadow:5px 5px 0 var(--r);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--r)}
+.btn.alt{background:var(--w);color:var(--k)}
+.card{background:var(--w);border:3px solid var(--k);border-radius:22px;box-shadow:8px 8px 0 var(--k)}
+.sticker{display:inline-grid;place-items:center;text-align:center;font:400 15px/1.05 var(--disp);text-transform:uppercase;border:3px solid var(--k);border-radius:99px;padding:12px 18px;background:var(--w)}
+
+.nav{position:sticky;top:0;z-index:40;background:var(--y);border-bottom:3px solid var(--k);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad)}
+.nav .mark{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 18px/1 var(--disp);text-transform:uppercase;white-space:nowrap}
+.nav .mark svg{width:30px;height:30px;color:var(--r)}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:700}
+.nav ul a{text-decoration:none}.nav ul a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.live{font:400 13px/1 var(--disp);text-transform:uppercase;padding:9px 13px;border-radius:99px;border:3px solid var(--k);background:var(--w);white-space:nowrap}
+.live.open{background:#4be07f}
+@media(max-width:820px){.nav ul{display:none}}
+@media(max-width:480px){.nav .mark{font-size:14px}.nav .mark svg{width:22px;height:22px}.live{font-size:11px;padding:7px 9px}}
+
+.hero{position:relative;padding:clamp(40px,7vw,90px) 0 0;overflow:hidden;isolation:isolate}
+.hero .bloom{z-index:-1!important}
+.hero h1{font-size:clamp(64px,17.5vw,300px);position:relative;z-index:1}
+.hero h1 .l{display:block;animation:slam .7s cubic-bezier(.2,1.4,.4,1) both}
+.hero h1 .l:nth-child(2){animation-delay:.1s;color:var(--w);-webkit-text-stroke:3px var(--k);paint-order:stroke fill;text-shadow:7px 7px 0 var(--k)}
+.hero h1 .l:nth-child(3){animation-delay:.2s}
+@keyframes slam{from{opacity:0;transform:translateY(60px) rotate(-3deg)}}
+.hero .bloom{position:absolute;right:-4vw;top:2vw;width:min(40vw,520px);aspect-ratio:1;color:var(--r);animation:spin 40s linear infinite;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .under{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin:34px 0 44px;position:relative;z-index:1}
+.hero .under p{font-size:clamp(19px,2vw,25px);font-weight:700;max-width:30ch;margin:0 0 22px}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px}
+.hero .sticker.big{width:150px;height:150px;font-size:17px;background:var(--r);color:var(--w);transform:rotate(12deg);animation:wob 3s ease-in-out infinite alternate}
+@keyframes wob{to{transform:rotate(4deg) scale(1.05)}}
+@media(max-width:700px){.hero .under{grid-template-columns:1fr}.hero .sticker.big{display:none}.hero .bloom{width:46vw;right:-14vw;top:auto;bottom:70px}}
+.tape{background:var(--k);color:var(--y);overflow:hidden;white-space:nowrap;border-block:3px solid var(--k);transform:rotate(-1.2deg) scale(1.02);margin-top:10px}
+.tape div{display:inline-block;padding:13px 0;font:400 clamp(18px,2.4vw,30px)/1 var(--disp);text-transform:uppercase;animation:run 34s linear infinite}
+.tape b{color:var(--r);margin:0 .6em;font-weight:400}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:clamp(70px,10vw,130px) 0}
+.h2{font-size:clamp(44px,8.6vw,130px)}
+.h2 .script{color:var(--r);font-size:.72em;display:inline-block;transform:rotate(-4deg)}
+
+/* hunger meter */
+.meter{display:grid;grid-template-columns:1.15fr minmax(280px,400px);gap:clamp(28px,5vw,70px);align-items:start;margin-top:46px}
+.dial{padding:clamp(22px,3vw,40px)}
+.dial .q{font:700 15px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.dial .lvl{font:400 clamp(44px,7.4vw,104px)/.9 var(--disp);text-transform:uppercase;margin:16px 0 14px;min-height:1.8em;transition:color .2s}
+.dial .say{font-size:19px;max-width:38ch;min-height:4.6em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;border-radius:99px;border:3px solid var(--k);background:linear-gradient(90deg,var(--r) var(--fill,50%),var(--w) var(--fill,50%));margin:18px 0 10px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:54px;height:54px;border-radius:50%;background:var(--y);border:3px solid var(--k);box-shadow:3px 3px 0 var(--k)}
+input[type=range]::-moz-range-thumb{width:48px;height:48px;border-radius:50%;background:var(--y);border:3px solid var(--k);box-shadow:3px 3px 0 var(--k)}
+.ticks{display:flex;justify-content:space-between;font:400 12px/1 var(--disp);text-transform:uppercase}
+.docket{background:var(--w);font-family:var(--mono);font-size:15px;padding:26px 24px 34px;transform:rotate(2deg);box-shadow:10px 12px 0 #0d0c0b33;
+  --z:linear-gradient(135deg,#0000 6px,#000 0) 0 100%/12px 12px repeat-x,linear-gradient(225deg,#0000 6px,#000 0) 0 100%/12px 12px repeat-x;
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 11px) no-repeat,var(--z);mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 11px) no-repeat,var(--z)}
+.docket h3{font-size:22px;text-align:center}
+.docket .sub{text-align:center;font-size:12px;border-bottom:2px dashed var(--k);padding-bottom:14px;margin-bottom:14px}
+.docket ul{list-style:none;margin:0;padding:0;min-height:170px}
+.docket li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;animation:print .3s both}
+.docket li span:last-child{white-space:nowrap}
+@keyframes print{from{opacity:0;transform:translateY(-8px)}}
+.docket .tot{border-top:2px dashed var(--k);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-weight:500}
+.docket .thx{text-align:center;margin-top:16px;font-size:13px}
+@media(max-width:860px){.meter{grid-template-columns:1fr}.docket{max-width:400px}}
+
+/* menu board */
+.board{background:var(--k);color:var(--w)}
+.board .h2{color:var(--y)}
+.board .lead{max-width:46ch;color:#cfc9b8;margin:20px 0 46px}
+.board .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.board h3{background:var(--y);color:var(--k);font-size:19px;padding:10px 14px;display:inline-block;transform:rotate(-1.5deg);margin-bottom:14px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{padding:9px 0;border-bottom:2px solid #2a2824;font:400 21px/1.1 var(--disp);text-transform:uppercase}
+.board li small{display:block;font:400 14px/1.3 var(--body);text-transform:none;color:#a8a294;margin-top:3px}
+
+/* story strip */
+.story{background:var(--r);color:var(--w);border-block:3px solid var(--k)}
+.story .grid{display:grid;grid-template-columns:1.3fr minmax(260px,340px);gap:clamp(30px,6vw,80px);align-items:center}
+.story .h2 .script{color:var(--y)}
+.story p{font-size:20px;max-width:44ch}
+.story .quote{font:400 clamp(22px,2.6vw,32px)/1.15 var(--disp);text-transform:uppercase;color:var(--y);margin:26px 0 6px}
+.story small{opacity:.85}
+.phone{background:var(--k);border-radius:30px;padding:12px;transform:rotate(3deg);box-shadow:10px 10px 0 var(--y)}
+.phone iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:20px;background:#111}
+@media(max-width:860px){.story .grid{grid-template-columns:1fr}.phone{max-width:320px}}
+
+.love .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.love .card{padding:26px}
+.love .card:nth-child(1){transform:rotate(-1.5deg)}.love .card:nth-child(2){transform:rotate(1deg);background:var(--p)}.love .card:nth-child(3){transform:rotate(-.6deg)}
+.love h3{font-size:26px;margin-bottom:10px}
+.love .row{margin-top:36px}
+@media(max-width:860px){.love .cols{grid-template-columns:1fr}}
+
+.aiga{background:var(--k);color:var(--y);text-align:center}
+.aiga .h2{font-size:clamp(50px,12vw,190px)}
+.aiga p{color:var(--w);font-size:20px;max-width:44ch;margin:24px auto 30px}
+.aiga .btn{background:var(--y);color:var(--k);border-color:var(--y)}
+.aiga .btn.alt{background:transparent;color:var(--y)}
+.aiga .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+.visit .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(26px,5vw,60px);margin-top:44px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none}
+.days li{border:3px solid var(--k);border-radius:16px;padding:14px;background:var(--w);font:400 16px/1.1 var(--disp);text-transform:uppercase}
+.days li small{display:block;font:500 14px var(--mono);text-transform:none;margin-top:8px}
+.days .shut{background:transparent;opacity:.55}
+.days .today{background:var(--r);color:var(--w);transform:rotate(-3deg) scale(1.05);box-shadow:5px 5px 0 var(--k)}
+.addr{font:400 clamp(24px,3vw,38px)/1 var(--disp);text-transform:uppercase;margin-bottom:8px}
+.map{overflow:hidden;min-height:400px}
+.map iframe{width:100%;height:100%;min-height:400px;border:0}
+@media(max-width:860px){.visit .grid{grid-template-columns:1fr}}
+
+footer{background:var(--k);color:var(--w);padding:40px 0 90px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .big{font:400 clamp(34px,6vw,80px)/1 var(--disp);color:var(--y);text-transform:uppercase}
+footer nav{display:flex;gap:20px;font-weight:700}
+footer small{display:block;color:#a8a294;margin-top:8px}
+.pop{opacity:0;transform:translateY(30px) rotate(-1deg);transition:opacity .6s,transform .6s cubic-bezier(.2,1.3,.4,1)}.pop.in{opacity:1;transform:none}
+.love .card.pop.in:nth-child(1){transform:rotate(-1.5deg)}.love .card.pop.in:nth-child(2){transform:rotate(1deg)}.love .card.pop.in:nth-child(3){transform:rotate(-.6deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pop{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hib" viewBox="-110 -110 220 220">
+    <g fill="currentColor" stroke="#0d0c0b" stroke-width="4"><path id="pet" d="M0 0C-34-20-58-52-40-84C-24-108 24-108 40-84C58-52 34-20 0 0Z"/><use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/></g>
+    <path d="M0 0C26 22 44 40 62 70" stroke="#0d0c0b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 0C26 22 44 40 62 70" stroke="#fffdf2" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#f5e61b" stroke="#0d0c0b" stroke-width="2.5"><circle cx="62" cy="70" r="7"/><circle cx="49" cy="75" r="5"/><circle cx="69" cy="57" r="5"/></g>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <a class="mark" href="#top"><svg><use href="#hib"/></svg>Simi's Seki Flavours</a>
+  <ul><li><a href="#hungry">How hungry?</a></li><li><a href="#board">Menu</a></li><li><a href="#story">Story</a></li><li><a href="#visit">Find us</a></li></ul>
+  <span class="live" data-status>Checking</span>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+  <svg class="bloom" aria-hidden="true"><use href="#hib"/></svg>
+  <div class="wrap">
+    <h1><span class="l">Hope</span><span class="l">you're</span><span class="l">hungry.</span></h1>
+    <div class="under">
+      <div>
+        <p>Proper island food in Werribee. Hot, fresh, and served in portions that have ended diets.</p>
+        <div class="row"><a class="btn" href="#hungry">How hungry are you?</a><a class="btn alt" href="#visit">Find the shop</a></div>
+      </div>
+      <span class="sticker big" aria-hidden="true">Polynesian<br>takeaway<br>&amp; catering</span>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true"><div id="tape"></div></div>
+</section>
+
+<section id="hungry">
+  <div class="wrap">
+    <h2 class="h2 pop">Be honest. <span class="script">How hungry?</span></h2>
+    <div class="meter">
+      <div class="card dial pop">
+        <label class="q" for="hunger">Slide to your level</label>
+        <div class="lvl" id="lvl" aria-live="polite"></div>
+        <p class="say" id="say"></p>
+        <input type="range" id="hunger" min="0" max="4" step="1" value="2">
+        <div class="ticks" aria-hidden="true"><span>Peckish</span><span>Whole aiga</span></div>
+      </div>
+      <div class="docket pop" aria-live="polite">
+        <h3>Simi's Seki Flavours</h3>
+        <div class="sub">Shop 3, Shaws Rd, Werribee<br>** suggested order **</div>
+        <ul id="lines"></ul>
+        <div class="tot"><span>REGRETS</span><span>0</span></div>
+        <div class="thx" id="thx"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board" id="board">
+  <div class="wrap">
+    <h2 class="h2 pop">On the board</h2>
+    <p class="lead pop">Cooked fresh that day, so the hot bar changes. If your favourite is there, don't wait. It won't be for long.</p>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap grid">
+    <div class="pop">
+      <h2 class="h2">Who's <span class="script">Simi?</span></h2>
+      <p style="margin-top:26px">Simi is Vae's dad. He taught Vae to cook back in Samoa, fishing with him most nights and eating the catch fresh. So when Vae opened his own shop, his father's name went over the door.</p>
+      <p>These days Vae's wife Stacey and their daughters are behind the counter with him. It's a family feeding families.</p>
+      <p class="quote">"We don't really have rich in money, but we rich in love."</p>
+      <small>Vae, speaking to On This Plate Stories</small>
+    </div>
+    <div class="phone pop"><iframe loading="lazy" title="Vae's story, filmed by On This Plate Stories" src="https://www.instagram.com/reel/DdQmqjjBpYJ/embed/" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section class="love">
+  <div class="wrap">
+    <h2 class="h2 pop">The people <span class="script">have spoken</span></h2>
+    <div class="cols">
+      <div class="card pop"><h3>Lamb flaps</h3><p>The mamoe is the dish regulars tell their mates about. Get there before it's gone.</p></div>
+      <div class="card pop"><h3>Big serves</h3><p>Nobody has ever left here hungry. The choice packs are a serious amount of food.</p></div>
+      <div class="card pop"><h3>Good people</h3><p>Clean shop, homemade taste, and a family who are happy to see you walk in.</p></div>
+    </div>
+    <div class="row pop"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Simi%27s+Seki+Flavours+Werribee" target="_blank" rel="noopener">Read the Google reviews</a></div>
+  </div>
+</section>
+
+<section class="aiga" id="aiga">
+  <div class="wrap">
+    <h2 class="h2 pop">Big day?<br>Big trays.</h2>
+    <p class="pop">We cater birthdays, to'ona'i, church functions, club nights and work lunches. Tell us the headcount and we'll handle the feed.</p>
+    <div class="row pop"><a class="btn" href="https://www.instagram.com/simis.seki.flavours/" target="_blank" rel="noopener">DM us on Instagram</a><a class="btn alt" href="https://www.tiktok.com/@simis.seki.flavours" target="_blank" rel="noopener">or TikTok</a></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2 class="h2 pop">Swing by. <span class="script" data-status-word>We're open.</span></h2>
+    <div class="grid">
+      <div class="pop">
+        <p class="addr">Shop 3, 167-179 Shaws Road</p>
+        <p>Werribee VIC 3030, in the IGA strip. Look for the neon.</p>
+        <ul class="days" id="days"></ul>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Simi%27s+Seki+Flavours+3%2F167-179+Shaws+Rd+Werribee+VIC+3030" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="card map pop"><iframe loading="lazy" title="Map showing Simi's Seki Flavours in Werribee" src="https://www.google.com/maps?q=Simi%27s+Seki+Flavours+3%2F167-179+Shaws+Rd+Werribee+VIC+3030&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="big">Seki a!</div><small>&copy; <span id="yr"></span> Simi's Seki Flavours. Polynesian Takeaway &amp; Catering, Werribee.</small></div>
+    <nav aria-label="Social"><a href="https://www.instagram.com/simis.seki.flavours/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@simis.seki.flavours" target="_blank" rel="noopener">TikTok</a><a href="#top">Top</a></nav>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT HERE. Hours, menu and the hunger meter suggestions.
+   ===================================================================== */
+// Opening hours, 24h time, Sunday first. null = closed.
+var HOURS = [["Sunday",9,16],["Monday",null],["Tuesday",null],["Wednesday",9,17],["Thursday",9,17],["Friday",9,17],["Saturday",9,17]];
+// [name, plain English]
+var MENU = {
+  "Hot bar": [["Mamoe","BBQ lamb flaps"],["Povi masima","Salted beef brisket"],["Pork belly",""],["Turkey tails",""],["Ulu pua'a","Pork"],["Fish in gravy",""]],
+  "Coconut cream": [["Lu'au / Palusami","Taro leaves and coconut cream"],["Lu'au with meat",""],["Fai'ai elegi","Mackerel in coconut cream"],["Supo povi","Beef and vegetable soup"]],
+  "Sides": [["Kalo saka","Boiled taro"],["Kalo kao","Baked taro"],["Fa'i","Green banana"],["Potato salad",""],["Crab salad",""]],
+  "Cabinet": [["Oka","Raw fish"],["Panikeke","Round pancakes"],["Lamb buns",""],["Pies",""],["Dessert tubs",""]]
+};
+// Hunger meter: [level name, what we say, suggested order, sign-off]
+var LEVELS = [
+  ["Peckish", "Just passing through. A little something for the drive home.", ["Panikeke","A pie"], "See you tomorrow for a real feed."],
+  ["Lunch break", "You've got half an hour and a job to get back to.", ["Oka","Potato salad","Lamb bun"], "Back to work. Sorry."],
+  ["Proper hungry", "Now we're talking. Grab a choice pack and fill every corner.", ["Mamoe","Lu'au / Palusami","Povi masima","Kalo saka"], "Good choices all round."],
+  ["Big back", "Skipped breakfast for this. Respect.", ["Mamoe","Pork belly","Turkey tails","Lu'au with meat","Fa'i","Panikeke","Dessert tub"], "Cancel your afternoon."],
+  ["Whole aiga", "This is a catering job, uso. Send us a message and we'll sort the trays.", ["Trays of everything","Oka by the bowl","Panikeke by the dozen","Nana's approval"], "Message us on Instagram."]
+];
+/* ============================ end of edit block ===================== */
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function melb(){var p={};new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {d:HOURS.findIndex(function(h){return h[0]===p.weekday}),t:(+p.hour%24)+(+p.minute)/60}}
+  function fmt(h){var m=Math.round((h%1)*60);return ((Math.floor(h)+11)%12+1)+(m?":"+("0"+m).slice(-2):"")+(h<12?"am":"pm")}
+  function paint(){
+    var n=melb(),h=HOURS[n.d],open=h[1]!=null&&n.t>=h[1]&&n.t<h[2],text="Closed",word="See you soon.";
+    if(open){text="Open till "+fmt(h[2]);word="We're open."}
+    else for(var i=0;i<8;i++){var x=HOURS[(n.d+i)%7];if(x[1]!=null&&(i>0||n.t<x[1])){var w=i===0?"today":i===1?"tomorrow":x[0];text="Opens "+w+" "+fmt(x[1]);word="Back "+(i===0?"at "+fmt(x[1]):w)+".";break}}
+    var el=$("[data-status]");el.classList.toggle("open",open);el.textContent=text;$("[data-status-word]").textContent=word;
+    $("#days").innerHTML=[1,2,3,4,5,6,0].map(function(i){var h=HOURS[i];return '<li class="'+(i===n.d?"today ":"")+(h[1]==null?"shut":"")+'">'+h[0].slice(0,3)+'<small>'+(h[1]==null?"Closed":fmt(h[1])+" - "+fmt(h[2]))+'</small></li>'}).join("");
+  }
+  paint();setInterval(paint,60000);
+
+  var names=[];Object.keys(MENU).forEach(function(g){MENU[g].forEach(function(d){names.push(d[0])})});
+  var t=names.map(function(n){return n+"<b>✺</b>"}).join("");$("#tape").innerHTML=t+t;
+  $("#cols").innerHTML=Object.keys(MENU).map(function(g){return '<div class="pop"><h3>'+g+'</h3><ul>'+MENU[g].map(function(d){return '<li>'+d[0]+(d[1]?'<small>'+d[1]+'</small>':'')+'</li>'}).join("")+'</ul></div>'}).join("");
+
+  var r=$("#hunger");
+  function level(){
+    var i=+r.value,L=LEVELS[i];
+    r.style.setProperty("--fill",(i/4*100)+"%");
+    $("#lvl").textContent=L[0];$("#lvl").style.color=i>2?"var(--r)":"";
+    $("#say").textContent=L[1];
+    $("#lines").innerHTML=L[2].map(function(x,k){return '<li style="animation-delay:'+k*60+'ms"><span>1 x '+x+'</span><span>yes</span></li>'}).join("");
+    $("#thx").textContent=L[3];
+  }
+  r.addEventListener("input",level);level();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll(".pop").forEach(function(el){io.observe(el)});
+  $("#yr").textContent=new Date().getFullYear();
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>

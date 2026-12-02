@@ -39,6 +39,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Powerhouse Socials | https://mockups.getsynca.com.au/powerhouse-socials/ |
 | Redeemer Visuals | https://mockups.getsynca.com.au/redeemer-visuals/ |
 | Revus: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/revus/ |
+| Simi's Seki Flavours: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/simis-seki-flavours/ |
 | Stan Walker: Kāinga (concept pitch) | https://mockups.getsynca.com.au/stan-walker/ |
 | Tausami Time: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tausami-time/ |
 | Tee-Lish Brownies: three homepage concepts, A/B/C switcher bottom left (concept pitch) | https://mockups.getsynca.com.au/tee-lish-brownies/ |

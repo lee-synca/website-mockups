@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simi's Seki Flavours | From the water to Werribee</title>
+<meta name="description" content="A Samoan family takeaway in Werribee, named after the father who taught Vae to cook. Oka i'a, palusami, lamb flaps and catering. Shop 3, 167-179 Shaws Road.">
+<meta name="theme-color" content="#f4ead8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ead8; --paper2:#eadcc2; --bark:#34200f; --soil:#6b4a2c; --ochre:#b9772f; --red:#c8322b; --yellow:#f5e61b; --deep:#07131f;
+  --serif:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,sans-serif; --hand:"Caveat",cursive;
+  --pad:clamp(22px,6vw,90px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--bark);font:400 18px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+svg,iframe{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--red)}
+p{margin:0 0 1em;text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.hand{font-family:var(--hand);font-weight:700;font-size:1.55em;line-height:1.05;color:var(--red)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--soil);display:block;margin-bottom:22px}
+.btn{display:inline-block;padding:15px 26px;border-radius:99px;background:var(--bark);color:var(--paper);text-decoration:none;font-weight:700;transition:background .25s,transform .25s}
+.btn:hover{background:var(--red);transform:translateY(-2px)}
+.btn.line{background:transparent;color:var(--bark);box-shadow:inset 0 0 0 2px var(--bark)}
+.btn.line:hover{background:var(--bark);color:var(--paper)}
+/* siapo (tapa cloth) band built from triangles and bars */
+.siapo{height:44px;background:
+  linear-gradient(var(--bark),var(--bark)) 0 0/100% 4px no-repeat,
+  linear-gradient(var(--bark),var(--bark)) 0 100%/100% 4px no-repeat,
+  conic-gradient(from 135deg at 50% 0,var(--bark) 90deg,transparent 0) 0 8px/36px 14px repeat-x,
+  conic-gradient(from -45deg at 50% 100%,var(--ochre) 90deg,transparent 0) 18px 22px/36px 14px repeat-x,
+  var(--paper2)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--pad);mix-blend-mode:normal;transition:background .3s,color .3s}
+.nav.solid{background:#f4ead8ee;backdrop-filter:blur(8px)}
+.nav .mark{font:italic 600 22px/1 var(--serif);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav .mark svg{width:26px;height:26px;color:var(--red)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:700;font-size:15px}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding:7px 13px;border-radius:99px;background:var(--bark);color:var(--paper);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#9a8c7c}.pill.open i{background:#6fe08f}
+@media(max-width:860px){.nav ul{display:none}}
+
+.hero{min-height:100svh;display:grid;align-content:center;padding:130px 0 70px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(58px,12vw,190px);max-width:9ch}
+.hero .lede{font-size:clamp(19px,2vw,24px);max-width:36ch;margin:34px 0 34px;color:var(--soil)}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.hero .bloom{position:absolute;right:-6vw;bottom:-10vw;width:min(52vw,620px);aspect-ratio:1;color:var(--red);animation:turn 80s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.hero .note{position:absolute;right:calc(var(--pad) + 4vw);top:22%;transform:rotate(6deg);max-width:9em;text-align:center}
+.in-up{animation:up 1s cubic-bezier(.2,.8,.2,1) both}.in-up.b{animation-delay:.15s}.in-up.c{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(36px)}}
+@media(max-width:760px){.hero .note{display:none}.hero .bloom{opacity:.85;width:70vw;right:-22vw;bottom:-18vw}}
+
+/* the night fishing scene: scroll drives the clock from 8pm to 2am */
+.night{height:360vh;position:relative;background:var(--deep)}
+.scene{position:sticky;top:0;height:100vh;overflow:hidden;color:#f4ead8;background:linear-gradient(#050d18,#0b2238 62%,#06121d 62%)}
+.dusk{position:absolute;inset:0;background:linear-gradient(#2b2a55,#b8534a 45%,#f0a35a 62%,#3a2433 62%,#120d1c);opacity:var(--dusk,1)}
+.stars{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;opacity:var(--stars,0)}
+.moon{position:absolute;width:clamp(60px,9vw,120px);aspect-ratio:1;border-radius:50%;background:#fbf3d6;box-shadow:0 0 60px #fbf3d688,0 0 160px #fbf3d644;left:var(--mx,10%);top:var(--my,50%);translate:-50% -50%}
+.sea{position:absolute;left:0;right:0;top:62%;bottom:0;overflow:hidden}
+.sea svg{position:absolute;left:0;width:200%;max-width:none;height:60px;color:#ffffff14;animation:drift 16s linear infinite}
+.sea svg:nth-child(2){top:22%;animation-duration:24s;animation-direction:reverse;color:#ffffff0d}
+.sea svg:nth-child(3){top:50%;animation-duration:20s;color:#ffffff0a}
+@keyframes drift{to{transform:translateX(-50%)}}
+.glint{position:absolute;top:0;left:var(--mx,10%);width:14vw;height:100%;translate:-50% 0;background:linear-gradient(#fbf3d655,transparent 75%);filter:blur(14px);opacity:var(--stars,0)}
+.lamp{position:absolute;left:22%;top:calc(62% - 26px);width:10px;height:10px;border-radius:50%;background:#ffd27a;box-shadow:0 0 18px 6px #ffb84d,0 0 70px 20px #ffb84d55;animation:bob 4s ease-in-out infinite alternate}
+.lamp::after{content:"";position:absolute;left:-1px;top:14px;width:12px;height:70px;background:linear-gradient(#ffb84d88,transparent);filter:blur(5px)}
+.lamp.two{left:27%;scale:.7;animation-delay:-2s}.lamp.three{left:18%;scale:.55;animation-delay:-1s}
+@keyframes bob{to{transform:translateY(5px)}}
+.clock{position:absolute;right:var(--pad);top:90px;text-align:right;font:400 clamp(44px,8vw,110px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.clock small{display:block;font:700 13px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:10px}
+.beats{position:absolute;left:var(--pad);right:var(--pad);bottom:9vh;max-width:620px}
+.beat{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.beat.on{opacity:1;transform:none}
+.beat h2{font-size:clamp(34px,5.4vw,72px);margin-bottom:16px}
+.beat h2 em{color:#ffb84d}
+.beat p{font-size:clamp(17px,1.6vw,20px);margin:0;color:#e9dcc6}
+.night .cue{position:absolute;left:var(--pad);top:96px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+@media(prefers-reduced-motion:reduce){.sea svg,.lamp,.hero .bloom{animation:none}.in-up{animation:none}}
+
+section.pad{padding:clamp(80px,12vw,160px) 0}
+.letter{background:var(--paper2);position:relative}
+.letter .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.letter blockquote{margin:0;font:italic 400 clamp(34px,5.2vw,72px)/1.05 var(--serif);letter-spacing:-.02em}
+.letter blockquote::before{content:"\201C";display:block;font-size:2.2em;line-height:.6;color:var(--red)}
+.letter cite{display:block;font:500 15px var(--body);color:var(--soil);margin-top:22px;font-style:normal}
+.letter h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:18px}
+.letter .sig{margin-top:16px;display:block;transform:rotate(-3deg);transform-origin:left}
+@media(max-width:820px){.letter .grid{grid-template-columns:1fr}}
+
+.oka .grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.oka h2{font-size:clamp(64px,11vw,170px)}
+.oka .lede{font-size:clamp(19px,2vw,24px);max-width:34ch;color:var(--soil);margin:20px 0 30px}
+.oka ul{list-style:none;padding:0;margin:0;columns:2;column-gap:30px;max-width:560px}
+.oka li{padding:12px 0;border-top:1px solid #34200f33;break-inside:avoid;font-weight:700}
+.oka li small{display:block;font-weight:400;color:var(--soil)}
+.frame{background:#fff;padding:12px 12px 6px;box-shadow:0 30px 60px #34200f33;transform:rotate(-3deg)}
+.frame iframe{width:100%;aspect-ratio:9/16;border:0;background:#111}
+.frame p{font:700 22px var(--hand);text-align:center;margin:6px 0 4px;color:var(--soil)}
+@media(max-width:820px){.oka .grid{grid-template-columns:1fr}.frame{max-width:340px;order:2}.oka ul{columns:1}}
+
+.menu{background:var(--bark);color:var(--paper)}
+.menu .kicker{color:var(--ochre)}
+.menu h2{font-size:clamp(44px,7vw,104px);margin-bottom:14px}
+.menu h2 em{color:var(--yellow)}
+.menu .intro{max-width:46ch;color:#d9c8ad;margin-bottom:56px}
+.menu .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:20px clamp(30px,6vw,90px)}
+.menu h3{font:italic 400 28px var(--serif);color:var(--ochre);margin:22px 0 8px}
+.menu dl{margin:0}
+.menu .item{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dotted #f4ead844}
+.menu dt{font:400 23px/1.2 var(--serif)}
+.menu dd{margin:0 0 0 auto;text-align:right;color:#d9c8ad;font-size:15px}
+@media(max-width:760px){.menu .cols{grid-template-columns:1fr}}
+
+.aiga{text-align:center}
+.aiga h2{font-size:clamp(44px,8vw,120px);max-width:12ch;margin:0 auto 26px}
+.aiga p{max-width:48ch;margin:0 auto 30px;color:var(--soil);font-size:20px}
+.aiga .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.visit{background:var(--paper2)}
+.visit .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,70px);margin-top:44px}
+.visit h2{font-size:clamp(44px,7vw,104px)}
+.visit address{font:400 clamp(24px,2.6vw,34px)/1.2 var(--serif);font-style:normal;margin-bottom:26px}
+.visit address small{display:block;font:400 17px var(--body);color:var(--soil);margin-top:6px}
+.hours{list-style:none;padding:0;margin:0 0 30px}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #34200f2e}
+.hours .today{font-weight:700;color:var(--red)}
+.hours .today span:first-child::after{content:" today";font:700 22px var(--hand);margin-left:6px}
+.hours .shut span:last-child{color:#8a7560}
+.map{border-radius:6px;overflow:hidden;min-height:420px;box-shadow:0 20px 50px #34200f22}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.35) saturate(.8)}
+@media(max-width:820px){.visit .grid{grid-template-columns:1fr}}
+
+footer{padding:46px 0 90px;text-align:center}
+footer .big{font:italic 400 clamp(46px,8vw,110px)/1 var(--serif);color:var(--red)}
+footer nav{display:flex;gap:22px;justify-content:center;font-weight:700;margin:20px 0 10px}
+footer small{color:var(--soil)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hib" viewBox="-110 -110 220 220">
+    <g fill="currentColor"><path id="pet" d="M0 0C-34-20-58-52-40-84C-24-108 24-108 40-84C58-52 34-20 0 0Z"/><use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/></g>
+    <g stroke="#34200f" stroke-width="2" fill="none" opacity=".45"><path id="vein" d="M0-8C-4-34 4-56 0-86M0-30C-10-44-18-56-24-70M0-30C10-44 18-56 24-70"/><use href="#vein" transform="rotate(72)"/><use href="#vein" transform="rotate(144)"/><use href="#vein" transform="rotate(216)"/><use href="#vein" transform="rotate(288)"/></g>
+    <path d="M0 0C26 22 44 40 62 70" stroke="#f4ead8" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#f5e61b"><circle cx="62" cy="70" r="6"/><circle cx="50" cy="74" r="4.5"/><circle cx="68" cy="58" r="4.5"/></g>
+  </symbol>
+  <symbol id="wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 30q75-40 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top"><svg><use href="#hib"/></svg>Simi's Seki Flavours</a>
+  <ul><li><a href="#night">The story</a></li><li><a href="#menu">The food</a></li><li><a href="#aiga">Catering</a></li><li><a href="#visit">Visit</a></li></ul>
+  <span class="pill" data-status><i></i><span>Checking hours</span></span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="bloom" aria-hidden="true"><use href="#hib"/></svg>
+  <div class="wrap">
+    <span class="kicker in-up">Polynesian takeaway &amp; catering, Werribee</span>
+    <h1 class="in-up b">Named after my <em>old man.</em></h1>
+    <p class="lede in-up c">Simi taught his sons to fish, and to feed people properly. His name is over our door, and his cooking is behind the counter.</p>
+    <div class="row in-up c"><a class="btn" href="#night">Read the story</a><a class="btn line" href="#menu">See the food</a></div>
+  </div>
+  <p class="hand note" aria-hidden="true">Afio mai, welcome in</p>
+</section>
+<div class="siapo" aria-hidden="true"></div>
+
+<section class="night" id="night" aria-label="Where it started: night fishing in Samoa">
+  <div class="scene">
+    <div class="dusk"></div>
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+    <div class="sea"><div class="glint"></div><svg><use href="#wave"/></svg><svg><use href="#wave"/></svg><svg><use href="#wave"/></svg></div>
+    <i class="lamp"></i><i class="lamp two"></i><i class="lamp three"></i>
+    <span class="cue">Samoa. Keep scrolling.</span>
+    <div class="clock"><span id="clock">8:00pm</span><small id="clocknote">Walking to the water</small></div>
+    <div class="beats">
+      <div class="beat on"><h2>Every night, <em>to the water.</em></h2><p>Vae grew up in Samoa. Around eight each evening he walked down to the sea with his father Simi and his brother, lamps in hand. The ocean and the land were what the family lived on.</p></div>
+      <div class="beat"><h2>Catch it. <em>Cook it.</em></h2><p>Whatever they caught was cleaned on the spot. Skin off, rinsed in salt water, eaten fresh. Nobody wrote anything down. You learned by watching Dad's hands.</p></div>
+      <div class="beat"><h2>Home by <em>two.</em></h2><p>They would get back in the small hours, tired and fed. Years later and an ocean away, that taste is the one Vae cooks from every morning in Werribee.</p></div>
+    </div>
+  </div>
+</section>
+<div class="siapo" aria-hidden="true"></div>
+
+<section class="letter pad">
+  <div class="wrap grid">
+    <blockquote class="rv">We don't really have rich in money, but we rich in love.<cite>Vae, speaking to On This Plate Stories</cite></blockquote>
+    <div class="rv">
+      <span class="kicker">The name on the door</span>
+      <h2>A thank you, in neon and paint.</h2>
+      <p>When Vae opened his own shop there was only one name he would put on it. He told his father in person, standing in the shop, why it had to be Simi's. His dad cried, and Vae counts that among his best days.</p>
+      <p>For years Vae's work kept him away most of the year, until his daughter asked when he was going to start staying home. Now he does. His wife Stacey and their girls work beside him, and thanks are given before every meal.</p>
+      <span class="hand sig">Fa'afetai, Dad.</span>
+    </div>
+  </div>
+</section>
+
+<section class="oka pad">
+  <div class="wrap grid">
+    <div class="frame rv">
+      <iframe loading="lazy" title="Vae making oka i'a, filmed by On This Plate Stories" src="https://www.instagram.com/reel/DdF26CATh-e/embed/" allowfullscreen></iframe>
+      <p>Film: On This Plate Stories</p>
+    </div>
+    <div class="rv">
+      <span class="kicker">The dish his father taught him</span>
+      <h2>Oka <em>i'a</em></h2>
+      <p class="lede">Raw fish the Samoan way. There is no recipe to give you. Vae makes it by feel, and it tastes the way it did at home.</p>
+      <ul>
+        <li>Fresh fish<small>cut by hand</small></li>
+        <li>Salt and lemon<small>to cure</small></li>
+        <li>Tomato and cucumber<small>for crunch</small></li>
+        <li>Spring onion and cream<small>to finish</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="menu pad" id="menu">
+  <div class="wrap">
+    <span class="kicker">What's cooking</span>
+    <h2 class="rv">Island food, <em>made today.</em></h2>
+    <p class="intro rv">The hot bar changes with the day and what's good. Choose a few, we pile them in, you go home happy. Servings are island sized.</p>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="aiga pad" id="aiga">
+  <div class="wrap">
+    <span class="kicker rv">Catering</span>
+    <h2 class="rv">Let us feed your <em>aiga.</em></h2>
+    <p class="rv">Birthdays, to'ona'i, church functions, club nights and work lunches. Tell us how many are coming and we will look after the rest.</p>
+    <div class="row rv"><a class="btn" href="https://www.instagram.com/simis.seki.flavours/" target="_blank" rel="noopener">Message us on Instagram</a><a class="btn line" href="https://www.tiktok.com/@simis.seki.flavours" target="_blank" rel="noopener">Find us on TikTok</a></div>
+  </div>
+</section>
+
+<div class="siapo" aria-hidden="true"></div>
+<section class="visit pad" id="visit">
+  <div class="wrap">
+    <span class="kicker">Come and eat</span>
+    <h2 class="rv">The door's <em data-status-word>open.</em></h2>
+    <div class="grid">
+      <div class="rv">
+        <address>Shop 3, 167-179 Shaws Road<small>Werribee VIC 3030, in the IGA strip</small></address>
+        <ul class="hours" id="hours"></ul>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Simi%27s+Seki+Flavours+3%2F167-179+Shaws+Rd+Werribee+VIC+3030" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="map rv"><iframe loading="lazy" title="Map showing Simi's Seki Flavours in Werribee" src="https://www.google.com/maps?q=Simi%27s+Seki+Flavours+3%2F167-179+Shaws+Rd+Werribee+VIC+3030&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Fa'afetai lava.</div>
+    <nav aria-label="Social"><a href="https://www.instagram.com/simis.seki.flavours/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@simis.seki.flavours" target="_blank" rel="noopener">TikTok</a><a href="#top">Back to top</a></nav>
+    <small>&copy; <span id="yr"></span> Simi's Seki Flavours. Polynesian Takeaway &amp; Catering.</small>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT HERE. Hours and menu are the only things that need upkeep.
+   ===================================================================== */
+// Opening hours, 24h time, Sunday first. null = closed.
+var HOURS = [["Sunday",9,16],["Monday",null],["Tuesday",null],["Wednesday",9,17],["Thursday",9,17],["Friday",9,17],["Saturday",9,17]];
+// [name, plain English]
+var MENU = {
+  "From the hot bar": [["Mamoe","BBQ lamb flaps"],["Povi masima","salted beef brisket"],["Pork belly",""],["Turkey tails",""],["Ulu pua'a","pork"],["Fish in gravy",""],["Supo povi","beef and vegetable soup"]],
+  "In coconut cream": [["Lu'au / Palusami","taro leaves and coconut cream"],["Lu'au with meat",""],["Fai'ai elegi","mackerel in coconut cream"]],
+  "From the ground": [["Kalo saka","boiled taro"],["Kalo kao","baked taro"],["Fa'i","green banana"]],
+  "From the cabinet": [["Oka","raw fish"],["Panikeke","round pancakes"],["Lamb buns",""],["Pies",""],["Crab salad",""],["Potato salad",""],["Dessert tubs",""]]
+};
+/* ============================ end of edit block ===================== */
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function melb(){var p={};new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {d:HOURS.findIndex(function(h){return h[0]===p.weekday}),t:(+p.hour%24)+(+p.minute)/60}}
+  function fmt(h){var m=Math.round((h%1)*60);return ((Math.floor(h)+11)%12+1)+(m?":"+("0"+m).slice(-2):"")+(h<12?"am":"pm")}
+  function paint(){
+    var n=melb(),h=HOURS[n.d],open=h[1]!=null&&n.t>=h[1]&&n.t<h[2],text="Closed",word="open soon.";
+    if(open){text="Open until "+fmt(h[2]);word="open."}
+    else for(var i=0;i<8;i++){var x=HOURS[(n.d+i)%7];if(x[1]!=null&&(i>0||n.t<x[1])){var w=i===0?"today":i===1?"tomorrow":x[0];text="Opens "+w+" "+fmt(x[1]);word="open "+(i===0?"at "+fmt(x[1]):w)+".";break}}
+    var pill=$("[data-status]");pill.classList.toggle("open",open);pill.lastElementChild.textContent=text;$("[data-status-word]").textContent=word;
+    $("#hours").innerHTML=[1,2,3,4,5,6,0].map(function(i){var h=HOURS[i];return '<li class="'+(i===n.d?"today ":"")+(h[1]==null?"shut":"")+'"><span>'+h[0]+'</span><span>'+(h[1]==null?"Closed":fmt(h[1])+" to "+fmt(h[2]))+'</span></li>'}).join("");
+  }
+  paint();setInterval(paint,60000);
+
+  $("#cols").innerHTML=Object.keys(MENU).map(function(g){return '<div class="rv"><h3>'+g+'</h3><dl>'+MENU[g].map(function(d){return '<div class="item"><dt>'+d[0]+'</dt><dd>'+d[1]+'</dd></div>'}).join("")+'</dl></div>'}).join("");
+
+  // stars
+  var s=[];for(var i=0;i<110;i++)s.push((Math.random()*100).toFixed(1)+"vw "+(Math.random()*58).toFixed(1)+"vh 0 "+(Math.random()<.2?1:0)+"px #fff"+(Math.random()<.5?"":"9"));
+  $("#stars").style.boxShadow=s.join(",");
+
+  // scroll-driven night: 8pm to 2am
+  var night=$("#night"),scene=night.querySelector(".scene"),beats=[].slice.call(document.querySelectorAll(".beat")),notes=["Walking to the water","Lines in, lamps lit","Heading home"],nav=$("#nav"),tick=false;
+  function frame(){
+    tick=false;
+    var r=night.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+    scene.style.setProperty("--dusk",Math.max(0,1-p*2.6));
+    scene.style.setProperty("--stars",Math.min(1,p*2));
+    scene.style.setProperty("--mx",(12+p*62)+"%");
+    scene.style.setProperty("--my",(52-Math.sin(p*Math.PI)*38)+"%");
+    var mins=Math.round(p*360/5)*5,h=20+Math.floor(mins/60),m=mins%60;
+    $("#clock").textContent=((h+11)%12+1)+":"+("0"+m).slice(-2)+(h%24<12?"am":"pm");
+    var k=Math.min(2,Math.floor(p*3));$("#clocknote").textContent=notes[k];
+    beats.forEach(function(b,i){b.classList.toggle("on",i===k)});
+    var over=r.top<60&&r.bottom>60;nav.style.color=over?"#f4ead8":"";nav.classList.toggle("solid",!over&&scrollY>40);
+  }
+  addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  $("#yr").textContent=new Date().getFullYear();
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
