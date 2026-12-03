@@ -139,6 +139,15 @@ h1,h2,h3,p{margin:0}
   .lock{letter-spacing:.3em}.lock::before,.lock::after{flex-basis:30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.band div,.print,.hero .lock,.hero .acts{animation:none}.rv{opacity:1;transform:none}*{transition-duration:.01s!important}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+.stats div{display:grid;gap:10px;align-content:start;padding:clamp(24px,3vw,44px) clamp(18px,3vw,44px);border-right:2px dashed rgba(239,226,196,.28)}
+.stats div:last-child{border-right:0}
+.stats dt{order:2;font:600 14px/1.3 var(--d);letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.stats dd{margin:0;font:italic 700 clamp(36px,4.4vw,68px)/.9 var(--d);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;filter:url(#crack)}
+.onstage{margin-bottom:clamp(50px,7vw,100px);align-items:center}
+.onstage figure{margin:0;box-shadow:0 26px 44px -24px #000}
+.onstage img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.stats div{border-right:0!important;border-bottom:1px solid rgba(128,128,128,.35)}.stats div:last-child{border-bottom:0}}
 </style>
 </head>
 <body>
@@ -166,6 +175,12 @@ h1,h2,h3,p{margin:0}
   <span>Drift Away</span><span>Be My Lady</span><span>Stuck on Stupid</span><span>Love on the Run</span><span>Fill Me Up</span><span>Road Trip</span><span>Is That Enough</span>
   <span>Drift Away</span><span>Be My Lady</span><span>Stuck on Stupid</span><span>Love on the Run</span><span>Fill Me Up</span><span>Road Trip</span><span>Is That Enough</span>
 </div></div>
+
+<dl class="stats cloth">
+  <div><dt>streams worldwide</dt><dd>500M+</dd></div>
+  <div><dt>“Drift Away”</dt><dd>5× Platinum</dd></div>
+  <div><dt>USA, Hawai‘i and Australia in 2026</dt><dd>13 shows</dd></div>
+</dl>
 
 <main>
 <section class="cloth olive sec" id="next"><div class="wrap">
@@ -238,7 +253,10 @@ h1,h2,h3,p{margin:0}
   <p class="rv" style="margin-top:36px"><a class="btn full" href="#join">Email me when it’s on sale</a></p>
 </div></section>
 
-<section class="cloth sec end" id="live"><div class="wrap">
+<section class="cloth sec end" id="live"><div class="wrap onstage">
+  <figure class="rv"><img src="img/photo-session.jpg" alt="The band playing together in a wood-lined room" loading="lazy"></figure>
+  <div class="rv"><p class="cap">Live</p><h2 class="big inked">On stage</h2><p>On stage, Sons of Zion are renowned for delivering a high-energy, immersive live experience. Their performances showcase world-class musicianship, dynamic vocal arrangements, and a charismatic presence that consistently draws strong crowds and headline slots across New Zealand, Australia, and international markets.</p><p style="margin-top:22px"><a class="btn full" href="mailto:info@pacificast.com">Book the band</a></p></div>
+</div><div class="wrap">
   <div class="rv">
     <p class="cap">Tour</p>
     <h2 class="big inked">Off the road for now</h2>

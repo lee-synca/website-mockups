@@ -142,6 +142,16 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;mix
   .sun{top:42%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{--y:0!important}.over{animation:none}.rv{opacity:1;translate:none}*{transition-duration:.01s!important}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;background:var(--night);border-bottom:1px solid rgba(240,228,200,.18)}
+.stats div{display:grid;gap:10px;align-content:start;padding:clamp(24px,3vw,44px) clamp(18px,3vw,44px);border-right:1px solid rgba(240,228,200,.18)}
+.stats div:last-child{border-right:0}
+.stats dt{order:2;font:600 14px/1.3 var(--d);letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.stats dd{margin:0;font:italic 700 clamp(36px,4.4vw,68px)/.9 var(--d);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;filter:url(#crack)}
+.stats div:first-child dd{color:var(--flame)}
+.onstage{margin-bottom:clamp(50px,7vw,100px);align-items:center}
+.onstage figure{margin:0}
+.onstage img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.stats div{border-right:0!important;border-bottom:1px solid rgba(128,128,128,.35)}.stats div:last-child{border-bottom:0}}
 </style>
 </head>
 <body>
@@ -174,6 +184,12 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;mix
     <div><a class="btn hot" href="#next">New music</a><a class="btn" href="#music">Listen</a></div>
   </div>
 </section>
+
+<dl class="stats">
+  <div><dt>streams worldwide</dt><dd>500M+</dd></div>
+  <div><dt>“Drift Away”</dt><dd>5× Platinum</dd></div>
+  <div><dt>USA, Hawai‘i and Australia in 2026</dt><dd>13 shows</dd></div>
+</dl>
 
 <main>
 <section class="sec" id="next"><div class="wrap">
@@ -245,7 +261,10 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;mix
   <p class="rv" style="margin-top:36px;display:flex;gap:20px;align-items:center;flex-wrap:wrap"><a class="btn hot" href="#join">Email me when it’s on sale</a><span>A tee and a hoodie to start with. Heavyweight cotton with a washed finish.</span></p>
 </div></section>
 
-<section class="sec end worn" id="live"><div class="wrap">
+<section class="sec end worn" id="live"><div class="wrap onstage">
+  <figure class="worn rv"><img src="img/photo-session.jpg" alt="The band playing together in a wood-lined room" loading="lazy"></figure>
+  <div class="rv"><h2 class="brush">On stage</h2><p>On stage, Sons of Zion are renowned for delivering a high-energy, immersive live experience. Their performances showcase world-class musicianship, dynamic vocal arrangements, and a charismatic presence that consistently draws strong crowds and headline slots across New Zealand, Australia, and international markets.</p><p style="margin-top:22px"><a class="btn hot" href="mailto:info@pacificast.com">Book the band</a></p></div>
+</div><div class="wrap">
   <div class="rv">
     <h2 class="brush">Off the road for now</h2>
     <p>We’re not on tour at the moment. In 2026 we played:</p>
