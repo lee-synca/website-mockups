@@ -49,5 +49,6 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Tomorrow People | https://mockups.getsynca.com.au/tomorrow-people/ |
 | Tomorrow People: seven homepage concepts | https://mockups.getsynca.com.au/tomorrow-people/concepts/ |
 | Tomorrow People: Lion site (four pages) | https://mockups.getsynca.com.au/tomorrow-people/lion/ |
+| Tomorrow People: new single-page site (v2) | https://mockups.getsynca.com.au/tomorrow-people/v2/ |
 | Tracks on Track (early-access site and demo) | https://mockups.getsynca.com.au/tracks-on-track/ |
 | Wayno: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/wayno/ |
