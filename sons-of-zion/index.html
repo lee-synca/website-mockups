@@ -280,6 +280,9 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .rv{opacity:1;transform:none}
   *{transition-duration:.01s!important}
 }
+.members img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.members .sleeve:hover img,.members .sleeve:focus-within img{transform:translateY(-8px)}
+.members .sleeve p{margin-bottom:0}
 </style>
 </head>
 <body class="load">
@@ -289,7 +292,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   <a href="#top" aria-label="Sons of Zion, back to top"><img class="nav-logo" src="img/logo.png" alt="Sons of Zion" width="92"></a>
   <button class="btn menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
   <ul id="links">
-    <li><a href="#next">New music</a></li>
+    <li><a href="#next">The band</a></li>
     <li><a href="#music">Music</a></li>
     <li><a href="#videos">Videos</a></li>
     <li><a href="#story">About</a></li>
@@ -320,7 +323,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     <div class="hero-foot">
       <p>Rooted in the Pacific. <em>Made for the world.</em></p>
       <div>
-        <a class="btn solid" href="#next">New music</a>
+        <a class="btn solid" href="#next">Meet the band</a>
         <a class="btn" href="#music">Listen</a>
       </div>
     </div>
@@ -343,23 +346,14 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <section class="band next" id="next">
   <div class="wrap">
     <div class="head rv">
-      <p class="eyebrow" style="color:var(--gold)">Coming soon</p>
-      <h2 class="title">Three new<br><em>songs</em></h2>
-      <p class="lede">“Higher”, “Call On Me” and “Never Give Up”. Sign up and we’ll email you the minute each one’s out.</p>
+      <p class="eyebrow" style="color:var(--gold)">The band</p>
+      <h2 class="title">Back to the<br><em>three of us</em></h2>
+      <p class="lede">More than ten members have come through Sons of Zion over the years. Now it’s back to the three of us who started it. New music is on the way. Sign up and we’ll email you when the first song is out.</p>
     </div>
-    <div class="sleeves">
-      <article class="sleeve rv">
-        <figure><div class="disc"></div><img src="img/cover-higher.jpg" alt="Higher cover: the Sons of Zion logo over a golden sunrise and a palm" loading="lazy" width="900" height="900"></figure>
-        <h3>Higher</h3><p>Coming soon</p><a href="#join">Email me when it’s out</a>
-      </article>
-      <article class="sleeve rv">
-        <figure><div class="disc"></div><img src="img/cover-call-on-me.jpg" alt="Call On Me cover: the sun mark framing a red sunset over the sea" loading="lazy" width="900" height="900"></figure>
-        <h3>Call On Me</h3><p>Coming soon</p><a href="#join">Email me when it’s out</a>
-      </article>
-      <article class="sleeve rv">
-        <figure><div class="disc"></div><img src="img/cover-never-give-up.jpg" alt="Never Give Up cover: brush lettering over waves crashing at sunset" loading="lazy" width="900" height="900"></figure>
-        <h3>Never Give Up</h3><p>Coming soon</p><a href="#join">Email me when it’s out</a>
-      </article>
+    <div class="sleeves members">
+      <article class="sleeve rv"><figure><img src="img/member-joel.jpg" alt="Joel Latimer" loading="lazy" width="800" height="1000"></figure><h3>Joel Latimer</h3><p>Original member</p></article>
+      <article class="sleeve rv"><figure><img src="img/member-rio.jpg" alt="Rio Panapa" loading="lazy" width="800" height="1000"></figure><h3>Rio Panapa</h3><p>Original member</p></article>
+      <article class="sleeve rv"><figure><img src="img/member-sam.jpg" alt="Sam Eriwata" loading="lazy" width="800" height="1000"></figure><h3>Sam Eriwata</h3><p>Original member</p></article>
     </div>
   </div>
 </section>
@@ -434,7 +428,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
       <li class="rv"><time datetime="2019">2019</time><div><h3>Pōtere Ana</h3><p>“Drift Away” was recorded in te reo Māori for <em>Waiata / Anthems</em>.</p></div></li>
       <li class="rv"><time datetime="2022">2022</time><div><h3>First XV</h3><p>A best-of covering the first fifteen years. It reached number nine in New Zealand.</p></div></li>
       <li class="rv"><time datetime="2026">2026</time><div><h3>USA and Australia</h3><p>Thirteen shows across the US, Hawai‘i and Australia, including California Roots in Monterey.</p></div></li>
-      <li class="rv"><time>Next</time><div><h3>New music</h3><p>Three new songs: “Higher”, “Call On Me” and “Never Give Up”.</p></div></li>
+      <li class="rv"><time>Next</time><div><h3>New music</h3><p>New songs are on the way.</p></div></li>
     </ol>
   </div>
 </section>

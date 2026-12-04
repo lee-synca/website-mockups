@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sons of Zion | Official website</title>
-<meta name="description" content="The official Sons of Zion website. Three new songs, the back catalogue, videos and tour dates.">
+<meta name="description" content="The official Sons of Zion website. Meet the band, hear the back catalogue, and find videos and tour dates.">
 <meta name="theme-color" content="#14201f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cmask id='m'%3E%3Ccircle cx='100' cy='100' r='98' fill='%23fff'/%3E%3Cpath d='M46 108a54 54 0 0 1 108 0z'/%3E%3Cpath d='M0 108h200v8H0zM0 133h200v8H0zM0 155h200v7H0zM0 174h200v6H0z'/%3E%3C/mask%3E%3Crect width='200' height='200' fill='%23f0641e' mask='url(%23m)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,13 +153,15 @@ h1,h2,h3,p{margin:0}
 .onstage p{margin-bottom:22px}
 @media(max-width:900px){.onstage{grid-template-columns:1fr}}
 @media(max-width:620px){.stats{grid-template-columns:1fr}.stats div{border-right:0!important;border-bottom:1px solid rgba(128,128,128,.35)}.stats div:last-child{border-bottom:0}}
+.covers img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.pick img{aspect-ratio:1;object-fit:cover;object-position:50% 18%}
 </style>
 </head>
 <body data-song="higher">
 
-<section class="stage" id="top" aria-label="New music">
+<section class="stage" id="top" aria-label="The band">
   <div class="back" aria-hidden="true">
-    <img class="on" data-s="higher" src="img/cover-higher.jpg" alt=""><img data-s="call" src="img/cover-call-on-me.jpg" alt=""><img data-s="never" src="img/cover-never-give-up.jpg" alt="">
+    <img class="on" data-s="higher" src="img/hero.jpg" alt=""><img data-s="call" src="img/dusk.jpg" alt=""><img data-s="never" src="img/waves.jpg" alt="">
   </div>
   <header class="bar">
     <a href="#top" aria-label="Sons of Zion"><img src="img/logo.png" alt="Sons of Zion"></a>
@@ -168,20 +170,20 @@ h1,h2,h3,p{margin:0}
   </header>
   <div class="deck">
     <div class="say">
-      <p class="cap">Side A · New music</p>
-      <h1 class="big" aria-live="polite"><span id="name">Higher</span></h1>
-      <p id="line">Coming soon. Sign up and we’ll email you the day it’s out.</p>
-      <div><a class="btn go" href="#join">Email me when it’s out</a><a class="btn" href="#sideb">Listen</a></div>
+      <p class="cap">Side A · The band</p>
+      <h1 class="big" aria-live="polite"><span id="name">Joel Latimer</span></h1>
+      <p id="line">One of the three who started Sons of Zion in Pakuranga in 2007.</p>
+      <div><a class="btn go" href="#join">Join the mailing list</a><a class="btn" href="#sideb">Listen</a></div>
     </div>
     <div class="player" aria-hidden="true">
       <div class="rec"><svg viewBox="0 0 200 200"><defs><mask id="m"><circle cx="100" cy="100" r="98" fill="#fff"/><path d="M46 108a54 54 0 0 1 108 0z"/><rect y="108" width="200" height="8"/><rect y="133" width="200" height="8"/><rect y="155" width="200" height="7"/><rect y="174" width="200" height="6"/></mask></defs><rect width="200" height="200" fill="currentColor" mask="url(#m)"/></svg></div>
-      <div class="covers"><img class="on" data-s="higher" src="img/cover-higher.jpg" alt=""><img data-s="call" src="img/cover-call-on-me.jpg" alt=""><img data-s="never" src="img/cover-never-give-up.jpg" alt=""></div>
+      <div class="covers"><img class="on" data-s="higher" src="img/member-joel.jpg" alt=""><img data-s="call" src="img/member-rio.jpg" alt=""><img data-s="never" src="img/member-sam.jpg" alt=""></div>
     </div>
   </div>
-  <div class="pick" role="group" aria-label="Choose a song">
-    <button aria-pressed="true" data-s="higher" data-n="Higher" data-l="Coming soon. Sign up and we’ll email you the day it’s out."><img src="img/cover-higher.jpg" alt=""><span><b>Higher</b><small>Coming soon</small></span></button>
-    <button aria-pressed="false" data-s="call" data-n="Call On Me" data-l="Coming soon. Sign up and we’ll email you the day it’s out."><img src="img/cover-call-on-me.jpg" alt=""><span><b>Call On Me</b><small>Coming soon</small></span></button>
-    <button aria-pressed="false" data-s="never" data-n="Never Give Up" data-l="Coming soon. Sign up and we’ll email you the day it’s out."><img src="img/cover-never-give-up.jpg" alt=""><span><b>Never Give Up</b><small>Coming soon</small></span></button>
+  <div class="pick" role="group" aria-label="Choose a member">
+    <button aria-pressed="true" data-s="higher" data-n="Joel Latimer" data-l="One of the three who started Sons of Zion in Pakuranga in 2007."><img src="img/member-joel.jpg" alt=""><span><b>Joel Latimer</b><small>Original member</small></span></button>
+    <button aria-pressed="false" data-s="call" data-n="Rio Panapa" data-l="One of the three who started Sons of Zion in Pakuranga in 2007."><img src="img/member-rio.jpg" alt=""><span><b>Rio Panapa</b><small>Original member</small></span></button>
+    <button aria-pressed="false" data-s="never" data-n="Sam Eriwata" data-l="One of the three who started Sons of Zion in Pakuranga in 2007."><img src="img/member-sam.jpg" alt=""><span><b>Sam Eriwata</b><small>Original member</small></span></button>
   </div>
 </section>
 

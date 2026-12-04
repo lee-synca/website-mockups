@@ -1,6 +1,6 @@
 // Concept switcher for the pitch. Remove before launch.
 (function(){
-  var items=[["index.html","1","The sun sets"],["concept-2.html","2","Premium goods"],["concept-3.html","3","Three sunsets"],["concept-4.html","4","The back print"],["concept-5.html","5","Worn sleeves"]];
+  var items=[["index.html","1","The sun sets"],["concept-2.html","2","Premium goods"],["concept-3.html","3","Three of us"],["concept-4.html","4","The back print"],["concept-5.html","5","Worn sleeves"]];
   var here=(location.pathname.split("/").pop()||"index.html");
   var s=document.createElement("style");
   s.textContent=".cs{position:fixed;right:14px;bottom:104px;z-index:999;display:flex;gap:8px;font:600 13px/1 system-ui,sans-serif}"+
