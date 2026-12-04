@@ -28,7 +28,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;mix
 .wrap{max-width:1300px;margin:0 auto;padding:0 var(--pad)}
 .sec{position:relative;padding:clamp(80px,10vw,150px) 0}
 .cap{font:600 14px/1 var(--d);letter-spacing:.38em;text-transform:uppercase}
-/* brush lettering, as on Never Give Up */
+/* brush lettering */
 .brush{font:400 clamp(50px,8.6vw,132px)/.95 var(--s);transform:rotate(-4deg);transform-origin:left bottom;text-shadow:0 4px 30px rgba(0,0,0,.45);filter:url(#crack);padding:.1em .1em .1em 0}
 .brush::after{content:"";display:block;height:.11em;width:min(74%,8em);margin:.06em 0 0 6%;background:currentColor;border-radius:60% 40% 70% 30%/100% 100% 60% 60%;transform:rotate(-1.5deg) skewX(-30deg)}
 /* the cover lockup: rule, wide italic caps, rule */
@@ -45,7 +45,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;mix
 .head{display:grid;gap:8px;margin-bottom:clamp(40px,6vw,84px)}
 .head .cap{color:var(--flame)}
 
-/* hero: the Never Give Up sleeve at full size */
+/* hero: waves, sun mark, brush headline */
 .hero{height:100vh;height:100svh;min-height:600px;overflow:hidden;background:linear-gradient(180deg,#0a1115 0,#111a1d 26%,#3b170e 47%,#b5461a 60%,#e2591a 66%);--y:0}
 .sea{position:absolute;inset:auto 0 0;width:100%;height:60%;object-fit:cover;object-position:50% 0;
   -webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%);transform:scale(calc(1.03 + var(--y)*.08));transform-origin:50% 20%}
@@ -98,7 +98,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;mix
 .vid h3{padding-top:14px;font:italic 600 clamp(20px,2vw,28px)/1.1 var(--d);letter-spacing:.08em;text-transform:uppercase}
 .vid h3 small{font:400 14px/1 var(--b);font-style:normal;letter-spacing:0;text-transform:none;opacity:.75;margin-left:8px}
 
-/* story over the Higher sunrise */
+/* story over the sunrise photo */
 .story{background:#10272d url(img/hero.jpg) 50% 40%/cover}
 .story::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,26,.93) 0,rgba(10,22,26,.8) 55%,rgba(10,22,26,.55))}
 .story .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,100px);align-items:start}
