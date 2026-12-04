@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sons of Zion | Official website</title>
+<meta name="description" content="The official Sons of Zion website. New music, videos, tour dates and merch.">
+<meta property="og:title" content="Sons of Zion | Official website">
+<meta property="og:description" content="Rooted in the Pacific. Made for the world.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#1f2422">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cmask id='m'%3E%3Ccircle cx='100' cy='100' r='98' fill='%23fff'/%3E%3Cpath d='M46 108a54 54 0 0 1 108 0z'/%3E%3Cpath d='M0 108h200v8H0zM0 133h200v8H0zM0 155h200v7H0zM0 174h200v6H0z'/%3E%3C/mask%3E%3Crect width='200' height='200' fill='%23f0641e' mask='url(%23m)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Anton&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{
+  --sand:#e8ddc3; --sand-2:#f0e4c8; --tan:#a98f68; --olive:#747c58; --brown:#654838;
+  --bark:#33251d; --ink:#1f2422; --ember:#f0641e; --gold:#ffb347; --sea:#1e4a56;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--sand);font:400 17px/1.6 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+
+/* film grain over everything, like the sleeves */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* shared type */
+.eyebrow{font:600 14px/1 var(--display);letter-spacing:.42em;text-transform:uppercase}
+.title{font:400 clamp(50px,8.4vw,128px)/.96 "Anton","Barlow Condensed",sans-serif;letter-spacing:.012em;text-transform:uppercase}
+/* poster caps with worn ink; the second phrase of each heading takes the sunset colour */
+.title{filter:url(#crack)}
+.title em,.hero-foot em{font-style:normal;color:var(--ember)}
+.hero-foot em{color:var(--gold);display:block}
+.music .title em,.story .title em{color:#c2410c}
+.live .title em{color:var(--ink)}
+.join .title em{color:var(--sand-2)}
+.lede{max-width:56ch;font-size:clamp(17px,1.35vw,20px)}
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:15px 26px 14px;border:1.5px solid currentColor;border-radius:2px;
+  font:600 16px/1 var(--display);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer;background:none;color:inherit;
+  transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.btn.solid{background:var(--ember);border-color:var(--ember);color:#fff7ea}
+.btn.solid:hover{background:var(--sand);border-color:var(--sand);color:var(--ink)}
+.band{position:relative;padding:clamp(80px,11vw,160px) var(--pad)}
+.wrap{max-width:1320px;margin:0 auto}
+.head{display:grid;gap:22px;margin-bottom:clamp(40px,6vw,80px)}
+
+/* the horizon: the four lines under the sun in the mark, used where one band meets the next */
+.horizon{display:block;height:58px;margin-top:-1px;
+  background:linear-gradient(var(--to) 0 0) 0 0/100% 20px no-repeat,linear-gradient(var(--to) 0 0) 0 28px/100% 12px no-repeat,
+             linear-gradient(var(--to) 0 0) 0 46px/100% 6px no-repeat,linear-gradient(var(--to) 0 0) 0 56px/100% 2px no-repeat}
+.horizon.up{transform:scaleY(-1);margin:0 0 -1px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:14px var(--pad);transition:background .4s,backdrop-filter .4s}
+.nav.stuck{background:rgba(31,36,34,.82);backdrop-filter:blur(10px)}
+.nav-logo{width:92px;opacity:0;transform:translateY(-6px);transition:.4s;pointer-events:none}
+.nav.stuck .nav-logo{opacity:1;transform:none;pointer-events:auto}
+.nav ul{display:flex;gap:clamp(16px,2.4vw,36px);list-style:none;margin:0;padding:0}
+.nav li a{font:600 15px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;padding:8px 0;
+  background:linear-gradient(var(--ember) 0 0) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.nav li a:hover{background-size:100% 2px}
+.nav .btn{padding:11px 18px 10px;font-size:14px}
+.menu{display:none}
+
+/* hero: the sun sets as you scroll */
+.hero{height:190vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#b85a1c;--p:0}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% 62%;
+  transform:scale(calc(1.02 + var(--p)*.1));transform-origin:51% 45%;will-change:transform}
+.dusk{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,62,74,.92) 0,rgba(30,74,86,.55) 22%,rgba(30,74,86,0) 46%)}
+.night{position:absolute;inset:0;opacity:calc(var(--p)*1.15);
+  background:linear-gradient(180deg,#141a1c 0,rgba(31,36,34,.86) 45%,var(--ink) 100%)}
+.mark{position:absolute;left:50%;top:50%;width:min(46vh,74vw);aspect-ratio:1;color:var(--sand-2);
+  transform:translate(-50%,calc(-30.5% + var(--p)*30vh)) scale(calc(1 - var(--p)*.12));opacity:calc(.92 - var(--p)*.5);
+  filter:drop-shadow(0 0 60px rgba(255,170,70,.35));will-change:transform}
+.hero-top{position:absolute;inset:0 0 auto;display:grid;justify-items:center;gap:14px;padding-top:clamp(58px,8vh,84px)}
+.wordmark{width:min(44vh,400px,70vw);filter:drop-shadow(0 6px 30px rgba(10,20,24,.45))}
+.hero-top .eyebrow{color:var(--sand-2);letter-spacing:.6em;padding-left:.6em}
+.hero-foot{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding:0 var(--pad) clamp(28px,5vh,56px);background:linear-gradient(0deg,rgba(20,14,10,.7),transparent)}
+.hero-foot p{font:600 clamp(26px,3.3vw,48px)/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;max-width:14em;text-wrap:balance;padding-top:90px}
+.hero-foot div{display:flex;gap:12px;flex-wrap:wrap}
+.load .wordmark,.load .hero-top .eyebrow,.load .hero-foot>*{opacity:0;transform:translateY(18px)}
+.load .mark{opacity:0}
+.wordmark,.hero-top .eyebrow,.hero-foot>*{transition:opacity 1s .5s,transform 1s .5s cubic-bezier(.2,.7,.2,1)}
+.hero-top .eyebrow{transition-delay:.8s}.hero-foot>*{transition-delay:1.1s}
+.mark{transition:opacity 1.6s}
+
+/* values ticker */
+.values{background:var(--ink);overflow:hidden;padding:26px 0;border-bottom:1px solid rgba(232,221,195,.14)}
+.values div{display:flex;width:max-content;animation:slide 38s linear infinite}
+.values span{font:600 clamp(22px,2.6vw,34px)/1 var(--display);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;padding-right:1.2em}
+.values span::after{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-left:1.2em;vertical-align:.04em;
+  background:linear-gradient(var(--ember) 0 52%,transparent 52% 62%,var(--ember) 62% 76%,transparent 76% 86%,var(--ember) 86%)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* proof strip under the hero */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;background:var(--ink);border-bottom:1px solid rgba(232,221,195,.14)}
+.stats div{display:grid;gap:10px;align-content:start;padding:clamp(26px,3.2vw,46px) clamp(20px,3vw,44px);border-right:1px dashed rgba(232,221,195,.28)}
+.stats div:last-child{border-right:0}
+.stats dt{order:2;font:600 15px/1.3 var(--display);letter-spacing:.26em;text-transform:uppercase;color:var(--tan)}
+.stats dd{margin:0;white-space:nowrap;font:400 clamp(40px,4.6vw,72px)/.92 "Anton","Barlow Condensed",sans-serif;letter-spacing:.012em;text-transform:uppercase;color:var(--sand-2);filter:url(#crack)}
+.stats div:first-child dd{color:var(--ember)}
+/* live: photo header */
+.live{padding-top:0}
+.stagepic{position:relative;margin:0 calc(var(--pad)*-1) clamp(44px,6vw,84px);height:clamp(340px,68vh,680px);overflow:hidden;background:#1a1512}
+.stagepic img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.stagepic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--olive) 0,rgba(116,124,88,.55) 22%,rgba(20,16,12,.15) 60%,rgba(20,16,12,.45))}
+.stagepic figcaption{position:absolute;z-index:1;left:0;right:0;bottom:clamp(18px,3vw,40px);padding:0 var(--pad);display:grid;gap:14px;max-width:1320px;margin:0 auto}
+.stagepic .title em{color:var(--ember)}
+.live .cols{align-items:start}
+.live .acts{display:flex;gap:12px;flex-wrap:wrap}
+.livevid{max-width:920px;margin-top:clamp(40px,6vw,80px)}
+.live .vid p{color:var(--sand-2);opacity:.85}
+
+/* next chapter: three sleeves */
+.next{background:var(--ink)}
+.sleeves{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.2vw,52px)}
+.sleeve{position:relative}
+.sleeve figure{position:relative;margin:0 0 22px}
+.sleeve img{position:relative;z-index:2;width:100%;aspect-ratio:1;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.disc{position:absolute;z-index:1;inset:3% 3% 3% auto;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--ink) 0 3%,var(--ember) 3.4% 17%,#0c0e0d 17.4% 19%,#191c1b 19% 100%),#111;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.035) 3px 4px);
+  mask:radial-gradient(circle,transparent 20%,#000 21%)}
+.sleeve:hover,.sleeve:focus-within{z-index:3}
+.sleeve:hover img,.sleeve:focus-within img{transform:translateX(-5%) rotate(-1.5deg)}
+.sleeve:hover .disc,.sleeve:focus-within .disc{transform:translateX(34%) rotate(70deg)}
+.sleeve h3{font:700 clamp(28px,3vw,44px)/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.sleeve p{color:var(--tan);margin:8px 0 14px;font-size:15px}
+.sleeve a{font:600 14px/1 var(--display);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);text-underline-offset:6px}
+
+/* music: catalogue */
+.music{background:var(--sand);color:var(--ink)}
+.music .eyebrow{color:var(--brown)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.songs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.songs li{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:6px 22px;padding:16px 4px 14px;border-bottom:1px solid rgba(31,36,34,.28);
+  background:linear-gradient(var(--ink) 0 0) 0 0/0 100% no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .3s,padding .3s}
+.songs li:hover{background-size:100% 100%;color:var(--sand);padding-left:16px;padding-right:16px}
+.songs b{font:700 clamp(26px,2.9vw,40px)/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.songs i{display:block;font:400 14px/1.3 var(--body);font-style:normal;opacity:.7;letter-spacing:0;text-transform:none;margin-top:5px}
+.songs span{font:500 17px/1 var(--display);letter-spacing:.16em}
+.songs em{font:600 15px/1 var(--display);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);min-width:8.2em;text-align:right}
+.side{position:sticky;top:96px;display:grid;gap:22px}
+.side iframe{width:100%;height:432px;border:0;border-radius:12px;background:#22201c}
+.dsps{display:flex;flex-wrap:wrap;gap:10px}
+.music .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+
+/* videos */
+.videos{background:var(--bark)}
+.videos .eyebrow{color:var(--gold)}
+.reel{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,1.8vw,26px)}
+.vid{grid-column:span 2;display:grid;gap:12px}
+.vid:first-child{grid-column:span 6}
+.vid button{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;overflow:hidden;cursor:pointer;background:#000;color:var(--sand)}
+.vid img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(1.15) contrast(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.vid button:hover img{transform:scale(1.04);filter:none}
+.vid button::after{content:"Play";position:absolute;left:18px;bottom:16px;padding:10px 16px 9px 38px;background:var(--ink);
+  font:600 14px/1 var(--display);letter-spacing:.26em;text-transform:uppercase;
+  background-image:linear-gradient(var(--ink),var(--ink));box-shadow:inset 0 0 0 1.5px var(--sand)}
+.vid button::before{content:"";position:absolute;z-index:1;left:34px;bottom:25px;border:6px solid transparent;border-left:10px solid var(--ember);border-right:0}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid h3{font:700 clamp(20px,1.9vw,28px)/1.05 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.vid:first-child h3{font-size:clamp(28px,3.4vw,50px)}
+.vid p{font-size:14px;color:var(--tan);margin-top:-6px}
+
+/* story */
+.story{background:var(--sand-2);color:var(--ink)}
+.story .eyebrow{color:var(--olive)}
+.story .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.story .prose{display:grid;gap:20px;position:sticky;top:110px}
+.story .prose p{max-width:48ch}
+.years{list-style:none;margin:0;padding:0}
+.years li{display:grid;grid-template-columns:clamp(86px,10vw,150px) 1fr;gap:clamp(16px,2.4vw,36px);padding:26px 0;border-top:1px solid rgba(31,36,34,.25)}
+.years li:last-child{border-bottom:1px solid rgba(31,36,34,.25)}
+.years time{font:700 clamp(40px,5vw,72px)/.82 var(--display);letter-spacing:.02em;color:var(--brown)}
+.years li:last-child time{color:var(--ember)}
+.years h3{font:600 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.years p{font-size:16px;max-width:52ch}
+
+/* live */
+.live{background:var(--olive);color:var(--sand-2)}
+.live .cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+.live .lede{margin-top:6px}
+.run{border:1.5px solid rgba(240,228,200,.55);padding:clamp(22px,3vw,40px)}
+.run h3{font:600 15px/1 var(--display);letter-spacing:.34em;text-transform:uppercase;margin-bottom:18px}
+.run ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.run li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(240,228,200,.35);break-inside:avoid;
+  font:500 18px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.run li span{opacity:.72;white-space:nowrap}
+.run p{font-size:14px;margin-top:16px;opacity:.85}
+
+/* goods */
+.goods{background:var(--ink)}
+.goods .eyebrow{color:var(--tan)}
+.rack{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,48px)}
+.item{display:grid;gap:18px}
+.shots{position:relative;aspect-ratio:4/5;overflow:hidden;background:#2b2b2a}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:opacity .6s}
+.shots img+img{opacity:0}
+.item:hover .shots img+img,.item:focus-within .shots img+img{opacity:1}
+.shots small{position:absolute;right:14px;top:14px;z-index:2;padding:8px 12px 7px;background:var(--sand);color:var(--ink);font:600 13px/1 var(--display);letter-spacing:.24em;text-transform:uppercase}
+.meta{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.meta h3{font:700 clamp(26px,2.6vw,38px)/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.meta p{font-size:15px;color:var(--tan);margin-top:8px;max-width:38ch}
+.swatch{display:flex;gap:8px}
+.swatch img{width:64px;height:64px;object-fit:cover}
+
+/* join */
+.join{background:var(--ember);color:#22140c;text-align:center;overflow:hidden}
+.join::before{content:"";position:absolute;left:50%;top:50%;width:min(880px,120vw);aspect-ratio:1;transform:translate(-50%,-42%);opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cmask id='m'%3E%3Ccircle cx='100' cy='100' r='98' fill='%23fff'/%3E%3Cpath d='M46 108a54 54 0 0 1 108 0z'/%3E%3Cpath d='M0 108h200v8H0zM0 133h200v8H0zM0 155h200v7H0zM0 174h200v6H0z'/%3E%3C/mask%3E%3Crect width='200' height='200' fill='%2322140c' mask='url(%23m)'/%3E%3C/svg%3E") center/contain no-repeat}
+.join .wrap{position:relative;display:grid;justify-items:center;gap:26px}
+.join .title{font-size:clamp(56px,11vw,170px)}
+.join form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(620px,100%)}
+.join input{flex:1 1 260px;padding:16px 18px;border:1.5px solid #22140c;border-radius:2px;background:rgba(255,240,215,.35);color:#22140c;font:500 17px/1 var(--body)}
+.join input::placeholder{color:rgba(34,20,12,.6)}
+.join .btn{background:#22140c;border-color:#22140c;color:var(--sand-2)}
+.join .btn:hover{background:var(--sand-2);color:#22140c;border-color:var(--sand-2)}
+.join [role=status]{min-height:1.6em;font-weight:600}
+.join small{font-size:14px}
+
+/* footer */
+.foot{background:var(--ink);padding:clamp(60px,8vw,110px) var(--pad) 36px}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;align-items:start}
+.foot img{width:min(250px,60vw)}
+.foot h3{font:600 14px/1 var(--display);letter-spacing:.34em;text-transform:uppercase;color:var(--tan);margin-bottom:16px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none;font:500 20px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.foot a:hover{color:var(--gold)}
+.foot .mail{font:500 17px/1.4 var(--body);letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:4px}
+.fine{max-width:1320px;margin:56px auto 0;padding-top:20px;border-top:1px solid rgba(232,221,195,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--tan)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:940px){
+  .cols,.story .cols,.live .cols{grid-template-columns:1fr}
+  .side,.story .prose{position:static}
+  .foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>:first-child{grid-column:1/-1}
+  .menu{display:block;margin-left:auto}
+  .nav ul{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;align-items:center;gap:26px;background:var(--ink);
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  .nav ul a{font-size:26px}
+  .nav.open ul{opacity:1;pointer-events:auto}
+  .nav>a.btn{display:none}
+}
+@media(max-width:720px){
+  .sleeves{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 30px}
+  .sleeve{scroll-snap-align:center}
+  .sleeve:hover img{transform:none}.sleeve:hover .disc{transform:none}
+  .vid,.vid:first-child{grid-column:span 6}
+  .rack{grid-template-columns:1fr}
+  .songs li{grid-template-columns:1fr auto}.songs span{display:none}.songs em{min-width:0}
+  .run ol{columns:1}
+  .stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px dashed rgba(232,221,195,.28)}.stats div:last-child{border-bottom:0}
+  .hero-foot p{padding-top:0;font-size:24px}
+  .mark{top:42%;width:min(40vh,66vw)}
+  .hero-foot .btn{padding:13px 18px 12px;font-size:14px}
+  .meta{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero{height:100vh}.pin{--p:0!important}
+  .values div{animation:none}
+  .rv{opacity:1;transform:none}
+  *{transition-duration:.01s!important}
+}
+.members img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.members .sleeve:hover img,.members .sleeve:focus-within img{transform:translateY(-8px)}
+.members .sleeve p{margin-bottom:0}
+</style>
+</head>
+<body class="load">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crack" x="-3%" y="-10%" width="106%" height="120%"><feTurbulence type="turbulence" baseFrequency=".028 .05" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 2.5"/><feComposite in="SourceGraphic" operator="out"/></filter></svg>
+
+<header class="nav" id="nav">
+  <a href="#top" aria-label="Sons of Zion, back to top"><img class="nav-logo" src="img/logo.png" alt="Sons of Zion" width="92"></a>
+  <button class="btn menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links">
+    <li><a href="#next">The band</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#story">About</a></li>
+    <li><a href="#live">Tour</a></li>
+    <li><a href="#goods">Merch</a></li>
+  </ul>
+  <a class="btn" href="#join">Mailing list</a>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero" aria-label="Sons of Zion">
+  <div class="pin" id="pin">
+    <img class="sky" src="img/hero.jpg" alt="The sun going down over the Pacific, with waves breaking on dark rocks">
+    <div class="dusk"></div>
+    <div class="night"></div>
+    <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><mask id="m"><circle cx="100" cy="100" r="98" fill="#fff"/>
+        <path d="M46 108a54 54 0 0 1 108 0z"/>
+        <rect y="108" width="200" height="8"/><rect y="133" width="200" height="8"/><rect y="155" width="200" height="7"/><rect y="174" width="200" height="6"/>
+      </mask></defs>
+      <rect width="200" height="200" fill="currentColor" mask="url(#m)"/>
+    </svg>
+    <div class="hero-top">
+      <h1><img class="wordmark" src="img/logo.png" alt="Sons of Zion" width="460"></h1>
+      <p class="eyebrow">Aotearoa · Est. 2007</p>
+    </div>
+    <div class="hero-foot">
+      <p>Rooted in the Pacific. <em>Made for the world.</em></p>
+      <div>
+        <a class="btn solid" href="#next">Meet the band</a>
+        <a class="btn" href="#music">Listen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dl class="stats">
+  <div><dt>streams worldwide</dt><dd>500M+</dd></div>
+  <div><dt>“Drift Away”</dt><dd>5× Platinum</dd></div>
+  <div><dt>USA, Hawai‘i and Australia in 2026</dt><dd>13 shows</dd></div>
+</dl>
+
+<div class="values" aria-label="Songs: Drift Away, Be My Lady, Stuck on Stupid, Love on the Run, Fill Me Up, Road Trip, Is That Enough">
+  <div aria-hidden="true">
+    <span>Drift Away</span><span>Be My Lady</span><span>Stuck on Stupid</span><span>Love on the Run</span><span>Fill Me Up</span><span>Road Trip</span><span>Is That Enough</span>
+    <span>Drift Away</span><span>Be My Lady</span><span>Stuck on Stupid</span><span>Love on the Run</span><span>Fill Me Up</span><span>Road Trip</span><span>Is That Enough</span>
+  </div>
+</div>
+
+<section class="band next" id="next">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow" style="color:var(--gold)">The band</p>
+      <h2 class="title">Back to the<br><em>three of us</em></h2>
+      <p class="lede">More than ten members have come through Sons of Zion over the years. Now it’s back to the three of us who started it. New music is on the way. Sign up and we’ll email you when the first song is out.</p>
+    </div>
+    <div class="sleeves members">
+      <article class="sleeve rv"><figure><img src="img/member-joel.jpg" alt="Joel Latimer" loading="lazy" width="800" height="1000"></figure><h3>Joel Latimer</h3><p>Original member</p></article>
+      <article class="sleeve rv"><figure><img src="img/member-rio.jpg" alt="Rio Panapa" loading="lazy" width="800" height="1000"></figure><h3>Rio Panapa</h3><p>Original member</p></article>
+      <article class="sleeve rv"><figure><img src="img/member-sam.jpg" alt="Sam Eriwata" loading="lazy" width="800" height="1000"></figure><h3>Sam Eriwata</h3><p>Original member</p></article>
+    </div>
+  </div>
+</section>
+
+<span class="horizon" style="--to:var(--sand);background-color:var(--ink)" aria-hidden="true"></span>
+
+<section class="band music" id="music">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Music</p>
+      <h2 class="title">The ones<br><em>you know</em></h2>
+      <p class="lede">You’ve probably heard at least one of these at a wedding, a 21st or coming out of someone’s car. They’re the ones that went platinum at home.</p>
+    </div>
+    <div class="cols">
+      <ol class="songs rv">
+        <li><b>Drift Away</b><span>2018</span><em>5× Platinum</em></li>
+        <li><b>Be My Lady</b><span>2014</span><em>3× Platinum</em></li>
+        <li><b>Stuck on Stupid<i>with Israel Starr</i></b><span>2014</span><em>3× Platinum</em></li>
+        <li><b>Love on the Run<i>with Jackson Owens</i></b><span>2021</span><em>3× Platinum</em></li>
+        <li><b>Is That Enough<i>with Aaradhna</i></b><span>2017</span><em>3× Platinum</em></li>
+        <li><b>Fill Me Up</b><span>2015</span><em>2× Platinum</em></li>
+        <li><b>Leave With Me</b><span>2018</span><em>2× Platinum</em></li>
+        <li><b>Road Trip</b><span>2019</span><em>2× Platinum</em></li>
+        <li><b>Superman<i>with Tomorrow People</i></b><span>2013</span><em>Platinum</em></li>
+        <li><b>Come Home</b><span>2019</span><em>Platinum</em></li>
+      </ol>
+      <aside class="side rv">
+        <iframe title="Sons of Zion on Spotify" src="https://open.spotify.com/embed/artist/0PK0Dx3s9et0Uf4XbdFpiW?theme=0" loading="lazy" allow="encrypted-media; clipboard-write"></iframe>
+        <div class="dsps">
+          <a class="btn" href="https://open.spotify.com/artist/0PK0Dx3s9et0Uf4XbdFpiW" target="_blank" rel="noopener">Spotify</a>
+          <a class="btn" href="https://music.apple.com/nz/artist/sons-of-zion/335359557" target="_blank" rel="noopener">Apple Music</a>
+          <a class="btn" href="https://www.youtube.com/@SonsofZion" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<span class="horizon up" style="--to:var(--sand);background-color:var(--bark)" aria-hidden="true"></span>
+
+<section class="band videos" id="videos">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Videos</p>
+      <h2 class="title">Watch</h2>
+    </div>
+    <div class="reel">
+      <article class="vid rv"><button data-yt="3VzjCX-Ohmc" aria-label="Play You Already Know"><img src="https://i.ytimg.com/vi/3VzjCX-Ohmc/maxresdefault.jpg" alt="" loading="lazy"></button><h3>You Already Know</h3><p>Official music video</p></article>
+      <article class="vid rv"><button data-yt="q4oAzkcWrw0" aria-label="Play I Do, with Trexx"><img src="https://i.ytimg.com/vi/q4oAzkcWrw0/maxresdefault.jpg" alt="" loading="lazy"></button><h3>I Do</h3><p>with Trexx</p></article>
+      <article class="vid rv"><button data-yt="rg3DDm42SzA" aria-label="Play Waiting By The Bar"><img src="https://i.ytimg.com/vi/rg3DDm42SzA/maxresdefault.jpg" alt="" loading="lazy"></button><h3>Waiting By The Bar</h3><p>Official music video</p></article>
+      <article class="vid rv"><button data-yt="ywIiNGnWWqo" aria-label="Play We Ain’t Coming Home, with Corrella"><img src="https://i.ytimg.com/vi/ywIiNGnWWqo/maxresdefault.jpg" alt="" loading="lazy"></button><h3>We Ain’t Coming Home</h3><p>with Corrella</p></article>
+    </div>
+  </div>
+</section>
+
+<span class="horizon" style="--to:var(--sand-2);background-color:var(--bark)" aria-hidden="true"></span>
+
+<section class="band story" id="story">
+  <div class="wrap cols">
+    <div class="prose rv">
+      <p class="eyebrow">About</p>
+      <h2 class="title">The new wave of<br><em>Aotearoa music</em></h2>
+      <p>Sons of Zion are one of the most compelling and innovative bands to emerge from Aotearoa/New Zealand, known for their seamless fusion of modern reggae, R&amp;B, soul, pop, and electronic influences. Their distinctive sound, masterful production, and emotionally driven songwriting have earned them multi-platinum success and a rapidly expanding global audience.</p>
+      <p>With a career marked by major milestones, Sons of Zion have amassed well over half a billion streams worldwide and counting, a testament to their broad international appeal and the timeless resonance of their music. Their breakout hit “Drift Away” became a cultural and commercial phenomenon, dominating radio, achieving multi-platinum status, and becoming one of the most streamed New Zealand releases of its era. Follow-up singles such as “Come Home,” “Be My Lady,” “Road Trip,” and “Love on the Run” further reinforced their reputation for crafting genre-blending, emotionally rich songs that connect with millions.</p>
+      <p>Sons of Zion represent the new wave of Aotearoa/New Zealand music - proudly rooted in the Pacific and making their mark on the world stage.</p>
+    </div>
+    <ol class="years">
+      <li class="rv"><time datetime="2007">2007</time><div><h3>Pakuranga</h3><p>The band formed, won the Soundsplash battle of the bands in Ponsonby and opened the festival in Raglan.</p></div></li>
+      <li class="rv"><time datetime="2009">2009</time><div><h3>The first album</h3><p>Self-titled. A lot of shows up and down the country followed.</p></div></li>
+      <li class="rv"><time datetime="2013">2013</time><div><h3>Universal Love</h3><p>The second album reached number three in New Zealand. “Superman”, with Tomorrow People, won Best Video at the Waiata Māori Music Awards.</p></div></li>
+      <li class="rv"><time datetime="2018">2018</time><div><h3>Drift Away</h3><p>The big one. It went to number one on the NZ artist chart and five times platinum. The album <em>Vantage Point</em> came out the same year.</p></div></li>
+      <li class="rv"><time datetime="2019">2019</time><div><h3>Pōtere Ana</h3><p>“Drift Away” was recorded in te reo Māori for <em>Waiata / Anthems</em>.</p></div></li>
+      <li class="rv"><time datetime="2022">2022</time><div><h3>First XV</h3><p>A best-of covering the first fifteen years. It reached number nine in New Zealand.</p></div></li>
+      <li class="rv"><time datetime="2026">2026</time><div><h3>USA and Australia</h3><p>Thirteen shows across the US, Hawai‘i and Australia, including California Roots in Monterey.</p></div></li>
+      <li class="rv"><time>Next</time><div><h3>New music</h3><p>New songs are on the way.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<span class="horizon up" style="--to:var(--sand-2);background-color:var(--olive)" aria-hidden="true"></span>
+
+<section class="band live" id="live">
+  <figure class="stagepic rv">
+    <img src="img/photo-session.jpg" alt="The band playing together in a wood-lined room" loading="lazy">
+    <figcaption><p class="eyebrow">Live</p><h2 class="title">On <em>stage</em></h2></figcaption>
+  </figure>
+  <div class="wrap cols">
+    <div class="rv" style="display:grid;gap:22px;justify-items:start">
+      <p class="lede">On stage, Sons of Zion are renowned for delivering a high-energy, immersive live experience. Their performances showcase world-class musicianship, dynamic vocal arrangements, and a charismatic presence that consistently draws strong crowds and headline slots across New Zealand, Australia, and international markets.</p>
+      <p>We wrapped up thirteen shows across the US, Hawai‘i and Australia in August. When the next lot of dates is locked in, the mailing list gets the presale link first.</p>
+      <div class="acts"><a class="btn" href="#join">Join the mailing list</a><a class="btn" href="mailto:info@pacificast.com">Book the band</a></div>
+    </div>
+    <div class="run rv">
+      <h3>Where we got to in 2026</h3>
+      <ol>
+        <li>San Jose <span>22 May</span></li>
+        <li>Monterey <span>23 May</span></li>
+        <li>San Diego <span>18 Jun</span></li>
+        <li>Anaheim <span>19 Jun</span></li>
+        <li>Las Vegas <span>20 Jun</span></li>
+        <li>Tacoma <span>25 Jun</span></li>
+        <li>Līhu‘e <span>27 Jun</span></li>
+        <li>Melbourne <span>3 Jul</span></li>
+        <li>Fremantle <span>4 Jul</span></li>
+        <li>Brisbane <span>31 Jul</span></li>
+        <li>Sydney <span>1 Aug</span></li>
+        <li>Maui <span>7 Aug</span></li>
+        <li>Honolulu <span>8 Aug</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <article class="vid livevid rv"><button data-yt="AK-mSV0msos" aria-label="Play Homey Girl"><img src="https://i.ytimg.com/vi/AK-mSV0msos/maxresdefault.jpg" alt="" loading="lazy"></button><h3>Homey Girl</h3><p>Official music video</p></article>
+  </div>
+</section>
+
+<span class="horizon" style="--to:var(--ink);background-color:var(--olive)" aria-hidden="true"></span>
+
+<section class="band goods" id="goods">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Merch</p>
+      <h2 class="title">Tees and<br><em>hoodies</em></h2>
+      <p class="lede">A tee and a hoodie to start with. Heavy cotton, washed so it feels like one you’ve had for years, and the print on the back is cracked on purpose.</p>
+    </div>
+    <div class="rack">
+      <article class="item rv" tabindex="0">
+        <div class="shots"><small>Coming soon</small>
+          <img src="img/tee-front.jpg" alt="Washed olive tee, front, with a small Sons of Zion chest logo" loading="lazy">
+          <img src="img/tee-back.jpg" alt="Washed olive tee, back, with a large cracked print of the logo, palms and a mountain sunset" loading="lazy"></div>
+        <div class="meta"><div><h3>Tee</h3><p>Washed olive. Small logo on the chest, big print on the back.</p></div>
+          <div class="swatch"><img src="img/tee-tag.jpg" alt="Woven neck label" loading="lazy"><img src="img/tee-print.jpg" alt="Close-up of the cracked print" loading="lazy"></div></div>
+      </article>
+      <article class="item rv" tabindex="0">
+        <div class="shots"><small>Coming soon</small>
+          <img src="img/hoodie-front.jpg" alt="Washed black hoodie, front, with a small Sons of Zion chest logo" loading="lazy">
+          <img src="img/hoodie-back.jpg" alt="Washed black hoodie, back, with a large cracked print of the logo, palms and a mountain sunset" loading="lazy"></div>
+        <div class="meta"><div><h3>Hoodie</h3><p>Washed black. Small logo on the chest, big print on the back.</p></div>
+          <div class="swatch"><img src="img/hoodie-tag.jpg" alt="Woven neck label" loading="lazy"><img src="img/hoodie-print.jpg" alt="Close-up of the cracked print" loading="lazy"></div></div>
+      </article>
+    </div>
+    <p class="rv" style="margin-top:44px"><a class="btn" href="#join">Email me when it’s on sale</a></p>
+  </div>
+</section>
+
+<span class="horizon" style="--to:var(--ember);background-color:var(--ink)" aria-hidden="true"></span>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <p class="eyebrow">Stay in touch</p>
+    <h2 class="title">Get on <em>the list</em></h2>
+    <p class="lede">We’ll email you when there’s a new song, a tour or new merch, and that’s about it. Unsubscribe whenever you like.</p>
+    <form id="form">
+      <label class="sr" for="email" style="position:absolute;left:-9999px">Email address</label>
+      <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <button class="btn" type="submit">Sign up</button>
+    </form>
+    <p role="status" id="status"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo.png" alt="Sons of Zion" loading="lazy">
+    <div>
+      <h3>Follow</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/sonsofzion/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@sonsofzionofficial" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@SonsofZion" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/sonsofzion/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Bookings</h3>
+      <a class="mail" href="mailto:info@pacificast.com">info@pacificast.com</a>
+    </div>
+  </div>
+  <div class="fine"><span>© 2026 Sons of Zion</span><span>Rooted in the Pacific. Made for the world.</span></div>
+</footer>
+
+<script>
+(function(){
+  var d=document, nav=d.getElementById('nav'), hero=d.getElementById('hero'), pin=d.getElementById('pin');
+  requestAnimationFrame(function(){ d.body.classList.remove('load'); });
+
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, tick=false;
+  function frame(){
+    tick=false;
+    var y=scrollY, span=hero.offsetHeight-innerHeight;
+    if(!still) pin.style.setProperty('--p', Math.max(0,Math.min(1,y/span)).toFixed(3));
+    nav.classList.toggle('stuck', y>span*.8);
+  }
+  addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(frame);} },{passive:true});
+  addEventListener('resize',frame); frame();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  d.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay=(i%3*90)+'ms'; io.observe(el); });
+
+  d.querySelectorAll('[data-yt]').forEach(function(b){
+    var img=b.querySelector('img');
+    img.addEventListener('error',function(){ if(!img.dataset.f){img.dataset.f=1; img.src='https://i.ytimg.com/vi/'+b.dataset.yt+'/hqdefault.jpg';} });
+    b.addEventListener('click',function(){
+      var f=d.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
+      f.title=b.getAttribute('aria-label').replace('Play ','');
+      f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true;
+      b.replaceWith(f);
+    });
+  });
+
+  var menu=d.getElementById('menu');
+  function toggle(open){ nav.classList.toggle('open',open); menu.setAttribute('aria-expanded',open); menu.textContent=open?'Close':'Menu'; }
+  menu.addEventListener('click',function(){ toggle(!nav.classList.contains('open')); });
+  d.querySelectorAll('#links a').forEach(function(a){ a.addEventListener('click',function(){ toggle(false); }); });
+
+  // Prototype only: nothing is sent or stored yet. Connect the mailing list provider before launch.
+  d.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    d.getElementById('status').textContent='Thanks, you’re on the list.';
+    e.target.reset();
+  });
+})();
+</script>
+<script src="switch.js"></script>
+</body>
+</html>

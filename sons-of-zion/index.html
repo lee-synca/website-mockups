@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sons of Zion | Official website</title>
-<meta name="description" content="The official Sons of Zion website. New music, videos, tour dates and merch.">
-<meta property="og:title" content="Sons of Zion | Official website">
+<title>Sons of Zion | Modern Pacific Soul</title>
+<meta name="description" content="Sons of Zion. Modern Pacific soul from Aotearoa. New music, videos, shows and premium goods.">
+<meta property="og:title" content="Sons of Zion | Modern Pacific Soul">
 <meta property="og:description" content="Rooted in the Pacific. Made for the world.">
 <meta property="og:image" content="img/og.jpg">
 <meta name="theme-color" content="#1f2422">
@@ -105,25 +105,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .values span::after{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-left:1.2em;vertical-align:.04em;
   background:linear-gradient(var(--ember) 0 52%,transparent 52% 62%,var(--ember) 62% 76%,transparent 76% 86%,var(--ember) 86%)}
 @keyframes slide{to{transform:translateX(-50%)}}
-
-/* proof strip under the hero */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;background:var(--ink);border-bottom:1px solid rgba(232,221,195,.14)}
-.stats div{display:grid;gap:10px;align-content:start;padding:clamp(26px,3.2vw,46px) clamp(20px,3vw,44px);border-right:1px dashed rgba(232,221,195,.28)}
-.stats div:last-child{border-right:0}
-.stats dt{order:2;font:600 15px/1.3 var(--display);letter-spacing:.26em;text-transform:uppercase;color:var(--tan)}
-.stats dd{margin:0;white-space:nowrap;font:400 clamp(40px,4.6vw,72px)/.92 "Anton","Barlow Condensed",sans-serif;letter-spacing:.012em;text-transform:uppercase;color:var(--sand-2);filter:url(#crack)}
-.stats div:first-child dd{color:var(--ember)}
-/* live: photo header */
-.live{padding-top:0}
-.stagepic{position:relative;margin:0 calc(var(--pad)*-1) clamp(44px,6vw,84px);height:clamp(340px,68vh,680px);overflow:hidden;background:#1a1512}
-.stagepic img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.stagepic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--olive) 0,rgba(116,124,88,.55) 22%,rgba(20,16,12,.15) 60%,rgba(20,16,12,.45))}
-.stagepic figcaption{position:absolute;z-index:1;left:0;right:0;bottom:clamp(18px,3vw,40px);padding:0 var(--pad);display:grid;gap:14px;max-width:1320px;margin:0 auto}
-.stagepic .title em{color:var(--ember)}
-.live .cols{align-items:start}
-.live .acts{display:flex;gap:12px;flex-wrap:wrap}
-.livevid{max-width:920px;margin-top:clamp(40px,6vw,80px)}
-.live .vid p{color:var(--sand-2);opacity:.85}
 
 /* next chapter: three sleeves */
 .next{background:var(--ink)}
@@ -267,7 +248,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .rack{grid-template-columns:1fr}
   .songs li{grid-template-columns:1fr auto}.songs span{display:none}.songs em{min-width:0}
   .run ol{columns:1}
-  .stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px dashed rgba(232,221,195,.28)}.stats div:last-child{border-bottom:0}
   .hero-foot p{padding-top:0;font-size:24px}
   .mark{top:42%;width:min(40vh,66vw)}
   .hero-foot .btn{padding:13px 18px 12px;font-size:14px}
@@ -280,9 +260,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .rv{opacity:1;transform:none}
   *{transition-duration:.01s!important}
 }
-.members img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-.members .sleeve:hover img,.members .sleeve:focus-within img{transform:translateY(-8px)}
-.members .sleeve p{margin-bottom:0}
 </style>
 </head>
 <body class="load">
@@ -292,14 +269,14 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   <a href="#top" aria-label="Sons of Zion, back to top"><img class="nav-logo" src="img/logo.png" alt="Sons of Zion" width="92"></a>
   <button class="btn menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
   <ul id="links">
-    <li><a href="#next">The band</a></li>
-    <li><a href="#music">Music</a></li>
+    <li><a href="#next">New music</a></li>
+    <li><a href="#music">Catalogue</a></li>
     <li><a href="#videos">Videos</a></li>
-    <li><a href="#story">About</a></li>
-    <li><a href="#live">Tour</a></li>
-    <li><a href="#goods">Merch</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#live">Live</a></li>
+    <li><a href="#goods">Goods</a></li>
   </ul>
-  <a class="btn" href="#join">Mailing list</a>
+  <a class="btn" href="#join">Join the list</a>
 </header>
 
 <main id="top">
@@ -318,42 +295,47 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     </svg>
     <div class="hero-top">
       <h1><img class="wordmark" src="img/logo.png" alt="Sons of Zion" width="460"></h1>
-      <p class="eyebrow">Aotearoa · Est. 2007</p>
+      <p class="eyebrow">Modern · Pacific · Soul</p>
     </div>
     <div class="hero-foot">
       <p>Rooted in the Pacific. <em>Made for the world.</em></p>
       <div>
-        <a class="btn solid" href="#next">Meet the band</a>
-        <a class="btn" href="#music">Listen</a>
+        <a class="btn solid" href="#next">Hear what’s next</a>
+        <a class="btn" href="#music">Play the catalogue</a>
       </div>
     </div>
   </div>
 </section>
 
-<dl class="stats">
-  <div><dt>streams worldwide</dt><dd>500M+</dd></div>
-  <div><dt>“Drift Away”</dt><dd>5× Platinum</dd></div>
-  <div><dt>USA, Hawai‘i and Australia in 2026</dt><dd>13 shows</dd></div>
-</dl>
-
-<div class="values" aria-label="Songs: Drift Away, Be My Lady, Stuck on Stupid, Love on the Run, Fill Me Up, Road Trip, Is That Enough">
+<div class="values" aria-label="Culture, love, freedom, connection, timelessness">
   <div aria-hidden="true">
-    <span>Drift Away</span><span>Be My Lady</span><span>Stuck on Stupid</span><span>Love on the Run</span><span>Fill Me Up</span><span>Road Trip</span><span>Is That Enough</span>
-    <span>Drift Away</span><span>Be My Lady</span><span>Stuck on Stupid</span><span>Love on the Run</span><span>Fill Me Up</span><span>Road Trip</span><span>Is That Enough</span>
+    <span>Culture</span><span>Love</span><span>Freedom</span><span>Connection</span><span>Timelessness</span>
+    <span>Culture</span><span>Love</span><span>Freedom</span><span>Connection</span><span>Timelessness</span>
+    <span>Culture</span><span>Love</span><span>Freedom</span><span>Connection</span><span>Timelessness</span>
+    <span>Culture</span><span>Love</span><span>Freedom</span><span>Connection</span><span>Timelessness</span>
   </div>
 </div>
 
 <section class="band next" id="next">
   <div class="wrap">
     <div class="head rv">
-      <p class="eyebrow" style="color:var(--gold)">The band</p>
-      <h2 class="title">Back to the<br><em>three of us</em></h2>
-      <p class="lede">More than ten members have come through Sons of Zion over the years. Now it’s back to the three of us who started it. New music is on the way. Sign up and we’ll email you when the first song is out.</p>
+      <p class="eyebrow" style="color:var(--gold)">The next chapter</p>
+      <h2 class="title">Three songs,<br><em>one sunset</em></h2>
+      <p class="lede">New music is on the way. Join the list and each song lands in your inbox the morning it’s out.</p>
     </div>
-    <div class="sleeves members">
-      <article class="sleeve rv"><figure><img src="img/member-joel.jpg" alt="Joel Latimer" loading="lazy" width="800" height="1000"></figure><h3>Joel Latimer</h3><p>Original member</p></article>
-      <article class="sleeve rv"><figure><img src="img/member-rio.jpg" alt="Rio Panapa" loading="lazy" width="800" height="1000"></figure><h3>Rio Panapa</h3><p>Original member</p></article>
-      <article class="sleeve rv"><figure><img src="img/member-sam.jpg" alt="Sam Eriwata" loading="lazy" width="800" height="1000"></figure><h3>Sam Eriwata</h3><p>Original member</p></article>
+    <div class="sleeves">
+      <article class="sleeve rv">
+        <figure><div class="disc"></div><img src="img/cover-higher.jpg" alt="Higher cover: the Sons of Zion logo over a golden sunrise and a palm" loading="lazy" width="900" height="900"></figure>
+        <h3>Higher</h3><p>Coming soon</p><a href="#join">Tell me when it’s out</a>
+      </article>
+      <article class="sleeve rv">
+        <figure><div class="disc"></div><img src="img/cover-call-on-me.jpg" alt="Call On Me cover: the sun mark framing a red sunset over the sea" loading="lazy" width="900" height="900"></figure>
+        <h3>Call On Me</h3><p>Coming soon</p><a href="#join">Tell me when it’s out</a>
+      </article>
+      <article class="sleeve rv">
+        <figure><div class="disc"></div><img src="img/cover-never-give-up.jpg" alt="Never Give Up cover: brush lettering over waves crashing at sunset" loading="lazy" width="900" height="900"></figure>
+        <h3>Never Give Up</h3><p>Coming soon</p><a href="#join">Tell me when it’s out</a>
+      </article>
     </div>
   </div>
 </section>
@@ -363,9 +345,9 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <section class="band music" id="music">
   <div class="wrap">
     <div class="head rv">
-      <p class="eyebrow">Music</p>
-      <h2 class="title">The ones<br><em>you know</em></h2>
-      <p class="lede">You’ve probably heard at least one of these at a wedding, a 21st or coming out of someone’s car. They’re the ones that went platinum at home.</p>
+      <p class="eyebrow">The catalogue</p>
+      <h2 class="title">Songs people<br><em>get married to</em></h2>
+      <p class="lede">Reggae at the root, with R&amp;B and pop grown in. These are the ones that went platinum at home.</p>
     </div>
     <div class="cols">
       <ol class="songs rv">
@@ -414,21 +396,20 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <section class="band story" id="story">
   <div class="wrap cols">
     <div class="prose rv">
-      <p class="eyebrow">About</p>
-      <h2 class="title">The new wave of<br><em>Aotearoa music</em></h2>
-      <p>Sons of Zion are one of the most compelling and innovative bands to emerge from Aotearoa/New Zealand, known for their seamless fusion of modern reggae, R&amp;B, soul, pop, and electronic influences. Their distinctive sound, masterful production, and emotionally driven songwriting have earned them multi-platinum success and a rapidly expanding global audience.</p>
-      <p>With a career marked by major milestones, Sons of Zion have amassed well over half a billion streams worldwide and counting, a testament to their broad international appeal and the timeless resonance of their music. Their breakout hit “Drift Away” became a cultural and commercial phenomenon, dominating radio, achieving multi-platinum status, and becoming one of the most streamed New Zealand releases of its era. Follow-up singles such as “Come Home,” “Be My Lady,” “Road Trip,” and “Love on the Run” further reinforced their reputation for crafting genre-blending, emotionally rich songs that connect with millions.</p>
-      <p>Sons of Zion represent the new wave of Aotearoa/New Zealand music - proudly rooted in the Pacific and making their mark on the world stage.</p>
+      <p class="eyebrow">The story</p>
+      <h2 class="title">Church band<br>to <em>Cali Roots</em></h2>
+      <p>Sons of Zion started in Pakuranga, East Auckland, when Sam Eriwata, Joel Latimer and Rio Panapa met through church youth bands. They won a battle of the bands before they had a record to sell.</p>
+      <p>Since then the songs have travelled further than anyone planned: across Aotearoa, through Australia, to Hawai‘i, Japan and the US West Coast. The sound has widened too. It doesn’t have to be reggae. It has to be good.</p>
     </div>
     <ol class="years">
-      <li class="rv"><time datetime="2007">2007</time><div><h3>Pakuranga</h3><p>The band formed, won the Soundsplash battle of the bands in Ponsonby and opened the festival in Raglan.</p></div></li>
-      <li class="rv"><time datetime="2009">2009</time><div><h3>The first album</h3><p>Self-titled. A lot of shows up and down the country followed.</p></div></li>
-      <li class="rv"><time datetime="2013">2013</time><div><h3>Universal Love</h3><p>The second album reached number three in New Zealand. “Superman”, with Tomorrow People, won Best Video at the Waiata Māori Music Awards.</p></div></li>
-      <li class="rv"><time datetime="2018">2018</time><div><h3>Drift Away</h3><p>The big one. It went to number one on the NZ artist chart and five times platinum. The album <em>Vantage Point</em> came out the same year.</p></div></li>
-      <li class="rv"><time datetime="2019">2019</time><div><h3>Pōtere Ana</h3><p>“Drift Away” was recorded in te reo Māori for <em>Waiata / Anthems</em>.</p></div></li>
-      <li class="rv"><time datetime="2022">2022</time><div><h3>First XV</h3><p>A best-of covering the first fifteen years. It reached number nine in New Zealand.</p></div></li>
-      <li class="rv"><time datetime="2026">2026</time><div><h3>USA and Australia</h3><p>Thirteen shows across the US, Hawai‘i and Australia, including California Roots in Monterey.</p></div></li>
-      <li class="rv"><time>Next</time><div><h3>New music</h3><p>New songs are on the way.</p></div></li>
+      <li class="rv"><time datetime="2007">2007</time><div><h3>Pakuranga</h3><p>The band forms, wins the Soundsplash battle of the bands in Ponsonby and opens the festival in Raglan.</p></div></li>
+      <li class="rv"><time datetime="2009">2009</time><div><h3>The first album</h3><p>A self-titled debut, and years of shows up and down the country.</p></div></li>
+      <li class="rv"><time datetime="2013">2013</time><div><h3>Universal Love</h3><p>The second album reaches No. 3 in New Zealand. “Superman”, with Tomorrow People, wins Best Video at the Waiata Māori Music Awards.</p></div></li>
+      <li class="rv"><time datetime="2018">2018</time><div><h3>Drift Away</h3><p>The song that changed everything. It tops the NZ artist chart and goes five times platinum. <em>Vantage Point</em> follows.</p></div></li>
+      <li class="rv"><time datetime="2019">2019</time><div><h3>Pōtere Ana</h3><p>“Drift Away” is recorded in te reo Māori for <em>Waiata / Anthems</em>.</p></div></li>
+      <li class="rv"><time datetime="2022">2022</time><div><h3>First XV</h3><p>Fifteen years of singles on one record. It reaches the NZ top ten.</p></div></li>
+      <li class="rv"><time datetime="2026">2026</time><div><h3>USA and Australia</h3><p>Thirteen shows, from California Roots in Monterey to Honolulu, Melbourne and Sydney.</p></div></li>
+      <li class="rv"><time>Next</time><div><h3>Modern Pacific Soul</h3><p>A new look, new songs, and the same five things underneath: culture, love, freedom, connection, timelessness.</p></div></li>
     </ol>
   </div>
 </section>
@@ -436,18 +417,15 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <span class="horizon up" style="--to:var(--sand-2);background-color:var(--olive)" aria-hidden="true"></span>
 
 <section class="band live" id="live">
-  <figure class="stagepic rv">
-    <img src="img/photo-session.jpg" alt="The band playing together in a wood-lined room" loading="lazy">
-    <figcaption><p class="eyebrow">Live</p><h2 class="title">On <em>stage</em></h2></figcaption>
-  </figure>
   <div class="wrap cols">
     <div class="rv" style="display:grid;gap:22px;justify-items:start">
-      <p class="lede">On stage, Sons of Zion are renowned for delivering a high-energy, immersive live experience. Their performances showcase world-class musicianship, dynamic vocal arrangements, and a charismatic presence that consistently draws strong crowds and headline slots across New Zealand, Australia, and international markets.</p>
-      <p>We wrapped up thirteen shows across the US, Hawai‘i and Australia in August. When the next lot of dates is locked in, the mailing list gets the presale link first.</p>
-      <div class="acts"><a class="btn" href="#join">Join the mailing list</a><a class="btn" href="mailto:info@pacificast.com">Book the band</a></div>
+      <p class="eyebrow">Live</p>
+      <h2 class="title">New dates<br><em>are coming</em></h2>
+      <p class="lede">No shows are on sale right now. People on the list hear about new dates first and get the presale link before tickets go public.</p>
+      <a class="btn" href="#join">Get presale access</a>
     </div>
     <div class="run rv">
-      <h3>Where we got to in 2026</h3>
+      <h3>Where 2026 took us</h3>
       <ol>
         <li>San Jose <span>22 May</span></li>
         <li>Monterey <span>23 May</span></li>
@@ -463,10 +441,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <li>Maui <span>7 Aug</span></li>
         <li>Honolulu <span>8 Aug</span></li>
       </ol>
+      <p>Want Sons of Zion in your city? <a href="mailto:info@pacificast.com">Talk to bookings</a>.</p>
     </div>
-  </div>
-  <div class="wrap">
-    <article class="vid livevid rv"><button data-yt="AK-mSV0msos" aria-label="Play Homey Girl"><img src="https://i.ytimg.com/vi/AK-mSV0msos/maxresdefault.jpg" alt="" loading="lazy"></button><h3>Homey Girl</h3><p>Official music video</p></article>
   </div>
 </section>
 
@@ -475,27 +451,27 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <section class="band goods" id="goods">
   <div class="wrap">
     <div class="head rv">
-      <p class="eyebrow">Merch</p>
-      <h2 class="title">Tees and<br><em>hoodies</em></h2>
-      <p class="lede">A tee and a hoodie to start with. Heavy cotton, washed so it feels like one you’ve had for years, and the print on the back is cracked on purpose.</p>
+      <p class="eyebrow">Premium goods</p>
+      <h2 class="title">Wear the<br><em>sunset</em></h2>
+      <p class="lede">Heavyweight, washed and printed to look like you’ve owned it for years. The first drop is two pieces.</p>
     </div>
     <div class="rack">
       <article class="item rv" tabindex="0">
         <div class="shots"><small>Coming soon</small>
           <img src="img/tee-front.jpg" alt="Washed olive tee, front, with a small Sons of Zion chest logo" loading="lazy">
           <img src="img/tee-back.jpg" alt="Washed olive tee, back, with a large cracked print of the logo, palms and a mountain sunset" loading="lazy"></div>
-        <div class="meta"><div><h3>Tee</h3><p>Washed olive. Small logo on the chest, big print on the back.</p></div>
+        <div class="meta"><div><h3>Sunset tee</h3><p>Washed olive. Chest logo on the front, full sunset print on the back.</p></div>
           <div class="swatch"><img src="img/tee-tag.jpg" alt="Woven neck label" loading="lazy"><img src="img/tee-print.jpg" alt="Close-up of the cracked print" loading="lazy"></div></div>
       </article>
       <article class="item rv" tabindex="0">
         <div class="shots"><small>Coming soon</small>
           <img src="img/hoodie-front.jpg" alt="Washed black hoodie, front, with a small Sons of Zion chest logo" loading="lazy">
           <img src="img/hoodie-back.jpg" alt="Washed black hoodie, back, with a large cracked print of the logo, palms and a mountain sunset" loading="lazy"></div>
-        <div class="meta"><div><h3>Hoodie</h3><p>Washed black. Small logo on the chest, big print on the back.</p></div>
+        <div class="meta"><div><h3>Sunset hoodie</h3><p>Washed black. Chest logo on the front, full sunset print on the back.</p></div>
           <div class="swatch"><img src="img/hoodie-tag.jpg" alt="Woven neck label" loading="lazy"><img src="img/hoodie-print.jpg" alt="Close-up of the cracked print" loading="lazy"></div></div>
       </article>
     </div>
-    <p class="rv" style="margin-top:44px"><a class="btn" href="#join">Email me when it’s on sale</a></p>
+    <p class="rv" style="margin-top:44px"><a class="btn" href="#join">Tell me when the drop opens</a></p>
   </div>
 </section>
 
@@ -503,13 +479,13 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 
 <section class="band join" id="join">
   <div class="wrap">
-    <p class="eyebrow">Stay in touch</p>
-    <h2 class="title">Get on <em>the list</em></h2>
-    <p class="lede">We’ll email you when there’s a new song, a tour or new merch, and that’s about it. Unsubscribe whenever you like.</p>
+    <p class="eyebrow">The list</p>
+    <h2 class="title">Be <em>first</em></h2>
+    <p class="lede">New songs, presale tickets and the first merch drop, sent before they go anywhere else. A few emails a year.</p>
     <form id="form">
       <label class="sr" for="email" style="position:absolute;left:-9999px">Email address</label>
       <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-      <button class="btn" type="submit">Sign up</button>
+      <button class="btn" type="submit">Join the list</button>
     </form>
     <p role="status" id="status"></p>
   </div>
@@ -575,7 +551,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   // Prototype only: nothing is sent or stored yet. Connect the mailing list provider before launch.
   d.getElementById('form').addEventListener('submit',function(e){
     e.preventDefault();
-    d.getElementById('status').textContent='Thanks, you’re on the list.';
+    d.getElementById('status').textContent='You’re on the list. Watch your inbox.';
     e.target.reset();
   });
 })();
