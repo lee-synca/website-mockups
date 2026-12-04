@@ -40,7 +40,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Redeemer Visuals | https://mockups.getsynca.com.au/redeemer-visuals/ |
 | Revus: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/revus/ |
 | Simi's Seki Flavours: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/simis-seki-flavours/ |
-| Sons of Zion: seven homepage concepts, switcher bottom right (concept pitch) | https://mockups.getsynca.com.au/sons-of-zion/ |
+| Sons of Zion: homepage (concept pitch) | https://mockups.getsynca.com.au/sons-of-zion/ |
 | Stan Walker: Kāinga (concept pitch) | https://mockups.getsynca.com.au/stan-walker/ |
 | Tausami Time: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tausami-time/ |
 | Tee-Lish Brownies: three homepage concepts, A/B/C switcher bottom left (concept pitch) | https://mockups.getsynca.com.au/tee-lish-brownies/ |
