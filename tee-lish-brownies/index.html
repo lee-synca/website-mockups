@@ -3,499 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tee-Lish Brownies | Sydney's One & Only Brownie Bar, Mount Druitt</title>
-<meta name="description" content="Family owned and baking fresh daily since 2015. Over 17 flavours of brownies and blondies, loaded sundaes, shakes and acai at Sydney's one and only brownie bar in Mount Druitt.">
+<title>Tee-Lish Brownies | Sydney's One &amp; Only Brownie Bar</title>
+<meta name="description" content="Sydney's one and only brownie bar. Over 17 flavours baked fresh daily in Mount Druitt since 2015.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{
-  --choc:#1b0f0a; --choc2:#2a1810; --choc3:#3d2417;
-  --cream:#f7ead7; --cream2:#efdcc0;
-  --caramel:#dda47e; --gold:#e8b04a; --cherry:#d8354a; --teal:#17b2c9;
-  --display:"Bagel Fat One", "Arial Black", sans-serif;
-  --script:"Yellowtail", cursive;
-  --body:"DM Sans", system-ui, sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--choc);color:var(--cream);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.wrap{width:min(1240px,92vw);margin-inline:auto}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:.005em;text-wrap:balance}
-.script{font-family:var(--script);color:var(--caramel);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1;display:block;transform:rotate(-3deg);transform-origin:left}
-.btn{display:inline-flex;align-items:center;gap:.6em;padding:1em 1.7em;border-radius:999px;font-weight:700;letter-spacing:.02em;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .25s}
-.btn-primary{background:var(--caramel);color:var(--choc);box-shadow:0 6px 0 #a8744f}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 9px 0 #a8744f}
-.btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 #a8744f}
-.btn-ghost{border:2px solid currentColor}
-.btn-ghost:hover{background:var(--cream);color:var(--choc);border-color:var(--cream)}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
-
-/* NAV */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,padding .3s;padding:18px 0}
-.nav.stuck{background:rgba(27,15,10,.86);backdrop-filter:blur(12px);padding:8px 0;box-shadow:0 1px 0 rgba(247,234,215,.08)}
-.nav .wrap{display:flex;align-items:center;gap:28px}
-.logo{display:flex;align-items:center}
-.logo img{height:58px;width:auto;filter:invert(1) brightness(1.6);transition:height .3s}
-.nav.stuck .logo img{height:44px}
-.nav ul{display:flex;gap:26px;list-style:none;margin-left:auto;font-weight:500;font-size:.95rem}
-.nav ul a{position:relative;padding:6px 0}
-.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--caramel);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.nav ul a:hover::after{transform:scaleX(1)}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;padding:.5em 1em;border-radius:999px;background:rgba(247,234,215,.1);white-space:nowrap}
-.status i{width:9px;height:9px;border-radius:50%;background:#7c6a5c}
-.status.open i{background:#5fe08a;box-shadow:0 0 0 0 rgba(95,224,138,.7);animation:pulse 1.8s infinite}
-@keyframes pulse{to{box-shadow:0 0 0 10px rgba(95,224,138,0)}}
-.nav .btn{padding:.7em 1.3em;font-size:.9rem}
-@media(max-width:900px){.nav ul,.nav .status{display:none}.nav .btn{margin-left:auto}}
-
 /* HERO */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:140px 0 150px;isolation:isolate;overflow:hidden}
-.hero-bg{position:absolute;inset:-6% 0;z-index:-2;background:url("https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/background01.jpg") center/cover;will-change:transform}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 20% 60%,rgba(27,15,10,.9) 0%,rgba(27,15,10,.55) 45%,rgba(27,15,10,.25) 100%),linear-gradient(180deg,rgba(27,15,10,.75) 0%,transparent 25%,transparent 60%,rgba(27,15,10,.9) 100%)}
-.hero h1{font-size:clamp(3.4rem,11.5vw,11rem);text-transform:uppercase;margin-top:.12em}
-.hero h1 span{display:block}
-.hero h1 .l3{color:var(--caramel);font-size:1.32em;transform:rotate(-2.5deg);transform-origin:left bottom;text-shadow:.04em .05em 0 #7a4a2c}
-.hero .script{font-size:clamp(1.9rem,4vw,3.4rem)}
-.hero p.lead{max-width:34ch;font-size:clamp(1.05rem,1.5vw,1.3rem);margin:1.6rem 0 2rem;color:#f3e3cc}
-.cta{display:flex;flex-wrap:wrap;gap:14px}
-.neon{position:absolute;right:max(4vw,24px);top:22%;font-family:var(--script);font-size:clamp(2rem,4.6vw,4.6rem);line-height:.9;color:#fff;text-align:center;transform:rotate(6deg);padding:.35em .6em;border:3px solid #fff;border-radius:22px;text-shadow:0 0 8px #fff,0 0 22px #ffcf9a,0 0 48px #ff9d5c;box-shadow:0 0 12px #ffcf9a,0 0 36px rgba(255,157,92,.6),inset 0 0 14px rgba(255,207,154,.6);animation:flicker 7s infinite}
-.neon small{display:block;font-family:var(--body);font-size:.2em;letter-spacing:.35em;text-transform:uppercase;font-weight:700;margin-bottom:.5em}
-@keyframes flicker{0%,100%,46%,50%{opacity:1}47%,49%{opacity:.55}48%{opacity:.9}}
-@media(max-width:820px){.neon{top:96px;right:16px;font-size:1.7rem}.hero{padding-top:210px}}
-@media(max-width:600px){.hero h1{font-size:clamp(2.6rem,11.6vw,3.4rem)}.hero h1 .l3{font-size:1.14em}}
-.loadin>*{opacity:0;transform:translateY(40px);animation:up .9s cubic-bezier(.2,.9,.2,1) forwards}
-.loadin>*:nth-child(2){animation-delay:.1s}.loadin>*:nth-child(3){animation-delay:.3s}.loadin>*:nth-child(4){animation-delay:.42s}
-@keyframes up{to{opacity:1;transform:none}}
-.h1mask span{overflow:hidden}.h1mask span b{font-weight:400;display:block;transform:translateY(105%);animation:up2 .9s cubic-bezier(.2,.9,.2,1) forwards}
-.h1mask .l2 b{animation-delay:.1s}.h1mask .l3{overflow:visible}.h1mask .l3 b{animation-delay:.22s}
-@keyframes up2{to{transform:none}}
+.hero{background:var(--peach2);margin-top:-70px;padding:130px 0 0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;min-height:min(78svh,720px)}
+.hero h1{font-size:clamp(3.4rem,9vw,8.4rem);margin:.25em 0 .3em}
+.hero h1 span{display:block;overflow:hidden;padding:.04em 0 .2em;margin:-.04em 0 -.2em}
+.hero h1 span b{display:block;font-weight:400;animation:up .9s cubic-bezier(.2,.9,.2,1) backwards}
+.hero h1 span:nth-child(2) b{animation-delay:.1s}.hero h1 span:nth-child(3) b{animation-delay:.2s;color:var(--deep)}
+@keyframes up{from{transform:translateY(105%)}}
+.hero p{font-size:1.15rem;max-width:38ch;margin-bottom:1.6rem}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.pile{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;--mx:0;--my:0;--sy:0}
+.pile::before{content:"";position:absolute;inset:8%;border-radius:50%;background:var(--peach);translate:calc(var(--mx)*-12px) calc(var(--my)*-12px);animation:breathe 7s ease-in-out infinite}
+.pile::after{content:"";position:absolute;inset:1%;border-radius:50%;border:2px dashed rgba(42,23,16,.28);animation:spin 50s linear infinite}
+@keyframes breathe{50%{scale:1.05}}@keyframes spin{to{rotate:360deg}}
+.pile img{position:absolute;filter:drop-shadow(0 26px 22px rgba(42,23,16,.35));will-change:transform,translate;cursor:grab;
+ translate:calc(var(--mx)*var(--d)*1px) calc(var(--my)*var(--d)*1px + var(--sy)*var(--s)*1px);
+ rotate:calc(var(--r) + var(--mx)*var(--t)*1deg + var(--sy)*var(--s)*.12deg);
+ transition:scale .35s cubic-bezier(.3,1.6,.5,1);animation:drop .9s cubic-bezier(.3,1.5,.5,1) backwards,bob 6s ease-in-out infinite}
+.pile img:hover{scale:1.1}.pile img.spin{animation:drop .9s backwards,whirl .8s cubic-bezier(.3,1.3,.5,1)}
+.pile .a{width:52%;left:24%;top:38%;z-index:3;--d:38;--s:.1;--r:0deg;--t:-9;animation-delay:.25s,1.3s}
+.pile .b{width:44%;left:6%;top:14%;z-index:2;--d:-24;--s:-.22;--r:-18deg;--t:7;animation-delay:.4s,2.1s;animation-duration:.9s,7s}
+.pile .c{width:44%;right:4%;top:10%;z-index:1;--d:16;--s:.28;--r:16deg;--t:-5;animation-delay:.55s,2.9s;animation-duration:.9s,8s}
+@keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(-30deg)}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes whirl{to{transform:rotate(360deg) scale(1.05)}}
+.stick{position:absolute;right:2%;bottom:8%;z-index:4;width:124px;height:124px;border-radius:50%;background:var(--choc);color:var(--cream);display:grid;place-content:center;text-align:center;rotate:calc(10deg + var(--mx)*10deg);translate:calc(var(--mx)*52px) calc(var(--my)*52px);font-family:var(--display);font-weight:400;line-height:1;animation:pop .6s .9s cubic-bezier(.3,1.6,.5,1) backwards}
+.stick small{font-family:var(--body);font-weight:700;font-size:.66rem;letter-spacing:.14em}.stick span{font-size:2.1rem}
+.crumb{position:absolute;border-radius:50%;background:var(--choc);opacity:.5;translate:calc(var(--mx)*var(--d)*1px) calc(var(--my)*var(--d)*1px);animation:bob 5s ease-in-out infinite}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;padding:.5em 1em;border-radius:999px;background:rgba(42,23,16,.08)}
+.status i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.4}
+.status.open i{background:#2fbf6b;opacity:1;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,191,107,.7)}100%{box-shadow:0 0 0 10px rgba(47,191,107,0)}}
+.scal{display:block;width:100%;height:46px;margin-top:40px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}.pile{max-width:300px;order:-1}.stick{width:96px;height:96px}.stick span{font-size:1.6rem}}
 
-/* DRIP */
-.drip{position:absolute;left:0;width:100%;height:150px;pointer-events:none;z-index:3;display:block}
-.drip.bottom{top:100%;margin-top:-1px}
-.sec{position:relative;padding:clamp(110px,13vw,190px) 0 clamp(80px,9vw,130px)}
-.cream{background:var(--cream);color:var(--choc)}
-.cream .script{color:#b56a37}
+.sec{padding:clamp(70px,9vw,130px) 0}
+.sec h2{font-size:clamp(2.6rem,6.4vw,5.6rem);margin:.25em 0 .5em}
 
-/* MARQUEE */
-.marq{background:var(--caramel);color:var(--choc);overflow:hidden;padding:16px 0;transform:rotate(-1.4deg) scale(1.03);position:relative;z-index:4;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.marq div{display:flex;gap:2.2rem;width:max-content;animation:slide 38s linear infinite;font-family:var(--display);font-size:clamp(1.3rem,2.4vw,2rem);text-transform:uppercase;white-space:nowrap}
-.marq span::after{content:"✦";margin-left:2.2rem;font-size:.7em}
-@keyframes slide{to{transform:translateX(-50%)}}
+/* PACKS: their real menu */
+.deal{background:var(--choc);color:var(--cream);border-radius:36px;padding:clamp(26px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;margin-bottom:22px}
+.deal h2{margin:0;font-size:clamp(2.2rem,5.4vw,4.6rem)}
+.deal p{max-width:34ch;opacity:.8;margin-left:auto}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pack{position:relative;background:#fff;border-radius:32px;padding:26px 22px;text-align:center;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.pack:hover{transform:translateY(-8px)}
+.pack .n{font-family:var(--display);font-weight:400;font-size:clamp(9rem,17vw,14rem);line-height:.8;color:var(--peach);letter-spacing:-.03em;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.pack:hover .n{transform:scale(1.08) rotate(-4deg)}
+.pack img{width:46%;margin:-34% auto 10px;position:relative;filter:drop-shadow(0 18px 16px rgba(42,23,16,.35));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.pack:hover img{transform:rotate(14deg) scale(1.1)}
+.pack h3{font-size:1.7rem}
+.pack p{opacity:.7;margin:4px 0 16px;font-size:.95rem}
+.pack .pr{font-family:var(--display);font-weight:400;font-size:1.5rem;margin-right:10px}
+.single{text-align:center;margin-top:18px;opacity:.7;font-weight:500}
+@media(max-width:860px){.packs{grid-template-columns:1fr}.pack .n{font-size:9rem}.pack img{width:34%;margin-top:-24%}.deal p{margin-left:0}}
 
-/* INTRO STATS */
-.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:center}
-.intro h2{font-size:clamp(2.4rem,5.6vw,5rem);text-transform:uppercase;margin:.2em 0 .5em}
-.intro p{font-size:1.15rem;max-width:46ch}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat{background:var(--choc);color:var(--cream);border-radius:26px;padding:26px 24px;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.stat:hover{transform:rotate(0) scale(1.04)}
-.stat b{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;display:block;color:var(--caramel)}
-.stat:nth-child(2){background:var(--caramel);color:var(--choc)}.stat:nth-child(2) b{color:var(--choc)}
-.stat:nth-child(3){background:#fff;color:var(--choc)}.stat:nth-child(3) b{color:var(--cherry)}
-@media(max-width:860px){.intro{grid-template-columns:1fr}}
+/* SPOTLIGHT SCROLL */
+.spot{position:relative}
+.spot .pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#4a2c1d;color:#fff6ec;transition:background .6s cubic-bezier(.4,0,.2,1),color .4s;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.spot .pin.dk{color:#2a1710}
+.spot .tx{padding-left:max(4vw,calc((100vw - 1200px)/2))}
+.spot .kind{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:.3em .9em;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
+.spot h3{font-size:clamp(3rem,8.6vw,8.4rem);min-height:1.9em;display:flex;align-items:flex-end}
+.spot h3 span{display:block;animation:swap .55s cubic-bezier(.2,.9,.2,1)}
+.spot p{font-size:clamp(1rem,1.5vw,1.25rem);max-width:34ch;margin-top:18px;min-height:3.2em;animation:swap .55s .06s backwards}
+@keyframes swap{from{opacity:0;transform:translateY(.4em)}}
+.spot .no{position:absolute;left:max(4vw,calc((100vw - 1200px)/2));bottom:74px;font-family:var(--display);font-weight:400;font-size:1.6rem}
+.spot .no small{opacity:.55;font-size:.6em}
+.spot .lab{position:absolute;left:max(4vw,calc((100vw - 1200px)/2));top:96px;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.spot .rail{position:absolute;right:22px;top:50%;translate:0 -50%;display:grid;gap:7px}
+.spot .rail i{width:8px;height:8px;border-radius:4px;background:currentColor;opacity:.3;transition:height .3s,opacity .3s}
+.spot .rail i.on{height:26px;opacity:1}
+.spot .im{position:relative;height:100%;display:grid;place-items:center}
+.spot .im::before{content:"";position:absolute;width:min(74%,560px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14)}
+.spot .pin.dk .im::before{background:rgba(42,23,16,.1)}
+.spot .im .sl{position:absolute;width:min(48%,380px);opacity:0;scale:.5;transition:opacity .35s,scale .55s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 34px 28px rgba(0,0,0,.4))}
+.spot .im .sl.on{opacity:1;scale:1}
+.spot .add{position:absolute;right:max(4vw,calc((100vw - 1200px)/2));bottom:28px}
+.spot .pin .btn{background:#fff6ec;color:#2a1710}.spot .pin.dk .btn{background:#2a1710;color:#fff6ec}
+.spot.flat .pin{position:static;height:auto;display:block;padding:60px 0}
+@media(max-width:860px){.spot .pin{grid-template-columns:1fr;grid-template-rows:42% 1fr;align-items:start}.spot .im{order:-1}.spot .im .sl{width:min(46%,220px)}.spot .tx{padding:0 6vw}.spot h3{min-height:1.9em;font-size:clamp(2.8rem,13vw,4.4rem)}.spot .lab{top:84px;left:6vw}.spot .no{left:6vw;bottom:66px}.spot .add{right:6vw;bottom:16px}.spot .rail{right:10px}.spot .rail i{width:6px;height:6px}.spot .rail i.on{height:18px}}
 
-/* LINEUP */
-.lineup{--bg:var(--choc);--fg:var(--cream);--card:var(--choc2);--acc:var(--caramel);background:var(--bg);color:var(--fg);transition:background .6s,color .6s}
-.lineup[data-team="blondie"]{--bg:#e9b96a;--fg:#2a1810;--card:#f5d596;--acc:#7a3d16}
-.lineup .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:46px}
-.lineup h2{font-size:clamp(2.8rem,8vw,7.4rem);text-transform:uppercase}
-.lineup h2 em{font-style:normal;color:var(--acc);transition:color .6s}
-.lineup .script{color:var(--acc)}
-.switch{display:inline-flex;background:rgba(0,0,0,.28);border-radius:999px;padding:6px;position:relative}
-.switch button{position:relative;z-index:1;padding:.85em 1.6em;border-radius:999px;font-weight:700;transition:color .3s}
-.switch button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border-radius:30px;padding:22px 22px 26px;position:relative;transition:background .6s,transform .3s;transform-style:preserve-3d;animation:pop .55s cubic-bezier(.3,1.5,.5,1) backwards}
-@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.92)}}
-.card .pic{aspect-ratio:1.15;display:grid;place-items:center;margin-bottom:6px}
-.card img{width:82%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.card:hover img{transform:translateY(-14px) rotate(-8deg) scale(1.12)}
-.card h3{font-size:1.75rem;text-transform:uppercase}
-.card p{font-size:.95rem;opacity:.8;margin-top:6px}
-.card .tag{position:absolute;top:18px;right:18px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--acc);color:var(--bg);padding:.4em .9em;border-radius:999px;transform:rotate(5deg);transition:background .6s,color .6s}
-.note{margin-top:28px;font-size:.88rem;opacity:.7}
+/* HOW */
+.how{background:var(--choc);color:var(--cream);border-radius:44px;margin-inline:clamp(8px,2vw,26px)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hc{background:var(--choc2);border-radius:28px;padding:22px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.hc:hover{transform:translateY(-8px) rotate(-1deg)}
+.hc .ui{background:var(--cream);color:var(--choc);border-radius:20px;padding:14px;min-height:170px;margin-bottom:18px;display:grid;align-content:center;gap:8px}
+.hc h3{font-size:1.5rem;margin-bottom:6px}.hc p{opacity:.75;font-size:.95rem}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#d7b184;border-radius:12px;padding:7px}
+.mini img{background:rgba(255,255,255,.4);border-radius:7px;padding:8%;aspect-ratio:1;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#fff;border-radius:10px;padding:.45em .8em;font-weight:700;font-size:.85rem}.chips span.on{background:var(--choc);color:var(--cream)}
+.tk{background:#fff;border-radius:14px;padding:10px 12px;font-size:.84rem}
+.tk b{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:4px}.tk b em{font-style:normal;background:var(--peach);border-radius:999px;padding:0 .6em;font-size:.7rem;letter-spacing:.08em;line-height:1.9}
+.tk .th{display:flex;gap:2px}.tk .th img{width:24px;height:24px;object-fit:contain}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
 
-/* BOX BUILDER */
-.builder{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,80px);align-items:start}
-.builder h2{font-size:clamp(2.6rem,6.4vw,5.6rem);text-transform:uppercase;margin:.15em 0 .35em}
-.sizes{display:flex;gap:10px;margin:26px 0 22px;flex-wrap:wrap}
-.sizes button{padding:.7em 1.3em;border-radius:999px;border:2px solid var(--choc);font-weight:700;transition:.2s}
-.sizes button[aria-pressed="true"]{background:var(--choc);color:var(--cream)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;font-weight:500;font-size:.92rem;box-shadow:0 2px 0 rgba(27,15,10,.15);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
-.chip:hover{transform:translateY(-3px) rotate(-2deg)}
-.chip img{width:34px;height:34px;object-fit:contain}
-.boxwrap{position:sticky;top:110px}
-.box{background:var(--choc);border-radius:26px;padding:18px;box-shadow:0 30px 60px -20px rgba(27,15,10,.6),inset 0 0 0 6px #120a06;transform:rotate(2deg);position:relative}
-.box::before{content:"#TEELISHBROWNIES";position:absolute;right:-13px;top:50%;transform:rotate(90deg) translateY(-50%);transform-origin:right top;font-size:.62rem;letter-spacing:.3em;color:var(--caramel);font-weight:700}
-.slots{display:grid;gap:8px}
-.slot{aspect-ratio:1;border-radius:12px;background:#2f1c12;border:2px dashed rgba(221,164,126,.3);display:grid;place-items:center;padding:6%;transition:background .2s}
-.slot.full{border-style:solid;border-color:transparent;background:#3a2317;cursor:pointer}
-.slot img{animation:drop .45s cubic-bezier(.3,1.7,.5,1)}
-@keyframes drop{from{transform:translateY(-40px) rotate(-20deg) scale(.5);opacity:0}}
-.boxbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;flex-wrap:wrap}
-.boxbar p{font-weight:700}
-.link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.done{display:none;margin-top:18px;background:#fff;border-radius:20px;padding:18px 20px}
-.done.on{display:block;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
-.done ul{list-style:none;columns:2;font-size:.93rem;margin:8px 0 14px}
-@media(max-width:900px){.builder{grid-template-columns:1fr}.boxwrap{position:static}}
-
-/* BAR */
-.bar h2{font-size:clamp(2.6rem,7vw,6.4rem);text-transform:uppercase;margin:.15em 0 .9em}
-.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.treat{border-radius:32px;padding:28px 24px 30px;position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-.treat:hover{transform:translateY(-10px) rotate(-1deg)}
-.treat img{position:absolute;top:22px;left:50%;width:62%;translate:-50% 0;filter:drop-shadow(0 20px 20px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.treat:hover img{transform:scale(1.1) rotate(5deg)}
-.treat h3{font-size:2rem;text-transform:uppercase}
-.treat p{font-size:.93rem;margin-top:8px}
-.t1{background:#3d2417}.t2{background:var(--caramel);color:var(--choc)}.t3{background:#f4b9c4;color:var(--choc)}.t4{background:#5b2a6e}
-@media(max-width:1000px){.rail{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.rail{grid-template-columns:1fr}.treat{min-height:380px}.treat img{width:48%}}
-
-/* STORY */
-.story{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,6vw,90px);align-items:center}
-.story h2{font-size:clamp(2.5rem,6vw,5.4rem);text-transform:uppercase;margin:.15em 0 .45em}
-.story p{font-size:1.1rem;max-width:48ch;margin-bottom:1em}
-.pics{position:relative;aspect-ratio:1/1.05}
-.pics img{position:absolute;border-radius:22px;border:8px solid #fff;box-shadow:0 26px 50px -18px rgba(27,15,10,.55);object-fit:cover;will-change:transform}
-.pics .a{width:78%;top:0;left:0;rotate:-4deg;aspect-ratio:3/2}
-.pics .b{width:56%;bottom:0;right:0;rotate:5deg;aspect-ratio:1}
-.pics .c{width:40%;bottom:8%;left:2%;rotate:-8deg;aspect-ratio:1}
-.badge{position:absolute;top:-4%;right:2%;width:132px;height:132px;border-radius:50%;background:var(--cherry);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:1.15rem;line-height:1;text-transform:uppercase;animation:spin 16s linear infinite;z-index:2}
-@keyframes spin{to{rotate:360deg}}
-.values{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.values span{background:var(--choc);color:var(--cream);padding:.6em 1.15em;border-radius:999px;font-weight:700;font-size:.9rem}
-@media(max-width:900px){.story{grid-template-columns:1fr}}
-
-/* SOCIAL */
-.social{text-align:center}
-.social h2{font-size:clamp(2.6rem,8vw,7.4rem);text-transform:uppercase}
-.social h2 em{font-style:normal;color:var(--caramel)}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:54px 0 44px;text-align:left}
-.q{background:var(--choc2);border-radius:28px;padding:28px;font-size:1.25rem;font-weight:500;rotate:var(--r);transition:rotate .3s,transform .3s}
-.q:hover{rotate:0deg;transform:scale(1.03)}
-.q small{display:block;margin-top:16px;font-size:.8rem;color:var(--caramel);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.handles{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-.handle{display:flex;align-items:center;gap:14px;padding:14px 26px 14px 16px;border-radius:999px;background:var(--cream);color:var(--choc);font-weight:700;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.handle:hover{transform:translateY(-4px) rotate(-2deg)}
-.handle b{font-family:var(--display);font-weight:400;font-size:1.6rem;background:var(--choc);color:var(--caramel);border-radius:999px;padding:.25em .6em}
-@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+/* MORE */
+.more{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mo{background:#fff;border-radius:28px;padding:20px 14px;text-align:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.mo:hover{transform:translateY(-8px) rotate(2deg)}
+.mo img{height:130px;width:auto;margin:0 auto 12px;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(42,23,16,.25))}
+.mo h3{font-size:1.25rem;margin-bottom:4px}.mo p{font-size:.84rem;opacity:.7}
+@media(max-width:860px){.more{grid-template-columns:repeat(2,1fr)}.mo:last-child{grid-column:1/-1}}
 
 /* VISIT */
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px)}
-.visit h2{font-size:clamp(2.6rem,6.4vw,5.6rem);text-transform:uppercase;margin:.15em 0 .4em}
-.addr{font-size:1.3rem;font-weight:700}
-.hours{width:100%;border-collapse:collapse;margin:10px 0 26px}
-.hours caption{text-align:left;font-family:var(--display);font-size:1.5rem;text-transform:uppercase;padding:18px 0 6px}
-.hours td{padding:9px 0;border-bottom:2px dotted rgba(27,15,10,.25)}
-.hours td:last-child{text-align:right;font-weight:700}
-.hours tr.today td{color:var(--cherry)}
-.map{border-radius:30px;overflow:hidden;min-height:440px;border:8px solid var(--choc);rotate:1.5deg;box-shadow:0 30px 60px -24px rgba(27,15,10,.6)}
-.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:sepia(.35) saturate(1.1)}
-.tlc{background:var(--choc);color:var(--cream);border-radius:24px;padding:22px 24px;margin-top:8px}
-.tlc h3{font-size:1.5rem;text-transform:uppercase;color:var(--caramel)}
-@media(max-width:900px){.visit{grid-template-columns:1fr}}
-
-/* FOOTER */
-footer{padding:120px 0 40px;text-align:center;position:relative;overflow:hidden}
-footer .big{font-family:var(--display);font-size:clamp(4rem,17vw,17rem);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--choc3);margin-top:60px;user-select:none}
-footer h2{font-size:clamp(2.2rem,5vw,4.4rem);text-transform:uppercase;margin:.1em 0 .6em}
-footer .fine{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;font-size:.86rem;opacity:.65;margin-top:30px}
-
-.rv{opacity:0;transform:translateY(46px);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.loadin>*,.h1mask span b{opacity:1;transform:none}html{scroll-behavior:auto}}
+.visit{background:var(--peach2);border-radius:44px 44px 0 0}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vc{background:var(--cream);border-radius:30px;padding:28px}
+.vc h3{font-size:1.8rem;margin-bottom:12px}
+.hrs{width:100%;border-collapse:collapse}.hrs td{padding:7px 0;border-bottom:1px dashed rgba(42,23,16,.18)}.hrs td:last-child{text-align:right;font-weight:700}
+.hrs tr.now td{color:var(--deep);font-weight:700}
+.map{border-radius:30px;overflow:hidden;min-height:320px}.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.ig img{aspect-ratio:1;object-fit:cover;border-radius:22px;width:100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ig a:hover img{transform:scale(1.04) rotate(-2deg)}
+@media(max-width:860px){.vg{grid-template-columns:1fr}.ig{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Tee-Lish Brownies home"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2025/01/Teelish-logo20251-1.png" alt="Tee-Lish Brownies"></a>
-    <ul>
-      <li><a href="#lineup">Flavours</a></li>
-      <li><a href="#box">Build a box</a></li>
-      <li><a href="#bar">The bar</a></li>
-      <li><a href="#story">Our story</a></li>
-      <li><a href="#visit">Visit</a></li>
-    </ul>
-    <span class="status" id="status"><i></i><span>Mount Druitt</span></span>
-    <a class="btn btn-primary" href="https://teelishbrownies.square.site/" target="_blank" rel="noopener">Order online</a>
-  </div>
-</header>
+<div class="nav"><div class="wrap"><div class="in">
+  <a href="#top" aria-label="Tee-Lish Brownies home"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2025/01/Teelish-logo20251-1.png" alt="Tee-Lish Brownies"></a>
+  <ul><li><a href="#packs">Boxes</a></li><li><a href="#flavours">Flavours</a></li><li><a href="#how">How it works</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="btn" href="box.html" data-fold>Build a box →</a>
+</div></div></div>
 
 <main id="top">
 <section class="hero">
-  <div class="hero-bg" data-par="0.18"></div>
-  <div class="neon" aria-hidden="true"><small>Sydney's one &amp; only</small>Brownie Bar</div>
-  <div class="wrap loadin">
-    <span class="script">Baking only the best since 2015</span>
-    <h1 class="h1mask"><span class="l1"><b>The best things</b></span><span class="l2"><b>in life are…</b></span><span class="l3"><b>Brownies!</b></span></h1>
-    <p class="lead">Thick, fudgy and loaded to the edges. Over 17 flavours, baked fresh every day in Mount Druitt.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://teelishbrownies.square.site/" target="_blank" rel="noopener">Order online →</a>
-      <a class="btn btn-ghost" href="#lineup">Meet the flavours</a>
-    </div>
-  </div>
-  <svg class="drip bottom" data-drip="#1b0f0a" aria-hidden="true"></svg>
-</section>
-
-<div class="marq" aria-hidden="true"><div id="marq"></div></div>
-
-<section class="sec cream" id="intro">
-  <div class="wrap intro">
-    <div class="rv">
-      <span class="script">IYKYK</span>
-      <h2>Not a bakery.<br>A brownie bar.</h2>
-      <p>Pick your slab from the cabinet, stack a mixed box for the family, or pull up a seat and get it warm under ice cream, sauce and the lot. We started in a small home kitchen and never stopped baking.</p>
-    </div>
-    <div class="stats rv">
-      <div class="stat" style="--r:-3deg"><b>2015</b>Family owned from day one</div>
-      <div class="stat" style="--r:2deg"><b>17+</b>Flavours in the cabinet</div>
-      <div class="stat" style="--r:2.5deg"><b>Daily</b>Baked fresh, all made in store</div>
-      <div class="stat" style="--r:-2deg"><b>51.7K</b>Brownie lovers on Insta</div>
-    </div>
-  </div>
-  <svg class="drip bottom" data-drip="#f7ead7" aria-hidden="true"></svg>
-</section>
-
-<section class="sec lineup" id="lineup" data-team="brownie">
   <div class="wrap">
-    <div class="head rv">
-      <div>
-        <span class="script">Pick a side</span>
-        <h2>Team <em id="teamword">Brownie</em></h2>
-      </div>
-      <div class="switch" role="group" aria-label="Choose brownies or blondies">
-        <button data-team="brownie" aria-pressed="true">Brownies · 9</button>
-        <button data-team="blondie" aria-pressed="false">Blondies · 7</button>
-      </div>
+    <div>
+      <span class="status" id="status"><i></i><span>Mount Druitt</span></span>
+      <h1><span><b>Thick,</b></span><span><b>fudgy,</b></span><span><b>loaded.</b></span></h1>
+      <p>Sydney's one and only brownie bar. Over 17 flavours, baked fresh in store every day since 2015.</p>
+      <div class="acts"><a class="btn" href="box.html" data-fold>Build a box →</a><a class="btn ghost" href="#flavours">See the flavours</a></div>
     </div>
-    <div class="grid" id="grid"></div>
-    <p class="note">Some flavours sell out on the day, and seasonal specials come and go. All brownies and blondies may contain traces of nuts.</p>
-  </div>
-</section>
-
-<section class="sec cream" id="box">
-  <svg class="drip" style="top:-1px" data-drip="var(--lineup-bg,#1b0f0a)" id="boxdrip" aria-hidden="true"></svg>
-  <div class="wrap builder">
-    <div class="rv">
-      <span class="script">The perfect gift (even if it's for you)</span>
-      <h2>Build your mixed box</h2>
-      <p>Tap flavours to drop them in. Tap a slab in the box to take it back out. No judgement on six of the same.</p>
-      <div class="sizes" role="group" aria-label="Box size">
-        <button data-n="6" aria-pressed="true">6 piece</button>
-        <button data-n="10" aria-pressed="false">10 piece</button>
-        <button data-n="18" aria-pressed="false">18 piece</button>
-      </div>
-      <div class="chips" id="chips"></div>
-    </div>
-    <div class="boxwrap rv">
-      <div class="box"><div class="slots" id="slots"></div></div>
-      <div class="boxbar">
-        <p id="count" aria-live="polite">0 of 6 picked</p>
-        <span><button class="link" id="surprise">Surprise me</button> &nbsp;·&nbsp; <button class="link" id="clear">Start again</button></span>
-      </div>
-      <div class="done" id="done">
-        <strong>That's a box. Here's your lineup:</strong>
-        <ul id="summary"></ul>
-        <a class="btn btn-primary" href="https://teelishbrownies.square.site/" target="_blank" rel="noopener">Order it online →</a>
-      </div>
+    <div class="pile" id="pile">
+      <img class="c" src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/Teelish-15.png" alt="Red Velvet blondie">
+      <img class="b" src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/Teelish-11.png" alt="Biscoff blondie">
+      <img class="a" src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/Teelish-43.png" alt="M&amp;M brownie">
+      <i class="crumb" style="width:14px;height:14px;left:4%;top:58%;--d:60"></i><i class="crumb" style="width:9px;height:9px;left:52%;top:4%;--d:-48;animation-delay:1s"></i><i class="crumb" style="width:18px;height:18px;right:0;top:44%;--d:-70;animation-delay:2s"></i><i class="crumb" style="width:8px;height:8px;left:18%;bottom:6%;--d:44;animation-delay:.5s"></i>
+      <div class="stick"><small>6 PACK</small><span>$27</span></div>
     </div>
   </div>
-  <svg class="drip bottom" data-drip="#f7ead7" aria-hidden="true"></svg>
+  <svg class="scal" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff6ec" d="M0 46V20Q50 -14 100 20T200 20T300 20T400 20T500 20T600 20T700 20T800 20T900 20T1000 20T1100 20T1200 20V46Z"/></svg>
 </section>
 
-<section class="sec bar" id="bar">
+<section class="sec" id="packs">
   <div class="wrap">
-    <span class="script rv">More than a slab</span>
-    <h2 class="rv">Loaded, poured<br>&amp; stacked</h2>
-    <div class="rail">
-      <article class="treat t1 rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-14-1.png" alt="Brownie sundae with ice cream and sauce" loading="lazy"><h3>Tee-Lish Sundaes</h3><p>Two brownies, ice cream, sauce and toppings. Choc Fudge, Sticky Date, Biscoff, Caramilk, Brownie Banana Split and more.</p></article>
-      <article class="treat t2 rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-5-1.png" alt="Loaded iced coffee with caramel drizzle" loading="lazy"><h3>Loaded Iced Coffee</h3><p>Banoffee, Cinnabon, Snickers, Peanutella, Biscoff or Choc Mint. Plus flat whites, mochas and chai.</p></article>
-      <article class="treat t3 rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-10-1.png" alt="Loaded pink shake" loading="lazy"><h3>Shakes</h3><p>Milkshakes, thickshakes and fully loaded shakes that need two hands and a plan.</p></article>
-      <article class="treat t4 rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-3-1.png" alt="Acai bowl with fruit" loading="lazy"><h3>Acai Range</h3><p>Plate, bowl or cup. For balance. (Then a brownie.)</p></article>
-    </div>
+    <div class="deal rv dark"><div><span class="tag">Mixed boxes</span><h2 style="margin-top:.35em">Six for <em>$27,</em><br>every day.</h2></div><p>Mix and match any brownies and blondies you like. Order ahead and pick up in Mount Druitt.</p></div>
+    <div class="packs" id="packlist"></div>
+    <p class="single">Just the one? Singles are $5 at the bar.</p>
   </div>
 </section>
 
-<section class="sec cream" id="story">
-  <svg class="drip" style="top:-1px" data-drip="#1b0f0a" aria-hidden="true"></svg>
-  <div class="wrap story">
-    <div class="pics rv">
-      <div class="badge">Family<br>owned<br>since<br>2015</div>
-      <img class="a" data-par="-0.05" src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/team01.jpg" alt="The Tee-Lish Brownies team in store" loading="lazy">
-      <img class="b" data-par="0.06" src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/gallery-1.jpg" alt="Red velvet slab being dusted with icing sugar in front of the Tee-Lish logo" loading="lazy">
-      <img class="c" data-par="-0.09" src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/1Teelish-5.jpg" alt="A mixed box of Tee-Lish brownies" loading="lazy">
-    </div>
-    <div class="rv">
-      <span class="script">From our kitchen to yours</span>
-      <h2>One home oven. One big idea.</h2>
-      <p>Tee-Lish started in a small kitchen at home in Western Sydney. One tray turned into a few, word got around, and the orders didn't stop.</p>
-      <p>These days we run Sydney's one and only brownie bar, with an amazing, hard working team behind the counter. Still family owned. Still baking every single day.</p>
-      <div class="values"><span>Freshly baked</span><span>Quality ingredients</span><span>All made in store</span><span>Delivery available</span></div>
-    </div>
+<section class="spot" id="flavours" aria-label="The flavours">
+  <div class="pin" id="pin">
+    <span class="lab">16 flavours · one scroll</span>
+    <div class="tx"><span class="kind" id="skind"></span><h3 id="sname" aria-live="polite"></h3><p id="sdesc"></p></div>
+    <div class="im" id="sims"></div>
+    <div class="no"><span id="snum">01</span><small> / 16</small></div>
+    <div class="rail" id="rail" aria-hidden="true"></div>
+    <a class="btn add" id="sadd" href="box.html" data-fold><span>Put it in a box →</span></a>
   </div>
-  <svg class="drip bottom" data-drip="#f7ead7" aria-hidden="true"></svg>
 </section>
 
-<section class="sec social" id="social">
+<section class="sec" style="padding-bottom:0"><div class="how sec dark" id="how" style="margin-inline:0">
   <div class="wrap">
-    <span class="script rv" style="transform-origin:center">Building our brownie empire</span>
-    <h2 class="rv">Come for the brownies.<br><em>Stay for the skits.</em></h2>
-    <div class="quotes">
-      <div class="q rv" style="--r:-2deg">“Just because it's sharing size doesn't mean you should.”<small>On The Bruce, our famous sharing cake</small></div>
-      <div class="q rv" style="--r:1.5deg">“Take a box of Tee-Lish to your next celebration.”<small>Solid advice, every time</small></div>
-      <div class="q rv" style="--r:-1deg">“What the heck are we doing?”<small>Us, most days, on TikTok</small></div>
+    <span class="tag rv">How it works</span>
+    <h2 class="rv">From a tap on your phone<br>to a <em>box in your hands.</em></h2>
+    <div class="cards">
+      <article class="hc rv"><div class="ui"><div class="mini" id="mini"></div></div><h3>Build your box</h3><p>Pick a 6, 10 or 18 pack and drop in any mix of brownies and blondies.</p></article>
+      <article class="hc rv"><div class="ui"><div class="chips"><span>Today</span><span class="on">Tomorrow</span></div><div class="chips"><span>3:00pm</span><span class="on">3:30pm</span><span>4:00pm</span><span>4:30pm</span></div></div><h3>Pick a pickup time</h3><p>Three quick steps. No account, no app and no waiting on a reply.</p></article>
+      <article class="hc rv"><div class="ui"><div class="tk"><b>Your order <em>JUST IN</em></b><div class="th" id="tkth"></div>6 pack · boxing up now</div></div><h3>It lands in the kitchen</h3><p>Your order shows up on the kitchen board the moment you send it, and gets boxed fresh.</p></article>
     </div>
-    <div class="handles rv">
-      <a class="handle" href="https://www.instagram.com/teelishbrownies/" target="_blank" rel="noopener"><b>51.7K</b>Instagram · @teelishbrownies</a>
-      <a class="handle" href="https://www.tiktok.com/@teelishbrownies" target="_blank" rel="noopener"><b>500K+</b>TikTok likes · @teelishbrownies</a>
-      <a class="handle" href="https://www.facebook.com/teelishbrownies/" target="_blank" rel="noopener"><b>FB</b>Facebook · Tee-Lish Brownies</a>
+  </div>
+</div></section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="tag rv">Also at the bar</span>
+    <h2 class="rv">More than <em>just a slab.</em></h2>
+    <div class="more">
+      <article class="mo rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-14-1.png" alt="" loading="lazy"><h3>Sundaes</h3><p>2 brownies, ice cream, sauce and toppings. Nine to choose from.</p></article>
+      <article class="mo rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-5-1.png" alt="" loading="lazy"><h3>Loaded iced coffee</h3><p>Banoffee, Cinnabon, Snickers, Peanutella, Biscoff, Choc Mint.</p></article>
+      <article class="mo rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-10-1.png" alt="" loading="lazy"><h3>Shakes</h3><p>Loaded shakes, milkshakes and thickshakes.</p></article>
+      <article class="mo rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/coffee-item-3.png" alt="" loading="lazy"><h3>Coffee</h3><p>Flat white, mocha, chai latte and the iced range.</p></article>
+      <article class="mo rv"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2023/05/Untitled-design-3-1.png" alt="" loading="lazy"><h3>Acai</h3><p>Plates, bowls and cups.</p></article>
     </div>
   </div>
 </section>
 
-<section class="sec cream" id="visit">
-  <svg class="drip" style="top:-1px" data-drip="#1b0f0a" aria-hidden="true"></svg>
-  <div class="wrap visit">
-    <div class="rv">
-      <span class="script">Pull up</span>
-      <h2>Find the neon sign</h2>
-      <p class="addr">1A Mount Druitt Rd, Mount Druitt NSW 2770</p>
-      <p><a class="link" href="tel:0298327179">(02) 9832 7179</a></p>
-      <table class="hours" id="hours">
-        <caption>Brownie bar hours</caption>
-        <tr data-d="1,2,3,4,5"><td>Monday to Friday</td><td>1pm – 10pm</td></tr>
-        <tr data-d="6"><td>Saturday</td><td>12pm – 11pm</td></tr>
-        <tr data-d="0"><td>Sunday</td><td>2pm – 10pm</td></tr>
-      </table>
-      <div class="tlc">
-        <h3>TLC · TeeLish Corner</h3>
-        <p>Early bird? Our morning corner is open Monday to Friday, 8am – 1pm. Closed weekends.</p>
+<section class="sec visit" id="visit">
+  <div class="wrap">
+    <span class="tag rv" style="background:var(--choc);color:var(--cream)">Visit · Instagram · Contact</span>
+    <h2 class="rv">Come <em>say hi.</em></h2>
+    <div class="vg">
+      <div class="vc rv">
+        <h3>Mount Druitt</h3>
+        <p><strong>1A Mount Druitt Rd, Mount Druitt NSW 2770</strong><br><a href="tel:0298327179" style="text-decoration:underline;text-underline-offset:4px">(02) 9832 7179</a></p>
+        <table class="hrs" id="hrs" style="margin-top:14px"></table>
+        <p style="margin-top:12px;font-size:.92rem;opacity:.75">TLC, the TeeLish Corner, opens early on weekdays from 8am to 1pm.</p>
+        <div class="soc"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=1A+Mount+Druitt+Rd+Mount+Druitt+NSW+2770" target="_blank" rel="noopener">Get directions →</a><a class="btn ghost" href="https://www.instagram.com/teelishbrownies/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://www.tiktok.com/@teelishbrownies" target="_blank" rel="noopener">TikTok</a></div>
       </div>
-      <div class="cta" style="margin-top:26px">
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=1A+Mount+Druitt+Rd+Mount+Druitt+NSW+2770" target="_blank" rel="noopener">Get directions →</a>
-        <a class="btn btn-ghost" href="https://teelishbrownies.square.site/" target="_blank" rel="noopener">Order online</a>
-      </div>
+      <div class="map rv"><iframe title="Map to Tee-Lish Brownies, Mount Druitt" loading="lazy" src="https://www.google.com/maps?q=Tee-Lish+Brownies+1A+Mount+Druitt+Rd+Mount+Druitt+NSW+2770&output=embed"></iframe></div>
     </div>
-    <div class="map rv"><iframe title="Map to Tee-Lish Brownies, Mount Druitt" loading="lazy" src="https://www.google.com/maps?q=Tee-Lish+Brownies+1A+Mount+Druitt+Rd+Mount+Druitt+NSW+2770&output=embed"></iframe></div>
+    <div class="ig rv">
+      <a href="https://www.instagram.com/teelishbrownies/" target="_blank" rel="noopener"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/featured1.jpg" alt="M&amp;M brownies on a plate" loading="lazy"></a>
+      <a href="https://www.instagram.com/teelishbrownies/" target="_blank" rel="noopener"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/228132284_260551378936529_8116698148381705069_n.jpg" alt="The display cabinet" loading="lazy"></a>
+      <a href="https://www.instagram.com/teelishbrownies/" target="_blank" rel="noopener"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/team01.jpg" alt="The Tee-Lish team" loading="lazy"></a>
+      <a href="https://www.instagram.com/teelishbrownies/" target="_blank" rel="noopener"><img src="https://www.teelishbrownies.com.au/wp-content/uploads/2021/08/background02.jpg" alt="The neon sign in store" loading="lazy"></a>
+    </div>
   </div>
-  <svg class="drip bottom" data-drip="#f7ead7" aria-hidden="true"></svg>
 </section>
 </main>
+<footer><div class="wrap"><span>© 2026 Tee-Lish Brownies Pty Ltd</span><span>All brownies and blondies may contain traces of nuts</span><span>Design concept · demo ordering, not the live site</span></div></footer>
 
-<footer>
-  <div class="wrap">
-    <span class="script" style="transform-origin:center">Go on then</span>
-    <h2>Spoil yourself.</h2>
-    <a class="btn btn-primary" href="https://teelishbrownies.square.site/" target="_blank" rel="noopener">Order online →</a>
-    <div class="big" aria-hidden="true">Tee-Lish</div>
-    <div class="fine"><span>© 2026 Tee-Lish Brownies Pty Ltd</span><span>1A Mount Druitt Rd, Mount Druitt NSW 2770</span><span>(02) 9832 7179</span><span>Concept design, not the live site</span></div>
-  </div>
-</footer>
-
+<script src="site.js"></script>
 <script>
-const U="https://www.teelishbrownies.com.au/wp-content/uploads/";
-const F=[
- {n:"Double Choc",t:"brownie",i:"2021/08/Teelish-7.png",d:"Our OG original chocolate brownie with white choc pieces.",tag:"The OG"},
- {n:"Malteser",t:"brownie",i:"2021/08/Teelish-37.png",d:"Chocolate brownie smothered with crushed Maltesers."},
- {n:"Mudcake",t:"brownie",i:"2021/08/Teelish-20.png",d:"Rich chocolate brownie with a dark chocolate ganache."},
- {n:"M&M",t:"brownie",i:"2021/08/Teelish-43.png",d:"Chocolate brownie topped with Nutella and M&M Minis."},
- {n:"Nutella",t:"brownie",i:"2021/08/Teelish-68.png",d:"Nutella based brownie. Enough said."},
- {n:"Milo",t:"brownie",i:"2021/08/Teelish-50.png",d:"Chocolate brownie smothered with Milo."},
- {n:"Mars Bar",t:"brownie",i:"2021/08/Teelish-64.png",d:"Chocolate brownie stuffed with chunks of Mars."},
- {n:"German Chocolate",t:"brownie",i:"2021/08/Teelish-25a.png",d:"Chocolate brownie under a thick caramel coconut topping."},
- {n:"Snickers",t:"brownie",i:"2021/09/snickers-1.png",d:"Chocolate brownie filled with chunks of Snickers."},
- {n:"Biscoff",t:"blondie",i:"2021/08/Teelish-11.png",d:"Caramel blondie smothered with Biscoff spread and crushed Biscoff biscuits."},
- {n:"Twix",t:"blondie",i:"2021/08/Teelish-32.png",d:"Caramel blondie filled with Twix, topped with white choc ganache and caramel."},
- {n:"Banoffee",t:"blondie",i:"2021/08/Teelish-59.png",d:"Banana blondie topped with caramel, crushed biscuits and fresh cream."},
- {n:"Peanutella",t:"blondie",i:"2021/08/peanutella.png",d:"Peanut butter and Nutella based blondie."},
- {n:"Caramilk",t:"blondie",i:"2021/08/Teelish-1a.png",d:"Caramel blondie topped with real Caramilk."},
- {n:"Coconut Caramel",t:"blondie",i:"2021/08/Teelish-53.png",d:"Chewy coconut and caramel based blondie."},
- {n:"Red Velvet",t:"blondie",i:"2021/08/Teelish-15.png",d:"Our tangy twist on the traditional Red Velvet.",tag:"Tangy"}
-];
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* packs */
+$("#packlist").innerHTML=[[6,"The six","Enough to share. Probably.",0],[10,"The ten","For the family, or a very good weekend.",1],[18,"The eighteen","The office hero box.",7]].map(([n,t,d,i])=>
+ `<a class="pack rv" href="box.html?size=${n}" data-fold><div class="n">${n}</div><img src="${U+F[i][2]}" alt=""><h3>${t}</h3><p>${d}</p><span class="pr">$${PRICE[n]}</span><span class="btn peach" style="padding:.6em 1.1em">Build it →</span></a>`).join("");
+$("#mini").innerHTML=[0,1,6,7,3,9].map(i=>`<img src="${U+F[i][2]}" alt="">`).join("");
+$("#tkth").innerHTML=[0,1,1,6,7,3].map(i=>`<img src="${U+F[i][2]}" alt="">`).join("");
 
-/* marquee */
-const mq=F.map(f=>`<span>${f.n.replace("&","&amp;")}</span>`).join("");$("#marq").innerHTML=mq+mq;
+/* spotlight scroll: the section is tall, the panel pins, each flavour gets its own screen */
+(function(){const sp=$("#flavours"),pin=$("#pin"),N=F.length;
+  $("#sims").innerHTML=F.map((f,i)=>`<img class="sl" data-i="${i}" src="${U+f[2]}" alt="${esc(f[0])} ${f[1]}" loading="lazy">`).join("");
+  $("#rail").innerHTML=F.map(()=>"<i></i>").join("");
+  const ims=$$("#sims .sl"),dots=$$("#rail i");let cur=-1;
+  function set(i){if(i===cur)return;cur=i;const f=F[i];pin.style.background=f[4];pin.classList.toggle("dk",!!f[5]);
+    $("#skind").textContent=f[1];$("#sname").innerHTML=`<span>${esc(f[0])}</span>`;
+    const d=$("#sdesc");d.textContent=f[3];d.style.animation="none";d.offsetWidth;d.style.animation="";
+    $("#snum").textContent=String(i+1).padStart(2,"0");
+    ims.forEach((m,k)=>m.classList.toggle("on",k===i));dots.forEach((m,k)=>m.classList.toggle("on",k===i));
+    $("#sadd").href="box.html?add="+i}
+  if(calm){sp.classList.add("flat");set(0);return}
+  sp.style.height=`calc(100svh + ${N*46}vh)`;
+  function tick(){const r=sp.getBoundingClientRect(),span=sp.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/span)),x=p*N,i=Math.min(N-1,Math.floor(x));
+    set(i);const m=ims[i];m.style.rotate=((x-i)-.5)*50+"deg"}
+  addEventListener("scroll",()=>requestAnimationFrame(tick),{passive:true});addEventListener("resize",tick);tick()})();
 
-/* drips */
-function drips(){
-  $$("svg.drip").forEach((s,k)=>{
-    const W=s.clientWidth||innerWidth,b=18;let seed=k*97+13;const r=(a,z)=>{seed=(seed*9301+49297)%233280;return a+seed/233280*(z-a)};
-    let d=`M0 0V${b}`,x=0;
-    while(x<W-140){const gap=r(26,110),w=r(26,52),len=r(34,118),x0=x+gap;
-      d+=`H${x0-12}Q${x0} ${b} ${x0} ${b+12}V${b+len-w/2}a${w/2} ${w/2} 0 0 0 ${w} 0V${b+12}Q${x0+w} ${b} ${x0+w+12} ${b}`;x=x0+w+12}
-    d+=`H${W}V0Z`;
-    s.setAttribute("viewBox",`0 0 ${W} 150`);s.setAttribute("preserveAspectRatio","none");
-    s.innerHTML=`<path d="${d}" fill="${s.dataset.fill||s.dataset.drip}"/>`;
-  });
-}
-/* the drip into the box section follows the lineup colour */
-function syncDrip(){const c=getComputedStyle($("#lineup")).getPropertyValue("--bg").trim()||"#1b0f0a";$("#boxdrip").dataset.fill=$("#lineup").dataset.team==="blondie"?"#e9b96a":"#1b0f0a";const p=$("#boxdrip path");if(p){p.style.transition="fill .6s";p.setAttribute("fill",$("#boxdrip").dataset.fill)}}
-drips();syncDrip();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{drips();syncDrip()},200)});
-
-/* lineup */
-function render(team){
-  $("#grid").innerHTML=F.filter(f=>f.t===team).map((f,i)=>`<article class="card" style="animation-delay:${i*55}ms">${f.tag?`<span class="tag">${f.tag}</span>`:""}<div class="pic"><img src="${U+f.i}" alt="${f.n} ${f.t}" loading="lazy"></div><h3>${f.n.replace("&","&amp;")}</h3><p>${f.d.replace("&","&amp;")}</p></article>`).join("");
-  $("#lineup").dataset.team=team;$("#teamword").textContent=team==="brownie"?"Brownie":"Blondie";
-  $$(".switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.team===team));syncDrip();
-}
-$$(".switch button").forEach(b=>b.onclick=()=>render(b.dataset.team));render("brownie");
-
-/* box builder */
-let size=6,box=[];
-const cols={6:3,10:5,18:6};
-$("#chips").innerHTML=F.map((f,i)=>`<button class="chip" data-i="${i}"><img src="${U+f.i}" alt="" loading="lazy">${f.n.replace("&","&amp;")}</button>`).join("");
-function drawBox(anim){
-  const s=$("#slots");s.style.gridTemplateColumns=`repeat(${cols[size]},1fr)`;
-  s.innerHTML=Array.from({length:size},(_,k)=>box[k]!=null?`<button class="slot full" data-k="${k}" aria-label="Remove ${F[box[k]].n}"><img src="${U+F[box[k]].i}" alt="" ${k===anim?"":'style="animation:none"'}></button>`:`<div class="slot"></div>`).join("");
-  $("#count").textContent=`${box.length} of ${size} picked`;
-  const full=box.length===size;$("#done").classList.toggle("on",full);
-  if(full){const c={};box.forEach(i=>c[F[i].n]=(c[F[i].n]||0)+1);$("#summary").innerHTML=Object.entries(c).map(([n,q])=>`<li>${q} × ${n.replace("&","&amp;")}</li>`).join("")}
-}
-$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b||box.length>=size)return;box.push(+b.dataset.i);drawBox(box.length-1)};
-$("#slots").onclick=e=>{const b=e.target.closest(".slot.full");if(!b)return;box.splice(+b.dataset.k,1);drawBox(-1)};
-$$(".sizes button").forEach(b=>b.onclick=()=>{size=+b.dataset.n;box=box.slice(0,size);$$(".sizes button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawBox(-1)});
-$("#clear").onclick=()=>{box=[];drawBox(-1)};
-$("#surprise").onclick=()=>{box=[];let k=0;const t=setInterval(()=>{if(box.length>=size)return clearInterval(t);box.push(Math.floor(Math.random()*F.length));drawBox(box.length-1)},90)};
-drawBox(-1);
-
-/* open now (Sydney time) */
-(function(){
-  const p=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
-  const g=t=>p.find(x=>x.type===t).value;const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));const h=(+g("hour")%24)+(+g("minute"))/60;
-  const main={0:[14,22],1:[13,22],2:[13,22],3:[13,22],4:[13,22],5:[13,22],6:[12,23]}[d];const wk=d>=1&&d<=5;
-  const f=x=>(x>12?x-12:x)+(x>=12?"pm":"am");let txt,open=false;
-  if(h>=main[0]&&h<main[1]){open=true;txt=`Open now · till ${f(main[1])}`}
-  else if(wk&&h>=8&&h<13){open=true;txt="TLC open · brownie bar from 1pm"}
-  else if(h<main[0])txt=`Opens ${f(wk?8:main[0])} today`;else txt="Closed · back tomorrow";
-  const s=$("#status");s.classList.toggle("open",open);s.querySelector("span").textContent=txt;
-  $$("#hours tr").forEach(r=>r.dataset.d.split(",").includes(String(d))&&r.classList.add("today"));
+/* hero pile: floats on its own, leans toward the pointer, drifts on scroll, spins when tapped */
+(function(){const pile=$("#pile"),hero=$(".hero");if(calm)return;let tx=0,ty=0,x=0,y=0,run=false;
+  function loop(){x+=(tx-x)*.08;y+=(ty-y)*.08;pile.style.setProperty("--mx",x.toFixed(3));pile.style.setProperty("--my",y.toFixed(3));
+    if(Math.abs(tx-x)>.002||Math.abs(ty-y)>.002)requestAnimationFrame(loop);else run=false}
+  const go=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+  hero.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;go()});
+  hero.addEventListener("pointerleave",()=>{tx=ty=0;go()});
+  addEventListener("scroll",()=>requestAnimationFrame(()=>{if(scrollY<innerHeight*1.2)pile.style.setProperty("--sy",scrollY)}),{passive:true});
+  pile.addEventListener("click",e=>{const m=e.target.closest("img");if(!m)return;m.classList.remove("spin");m.offsetWidth;m.classList.add("spin");m.addEventListener("animationend",()=>m.classList.remove("spin"),{once:true})});
 })();
 
-/* reveal, nav, parallax, tilt */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-$$(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+"ms";io.observe(e)});
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const pars=$$("[data-par]");
-function onScroll(){$("#nav").classList.toggle("stuck",scrollY>40);if(calm)return;
-  pars.forEach(el=>{const r=el.getBoundingClientRect();const off=(r.top+r.height/2-innerHeight/2)*+el.dataset.par;el.style.transform=`translateY(${off.toFixed(1)}px)`})}
-addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
-if(!calm&&matchMedia("(hover:hover)").matches){
-  $("#grid").addEventListener("mousemove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
-  $("#grid").addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
-}
+/* hours + open now */
+(function(){const s=sydney(),f=x=>(x>12?x-12:x)+(x>=12?"pm":"am"),L=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  $("#hrs").innerHTML=[1,2,3,4,5,6,0].map(k=>`<tr class="${k===s.d?"now":""}"><td>${L[k]}${k===s.d?" · today":""}</td><td>${f(HRS[k][0])} – ${f(HRS[k][1])}</td></tr>`).join("");
+  const mm=HRS[s.d],wk=s.d>=1&&s.d<=5,h=s.h;let txt,open=false;
+  if(h>=mm[0]&&h<mm[1]){open=true;txt=`Open now · till ${f(mm[1])}`}else if(wk&&h>=8&&h<13){open=true;txt="TLC open · bar from 1pm"}else if(h<mm[0])txt=`Opens ${f(wk?8:mm[0])} today`;else txt="Closed · back tomorrow";
+  const el=$("#status");el.classList.toggle("open",open);el.querySelector("span").textContent=txt})();
 </script>
-<style>.cx-sw{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;border-radius:999px;background:rgba(18,17,16,.92);color:#fff;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;box-shadow:0 10px 26px -8px rgba(0,0,0,.6);backdrop-filter:blur(6px)}.cx-sw span{opacity:.65;margin-right:4px;text-transform:uppercase;font-size:10.5px;letter-spacing:.12em}.cx-sw a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;text-decoration:none;transition:background .2s}.cx-sw a:hover{background:rgba(255,255,255,.18)}.cx-sw a[aria-current]{background:#fff;color:#121110}@media(max-width:520px){.cx-sw span{display:none}.cx-sw{padding-left:6px}}@media print{.cx-sw{display:none}}</style><nav class="cx-sw" aria-label="Switch concept"><span>Concept</span><a href="./" title="Concept A: the brownie bar" aria-current="page">A</a><a href="b/" title="Concept B: the counter">B</a><a href="c/" title="Concept C: pick your slab">C</a><a href="d/" title="Concept D: pick, box, pick up">D</a></nav>
 </body>
 </html>
