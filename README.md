@@ -43,7 +43,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Sons of Zion: homepage (concept pitch) | https://mockups.getsynca.com.au/sons-of-zion/ |
 | Stan Walker: Kāinga (concept pitch) | https://mockups.getsynca.com.au/stan-walker/ |
 | Tausami Time: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tausami-time/ |
-| Tee-Lish Brownies: three homepage concepts, A/B/C switcher bottom left (concept pitch) | https://mockups.getsynca.com.au/tee-lish-brownies/ |
+| Tee-Lish Brownies: four concepts, A/B/C/D switcher bottom left; D has demo ordering and a kitchen board (concept pitch) | https://mockups.getsynca.com.au/tee-lish-brownies/ |
 | Tenelle: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/tenelle/ |
 | TheWesternGuide (concept pitch) | https://mockups.getsynca.com.au/the-western-guide/ |
 | Tomorrow People | https://mockups.getsynca.com.au/tomorrow-people/ |
