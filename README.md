@@ -28,6 +28,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Ikon Music: website homepage, concept C, a blend of A and B | https://mockups.getsynca.com.au/ikon-music/website/c/ |
 | Jaedyn Randell: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/jaedyn-randell/ |
 | JP Electrical & Airconditioning | https://mockups.getsynca.com.au/jp-electrical/ |
+| Koa: homepage with rolling cookies, box builder and demo kitchen board (concept pitch) | https://mockups.getsynca.com.au/koa/ |
 | Le Makete | https://mockups.getsynca.com.au/le-makete/ |
 | McCarthy Plumbing Group: three homepage concepts, plus the nine-page site for concept 1 | https://mockups.getsynca.com.au/mccarthy-plumbing/ |
 | McCarthy Plumbing Group: earlier homepage concept | https://mockups.getsynca.com.au/mccarthy-plumbing/earlier-concept/ |
