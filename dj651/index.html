@@ -20,7 +20,7 @@ html,body{margin:0}
 <meta name="theme-color" content="#0a090c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,700..900&family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Michroma&family=Permanent+Marker&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,700..900&family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Michroma&family=Permanent+Marker&family=VT323&display=swap">
 <style>
 /* Layout: a streaming-app shell. Tab screens scroll under a floating mini player and a fading tab bar;
    mix pages and the full player take their colour from the cover. Gold is the brand's play colour. */
@@ -213,7 +213,7 @@ button:active{opacity:.7}
 .trk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;cursor:pointer}
 .trk .tn{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .trk .ta{font-size:13.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trk.cur .tn{color:var(--gold)}
+.trk.cur .tn{color:var(--acc,var(--gold))}
 .foot{font-size:14px;margin-top:18px;font-weight:600}
 .foot small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px}
 
@@ -284,12 +284,12 @@ button:active{opacity:.7}
 .tl .ti b{display:block;font-size:15.5px;font-weight:500;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl .ti small{display:block;font-size:13px;color:color-mix(in srgb,var(--fg) 65%,transparent);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl li.done .ti b{color:color-mix(in srgb,var(--fg) 50%,transparent)}
-.tl li.cur .ti b{color:var(--gold);font-weight:700}
+.tl li.cur .ti b{color:var(--acc,var(--gold));font-weight:700}
 .tl .ti{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl .tm{font-size:12px}
 .tl li.done{color:color-mix(in srgb,var(--fg) 45%,transparent)}
 .tl li.cur{color:var(--fg);font-weight:700}
-.tl li.cur .i{color:var(--gold)}
+.tl li.cur .i{color:var(--acc,var(--gold))}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:999px;background:var(--elev2);text-align:center}
 .btn.gold{background:var(--gold);color:var(--gold-ink)}
@@ -391,8 +391,8 @@ a.btn{text-decoration:none}
   .app{max-width:none;border:0}
   .signin > :not(.sp-bg):not(.sp-glow):not(.sp-skip){width:100%;max-width:440px;margin-left:auto;margin-right:auto}
 }
-.app.desk{--gut:24px;--lw:380px;--rw:340px;display:grid;grid-template-areas:"top top top" "side main right" "bar bar bar";grid-template-columns:var(--lw) minmax(0,1fr) var(--rw);grid-template-rows:64px minmax(0,1fr) 84px;column-gap:8px;padding:0 8px;background:var(--bg2)}
-@media (max-width:1279px){.app.desk{--lw:290px;--rw:270px}}
+.app.desk{--gut:24px;--lw:270px;--rw:340px;display:grid;grid-template-areas:"top top top" "side main right" "bar bar bar";grid-template-columns:var(--lw) minmax(0,1fr) var(--rw);grid-template-rows:64px minmax(0,1fr) 84px;column-gap:8px;padding:0 8px;background:var(--bg2)}
+@media (max-width:1279px){.app.desk{--lw:230px;--rw:290px}}
 .app.desk.norp{grid-template-areas:"top top" "side main" "bar bar";grid-template-columns:var(--lw) minmax(0,1fr)}
 .app.desk.sidemin{--lw:72px !important}
 .desk .viewport{grid-area:main;position:relative;inset:auto;border-radius:8px;overflow:hidden;background:var(--bg)}
@@ -577,7 +577,7 @@ a.btn{text-decoration:none}
 .desk .trk:hover .tno i{display:none}
 .desk .trk:hover .tno .ic{display:block}
 .desk .tno i{font-style:normal}
-.desk .trk.cur .tno i{color:var(--gold)}
+.desk .trk.cur .tno i{color:var(--acc,var(--gold))}
 .desk .trk .more{opacity:0}
 .desk .trk:hover .more{opacity:1}
 
@@ -639,15 +639,12 @@ a.btn{text-decoration:none}
 .app,#overlay,#player{background-image:var(--paper);background-size:var(--paper-size)}
 #overlay,#player{background-attachment:local}
 .cat,.about .ab-img span{color:#fff}
-.h-title,.sec h2,.mp-t,.sheet h2,.cat-t,.topres .tt,.card h3,.qlist h3,.plan-h b,.rk-name b,.rk-pull h3,.nd-song h1,.nd-pull,.nav button,.yr-pass b,.rk-logo{font-family:var(--disp);font-weight:var(--dw);text-transform:var(--dt);font-stretch:var(--ds)}
+.h-title,.sec h2,.mp-t,.sheet h2,.cat-t,.topres .tt,.card h3,.qlist h3,.plan-h b,.rk-name b,.rk-pull h3,.nd-song h1,.nd-pull,.yr-pass b,.rk-logo,.top h1,.h2,.blk-t,.thero h1{font-family:var(--disp);font-weight:var(--dw);text-transform:var(--dt);font-stretch:var(--ds)}
+/* the approved layout: titles are never all caps in any skin; only the logo and the Chur button take the skin's capitals */
+.h-title,.sec h2,.mp-t,.sheet h2,.cat-t,.topres .tt,.card h3,.qlist h3,.plan-h b,.rk-name b,.rk-pull h3,.nd-song h1,.yr-pass b,.top h1,.h2,.blk-t,.thero h1{text-transform:none}
 .rk-logo{font-family:var(--brand)}
 
-/* bar: Crate, platter, Yours */
-.nav{grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 0 var(--nb);background:var(--bg2)}
-.nav::before{display:none}
-.nav button{flex-direction:row;justify-content:center;height:50px;font-size:17px;color:var(--dim)}
-.nav button.on{color:var(--fg)}
-.nav .platter{width:54px;height:54px;border-radius:50%;padding:4px;margin:-4px 8px 0;background:conic-gradient(var(--gold) var(--p,0%),var(--line) 0)}
+/* the platter: the desktop deck bar's cover */
 .platter img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .app.playing .platter img{animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -656,26 +653,14 @@ a.btn{text-decoration:none}
 @keyframes ndwait{to{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.app.buffering .nd-needle{animation:none;opacity:.5}}
 @media (prefers-reduced-motion:reduce){.app.playing .platter img{animation:none}}
-#mini{left:0;right:0;bottom:calc(var(--navh) + var(--nb))}
-.mini.nowline{display:flex;align-items:center;gap:10px;min-height:40px;padding:3px max(var(--gut),env(safe-area-inset-right,0px)) 3px max(var(--gut),env(safe-area-inset-left,0px));border-radius:0;background:var(--bg2);border-top:1px solid var(--line);box-shadow:none}
-.nowline .ms{flex:1;min-width:0;display:block;color:var(--fg);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nowline button{width:34px;height:34px;display:grid;place-items:center;flex:none}
-.nowline .nl-dev{color:var(--gold);flex:none}
-.nowline .nl-dev .ic{width:18px;height:18px}
 
 /* Crate */
 .rk-hd{gap:12px}
 .rk-logo{font-size:20px;flex:none;line-height:1}
 .rk-find{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13.5px;background:var(--elev);white-space:nowrap;overflow:hidden}
 .rk-find .ic{width:18px;height:18px}
-.dial{margin-top:6px}
-.dial-q{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.dial-band{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 10px;background:repeating-linear-gradient(90deg,var(--line) 0,var(--line) 1px,transparent 1px,transparent 9px) bottom/100% 6px no-repeat}
-.dial-band::-webkit-scrollbar{display:none}
-.dial-band button{position:relative;flex:1 0 auto;padding:11px 9px 9px;font-size:14px;color:var(--muted);text-align:center;white-space:nowrap}
-.dial-band button.on{color:var(--fg);font-weight:700}
-.dial-band button.on::after{content:"";position:absolute;left:50%;bottom:-10px;width:3px;height:16px;margin-left:-1.5px;background:var(--needle)}
-.dial-on{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.dial-on
+{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .dial-on button{color:var(--gold);font-weight:700;text-decoration:underline;margin-left:4px}
 .rack{display:flex;flex-direction:column;gap:8px;margin-top:18px}
 .rk-spine{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:54px;padding:5px 8px 5px 5px;background:var(--elev);border-radius:var(--rad);border-left:6px solid var(--sc)}
@@ -773,12 +758,241 @@ a.btn{text-decoration:none}
 .pass-h span b{color:var(--fg);font-size:17px}
 .pass-opt ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px}
 
+/* ================= THE APP LAYOUT (approved by Lee 2026-12-07, for every DJ) =================
+   Phone: each main screen has its name top left and the round F button (Settings) top right; sub-screens a
+   round back button. At the bottom, a mini player card above three tabs: Home, Search, Crate. Featured things
+   are solid colour blocks (--feat, --feat2) with --feat-ink text and --feat-btn buttons; lists are flat
+   --elev2 rows; main buttons are --gold. Titles: page 26px, section 20px, pop-up 22px. Every colour is a token,
+   so a skin only changes tokens plus a few touches of its own. */
+:root{--gut:20px;--navh:58px;--feat:#b5341f;--feat2:#6a3fa0;--feat-ink:#ffffff;--feat-btn:#ffffff;--feat-btn-ink:#111214}
+.pg{display:flex;flex-direction:column;gap:16px}
+#overlay > .pg{padding-top:env(safe-area-inset-top,0px)}
+.pg > .banner{margin-top:0}
+.top{display:flex;align-items:center;gap:10px;min-height:44px;padding-top:20px}
+.top h1{margin:0;flex:1;min-width:0;font-size:26px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .iconbtn{width:44px;height:44px}
+.rbtn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--elev2);color:var(--fg)}
+.rbtn .ic{width:22px;height:22px}
+.fbtn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--gold-ink);font-weight:800;font-size:16px;text-align:center}
+.h2{margin:0;font-size:20px;line-height:1.15;letter-spacing:-.01em}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.muted{margin:0;color:var(--muted);font-size:14px}
+.sect{display:flex;flex-direction:column;gap:10px}
+/* solid colour blocks: the new tape, the open tape on the Crate, your pass */
+.blk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:var(--rad);background:var(--feat);color:var(--feat-ink)}
+.blk.purple{background:var(--feat2)}
+.blk-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.blk-t{font-size:21px;line-height:1.1;overflow-wrap:anywhere}
+.blk-m{font-size:13px}
+.blk-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.blk-cv{line-height:0;align-self:center}
+.blk-cv img{width:124px;height:124px;object-fit:cover;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.4);display:block}
+.blk.purple .blk-cv img{width:96px;height:96px}
+.wb,.lb,.gobtn,.ghbtn{min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.wb{background:var(--feat-btn);color:var(--feat-btn-ink)}
+.lb{border:1px solid var(--feat-ink);color:var(--feat-ink)}
+.gobtn{background:var(--gold);color:var(--gold-ink)}
+.ghbtn{border:1px solid var(--line);color:var(--fg)}
+.ghbtn.on{border-color:var(--gold);color:var(--gold)}
+.gobtn .ic,.ghbtn .ic{width:18px;height:18px}
+.blk .stamp{border-color:var(--feat-ink);color:var(--feat-ink);align-self:flex-start}
+/* sideways rows of covers */
+.hs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.hs::-webkit-scrollbar{display:none}
+.hcard{flex:0 0 112px;width:112px;display:flex;flex-direction:column;gap:6px;color:var(--fg);min-width:0}
+.hcard img{width:112px;height:112px;object-fit:cover;border-radius:var(--rad);display:block;background:var(--elev)}
+.hcard span{font-size:13px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.pg .empty{padding:0}
+/* bottom: mini player card + three tabs */
+#mini{left:max(var(--gut),env(safe-area-inset-left,0px));right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(var(--navh) + var(--nb) + 8px)}
+.mini{display:grid;grid-template-columns:40px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:8px;border-radius:var(--rad);background:var(--elev2);box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
+.mini img{width:40px;height:40px;border-radius:4px}
+.mini .mtx{min-width:0}
+.mini .mt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mt span{overflow:hidden;text-overflow:ellipsis}
+.mini .mt .ic{width:14px;height:14px;color:var(--gold);flex:none}
+.mini .ms{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpp{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center}
+.mpp .ic{width:20px;height:20px}
+.nav{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;padding:0 0 var(--nb);background:var(--bg2);border-top:1px solid var(--line)}
+.nav::before{display:none}
+.nav button{flex-direction:column;justify-content:center;align-items:center;gap:3px;height:var(--navh);font-family:var(--font);font-size:10.5px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);text-align:center}
+.nav button.on{color:var(--fg)}
+.nav .ic{width:22px;height:22px}
+/* Home */
+.blk.red .lbl,.blk.purple .lbl{opacity:.95}
+/* Search */
+.sbox{min-height:48px;margin-top:0}
+.cats{gap:10px;margin-top:0}
+.cat{height:84px;border-radius:var(--rad);font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.cat img{width:62px;height:62px;right:-10px;bottom:-8px;transform:rotate(20deg)}
+.chips{gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:12.5px;font-weight:700;background:var(--elev2);color:var(--fg)}
+.chip.on{background:var(--gold);color:var(--gold-ink);font-weight:700}
+.row .rt{font-size:15px;font-weight:700}
+.row .rs{font-size:12.5px}
+.topres{border-radius:var(--rad)}
+.topres .tt{font-size:24px}
+.gridt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.gt{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--fg)}
+.gt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--rad);display:block;background:var(--elev)}
+.gt b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.gt small{margin-top:-4px;font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.cat-acts{display:flex;align-items:center;gap:10px}
+/* Crate: occasion chips, one flat row per series, the open tape as a block */
+.occ{display:flex;flex-direction:column;gap:8px}
+.occ .lbl{color:var(--muted)}
+.occ-c{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.occ-c::-webkit-scrollbar{display:none}
+.occ-c button{flex:none;min-height:44px;padding:0 12px;border-radius:999px;background:var(--elev2);color:var(--fg);font-size:12.5px;font-weight:700;white-space:nowrap;text-align:center}
+.occ-c button.on{background:var(--gold);color:var(--gold-ink)}
+.dial-on{margin:0}
+.rack{margin-top:0}
+.rk-spine{min-height:56px;padding:6px 8px 6px 6px;background:var(--elev2);border-left:0;border-radius:var(--rad)}
+.rk-name{grid-template-columns:44px minmax(0,1fr)}
+.rk-name img{width:44px;height:44px;border-radius:4px}
+.rk-name b{font-size:15px}
+.rk-vols button{border:0;border-radius:4px;background:var(--line);color:var(--fg)}
+.rk-vols .own{background:var(--gold);color:var(--gold-ink);border:0}
+.rk-vols .sel{background:var(--fg);color:var(--bg);box-shadow:none}
+.rk-vols .own.sel{background:var(--fg);color:var(--bg);box-shadow:inset 0 0 0 3px var(--gold)}
+/* Settings and its screens */
+.blk.pass .blk-t{font-size:21px}
+.pass-r{font-size:14px;white-space:nowrap}
+.slist{display:flex;flex-direction:column}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:10px;align-items:center;min-height:52px;padding:0 4px;border-bottom:1px solid var(--line);width:100%;color:var(--fg);text-align:left}
+.srow > span{font-size:15px;font-weight:600}
+.srow small{font-size:13px;color:var(--muted);max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .ic{width:18px;height:18px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.slist .toggle{padding:10px 4px;min-height:52px}
+.slist .toggle:last-child{border-bottom:1px solid var(--line)}
+.tagp{padding:4px 9px;border:1px solid currentColor;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tagp.on{color:var(--gold)}
+.yr-skins{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.yr-skin{border:0;background:var(--elev2);padding:8px;text-align:left}
+.yr-skin.on{border:0;box-shadow:0 0 0 2px var(--gold)}
+.yr-skin .sw{height:56px}
+.yr-skin b{font-size:14px}
+.yr-skin small{font-size:12px}
+.yr-skin em{background:var(--feat);color:var(--feat-ink)}
+.yr-pu{min-height:56px;text-align:left}
+.yr-vote.up{background:none;border:1px solid var(--gold);color:var(--gold)}
+.yr-vote.down{border:1px solid var(--muted);color:var(--muted)}
+/* tape page */
+.thero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}
+.thero img{width:132px;height:132px;object-fit:cover;border-radius:var(--rad);display:block}
+.thero h1{margin:0;font-size:21px;line-height:1.1;overflow-wrap:anywhere}
+.thero .by{font-size:14px;font-weight:700;margin-top:6px}
+.thero .meta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.thero .stamp{margin-top:8px}
+.tacts{display:flex;gap:8px;flex-wrap:wrap}
+.songs{display:flex;flex-direction:column}
+.songs .h2{margin-bottom:6px}
+.sg{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;width:100%;color:var(--fg);text-align:left}
+.sg .n{font-size:13px;color:var(--muted);font-weight:700}
+.sg .tx{min-width:0}
+.sg b{display:block;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg .at{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sg.cur .n,.sg.cur b{color:var(--acc,var(--gold));font-weight:700}
+.pg .note{margin:0}
+/* player */
+.fp-top{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;height:auto;padding-top:20px}
+.fp-top > button{width:44px;height:44px;border-radius:50%;background:var(--elev2);color:var(--fg);display:grid;place-items:center}
+.fp-top .c small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em}
+.fp-top .c b{font-size:14px;margin-top:2px}
+.nd-head{grid-template-columns:140px minmax(0,1fr);gap:16px;margin-top:18px}
+.nd-song h1{font-size:24px}
+.nd-heat{height:28px}
+.nd-heat i{opacity:.6}
+.nd-strip{height:40px}
+.nd-strip button{background:var(--line);box-shadow:none;border-radius:2px}
+.nd-strip button.done{background:var(--fg)}
+.nd-ctl{grid-template-columns:48px 64px 48px minmax(0,1fr);gap:14px}
+.nd-ctl .big{width:64px;height:64px}
+.nd-pull{transform:none;border-radius:999px;min-height:52px;padding:0 22px;font-size:16px}
+.nd-pull:active{transform:scale(.95)}
+.fp-low .dev{font-size:12.5px;font-weight:600;color:var(--muted);gap:8px}
+.fp-low .dev .ic{width:20px;height:20px}
+.fp .card.plain{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px;border-radius:var(--rad);background:var(--elev2);margin-top:18px}
+.fp .card.plain h3{grid-column:1;margin:0;font-size:15px}
+.fp .card.plain p{grid-column:1;font-size:12.5px !important}
+.fp .card.plain .cta{grid-column:2;grid-row:1 / span 2;margin:0}
+.fp .card.plain .btn{min-height:44px;padding:0 16px;font-size:13px}
+.qlist h3{font-size:20px}
+/* pop-ups */
+.sheet{border-radius:16px 16px 0 0}
+.sheet h2{font-size:22px;letter-spacing:-.01em;line-height:1.1}
+.btn{min-height:44px;padding:10px 16px;font-size:13.5px}
+.btn.wide{min-height:48px;font-size:15px}
+.btn.ghost{border-color:var(--line)}
+.pass-opt{border:0;background:var(--elev2);padding:14px}
+.pass-opt.gold{border:0;background:var(--feat2);color:var(--feat-ink)}
+.pass-opt.gold ul,.pass-opt.gold .pass-h span,.pass-opt.gold .pass-h span b{color:var(--feat-ink)}
+.pass-opt.gold .btn.gold{background:var(--feat-btn);color:var(--feat-btn-ink)}
+.pass-h > b{font-size:19px}
+.chur-row{border-top:0;padding:12px;gap:8px;background:var(--elev2);border-radius:var(--rad)}
+.chur-b{border-radius:999px;min-height:44px;border:1px solid var(--line)}
+.field input{background:var(--fg);color:var(--bg);border:0;font-weight:600;min-height:48px}
+.field input::placeholder{color:color-mix(in srgb,var(--bg) 55%,transparent)}
+/* Desktop on the same layout: the tabs and Your tapes on the left, the phone's screens in the middle (wider),
+   the player on the right. The top bar already has search, back and the F button, so the screens' own go. */
+.desk #side{display:flex;flex-direction:column;overflow:hidden}
+.dnav{display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-bottom:1px solid var(--line)}
+.dnav button{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 12px;border-radius:var(--rad);font-weight:700;font-size:15px;color:var(--muted);text-align:left}
+.dnav button:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.dnav button.on{color:var(--fg);background:var(--elev2)}
+.dnav .ic{width:22px;height:22px;flex:none}
+.desk #side .sd-head{padding:14px 16px 6px}
+.desk #side .sd-title{color:var(--fg);font-size:15px}
+.desk #side .sd-row{grid-template-columns:44px minmax(0,1fr)}
+.desk #side .sd-row img{width:44px;height:44px}
+.desk #side .sd-row .rt{font-size:14px;font-weight:600}
+.desk #side .sd-row .rt.now{color:var(--acc,var(--gold))}
+.desk #side .sd-empty{background:var(--elev2)}
+.desk .pg{max-width:1000px;margin:0 auto;gap:22px}
+.desk .top{padding-top:24px}
+.desk #screen .pg > .m-only:first-child{display:block !important}
+.desk .top .fbtn,.desk .top > .rbtn:first-child,.desk .top .iconbtn{display:none}
+.desk .hcard{flex-basis:160px;width:160px}
+.desk .hcard img{width:160px;height:160px}
+.desk .hs{margin-right:0;padding-right:0}
+.desk .blk{padding:22px}
+.desk .blk-t{font-size:30px}
+.desk .blk-cv img{width:180px;height:180px}
+.desk .blk.purple .blk-cv img{width:140px;height:140px}
+.desk .gridt{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.desk .occ-c{flex-wrap:wrap;margin-right:0;padding-right:0}
+.desk .rk-vols button:hover,.desk .hcard:hover img,.desk .gt:hover img{filter:brightness(1.12)}
+.desk .srow:hover,.desk .sg:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.desk .slist,.desk .yr-skins{max-width:640px}
+.desk .yr-skins{grid-template-columns:repeat(3,minmax(0,1fr))}
+.desk .thero{max-width:760px}
+/* the player in the right column */
+.desk #rpanel .fp{max-width:none;margin:0;padding:6px 16px 24px}
+.desk #rpanel .fp-top [data-act=collapse]{visibility:hidden}
+.desk #rpanel .nd-head{grid-template-columns:120px minmax(0,1fr);gap:14px}
+.desk #rpanel .nd-strip button:hover:not(.cur){outline:2px solid var(--gold);outline-offset:-2px}
+.desk #rpanel .nd-ctl{gap:10px}
+.desk #rpanel .about{display:none}
+
 /* ================= SKINS =================
    To release a new skin: add one block here and one line in SKINS in the script. Nothing else changes. */
 
+/* Default: plain and flat. Dark ground, grey rows, orange for the main buttons, red and purple for featured
+   blocks, white buttons on colour blocks. The look of the approved design, and every new fan's first skin. */
+:root[data-skin="default"]{--bg:#111214;--bg2:#0b0c0e;--elev:#1b1d21;--elev2:#26292e;--line:#3a3e45;--fg:#e9ecef;--muted:#9aa1a9;--dim:#6b7179;
+  --gold:#ff7a1a;--gold-ink:#140a00;--hib:#ff7a1a;--hib-ink:#140a00;--sea:#3ddc84;--sheet:#1b1d21;--needle:#ff7a1a;
+  --feat:#b5341f;--feat2:#6a3fa0;--feat-ink:#ffffff;--feat-btn:#ffffff;--feat-btn-ink:#111214;
+  --font:'Inter','Segoe UI',sans-serif;--brand:'Archivo','Arial Narrow',sans-serif;--disp:'Inter','Segoe UI',sans-serif;--dw:800;--dt:none;--ds:normal;--rad:6px;
+  --paper:none;color-scheme:dark}
+[data-skin="default"] .sp-num,[data-skin="default"] .sp-word,[data-skin="default"] .rk-logo{font-stretch:75%;font-weight:800}
+[data-skin="default"] .nav{background:#0b0c0e;border-top-color:#23272c}
+
 /* J-card: the hand-labelled paper insert of a home-made cassette */
 :root[data-skin="jcard"]{--bg:#fbfaf3;--bg2:#f3f0e2;--elev:#ffffff;--elev2:#eeebdd;--line:#bcd0e4;--fg:#1d1d22;--muted:#5d5d66;--dim:#8a8a93;
-  --gold:#d4213a;--gold-ink:#ffffff;--hib:#1f5fbf;--hib-ink:#ffffff;--sea:#1f8a4c;--sheet:#ffffff;--needle:#d4213a;
+  --gold:#d4213a;--gold-ink:#ffffff;--hib:#1f5fbf;--hib-ink:#ffffff;--sea:#1f8a4c;--sheet:#ffffff;--needle:#d4213a;--feat:#d4213a;--feat2:#1f5fbf;
   --font:'Courier Prime','Courier New',monospace;--brand:'Permanent Marker','Comic Sans MS',cursive;--disp:'Permanent Marker','Comic Sans MS',cursive;--dw:400;--rad:3px;
   --paper:linear-gradient(90deg,transparent 8px,#f0a3ac 8px,#f0a3ac 9px,transparent 9px),repeating-linear-gradient(transparent 0,transparent 27px,#d6e4f2 27px,#d6e4f2 28px);color-scheme:light}
 [data-skin="jcard"] .rk-spine{border:1.5px solid var(--fg);box-shadow:3px 3px 0 var(--fg)}
@@ -790,17 +1004,17 @@ a.btn{text-decoration:none}
 [data-skin="jcard"] .rk-b.buy{transform:rotate(-2deg)}
 [data-skin="jcard"] .rk-b.line,[data-skin="jcard"] .rk-vols button{border-color:var(--fg);background:#fff}
 [data-skin="jcard"] .rk-vols .own{background:var(--fg)}
+[data-skin="jcard"] .rk-vols .sel,[data-skin="jcard"] .rk-vols .own.sel{background:#ffe84a;color:var(--fg);border-color:var(--fg);box-shadow:none}
 [data-skin="jcard"] .chip{border:1.5px solid var(--fg);background:#fff}
 [data-skin="jcard"] .chip.on{background:#ffe84a;color:var(--fg)}
 [data-skin="jcard"] .nd-pull{box-shadow:3px 3px 0 var(--fg)}
 [data-skin="jcard"] .tl li.cur .ti b{display:inline;color:var(--fg);background:linear-gradient(transparent 35%,#ffe84a 35%)}
 [data-skin="jcard"] .stamp{font-family:var(--disp);font-weight:400}
-[data-skin="jcard"] .nav button{font-size:19px}
 [data-skin="jcard"] .btn.ghost{border-color:var(--fg)}
 
 /* Siapo: bark-cloth browns and bold geometry. Pattern is a stand-in until an artist draws the real one. */
 :root[data-skin="siapo"]{--bg:#22130c;--bg2:#190d08;--elev:#301c11;--elev2:#3d2516;--line:#5e3d24;--fg:#f3e4c4;--muted:#b89b72;--dim:#8f7350;
-  --gold:#e0672d;--gold-ink:#22130c;--hib:#f0b64a;--hib-ink:#22130c;--sea:#a8c97f;--sheet:#301c11;--needle:#f0b64a;
+  --gold:#e0672d;--gold-ink:#22130c;--hib:#f0b64a;--hib-ink:#22130c;--sea:#a8c97f;--sheet:#301c11;--needle:#f0b64a;--feat:#a8431c;--feat2:#5e3d24;--feat-btn:#f3e4c4;--feat-btn-ink:#22130c;
   --font:'Archivo','Segoe UI',sans-serif;--brand:'Archivo','Arial Black',sans-serif;--disp:'Archivo','Arial Black',sans-serif;--dw:800;--dt:uppercase;--ds:125%;--rad:0px}
 [data-skin="siapo"] .rk-logo{font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:17px}
 [data-skin="siapo"] .h-title{font-size:20px}
@@ -814,22 +1028,20 @@ a.btn{text-decoration:none}
 [data-skin="siapo"] .nd-song h1{font-size:20px}
 [data-skin="siapo"] .nd-pull{font-size:14px;transform:none}
 [data-skin="siapo"] .nd-strip button.lock{background:repeating-linear-gradient(45deg,var(--dim) 0,var(--dim) 1px,transparent 1px,transparent 6px),repeating-linear-gradient(-45deg,var(--dim) 0,var(--dim) 1px,transparent 1px,transparent 6px)}
-[data-skin="siapo"] .nav button{font-size:13px}
-[data-skin="siapo"] .nowline{border-top:0}
-[data-skin="siapo"] .nowline::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:12px;background:linear-gradient(135deg,var(--fg) 25%,transparent 25%) 0 0/12px 12px,linear-gradient(225deg,var(--fg) 25%,transparent 25%) 0 0/12px 12px,var(--gold)}
+[data-skin="siapo"] .nav::before{content:"";display:block;position:absolute;left:0;right:0;bottom:100%;height:8px;background:linear-gradient(135deg,var(--fg) 25%,transparent 25%) 0 0/8px 8px,linear-gradient(225deg,var(--fg) 25%,transparent 25%) 0 0/8px 8px,var(--gold)}
 
 /* Riso flyer: a two-ink club flyer */
-:root[data-skin="riso"]{--bg:#f8f1e7;--bg2:#f8f1e7;--elev:#ffffff;--elev2:#ece4f1;--line:#c5c8ea;--fg:#2230c4;--muted:#5a62c0;--dim:#8f95d6;
-  --gold:#ff4a93;--gold-ink:#ffffff;--hib:#ff4a93;--hib-ink:#ffffff;--sea:#2230c4;--sheet:#ffffff;--needle:#ff4a93;
+:root[data-skin="riso"]{--bg:#f8f1e7;--bg2:#f8f1e7;--elev:#ffffff;--elev2:#ece4f1;--line:#c5c8ea;--fg:#2230c4;--muted:#4b53b8;--dim:#8f95d6;
+  --gold:#e0157a;--gold-ink:#ffffff;--hib:#e0157a;--hib-ink:#ffffff;--sea:#2230c4;--sheet:#ffffff;--needle:#e0157a;--feat:#e0157a;--feat2:#2230c4;
   --font:'DM Sans','Segoe UI',sans-serif;--brand:'Anton','Impact',sans-serif;--disp:'Anton','Impact',sans-serif;--dw:400;--dt:uppercase;--rad:0px;
   --paper:radial-gradient(rgba(255,74,147,.22) 1px,transparent 1.3px);--paper-size:7px 7px;color-scheme:light}
-[data-skin="riso"] .h-title,[data-skin="riso"] .sec h2,[data-skin="riso"] .rk-name b,[data-skin="riso"] .rk-pull h3,[data-skin="riso"] .nav button{letter-spacing:.02em}
+[data-skin="riso"] .h-title,[data-skin="riso"] .sec h2,[data-skin="riso"] .rk-name b,[data-skin="riso"] .rk-pull h3{letter-spacing:.02em}
 [data-skin="riso"] .rk-logo{font-size:25px;text-shadow:2px 2px 0 var(--gold);text-transform:uppercase}
 [data-skin="riso"] .h-title{font-size:30px}
 [data-skin="riso"] .rk-spine{border-left:0;background:var(--fg);color:var(--bg)}
 [data-skin="riso"] .rk-spine.alt{background:var(--gold)}
 [data-skin="riso"] .rk-name b{font-size:20px}
-[data-skin="riso"] .rk-vols button{border-radius:50%;border-color:currentColor;color:inherit}
+[data-skin="riso"] .rk-vols button{border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit}
 [data-skin="riso"] .rk-vols .own{background:var(--bg);color:var(--fg);border-color:var(--bg)}
 [data-skin="riso"] .rk-vols .sel{box-shadow:0 0 0 2px var(--bg);border-color:var(--bg);color:inherit}
 [data-skin="riso"] .rk-vols .own.sel{color:var(--fg)}
@@ -839,24 +1051,25 @@ a.btn{text-decoration:none}
 [data-skin="riso"] .nd-strip button.lock{background:radial-gradient(var(--fg) 1px,transparent 1.3px) 0 0/5px 5px}
 [data-skin="riso"] .nd-pull{border-radius:99px;font-size:22px}
 [data-skin="riso"] .nav{border-top:2px solid var(--fg)}
-[data-skin="riso"] .nav button{font-size:21px}
-[data-skin="riso"] .nowline{border-top:2px solid var(--fg)}
+[data-skin="riso"] .blk{box-shadow:5px 5px 0 var(--gold)}
+[data-skin="riso"] .blk:not(.purple){box-shadow:5px 5px 0 var(--fg)}
+
 
 /* Kerisimasi: a Pacific summer Christmas. Evergreen night, pohutukawa crimson, gold, and one string of
    fairy lights along the bottom bar. Seasonal: the DJ turns it on for December. */
 :root[data-skin="xmas"]{--bg:#0f2a22;--bg2:#0a1f19;--elev:#163a2f;--elev2:#1e4a3d;--line:#2f5e4e;--fg:#fbf3e4;--muted:#c9c0aa;--dim:#8fa597;
-  --gold:#e23b4a;--gold-ink:#fff8ee;--hib:#f4c95d;--hib-ink:#2a1a00;--sea:#f4c95d;--sheet:#163a2f;--needle:#f4c95d;
+  --gold:#cf2c3c;--gold-ink:#fff8ee;--hib:#f4c95d;--hib-ink:#2a1a00;--sea:#f4c95d;--sheet:#163a2f;--needle:#f4c95d;--feat:#b8202f;--feat2:#2f6b4f;--feat-btn:#f4c95d;--feat-btn-ink:#2a1a00;
   --font:'DM Sans','Segoe UI',sans-serif;--brand:'Fraunces',Georgia,serif;--disp:'Fraunces',Georgia,serif;--dw:800;--dt:none;--rad:12px;
   --paper:radial-gradient(circle at 30% 30%,rgba(244,201,93,.16) 0 1px,transparent 1.5px),radial-gradient(circle at 70% 75%,rgba(251,243,228,.09) 0 1px,transparent 1.5px);
   --paper-size:53px 53px,37px 37px;color-scheme:dark}
 [data-skin="xmas"] .h-title,[data-skin="xmas"] .sec h2,[data-skin="xmas"] .rk-name b,[data-skin="xmas"] .rk-pull h3,[data-skin="xmas"] .nd-song h1,
-[data-skin="xmas"] .nd-pull,[data-skin="xmas"] .rk-logo,[data-skin="xmas"] .yr-pass b,[data-skin="xmas"] .sheet h2,[data-skin="xmas"] .nav button,[data-skin="xmas"] .mp-t{font-style:italic;letter-spacing:-.01em}
+[data-skin="xmas"] .nd-pull,[data-skin="xmas"] .rk-logo,[data-skin="xmas"] .yr-pass b,[data-skin="xmas"] .sheet h2,[data-skin="xmas"] .mp-t{font-style:italic;letter-spacing:-.01em}
 [data-skin="xmas"] .rk-logo{color:var(--hib)}
 /* spines wrapped in ribbon: a crimson band with a gold edge */
 [data-skin="xmas"] .rk-spine{border-left:0;padding-left:16px;background:linear-gradient(90deg,#e23b4a 0 7px,#f4c95d 7px 9px,transparent 9px),var(--elev)}
 [data-skin="xmas"] .rk-spine.alt{background:linear-gradient(90deg,#2f8f62 0 7px,#f4c95d 7px 9px,transparent 9px),var(--elev)}
 [data-skin="xmas"] .rk-vols .own{background:var(--hib);color:var(--hib-ink);border-color:var(--hib)}
-[data-skin="xmas"] .rk-vols .sel{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold);color:var(--fg)}
+[data-skin="xmas"] .rk-vols .sel{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold);color:var(--bg)}
 [data-skin="xmas"] .rk-pull{border:1.5px solid var(--hib);background:var(--elev)}
 [data-skin="xmas"] .rk-b.line,[data-skin="xmas"] .btn.ghost{border-color:var(--hib);color:var(--hib)}
 /* the rating button as a gift tag */
@@ -874,7 +1087,7 @@ a.btn{text-decoration:none}
     linear-gradient(#3d6b5a,#3d6b5a) 0 40%/100% 1px no-repeat;
   filter:drop-shadow(0 0 3px rgba(255,214,120,.65));animation:twinkle 1.8s ease-in-out infinite alternate}
 [data-skin="xmas"] .desk #pbar{position:relative}
-[data-skin="xmas"] .nowline{border-top-color:transparent}
+
 @keyframes twinkle{to{filter:drop-shadow(0 0 1px rgba(255,214,120,.2));opacity:.75}}
 @media (prefers-reduced-motion:reduce){[data-skin="xmas"] .nav::after,[data-skin="xmas"] .desk #pbar::before{animation:none}}
 
@@ -882,16 +1095,12 @@ a.btn{text-decoration:none}
    waveform, the platter as a jog wheel with a lit ring, cue-pad volume tabs, a green-ringed play button and
    the rating button as an orange cue pad. Original: no maker's name, logo or exact layout. */
 :root[data-skin="decks"]{--bg:#111214;--bg2:#0b0c0e;--elev:#1b1d21;--elev2:#26292e;--line:#33363c;--fg:#e9ecef;--muted:#9aa1a9;--dim:#6b7179;
-  --gold:#ff7a1a;--gold-ink:#140a00;--hib:#19d3ff;--hib-ink:#001218;--sea:#3ddc84;--sheet:#1b1d21;--needle:#ff3b30;
+  --gold:#ff7a1a;--gold-ink:#140a00;--hib:#19d3ff;--hib-ink:#001218;--sea:#3ddc84;--sheet:#1b1d21;--needle:#ff3b30;--feat:#b5341f;--feat2:#0f3a5e;
   --font:'Inter','Segoe UI',sans-serif;--brand:'Archivo','Arial Narrow',sans-serif;--disp:'Archivo','Arial Narrow',sans-serif;--dw:800;--dt:uppercase;--ds:75%;--rad:6px;
   --paper:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);color-scheme:dark}
-[data-skin="decks"] .h-title,[data-skin="decks"] .sec h2,[data-skin="decks"] .rk-name b,[data-skin="decks"] .nav button,[data-skin="decks"] .yr-pass b,[data-skin="decks"] .sheet h2{letter-spacing:.06em}
+[data-skin="decks"] .h-title,[data-skin="decks"] .sec h2,[data-skin="decks"] .rk-name b,[data-skin="decks"] .yr-pass b,[data-skin="decks"] .sheet h2{letter-spacing:.06em}
 [data-skin="decks"] .rk-logo{font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:17px}
-/* lit screens: the Dial, the open tape and the track read-out */
-[data-skin="decks"] .dial-band{background:#081320;border:1px solid #23415e;border-radius:6px;box-shadow:inset 0 0 14px rgba(25,211,255,.12);padding:0 6px 8px;
-  background-image:repeating-linear-gradient(90deg,#23415e 0 1px,transparent 1px 9px);background-size:100% 5px;background-position:bottom;background-repeat:no-repeat}
-[data-skin="decks"] .dial-band button{color:#5f86a6;font-weight:600;letter-spacing:.04em}
-[data-skin="decks"] .dial-band button.on{color:var(--hib);text-shadow:0 0 8px rgba(25,211,255,.7);font-weight:700}
+/* lit screens: the track read-out */
 [data-skin="decks"] .rk-pull,[data-skin="decks"] .nd-song{background:#081320;border:1px solid #23415e;box-shadow:inset 0 0 18px rgba(25,211,255,.10);border-radius:6px}
 [data-skin="decks"] .rk-pull h3,[data-skin="decks"] .nd-song h1{color:#ffffff;font-stretch:75%;letter-spacing:.02em}
 [data-skin="decks"] .rk-pull p,[data-skin="decks"] .nd-song p,[data-skin="decks"] .nd-song small{color:var(--hib)}
@@ -918,26 +1127,30 @@ a.btn{text-decoration:none}
 [data-skin="decks"] .nd-pull,[data-skin="decks"] .desk .pb-r .pb-pull{transform:none;border-radius:6px;background:linear-gradient(#ff8a30,#e5650a);color:#140a00;box-shadow:0 0 12px rgba(255,122,26,.5),inset 0 -3px 0 rgba(0,0,0,.25);font-size:15px;letter-spacing:.08em}
 [data-skin="decks"] .desk .pb-ctrls .pp{background:#1f2227;color:#3ddc84;box-shadow:0 0 0 2px #3ddc84}
 /* the platter as a jog wheel with a lit ring */
-[data-skin="decks"] .nav .platter,[data-skin="decks"] .desk .pb-plat{background:radial-gradient(circle,transparent 58%,#0d0e10 59% 66%,transparent 67%),conic-gradient(var(--hib) var(--p,0%),#2a2d33 0);
+[data-skin="decks"] .desk .pb-plat{background:radial-gradient(circle,transparent 58%,#0d0e10 59% 66%,transparent 67%),conic-gradient(var(--hib) var(--p,0%),#2a2d33 0);
   box-shadow:0 0 10px rgba(25,211,255,.35)}
 [data-skin="decks"] .nav{border-top:1px solid #23272c}
 [data-skin="decks"] .stamp{border-color:var(--sea);color:var(--sea)}
+/* Decks on the new layout: the open tape and the pass sit on a lit screen */
+[data-skin="decks"] .blk.purple{--feat-ink:#ffffff;background:#081320;border:1px solid #23415e;box-shadow:inset 0 0 18px rgba(25,211,255,.10)}
+[data-skin="decks"] .blk.purple .blk-t{font-stretch:75%;letter-spacing:.02em}
+[data-skin="decks"] .blk.purple .blk-m,[data-skin="decks"] .blk.purple .lbl{color:var(--hib)}
+[data-skin="decks"] .blk.purple .lb{border-color:#23415e}
+
 
 /* Hi-Fi: a brushed-metal stereo with amber read-outs */
-:root[data-skin="hifi"]{--bg:#c9ccd0;--bg2:#b6b9be;--elev:#dcdee1;--elev2:#b4b8bd;--line:#8d9197;--fg:#1b1d20;--muted:#474b51;--dim:#6d7177;
-  --gold:#ff9a1f;--gold-ink:#1b1d20;--hib:#c8321f;--hib-ink:#ffffff;--sea:#1f6b3a;--sheet:#dcdee1;--needle:#ff3b2f;
+:root[data-skin="hifi"]{--bg:#c9ccd0;--bg2:#b6b9be;--elev:#dcdee1;--elev2:#b4b8bd;--line:#8d9197;--fg:#1b1d20;--muted:#3d4146;--dim:#6d7177;--acc:#a34700;
+  --gold:#ff9a1f;--gold-ink:#1b1d20;--hib:#c8321f;--hib-ink:#ffffff;--sea:#1f6b3a;--sheet:#dcdee1;--needle:#ff3b2f;--feat:#c8321f;--feat2:#1b1d20;--feat-btn:#ff9a1f;--feat-btn-ink:#1b1d20;
+
   --font:'Inter','Segoe UI',sans-serif;--brand:'Michroma','Arial',sans-serif;--disp:'Michroma','Arial',sans-serif;--dw:400;--dt:uppercase;--rad:4px;
   --paper:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.2) 1px,transparent 1px,transparent 3px);color-scheme:light}
 [data-skin="hifi"] .h-title,[data-skin="hifi"] .sec h2,[data-skin="hifi"] .sheet h2,[data-skin="hifi"] .cat-t,[data-skin="hifi"] .topres .tt,[data-skin="hifi"] .yr-pass b,[data-skin="hifi"] .card h3,[data-skin="hifi"] .qlist h3,[data-skin="hifi"] .plan-h b{font-size:14px;letter-spacing:.1em}
 [data-skin="hifi"] .mp-t{font-size:17px;letter-spacing:.06em}
 [data-skin="hifi"] .rk-logo{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
-[data-skin="hifi"] .dial-band{background:#0c100e;border:2px solid #7f8389;border-radius:4px;box-shadow:inset 0 2px 6px #000;padding:0 6px 8px}
-[data-skin="hifi"] .dial-band button{font-family:'VT323',monospace;font-size:20px;color:#8a7035;padding:7px 8px 6px}
-[data-skin="hifi"] .dial-band button.on{color:#ffb23e;text-shadow:0 0 8px rgba(255,154,31,.8);font-weight:400}
-[data-skin="hifi"] .dial-band button.on::after{bottom:-8px;height:10px}
+
 [data-skin="hifi"] .rk-spine{border:1px solid #8d9197;background:linear-gradient(#e6e8eb,#c0c3c8);box-shadow:inset 0 1px 0 #fff}
 [data-skin="hifi"] .rk-name b{font-size:10.5px;letter-spacing:.1em;line-height:1.4}
-[data-skin="hifi"] .rk-vols button{border-radius:50%;background:#8b8f95;border-color:#6d7177;color:#f2f3f5}
+[data-skin="hifi"] .rk-vols button{border-radius:50%;background:#5f6369;border-color:#4a4e54;color:#f2f3f5}
 [data-skin="hifi"] .rk-vols .own{background:#ff9a1f;border-color:#a35c00;color:#1b1d20;box-shadow:0 0 6px rgba(255,154,31,.9)}
 [data-skin="hifi"] .rk-vols .sel{box-shadow:0 0 0 2px #1b1d20;border-color:#1b1d20;color:#fff}
 [data-skin="hifi"] .rk-vols .own.sel{color:#1b1d20}
@@ -957,11 +1170,19 @@ a.btn{text-decoration:none}
 [data-skin="hifi"] .nd-strip button.cur{background:#fff1bf;box-shadow:0 0 8px #ffb23e}
 [data-skin="hifi"] .nd-strip button.lock{background:#2c2618}
 [data-skin="hifi"] .nd-heat i{background:#1b1d20}
-[data-skin="hifi"] .nd-ctl .big,[data-skin="hifi"] .nav .platter{background:radial-gradient(circle at 35% 28%,#ffffff,#bfc2c6 45%,#7c8086);border:1px solid #6d7177;box-shadow:0 3px 8px rgba(0,0,0,.45);color:#1b1d20}
+[data-skin="hifi"] .nd-ctl .big{background:radial-gradient(circle at 35% 28%,#ffffff,#bfc2c6 45%,#7c8086);border:1px solid #6d7177;box-shadow:0 3px 8px rgba(0,0,0,.45);color:#1b1d20}
 [data-skin="hifi"] .nd-pull{font-size:11px;letter-spacing:.1em;transform:none;border:1px solid #a35c00;box-shadow:0 2px 5px rgba(0,0,0,.4)}
-[data-skin="hifi"] .nav button{font-size:11px;letter-spacing:.14em}
+
 [data-skin="hifi"] .stamp{transform:none}
 [data-skin="hifi"] .rk-b,[data-skin="hifi"] .btn,[data-skin="hifi"] .pill,[data-skin="hifi"] .chip,[data-skin="hifi"] .rk-find{border-radius:4px}
+/* Hi-Fi on the new layout: the open tape and the pass are amber read-outs; wide titles a size down */
+[data-skin="hifi"] .top h1{font-size:22px}
+[data-skin="hifi"] .h2{font-size:16px;letter-spacing:.04em}
+[data-skin="hifi"] .blk-t,[data-skin="hifi"] .thero h1{font-size:19px}
+[data-skin="hifi"] .blk.purple{--feat-ink:#ffb23e;--feat-btn:#ff9a1f;--feat-btn-ink:#1b1d20;background:#0c100e;border:2px solid #7f8389;box-shadow:inset 0 2px 8px #000}
+[data-skin="hifi"] .blk.purple .blk-t{font-family:'VT323',monospace;font-size:28px;line-height:1;letter-spacing:0;text-shadow:0 0 8px rgba(255,154,31,.6)}
+[data-skin="hifi"] .blk.purple .blk-m,[data-skin="hifi"] .blk.purple .lbl,[data-skin="hifi"] .blk.purple small{color:#b3924a}
+
 
 </style>
 
@@ -969,7 +1190,7 @@ a.btn{text-decoration:none}
 <body>
 <div class="app" id="app">
   <header id="topbar"></header>
-  <aside id="side" aria-label="Your Library"></aside>
+  <aside id="side" aria-label="Crate"></aside>
   <aside id="rpanel" aria-label="Now playing"></aside>
   <footer id="pbar" aria-label="Player"></footer>
   <div id="ctx" role="menu"></div>
@@ -1009,8 +1230,8 @@ const DJ = {
   previewMinutes: 10,                // how much of a tape plays free
   /* The Dial: each word, and the tag on the tapes it plays. */
   dial: [['cruise','Cruise'],['summer','BBQ'],['rnb','Slow jams'],['gospel','Sunday'],['party','Party'],['island','Island']],
-  skin: 'decks',                     // the look a new fan starts with
-  skins: ['jcard','classic','siapo','riso','decks','xmas','hifi'],   // which looks from the Needle Drop library this DJ offers
+  skin: 'default',                   // the look a new fan starts with
+  skins: ['default','decks','jcard','classic','siapo','riso','xmas','hifi'],   // which looks from the Needle Drop library this DJ offers
   /* How this DJ sells. 'both' = fans buy single tapes or take the monthly pass. 'pass' = pass only: nothing is
      bought one at a time, and pass holders can download tapes into the app to play offline (never a file). */
   sell: 'pass',
@@ -1096,7 +1317,7 @@ const PRICE = DJ.prices.tape, MEMBER_PRICE = DJ.prices.tapeWithPass;
 const PREVIEW_MIN = DJ.previewMinutes, PREVIEW = PREVIEW_MIN * 60, PV = `${PREVIEW_MIN}-minute`;
 
 function fresh(){
-  return {signedIn:false, pulled:undefined, dial:null, skinDrop:false, churs:[], sms:false, tab:'home', homeFilter:'all', libFilter:'all', rp:true, sideMin:false, vol:80, fwd:[], libSort:'recent', libGrid:false, q:'', qf:'all', follow:false, plan:'none',
+  return {signedIn:false, pulled:undefined, dial:null, skinDrop:false, churs:[], sms:false, tab:'home', prevTab:'home', homeFilter:'all', libFilter:'all', rp:true, sideMin:false, vol:80, fwd:[], libSort:'recent', libGrid:false, q:'', qf:'all', follow:false, plan:'none',
     owned:new Set(PASS_ONLY ? [] : ['90s5']), saved:new Set(), offline:new Set(), spent:PASS_ONLY ? 0 : 19, cart:[], plays:{}, recent:[],
     streak:0, last:null, now:DJ.media ? DJ.media.tapes[0] : '90s5', progress:0, playing:false, preview:false, curTrack:-1,
     full:false, stack:[], device:'phone', shuffle:false, repeat:false,
@@ -1110,13 +1331,15 @@ function restore(st){
   try { const k = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (!k) return st;
     Object.assign(st, {signedIn: !!k.signedIn, plan: k.plan || st.plan, offline: new Set(k.offline || []), saved: new Set(k.saved || []), churs: k.churs || st.churs,
       freeUntil: k.freeUntil || null, freeNote: k.freeNote || '', deal: k.deal || null, had: !!k.had,
-      waiting: k.waiting || [], redeemed: k.redeemed || [], seenOffers: k.seenOffers || []});
+      waiting: k.waiting || [], redeemed: k.redeemed || [], seenOffers: k.seenOffers || [],
+      recent: Array.isArray(k.recent) ? k.recent : [], plays: k.plays && typeof k.plays === 'object' ? k.plays : {}});
   } catch (e) {}
   return st;
 }
 function saveDemo(){
   try { localStorage.setItem(KEEP, JSON.stringify({signedIn: S.signedIn, plan: S.plan, offline: [...S.offline], saved: [...S.saved], churs: S.churs,
-    freeUntil: S.freeUntil, freeNote: S.freeNote, deal: S.deal, had: S.had, waiting: S.waiting, redeemed: S.redeemed, seenOffers: S.seenOffers})); } catch (e) {}
+    freeUntil: S.freeUntil, freeNote: S.freeNote, deal: S.deal, had: S.had, waiting: S.waiting, redeemed: S.redeemed, seenOffers: S.seenOffers,
+    recent: S.recent, plays: S.plays})); } catch (e) {}
 }
 let S = restore(fresh());
 
@@ -1383,7 +1606,7 @@ function badge(m){
   return `<span class="badge buy">$${PRICE}</span>`;
 }
 const cartIcon = () => PASS_ONLY ? '' : `<button class="iconbtn" data-act="cart" aria-label="Cart, ${S.cart.length} items">${ic('cart')}${S.cart.length ? `<span class="n">${S.cart.length}</span>` : ''}</button>`;
-const avatarBtn = () => `<button class="avatar" data-act="tab" data-tab="plans" aria-label="Your account">F</button>`;
+const avatarBtn = () => `<button class="avatar" data-act="tab" data-tab="settings" aria-label="Settings: your pass, downloads and account">F</button>`;
 
 /* ---------- sign in ---------- */
 function signin(){
@@ -1445,6 +1668,7 @@ function finishSplash(){
    server, so a new skin shows up for every fan the next time they open the app. `release` marks the one
    the demo holds back until "Release a new skin" is tapped. */
 const SKINS = [
+  {id:'default', name:'Default', sub:'Plain and flat', sw:['#111214','#e9ecef','#ff7a1a','#b5341f'], bar:'#0b0c0e'},
   {id:'jcard', name:'J-card', sub:'Hand-labelled tape insert', sw:['#fbfaf3','#1d1d22','#d4213a','#ffe84a'], bar:'#f3f0e2'},
   {id:'classic', name:'Midnight', sub:'The original dark and gold', sw:['#121016','#ffffff','#f5c542','#ff5d6c'], bar:'#0a090c'},
   {id:'siapo', name:'Siapo', sub:'Bark-cloth and bold geometry', sw:['#22130c','#f3e4c4','#e0672d','#f0b64a'], bar:'#190d08'},
@@ -1478,21 +1702,6 @@ const DIAL = DJ.dial;
 const dialName = () => (DIAL.find(d => d[0] === S.dial) || [])[1];
 const dialTapes = () => S.dial ? vis().filter(m => m.tags.includes(S.dial)) : vis();
 const pool = () => { const p = dialTapes(); return p.length > 1 ? p : vis(); };
-function pulledCard(m){
-  const n = tracks(m.id).length, can = canPlay(m.id), cur = S.now === m.id && S.playing;
-  return `<div class="rk-pull">
-    <button class="rk-cv" data-act="open" data-id="${m.id}" aria-label="Open ${m.t}">${cv(m.id)}</button>
-    <div style="min-width:0"><h3>${m.t}</h3>
-      ${premiumOnly(m.id) ? `<span class="stamp" style="margin-top:6px">New · Premium until ${premiumUntil(m.id)}</span>` : ''}
-      <p>${n ? `${n} songs · ` : ''}${hrs(m.len)} · ${fmtDate(m.d)}</p>
-      <div class="rk-btns">
-        <button class="rk-b" data-act="${cur ? 'toggle' : 'play'}" data-id="${m.id}">${cur ? 'Pause' : can ? 'Play' : `Play ${PREVIEW_MIN} min free`}</button>
-        ${PASS_ONLY ? (member() && !can ? `<button class="rk-b buy" data-act="plan" data-plan="premium">Go Premium $${PREMIUM}/mth</button>` : member() ? `<button class="rk-b ${S.offline.has(m.id) ? 'line' : 'buy'}" data-act="offline" data-id="${m.id}" data-dl="${m.id}">${DL[m.id] != null ? `Downloading ${Math.round(DL[m.id] * 100)}%` : S.offline.has(m.id) ? 'Downloaded ✓' : 'Download'}</button>` : `<button class="rk-b buy" data-act="plan" data-plan="listen">${passLabel()}</button>`)
-          : owns(m.id) ? '<span class="stamp">Owned</span>' : `<button class="rk-b buy" data-act="buynow" data-id="${m.id}">Own it $${unitPrice()}</button>`}
-        <button class="rk-b line" data-act="open" data-id="${m.id}">Song list</button>
-      </div></div></div>`;
-}
-
 /* ---------- the tape as a strip ----------
    One block per song. Tapes with no song list yet are cut into 5-minute blocks instead.
    The bars above the strip are ratings: example numbers here plus this fan's own, real counts from every fan in the real app. */
@@ -1531,24 +1740,67 @@ function churSheet(){
 function tile(m){
   return `<div class="tile" data-act="open" data-id="${m.id}" style="cursor:pointer">${cv(m.id, true)}<div class="tt">${m.t}</div><div class="ts">Mixtape ${badge(m)}</div></div>`;
 }
-function home(){
+/* Notices at the top of Home (and of the Crate on a computer): a missed payment, getting the app, old offers. */
+function banners(){
   let banners = payBanner();
   if (!nudgeHidden && needsInstall()) banners += `<div class="banner" style="flex-direction:row;align-items:center;gap:12px"><div class="iapp" style="width:44px;height:44px;border-radius:10px;font-size:15px;margin:0;flex:none">${DJ.mark}</div><div style="flex:1;min-width:0"><b>Get the app</b><span>Add ${DJ.app} to your home screen.</span></div><button class="pill" data-act="install">How</button><button class="more" data-act="installhide" aria-label="Hide">${ic('x')}</button></div>`;
   if (S.offerB2B) banners += `<div class="banner hot"><div><b>Tonight only: any 3 mixes for $${member() ? DJ.prices.threeWithPass : DJ.prices.three}</b><span>Add 3 mixes to your cart and the price drops.</span></div></div>`;
   if (S.fired.spend && !member()) banners += `<div class="banner"><div><b>You've spent $${S.spent} on mixes</b><span>Stream all ${vis().length} for $${PASS} a month, and buy any mix for $${MEMBER_PRICE}.</span></div><button class="btn gold" data-act="plan" data-plan="listen" style="align-self:flex-start">Start Listen</button></div>`;
+  return banners;
+}
+
+/* ---------- the screens' frame ----------
+   Main screens: name top left, the F button (Settings) top right. Sub-screens: a round back button instead. */
+const fBtn = () => `<button class="fbtn" data-act="tab" data-tab="settings" aria-label="Settings: your pass, downloads and account">F</button>`;
+const topBar = (title, back, right) => `<div class="top">${back ? `<button class="rbtn" ${back} aria-label="Back">${ic('back')}</button>` : ''}<h1>${title}</h1>${right != null ? right : back ? '' : cartIcon() + fBtn()}</div>`;
+const playLabel = m => S.now === m.id && S.playing ? 'Pause' : canPlay(m.id) ? 'Play' : `Play ${PREVIEW_MIN} min free`;
+/* The download / pass button for a tape, as on the old Crate card: Download for pass holders, the pass for everyone else. */
+function dlBtn(m, cls){
+  if (!PASS_ONLY) return owns(m.id) ? '<span class="stamp">Owned</span>' : `<button class="${cls}" data-act="buynow" data-id="${m.id}">Own it $${unitPrice()}</button>`;
+  if (member() && !canPlay(m.id)) return `<button class="${cls}" data-act="plan" data-plan="premium">Go Premium $${PREMIUM}/mth</button>`;
+  if (member()) return `<button class="${cls}" data-act="offline" data-id="${m.id}" data-dl="${m.id}">${DL[m.id] != null ? `Downloading ${Math.round(DL[m.id] * 100)}%` : S.offline.has(m.id) ? 'Downloaded ✓' : 'Download'}</button>`;
+  return `<button class="${cls}" data-act="plan" data-plan="listen">${passLabel()}</button>`;
+}
+/* A featured tape as a solid colour block: the new tape on Home (red), the open tape on the Crate (purple). */
+function featBlock(m, label, colour, extra){
+  const n = tracks(m.id).length;
+  return `<div class="blk ${colour}"><div class="blk-tx"><div class="lbl">${label}</div><div class="blk-t">${m.t}</div>
+      <div class="blk-m">${n ? `${n} songs · ` : ''}${hrs(m.len)}</div>
+      ${premiumOnly(m.id) ? `<span class="stamp">New · Premium until ${premiumUntil(m.id)}</span>` : ''}
+      <div class="blk-b"><button class="wb" data-act="${S.now === m.id && S.playing ? 'toggle' : 'play'}" data-id="${m.id}">${playLabel(m)}</button><button class="lb" data-act="open" data-id="${m.id}">Song list</button>${extra || ''}</div></div>
+    <button class="blk-cv" data-act="open" data-id="${m.id}" aria-label="Open ${m.t}"><img src="${cover(m.id)}" alt=""></button></div>`;
+}
+const hcard = m => `<button class="hcard" data-act="open" data-id="${m.id}"><img src="${cover(m.id)}" alt="" loading="lazy"><span>${m.t}</span></button>`;
+
+/* ---------- Home: the newest tape, trending mixes, recently played ----------
+   Trending = the tapes played most (on this phone in the demo); with no plays yet, the newest. */
+function homeScreen(){
+  const list = vis(), nw = list[0];
+  const trend = list.filter(m => m.id !== nw.id).map((m, i) => [m, S.plays[m.id] || 0, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 10).map(x => x[0]);
+  const recent = S.recent.map(id => byId[id]).filter(m => m && list.includes(m));
+  return `<div class="g pg">${topBar(DJ.app)}
+    ${banners()}
+    ${featBlock(nw, 'New tape', 'red')}
+    <section class="sect"><h2 class="h2">Trending Mixes</h2><div class="hs">${trend.map(hcard).join('')}</div></section>
+    <section class="sect"><h2 class="h2">Recently played</h2>${recent.length ? `<div class="hs">${recent.map(hcard).join('')}</div>` : `<p class="empty">Tapes you play show up here.</p>`}</section>
+    <div class="endpad"></div></div>`;
+}
+
+/* ---------- the Crate: every tape by series ----------
+   "What's the occasion?" chips work like the Dial: they filter the Crate and set what plays next, and never
+   stop what's playing. Volume pads: orange = downloaded (or owned), white = the open tape. */
+function crate(){
   const open = S.pulled === undefined ? (DJ.media ? DJ.media.tapes[0] : vis()[0].id) : S.pulled;
   const rack = rackSeries(dialTapes()).map((s, i) => {
     const top = s.ms[s.ms.length - 1], isOpen = s.ms.some(m => m.id === open);
     return `<div class="rk-spine ${i % 2 ? 'alt' : ''}" style="--sc:${HL[i % HL.length]}">
       <button class="rk-name" data-act="pull" data-id="${isOpen ? '' : top.id}" aria-expanded="${isOpen}"><img src="${cover(top.id)}" alt="" loading="lazy"><b><span>${s.name}</span></b></button>
       <span class="rk-vols">${s.ms.map(m => `<button class="${kept(m.id) ? 'own' : ''} ${m.id === open ? 'sel' : ''}" data-act="pull" data-id="${m.id === open ? '' : m.id}" aria-label="${m.t}${kept(m.id) ? (PASS_ONLY ? ', downloaded' : ', owned') : ''}">${volNo(m.t) || '•'}</button>`).join('')}</span>
-    </div>${isOpen ? pulledCard(byId[open]) : ''}`;
+    </div>${isOpen ? featBlock(byId[open], volNo(byId[open].t) ? `Vol ${volNo(byId[open].t)}` : 'Tape', 'purple', dlBtn(byId[open], 'lb')) : ''}`;
   }).join('');
-  return `<div class="g">
-    <div class="hd stick rk-hd"><div class="rk-logo">${DJ.app}</div><button class="rk-find" data-act="tab" data-tab="search">${ic('search')}Find a song or tape</button>${cartIcon()}</div>
-    ${banners}
-    <div class="dial"><span class="dial-q">What's the occasion?</span>
-      <div class="dial-band">${DIAL.map(([k, l]) => `<button class="${S.dial === k ? 'on' : ''}" data-act="dial" data-id="${k}" aria-pressed="${S.dial === k}">${l}</button>`).join('')}</div>
+  return `<div class="g pg">${topBar('Crate')}
+    <div class="occ"><div class="lbl">What's the occasion?</div>
+      <div class="occ-c">${DIAL.map(([k, l]) => `<button class="${S.dial === k ? 'on' : ''}" data-act="dial" data-id="${k}" aria-pressed="${S.dial === k}">${l}</button>`).join('')}</div>
       ${S.dial ? `<p class="dial-on">${dialTapes().length} ${dialName()} tapes. They play next, after this one.<button data-act="dialoff">Show all</button></p>` : ''}</div>
     <div class="rack">${rack}</div>
     <div class="endpad"></div></div>`;
@@ -1563,21 +1815,22 @@ function search(){
     const songs = [];
     vis().forEach(m => tracks(m.id).forEach((t, i) => { if ((t.t + ' ' + t.a).toLowerCase().includes(q) && i > 0) songs.push({m, t, i}); }));
     const f = S.qf, top = f === 'all' ? mixes[0] : null;
-    const mixRows = (f === 'all' ? mixes.slice(1) : mixes).map(m => `<div class="row" data-act="open" data-id="${m.id}">${cv(m.id)}<div style="min-width:0"><div class="rt">${m.t}</div><div class="rs">Mixtape · ${DJ.name} ${badge(m)}</div></div><span></span></div>`).join('');
+    const mixRows = (f === 'all' ? mixes.slice(1) : mixes).map(m => `<div class="row" data-act="open" data-id="${m.id}">${cv(m.id)}<div style="min-width:0"><div class="rt">${m.t}</div><div class="rs">Tape · ${DJ.name} ${badge(m)}</div></div><span></span></div>`).join('');
+
     const songRows = songs.slice(0, 20).map(s => `<div class="row" data-act="playat" data-id="${s.m.id}" data-i="${s.i}">${cv(s.m.id)}<div style="min-width:0"><div class="rt">${s.t.t}</div><div class="rs">Song · ${s.t.a} · in ${s.m.t}</div></div><span></span></div>`).join('');
-    body = `<div class="chips" style="margin-bottom:6px">${[['all','All'],['mixes','Mixes'],['songs','Songs']].map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="qfilter" data-f="${k}">${l}</button>`).join('')}</div>
-      ${top ? `<div class="sec" style="margin-top:14px"><h2 style="font-size:18px">Top result</h2></div><div class="topres" data-act="open" data-id="${top.id}">${cv(top.id)}<div class="tt">${top.t}</div><div class="rs" style="font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center">Mixtape · ${DJ.name} ${badge(top)}</div><button class="playc" data-act="play" data-id="${top.id}" aria-label="Play ${top.t}">${ic('play')}</button></div>` : ''}
-      ${f !== 'songs' && mixRows ? `${f === 'all' ? '<div class="sec" style="margin-top:22px"><h2 style="font-size:18px">Mixes</h2></div>' : ''}${mixRows}` : ''}
-      ${f !== 'mixes' && songRows ? `${f === 'all' ? '<div class="sec" style="margin-top:22px"><h2 style="font-size:18px">Songs</h2></div>' : ''}${songRows}` : ''}
-      ${!mixes.length && !songs.length ? `<p class="empty">No mixes or songs match “${S.q.replace(/</g,'&lt;')}”. Try an artist like 2Pac or Rihanna.</p>` : ''}`;
+    body = `<div class="chips">${[['all','All'],['mixes','Tapes'],['songs','Songs']].map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="qfilter" data-f="${k}">${l}</button>`).join('')}</div>
+      ${top ? `<section class="sect"><h2 class="h2">Top result</h2><div class="topres" data-act="open" data-id="${top.id}">${cv(top.id)}<div class="tt">${top.t}</div><div class="rs" style="font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center">Tape · ${DJ.name} ${badge(top)}</div><button class="playc" data-act="play" data-id="${top.id}" aria-label="Play ${top.t}">${ic('play')}</button></div></section>` : ''}
+      ${f !== 'songs' && mixRows ? `<section class="sect">${f === 'all' ? '<h2 class="h2">Tapes</h2>' : ''}<div>${mixRows}</div></section>` : ''}
+      ${f !== 'mixes' && songRows ? `<section class="sect">${f === 'all' ? '<h2 class="h2">Songs</h2>' : ''}<div>${songRows}</div></section>` : ''}
+      ${!mixes.length && !songs.length ? `<p class="empty">No tapes or songs match “${S.q.replace(/</g,'&lt;')}”. Try an artist like 2Pac or Rihanna.</p>` : ''}`;
   } else {
-    body = `<div class="sec" style="margin-top:22px"><h2 style="font-size:17px">Browse all</h2></div>
-      <div class="cats">${(() => { const used = new Set(); return CATS.map(c => { const l = c.pick(), p = l.find(m => !used.has(m.id)) || l[0]; if (p) used.add(p.id); return `<div class="cat" style="background:${c.bg}" data-act="cat" data-id="${c.id}"><span>${c.name}</span>${p ? `<img src="${cover(p.id)}" alt="">` : ''}</div>`; }).join(''); })()}</div>`;
+    body = `<section class="sect"><h2 class="h2">Browse all</h2>
+      <div class="cats">${(() => { const used = new Set(); return CATS.map(c => { const l = c.pick(), p = l.find(m => !used.has(m.id)) || l[0]; if (p) used.add(p.id); return `<div class="cat" style="background:${c.bg}" data-act="cat" data-id="${c.id}"><span>${c.name}</span>${p ? `<img src="${cover(p.id)}" alt="">` : ''}</div>`; }).join(''); })()}</div></section>`;
   }
-  return `<div class="g">
-    <div class="hd m-only">${avatarBtn()}<div class="h-title">Search</div>${cartIcon()}</div>
-    <div class="stick m-only" style="padding-top:4px;padding-bottom:8px"><label class="sbox" for="q" style="margin-top:0">${ic('search')}<input id="q" type="search" placeholder="What do you want to listen to?" value="${S.q.replace(/"/g,'&quot;')}" autocomplete="off"></label></div>
-    <div style="margin-top:12px">${body}</div>
+  return `<div class="g pg">
+    <div class="m-only">${topBar('Search')}</div>
+    <label class="sbox m-only" for="q">${ic('search')}<input id="q" type="search" placeholder="Find a song or tape" value="${S.q.replace(/"/g,'&quot;')}" autocomplete="off"></label>
+    ${body}
     <div class="endpad"></div></div>`;
 }
 
@@ -1622,28 +1875,35 @@ function library(){
 }
 
 /* ---------- plans / account ---------- */
-function plans(){
+/* The offers, gifts and free time shown with the passes (Account on a phone, Plans on a computer). */
+function planNote(withCode = true){
+  return freeAccess() ? `<div class="trial-banner"><b>You've got free access</b><span>${DJ.name} has given you every tape, new ones included, with nothing to pay.</span></div>`
+    : [freeNow() ? `<div class="trial-banner"><b>Free until ${fmtDate(S.freeUntil)}</b><span>${S.freeNote ? escH(S.freeNote) + '. ' : ''}Every tape plays in full, no card needed. When it ends, tapes go back to previews unless you pick a pass.</span></div>` : '',
+       dealNow() ? (d => `<div class="trial-banner"><b>${d.pct}% off your pass</b><span>${d.note ? escH(d.note) + '. ' : ''}You pay $${offPrice(planPrice(), d.pct)} a month ${d.until ? `until ${fmtDate(d.until)}, then $${planPrice()}` : 'for as long as you stay'}.</span></div>`)(dealNow()) : '',
+       ...offers().filter(o => !(o.kind === 'off' && paying() && dealNow())).map(dealCard)].join('')
+      + (PASS_ONLY && withCode ? `<button class="btn ghost" style="align-self:flex-start" data-act="havecode">Have a promo code?</button>` : '');
+}
+function planCards(){
   const card = (k, name, price, bullets) => { const cur = S.plan === (k === 'standard' ? 'listen' : k);
     return `<div class="plan ${cur?'cur':''}"><div class="plan-h"><b>${name}</b><span class="plan-p">${price}</span></div>
       <ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       <button class="btn ${cur?'':'gold'}" data-act="plan" data-plan="${k}" ${cur?'disabled':''} style="align-self:flex-start">${cur ? (k === 'none' && freeNow() ? 'After your free time' : 'Your plan') : k === 'none' ? (PASS_ONLY ? 'Cancel the pass' : 'Cancel Listen') : k === 'premium' ? 'Go Premium' : k === 'standard' ? (premiumMember() ? 'Switch to Standard' : 'Choose Standard') : 'Start Listen'}</button></div>`; };
-  const planNote = freeAccess() ? `<div class="trial-banner"><b>You've got free access</b><span>${DJ.name} has given you every tape, new ones included, with nothing to pay.</span></div>`
-    : [freeNow() ? `<div class="trial-banner"><b>Free until ${fmtDate(S.freeUntil)}</b><span>${S.freeNote ? escH(S.freeNote) + '. ' : ''}Every tape plays in full, no card needed. When it ends, tapes go back to previews unless you pick a pass.</span></div>` : '',
-       dealNow() ? (d => `<div class="trial-banner"><b>${d.pct}% off your pass</b><span>${d.note ? escH(d.note) + '. ' : ''}You pay $${offPrice(planPrice(), d.pct)} a month ${d.until ? `until ${fmtDate(d.until)}, then $${planPrice()}` : 'for as long as you stay'}.</span></div>`)(dealNow()) : '',
-       ...offers().filter(o => !(o.kind === 'off' && paying() && dealNow())).map(dealCard)].join('')
-      + (PASS_ONLY ? `<button class="btn ghost" style="align-self:flex-start" data-act="havecode">Have a promo code?</button>` : '');
-  return `<div class="g">
-    <div class="hd"><div class="avatar">F</div><div class="h-title">Plans</div>${cartIcon()}</div>
-    <p style="margin:0;color:var(--muted)">fan@example.com</p>
-    ${payBanner()}
-    ${planNote}
-    ${freeAccess() ? '' : PASS_ONLY && PREMIUM ? card('premium', 'Premium pass', priceTag(PREMIUM) + '<small>/mth</small>', ['Every tape in full', 'New tapes the day they drop', 'Download tapes into the app to play offline', 'Cancel any time'])
+  return `${freeAccess() ? '' : PASS_ONLY && PREMIUM ? card('premium', 'Premium pass', priceTag(PREMIUM) + '<small>/mth</small>', ['Every tape in full', 'New tapes the day they drop', 'Download tapes into the app to play offline', 'Cancel any time'])
       + card('standard', 'Standard pass', priceTag(PASS) + '<small>/mth</small>', ['Every tape in full', `New tapes ${PREMIUM_DAYS} days after they drop`, 'Download tapes into the app to play offline', 'Cancel any time'])
       + card('none', 'No pass', 'Free', [`${PV} previews of every tape`, 'No downloads'])
     : PASS_ONLY ? card('listen', 'Listen pass', priceTag(PASS) + '<small>/mth</small>', ['Play every tape in full', 'Download tapes into the app to play offline', 'New tapes the day they drop', 'Cancel any time'])
       + card('none', 'No pass', 'Free', [`${PV} previews of every tape`, 'No downloads'])
     : card('listen', 'Listen', '$' + PASS + '<small>/mth</small>', ['Stream every mix on the shelf', 'Add mixes to your library and download them in the app', `Buy any mix to keep for $${MEMBER_PRICE}`, 'New mixes the day they drop'])}
-    ${PASS_ONLY ? '' : card('none', 'Pay per mix', `$${PRICE}<small> a mix</small>`, ['Buy the mixes you want', 'Keep and download the MP3s forever', `${PV} previews of everything else`])}
+    ${PASS_ONLY ? '' : card('none', 'Pay per mix', `$${PRICE}<small> a mix</small>`, ['Buy the mixes you want', 'Keep and download the MP3s forever', `${PV} previews of everything else`])}`;
+}
+const fanEmail = () => S.email || (DJ.api ? '' : 'fan@example.com');
+function plans(){
+  return `<div class="g">
+    <div class="hd"><div class="avatar">F</div><div class="h-title">Plans</div>${cartIcon()}</div>
+    <p style="margin:0;color:var(--muted)">${escH(fanEmail())}</p>
+    ${payBanner()}
+    ${planNote()}
+    ${planCards()}
     <div class="sec"><h2 style="font-size:18px">Notifications</h2></div>
     <div class="list-card">
       <label class="toggle" for="t-sms"><span>Text messages<small>Offers and new mix alerts</small></span><input id="t-sms" type="checkbox" data-pref="sms" ${S.sms?'checked':''}></label>
@@ -1667,6 +1927,129 @@ function plans(){
     <button class="btn ghost" data-act="signout" style="margin-top:22px">Sign out</button>
     <div class="endpad"></div></div>`;
 }
+
+/* ---------- Settings (the F button) ----------
+   Replaces Yours and Plans as the way in: the pass at the top, then a row for each part, each opening its
+   own screen (or pop-up). Sub-screens sit on top of the tabs with a back button. */
+const passName = () => freeAccess() ? 'Free access' : PASS_ONLY && PREMIUM ? (premiumMember() ? (paying() ? 'Premium' : 'Free time') : member() ? 'Standard' : 'No pass yet') : member() ? (PASS_ONLY ? 'The pass' : 'Listen') : 'No pass yet';
+const passSub = () => freeAccess() ? `${DJ.name} has given you every tape` : freeNow() && !paying() ? `Every tape in full until ${fmtDate(S.freeUntil)}`
+  : premiumMember() ? 'Every tape, new ones on day one' : member() ? (PREMIUM && PASS_ONLY ? `Every tape. New ones after ${PREMIUM_DAYS} days` : 'Every tape in full')
+  : `${PV} previews of every tape. The pass plays them all in full`;
+function passBlock(manage){
+  const right = manage ? (member() ? `<button class="wb" data-act="sub" data-id="account">Manage</button>` : `<button class="wb" data-act="plan" data-plan="listen">Get the pass</button>`)
+    : paying() ? `<span class="pass-r"><b>$${dealNow() ? offPrice(planPrice(), dealNow().pct) : planPrice()}</b> a month</span>` : '';
+  return `<div class="blk purple pass"><div class="blk-tx"><div class="lbl">Your pass</div><div class="blk-t">${passName()}</div><div class="blk-m">${passSub()}</div></div>${right}</div>`;
+}
+function settings(){
+  const dev = DEVICES.find(d => d.id === S.device), sk = SKINS.find(s => s.id === SKIN) || {name: ''}, P = platform();
+  const kept = vis().filter(m => PASS_ONLY ? S.offline.has(m.id) : owns(m.id) || S.offline.has(m.id)).length;
+  const row = (label, value, attrs) => `<button class="srow" ${attrs}><span>${label}</span><small>${value}</small>${ic('fwd')}</button>`;
+  return `<div class="g pg">${topBar('Settings', `data-act="tab" data-tab="${S.prevTab && S.prevTab !== 'settings' ? S.prevTab : 'home'}"`, cartIcon())}
+    ${payBanner()}
+    ${passBlock(true)}
+    <div class="slist">
+      ${row(PASS_ONLY ? 'Downloads' : 'Your tapes', `${kept} tape${kept === 1 ? '' : 's'} on this phone`, 'data-act="sub" data-id="tapes"')}
+      ${row(`Your ${DJ.rateWord}s`, 'Songs and blends you rated', 'data-act="sub" data-id="churs"')}
+      ${row('Skin', sk.name, 'data-act="sub" data-id="skin"')}
+      ${row('Playing on', dev.name, 'data-act="devices"')}
+      ${row('Alerts', 'New tapes and offers', 'data-act="sub" data-id="account"')}
+      ${row('Account', escH(fanEmail()), 'data-act="sub" data-id="account"')}
+      ${row('Get the app', P.standalone ? 'Installed' : 'Add to home screen', 'data-act="install"')}
+      ${row('Demo tools', 'Behind the scenes', 'data-act="sub" data-id="demo"')}
+    </div>
+    <button class="btn ghost" data-act="signout" style="align-self:flex-start">Sign out</button>
+    <div class="endpad"></div></div>`;
+}
+function setScreen(id){
+  const back = 'data-act="back"';
+  if (id === 'tapes') {
+    const f = S.libFilter, list = libList();
+    const sub = m => owns(m.id) ? 'In the app · plays offline' : member() ? (S.offline.has(m.id) ? 'Downloaded · plays offline' : 'Streaming with your pass') : '<span style="color:var(--hib)">Locked</span> · the pass has ended';
+    return `<div class="g pg">${topBar('Your tapes', back)}
+      <div class="chips">${(PASS_ONLY ? [['all','All'],['added','Added'],['offline','Downloaded']] : [['all','All'],['owned','Owned'],['added','Added'],['offline','On this phone']]).map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="lfilter" data-f="${k}">${l}</button>`).join('')}</div>
+      ${list.length ? `<div>${list.map(m => `<div class="row" data-act="open" data-id="${m.id}">${cv(m.id)}<div style="min-width:0"><div class="rt" ${S.now===m.id && S.playing?'style="color:var(--gold)"':''}>${m.t}</div><div class="rs">${sub(m)}</div></div>${owns(m.id) ? '<span class="tagp on">Owned</span>' : kept(m.id) ? '<span class="tagp on">Offline</span>' : '<span></span>'}</div>`).join('')}</div>`
+        : `<p class="empty">${f === 'added' ? (member() ? 'Tap Add on any tape to put it here.' : 'With the pass you can add any tape here.') : (PASS_ONLY ? (member() ? 'Nothing here yet. Tapes you add or download show up here.' : 'Nothing here yet. With the pass, tapes you add or download show up here.') : 'Nothing here yet. Tapes you own show up here.')}</p>`}
+      ${PASS_ONLY ? '<p class="muted">Downloads stay inside the app and play with no signal while your pass is on. There is no file to save.</p>' : ''}
+      <div class="endpad"></div></div>`;
+  }
+  if (id === 'churs') return `<div class="g pg">${topBar(`Your ${DJ.rateWord}s`, back)}
+    <p class="muted">Everything you’ve rated. Tap one to hear that moment again.</p>
+    ${S.churs.length ? `<div>${S.churs.filter(c => byId[c.id]).map(c => `<button class="yr-pu" data-act="playpull" data-id="${c.id}" data-at="${Math.max(0, c.at - 5)}"><span><b>${churLabel(c.id, c.kind, c.i)}</b><small>${c.kind === 'song' ? 'Song' : 'Blend'} · ${byId[c.id].t} · ${mmss(c.at)}</small></span><span class="yr-vote ${c.vote > 0 ? 'up' : 'down'}">${c.vote > 0 ? 'Love it' : 'Not for me'}</span></button>`).join('')}</div>`
+      : `<p class="empty">Tap ${DJ.rateWord} while a tape plays to rate the song or the blend. Your ratings show here.</p>`}
+    <div class="endpad"></div></div>`;
+  if (id === 'skin') return `<div class="g pg">${topBar('Skin', back)}
+    <p class="muted">Change the look any time. New skins from ${DJ.name} show up here for everyone.</p>
+    <div class="yr-skins">${skinsOut().map(s => `<button class="yr-skin ${s.id === SKIN ? 'on' : ''}" data-act="skin" data-id="${s.id}" aria-pressed="${s.id === SKIN}"><span class="sw" style="background:${s.sw[0]};color:${s.sw[1]}">Aa<i style="background:${s.sw[2]}"></i><i style="background:${s.sw[3]}"></i></span><b>${s.name}</b><small>${s.id === SKIN ? 'On now' : s.sub}</small>${(s.release || s.badge) && s.id !== SKIN ? `<em>${s.badge || 'New'}</em>` : ''}</button>`).join('')}</div>
+    <div class="endpad"></div></div>`;
+  if (id === 'demo') return `<div class="g pg">${topBar('Demo tools', back)}
+    <p class="muted">See what ${DJ.name}'s app does behind the scenes.</p>
+    <div class="pills">
+      <button class="ghbtn" data-act="drop" ${S.released?'disabled':''}>Release a new mix</button>
+      <button class="ghbtn" data-act="skindrop" ${S.skinDrop?'disabled':''}>Release a new skin</button>
+      <button class="ghbtn" data-act="report">Report a problem</button>
+      ${S.billing === 'failed' ? `<button class="ghbtn" data-act="graceend">Skip to day 14, card not fixed</button>` : `<button class="ghbtn" data-act="payfail">Miss a payment</button>`}
+      <button class="ghbtn" data-act="quiet">Skip ahead 14 days</button>
+      <button class="ghbtn" data-act="reset">Start again</button>
+    </div>
+    <div class="endpad"></div></div>`;
+  // Account: the pass and its choices, promo code, alerts, Report a problem
+  let choices = '';
+  if (PASS_ONLY && PREMIUM && !freeAccess()) {
+    if (S.plan === 'premium') choices = `<button class="ghbtn" data-act="plan" data-plan="standard">Switch to Standard ${priceTag(PASS)}</button>`;
+    else if (S.plan === 'listen') choices = `<button class="gobtn" data-act="plan" data-plan="premium">Go Premium ${priceTag(PREMIUM)}</button>`;
+    else choices = `<button class="gobtn" data-act="plan" data-plan="premium">Go Premium ${priceTag(PREMIUM)}/mth</button><button class="ghbtn" data-act="plan" data-plan="standard">Choose Standard ${priceTag(PASS)}/mth</button>`;
+    if (paying()) choices += `<button class="ghbtn" data-act="plan" data-plan="none">Cancel the pass</button>`;
+    choices += `<button class="ghbtn" data-act="havecode">Have a promo code?</button>`;
+  }
+  return `<div class="g pg">${topBar('Account', back)}
+    <p class="muted">${escH(fanEmail())}</p>
+    ${payBanner()}
+    ${passBlock(false)}
+    ${choices ? `<div class="pills">${choices}</div>${planNote(false)}` : `${planNote()}${planCards()}`}
+    <section class="sect"><h2 class="h2">Alerts</h2><div class="slist">
+      <label class="toggle" for="t-sms"><span>Text messages<small>Offers and new mix alerts</small></span><input id="t-sms" type="checkbox" data-pref="sms" ${S.sms?'checked':''}></label>
+      <label class="toggle" for="t-push"><span>Push notifications<small>New mixes and offers</small></span><input id="t-push" type="checkbox" checked disabled></label>
+      <label class="toggle" for="t-email"><span>Email<small>Receipts and a weekly roundup</small></span><input id="t-email" type="checkbox" checked disabled></label>
+    </div></section>
+    <div class="pills">${DJ.reports ? '<button class="ghbtn" data-act="report">Report a problem</button>' : ''}<button class="ghbtn" data-act="signout">Sign out</button></div>
+    <div class="endpad"></div></div>`;
+}
+
+/* ---------- tape page (phone) ----------
+   Cover and details, Play / Download / Add, then the song list. Tapping a song plays from there. */
+function tapePage(id){
+  const m = byId[id], tr = tracks(id), cur = S.now === id, st = starts(id), can = canPlay(id), on = cur && S.playing;
+  let acts = `<button class="gobtn" data-act="${on ? 'toggle' : 'play'}" data-id="${id}">${ic(on ? 'pause' : 'play')}${playLabel(m)}</button>`;
+  if (PASS_ONLY) acts += member() && !can ? `<button class="ghbtn" data-act="plan" data-plan="premium">Go Premium $${PREMIUM}/mth</button>`
+    : member() ? `<button class="ghbtn ${S.offline.has(id) ? 'on' : ''}" data-act="offline" data-id="${id}">${ic(S.offline.has(id) ? 'dlOn' : 'dl')}<span data-dl="${id}">${DL[id] != null ? `Downloading ${Math.round(DL[id] * 100)}%` : S.offline.has(id) ? 'Downloaded' : 'Download'}</span></button>`
+      + `<button class="ghbtn ${S.saved.has(id) ? 'on' : ''}" data-act="save" data-id="${id}">${ic(S.saved.has(id) ? 'added' : 'add')}${S.saved.has(id) ? 'Added' : 'Add'}</button>`
+    : `<button class="ghbtn" data-act="plan" data-plan="listen">${passLabel()}</button>`;
+  else if (owns(id)) acts += `<button class="ghbtn on" data-act="download" data-id="${id}">${ic('dlOn')}Download MP3</button>`;
+  else if (member()) acts += `<button class="ghbtn ${S.saved.has(id) ? 'on' : ''}" data-act="save" data-id="${id}">${ic(S.saved.has(id) ? 'added' : 'add')}${S.saved.has(id) ? 'Added' : 'Add'}</button><button class="ghbtn ${S.offline.has(id) ? 'on' : ''}" data-act="offline" data-id="${id}">${ic(S.offline.has(id) ? 'dlOn' : 'dl')}Download</button>`;
+  else acts += `<button class="ghbtn" data-act="buynow" data-id="${id}">Buy $${PRICE}</button><button class="ghbtn" data-act="addcart" data-id="${id}">${ic(inCart(id) ? 'added' : 'add')}Cart</button>`;
+  const songs = tr.length ? tr.map((t, i) => `<button class="sg ${cur && S.curTrack === i ? 'cur' : ''}" data-act="playat" data-id="${id}" data-i="${i}"><span class="n">${i + 1}</span><span class="tx"><b>${t.t}</b><small>${t.a}</small></span><span class="at">${mmss(st[i])}</span></button>`).join('')
+    : `<button class="sg" data-act="play" data-id="${id}"><span class="n">1</span><span class="tx"><b>${m.t} (full tape)</b><small>${DJ.name} · ${hrs(m.len)}</small></span><span class="at">0:00</span></button><p class="note">${DJ.name} hasn’t added the song list for this one yet.</p>`;
+  const more = vis().filter(x => x.id !== id && x.series && x.series === m.series).concat(vis().filter(x => x.id !== id && (!m.series || x.series !== m.series) && x.tags.some(t => m.tags.includes(t)))).slice(0, 10);
+  return `<div class="g pg">${topBar('Tape', 'data-act="back"', `<button class="rbtn" data-act="mixmore" data-id="${id}" aria-label="More options">${ic('dots')}</button>`)}
+    <div class="thero"><img src="${cover(id)}" alt="Cover of ${m.t}"><div style="min-width:0"><h1>${m.t}</h1><div class="by">${DJ.name}</div>
+      <div class="meta">${fmtDate(m.d)}${tr.length ? ` · ${tr.length} songs` : ''} · ${hrs(m.len)}${vis()[0].id === id ? ' · Latest release' : ''}</div>
+      ${premiumOnly(id) ? `<span class="stamp">New · Premium until ${premiumUntil(id)}</span>` : ''}</div></div>
+    <div class="tacts">${acts}</div>
+    ${!can ? `<p class="note">You'll hear the first ${PREVIEW_MIN} minutes. ${PASS_ONLY ? 'Get the pass to play every tape in full and download them to play offline.' : 'Buy it to keep, or stream everything with Listen.'}</p>` : ''}
+    <div class="songs"><h2 class="h2">Songs</h2>${songs}</div>
+    ${more.length ? `<section class="sect"><h2 class="h2">You might also like</h2><div class="hs">${more.map(hcard).join('')}</div></section>` : ''}
+    <section class="sect"><h2 class="h2">More by ${DJ.name}</h2><div class="hs">${vis().filter(x => x.id !== id).slice(0, 10).map(hcard).join('')}</div></section>
+    <div class="endpad"></div></div>`;
+}
+/* A Browse all category (phone) */
+function catScreen(cid){
+  const c = CATS.find(x => x.id === cid), list = c.pick();
+  return `<div class="g pg">${topBar(c.name, 'data-act="back"')}
+    <div class="cat-acts">${list.length ? `<button class="gobtn" data-act="play" data-id="${list[0].id}">${ic('play')}Play</button>` : ''}<span class="muted" style="font-size:13px">${list.length} tapes · ${DJ.name}</span></div>
+    <div class="gridt">${list.map(m => `<button class="gt" data-act="open" data-id="${m.id}"><img src="${cover(m.id)}" alt="" loading="lazy"><b>${m.t}</b><small>${m.genre} ${badge(m)}</small></button>`).join('')}</div>
+    <div class="endpad"></div></div>`;
+}
+
 
 /* ---------- mix page ---------- */
 function mixPage(id){
@@ -1746,7 +2129,8 @@ function fullPlayer(){
   const heat = Array.from({length:n}, (_, i) => `<i style="flex:${blockLen(m.id, st, i)};height:${Math.min(100, heatOf(m.id, i) + myLove(m.id, i) * 14)}%"></i>`).join('');
   const segs = Array.from({length:n}, (_, i) => `<button class="${locked(i) ? 'lock' : ''}" style="flex:${blockLen(m.id, st, i)}" data-act="seg" data-i="${i}" aria-label="${tr[i] ? `${tr[i].t}, ${tr[i].a}` : `From ${mmss(st[i])}`}${locked(i) ? ', locked' : ''}"></button>`).join('');
   const list = tr.length
-    ? `<div class="qlist"><h3>Song list <small>${DJ.rateWord}s</small></h3><ol class="tl nd-tl" id="tl">${tr.map((t, i) => `<li class="${locked(i) ? 'lock' : ''}" data-act="seg" data-i="${i}"><span class="i">${i + 1}</span><span class="ti"><b>${t.t}</b><small>${t.a}</small></span><span class="tm tab">${locked(i) ? 'Locked' : `♥ ${Math.round(heatOf(m.id, i) * 2.4) + myLove(m.id, i)}`}</span></li>`).join('')}</ol></div>`
+    ? `<div class="qlist"><h3>Songs <small>${DJ.rateWord}s</small></h3>
+<ol class="tl nd-tl" id="tl">${tr.map((t, i) => `<li class="${locked(i) ? 'lock' : ''}" data-act="seg" data-i="${i}"><span class="i">${i + 1}</span><span class="ti"><b>${t.t}</b><small>${t.a}</small></span><span class="tm tab">${locked(i) ? 'Locked' : `♥ ${Math.round(heatOf(m.id, i) * 2.4) + myLove(m.id, i)}`}</span></li>`).join('')}</ol></div>`
     : `<p class="note">${DJ.name} hasn’t added the song list for this one yet, so each block is 5 minutes. Once the song list and start times are set in the Control Centre, they show here.</p>`;
   return `<div class="fp nd g">
     <div class="fp-top"><button data-act="collapse" aria-label="Close player">${ic('down')}</button>
@@ -1757,13 +2141,13 @@ function fullPlayer(){
     <div class="nd-wrap"><div class="nd-heat" aria-hidden="true">${heat}</div>
       <div class="nd-strip" id="ndstrip">${segs}<span class="nd-needle" id="needle"></span></div>
       <input class="seek nd-seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Playhead: drag to move through the tape">
-      <div class="times tab"><span id="tel">0:00</span>${S.preview ? `<span class="nd-free">Free until ${PREVIEW_MIN}:00</span>` : `<span>Tap a block to drop the needle</span>`}<span>${mmss(total)}</span></div></div>
+      <div class="times tab"><span id="tel">0:00</span>${S.preview ? `<span class="nd-free">Free until ${PREVIEW_MIN}:00</span>` : `<span>Tap a block to jump to that song</span>`}<span>${mmss(total)}</span></div></div>
     <div class="nd-ctl">
       <button class="pn" data-act="segstep" data-d="-1" aria-label="Previous song">${ic('prev')}</button>
       <button class="big" data-act="toggle" aria-label="${S.playing?'Pause':'Play'}">${ic(S.playing?'pause':'play')}</button>
       <button class="pn" data-act="segstep" data-d="1" aria-label="Next song">${ic('next')}</button>
       <button class="nd-pull" data-act="chur" aria-label="${DJ.rateWord}: rate this song or this blend">${DJ.rateWord}</button></div>
-    <div class="fp-low"><button class="dev ${S.device!=='phone'?'on':''}" data-act="devices">${ic('devices')}${S.device!=='phone' ? dev.name : ''}</button>
+    <div class="fp-low"><button class="dev ${S.device!=='phone'?'on':''}" data-act="devices" aria-label="Playing on ${dev.name}. Change">${ic(dev.icon)}${dev.name}</button>
       <div class="r"><button data-act="share" aria-label="Share">${ic('share')}</button><button data-act="queue" aria-label="Queue">${ic('queue')}</button></div></div>
     ${S.preview ? `<div class="pvnote"><b>${PV} preview.</b> ${PASS_ONLY ? (member() ? `This new tape is Premium-only until ${premiumUntil(S.now)}.` : PREMIUM ? `Get the pass from $${PASS} a month and play every tape.` : `Get the pass and play every tape for $${PASS} a month.`) : `Own this tape for $${PRICE}, or play every tape for $${PASS} a month.`}</div>` : ''}
     ${cta}
@@ -1776,11 +2160,12 @@ function fullPlayer(){
 
 /* ---------- mini player ---------- */
 function mini(){
-  const m = byId[S.now], dev = DEVICES.find(d => d.id === S.device);
-  return `<div class="mini nowline" data-act="expand">
-    <div class="ms" id="msub">${S.preview ? 'Preview · ' : ''}${m.t}</div>
-    ${S.device !== 'phone' ? `<span class="nl-dev" title="${dev.name}">${ic(dev.icon)}</span>` : ''}
-    <button data-act="toggle" aria-label="${S.playing?'Pause':'Play'}">${ic(S.playing?'pause':'play')}</button></div>`;
+  const m = byId[S.now], dev = DEVICES.find(d => d.id === S.device), t = songNow();
+  return `<div class="mini" data-act="expand" role="button" aria-label="Open the player: ${m.t}">
+    <img src="${cover(m.id)}" alt="">
+    <div class="mtx"><div class="mt"><span>${m.t}</span>${S.device !== 'phone' ? `<i title="Playing on ${dev.name}" style="display:contents">${ic(dev.icon)}</i>` : ''}</div>
+      <div class="ms" id="msub">${S.preview ? 'Preview · ' : ''}${t ? `${t.t} · ${t.a}` : DJ.name}</div></div>
+    <button class="mpp" data-act="toggle" aria-label="${S.playing?'Pause':'Play'}">${ic(S.playing?'pause':'play')}</button></div>`;
 }
 
 /* ---------- desktop regions ---------- */
@@ -1792,9 +2177,19 @@ function topbar(){
     <div class="tb-c"><label class="tb-search" for="dq" title="Search">${ic('search')}<input id="dq" type="search" placeholder="Find a song or tape" autocomplete="off"><kbd>Ctrl K</kbd></label></div>
     <div class="tb-r"><button class="tb-pill dark" data-act="install">${ic('phone')}Get the app</button>${member() ? '' : `<button class="tb-pill" data-act="plan" data-plan="listen">${PASS_ONLY ? `Get the pass $${PASS}/mth` : 'Try Listen'}</button>`}<span id="tbcart">${cartIcon()}</span>${avatarBtn()}</div>`;
 }
-/* Desktop: the Crate sits in the left column, Yours in the right, and the middle shows the open tape. */
-function side(){ return home(); }
-function rpanel(){ return library(); }
+/* Desktop, on the approved layout: the three tabs and Your tapes on the left, the same screens as the phone in
+   the middle, and the player on the right. */
+function side(){
+  const on = k => S.tab === k && !S.stack.length, t = topPage();
+  const nav = [['home','Home','home','homeOn'],['search','Search','search','search'],['crate','Crate','library','libraryOn']]
+    .map(([k, l, i, io]) => `<button class="${on(k) ? 'on' : ''}" data-act="tab" data-tab="${k}" ${on(k) ? 'aria-current="page"' : ''}>${ic(on(k) ? io : i)}<span>${l}</span></button>`).join('');
+  const mine = vis().filter(m => S.saved.has(m.id) || S.offline.has(m.id) || owns(m.id));
+  const list = mine.length
+    ? mine.map(m => `<div class="sd-row ${t && t.type === 'mix' && t.id === m.id ? 'on' : ''}" data-act="open" data-id="${m.id}" title="${m.t}"><img src="${cover(m.id)}" alt="" loading="lazy"><div><div class="rt ${m.id === S.now ? 'now' : ''}">${m.t}</div><div class="rs">${S.offline.has(m.id) ? 'Downloaded' : owns(m.id) ? 'Owned' : DJ.name}</div></div></div>`).join('')
+    : `<div class="sd-empty"><b>No tapes yet</b><p>Tap Add on any tape and it shows here.</p><button class="gobtn" data-act="tab" data-tab="crate">Open the Crate</button></div>`;
+  return `<nav class="dnav" aria-label="Main">${nav}</nav><div class="sd-head"><span class="sd-title"><b>Your tapes</b></span></div><div class="sd-list" id="sdlist">${list}</div>`;
+}
+function rpanel(){ return fullPlayer(); }
 function pbar(){
   const m = byId[S.now], t = songNow(), volIc = S.vol === 0 ? 'volMute' : 'vol';
   return `<div class="pb-l"><button class="platter pb-plat" data-act="expand" title="Open ${m.t}"><img src="${cover(m.id)}" alt=""></button>
@@ -1823,16 +2218,16 @@ function renderDesk(){
 }
 
 /* ---------- render ---------- */
-const deskTape = () => `<div class="dk-tape">${fullPlayer()}</div>`;
 function render(){
   applySkin(); saveDemo();
   const sc = $('screen'), keep = sc.scrollTop, same = sc.dataset.k === S.tab;
   const wide = isDesk();
-  sc.innerHTML = !S.signedIn ? signin() : (wide ? {home:deskTape, library:deskTape, search, plans} : {home, search, library, plans})[S.tab]();
+  const screens = {home:homeScreen, search, crate, settings, library:settings, plans:settings};
+  sc.innerHTML = !S.signedIn ? signin() : (screens[S.tab] || screens.home)();
   sc.dataset.k = S.signedIn ? S.tab : '';
   if (same) sc.scrollTop = keep;
   const ov = $('overlay'), t = topPage(), ok = t ? t.type + (t.id || '') : '', okeep = ov.scrollTop, osame = ov.dataset.k === ok;
-  ov.innerHTML = !S.signedIn || !t ? '' : t.type === 'mix' ? mixPage(t.id) : t.type === 'cat' ? catPage(t.id) : cartPage();
+  ov.innerHTML = !S.signedIn || !t ? '' : t.type === 'mix' ? tapePage(t.id) : t.type === 'cat' ? catScreen(t.id) : t.type === 'set' ? setScreen(t.id) : cartPage();
   ov.dataset.k = ok; ov.scrollTop = osame ? okeep : 0;
   onScroll();
   const pl = $('player'), pkeep = pl.scrollTop;
@@ -1841,10 +2236,9 @@ function render(){
   pl.classList.toggle('open', S.signedIn && S.full && !wide);
   $('mini').innerHTML = S.signedIn ? mini() : '';
   const nav = $('nav'); nav.hidden = !S.signedIn;
-  nav.innerHTML = !S.signedIn ? '' : (() => { const on = k => S.tab === k && !S.stack.length ? 'on' : '', m = byId[S.now];
-    return `<button class="${on('home')}" data-act="tab" data-tab="home">Crate</button>
-      <button class="platter" data-act="expand" aria-label="Open the tape that's playing: ${m.t}"><img src="${cover(m.id)}" alt=""></button>
-      <button class="${on('library')}" data-act="tab" data-tab="library">Yours</button>`; })();
+  nav.innerHTML = !S.signedIn ? '' : (() => { const on = k => S.tab === k && !S.stack.length;
+    const tab = (k, label, icon, iconOn) => `<button class="${on(k) ? 'on' : ''}" data-act="tab" data-tab="${k}" ${on(k) ? 'aria-current="page"' : ''}>${ic(on(k) ? iconOn : icon)}${label}</button>`;
+    return tab('home', 'Home', 'home', 'homeOn') + tab('search', 'Search', 'search', 'search') + tab('crate', 'Crate', 'library', 'libraryOn'); })();
   S.curTrack = -2;
   $('app').scrollTop = 0;
   $('app').classList.toggle('playing', S.playing);
@@ -1885,7 +2279,7 @@ function updateProgress(){
     updateMeta();
     document.querySelectorAll('#tl li').forEach(li => { const i = +li.dataset.i; li.classList.toggle('cur', i === ti); li.classList.toggle('done', i < ti); });
     const t = topPage();
-    if (t && t.type === 'mix' && t.id === S.now) document.querySelectorAll('#overlay .trk').forEach(el => el.classList.toggle('cur', +el.dataset.i === ti));
+    if (t && t.type === 'mix' && t.id === S.now) document.querySelectorAll('#overlay .trk, #overlay .sg[data-i]').forEach(el => el.classList.toggle('cur', +el.dataset.i === ti));
   }
 }
 function onScroll(){
@@ -1931,7 +2325,8 @@ function buyNow(id, special){
 }
 function devicesSheet(){
   openSheet(`<h2>Connect to a device</h2>${DEVICES.map(d => `<button class="opt ${S.device===d.id?'on':''}" data-act="device" data-id="${d.id}">${ic(d.icon)}<span>${d.name}<small>${S.device===d.id ? 'Connected' : d.sub}</small></span></button>`).join('')}
-    <p style="font-size:12.5px">In the real app this opens your phone's own Bluetooth and AirPlay list. These are example devices.</p>`);
+    <p style="font-size:12.5px">In the real app this opens your phone's own Bluetooth and AirPlay list. These are example devices.</p>
+    <button class="btn ghost wide" data-act="closesheet">Done</button>`);
 }
 function moreSheet(id){
   const m = byId[id], own = owns(id);
@@ -1939,10 +2334,11 @@ function moreSheet(id){
     ${PASS_ONLY ? passOpts(id) : own ? `<button class="opt" data-act="download" data-id="${id}">${ic('dl')}<span>Download MP3</span></button>` :
       `<button class="opt" data-act="buynow" data-id="${id}">${ic('tag')}<span>Buy now · $${unitPrice()}<small>Keep it and download the MP3</small></span></button>
        <button class="opt" data-act="addcart" data-id="${id}">${ic('cart')}<span>${inCart(id) ? 'In your cart' : 'Add to cart'}</span></button>`}
-    ${member() && !own ? `<button class="opt" data-act="save" data-id="${id}">${ic(S.saved.has(id)?'added':'add')}<span>${S.saved.has(id) ? 'Remove from Your Library' : 'Add to Your Library'}</span></button>` : ''}
+    ${member() && !own ? `<button class="opt" data-act="save" data-id="${id}">${ic(S.saved.has(id)?'added':'add')}<span>${S.saved.has(id) ? 'Remove from Your tapes' : 'Add to Your tapes'}</span></button>` : ''}
     <button class="opt" data-act="queueadd" data-id="${id}">${ic('queue')}<span>Play next</span></button>
     <button class="opt" data-act="share" data-id="${id}">${ic('share')}<span>Share</span></button>
-    ${DJ.reports ? `<button class="opt" data-act="report">${ic('dots')}<span>Report a problem<small>Sends us what just happened</small></span></button>` : ''}`);
+    ${DJ.reports ? `<button class="opt" data-act="report">${ic('dots')}<span>Report a problem<small>Sends us what just happened</small></span></button>` : ''}
+    <button class="btn ghost wide" data-act="closesheet">Close</button>`);
 }
 /* ---------- install guide ----------
    Works out where the fan is and shows the exact steps: iPhone Safari, iPhone Chrome/Firefox/Edge,
@@ -2040,7 +2436,8 @@ addEventListener('beforeinstallprompt', e => {
 addEventListener('appinstalled', () => { installEvt = null; markInstalled(); closeSheet(); toast('Installed', 'Open ' + DJ.app + ' from your home screen.'); render(); });
 
 function queueSheet(){
-  openSheet(`<h2>Up next</h2>${upNext().map(x => `<div class="row" data-act="play" data-id="${x.id}"><img src="${cover(x.id)}" alt=""><div style="min-width:0"><div class="rt">${x.t}</div><div class="rs">${DJ.name} ${canPlay(x.id) ? '' : '<span class="badge pv">Preview</span>'}</div></div><span></span></div>`).join('')}`);
+  openSheet(`<h2>Up next</h2>${S.dial ? `<p>What's the occasion: ${dialName()}</p>` : ''}${upNext().map(x => `<div class="row" data-act="play" data-id="${x.id}"><img src="${cover(x.id)}" alt=""><div style="min-width:0"><div class="rt">${x.t}</div><div class="rs">${DJ.name} ${canPlay(x.id) ? '' : '<span class="badge pv">Preview</span>'}</div></div><span></span></div>`).join('')}
+    <button class="btn ghost wide" data-act="closesheet">Done</button>`);
 }
 
 /* ---------- lock screen / Now Playing ----------
@@ -2522,7 +2919,7 @@ document.addEventListener('click', e => {
   hideCtx();
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, id = b.dataset.id;
-  if (isDesk() && S.signedIn && (a === 'expand' || a === 'fullscreen')) { closeSheet(); S.tab = 'home'; S.stack = []; S.full = false; render(); $('screen').scrollTop = 0; return; }
+  if (isDesk() && S.signedIn && (a === 'expand' || a === 'fullscreen')) { closeSheet(); S.full = false; $('rpanel').scrollTop = 0; return; }
   if (PASS_ONLY && ['buynow','buyspecial','addcart','cart','pay','checkout'].includes(a)) { closeSheet(); passOffer('Pass only', 'Every tape comes with the pass'); return; }
   if (['open','openfrom','cat','cart','tab'].includes(a)) S.fwd = [];
   switch (a){
@@ -2565,10 +2962,11 @@ document.addEventListener('click', e => {
     case 'playpull': closeSheet(); play(id, {at: (+b.dataset.at) / toSecs(byId[id].len) * 100}); return;
     case 'skin': {
       SKIN = id; try { localStorage.setItem(DJ.key + '-skin', id); } catch (err) {}
-      toast(`${SKINS.find(s => s.id === id).name} is on`, 'Change the look any time in Yours.'); break; }
+      toast(`${SKINS.find(s => s.id === id).name} is on`, 'Change the look any time in Settings.'); break; }
     case 'skindrop':
-      S.skinDrop = true; S.tab = 'library'; S.stack = []; S.full = false;
-      notify(DJ.app, 'New skin from ' + DJ.name, `${(SKINS.find(s => s.release && DJ.skins.includes(s.id)) || {name:'A new look'}).name} just landed for everyone. Find it under Skin in Yours.`, 300);
+      S.skinDrop = true; S.full = false;
+      S.tab = 'settings'; S.stack = [{type:'set', id:'skin'}];
+      notify(DJ.app, 'New skin from ' + DJ.name, `${(SKINS.find(s => s.release && DJ.skins.includes(s.id)) || {name:'A new look'}).name} just landed for everyone. Find it under Skin in Settings.`, 300);
       toast('Skin released', 'Every fan sees it the next time they open the app.');
       break;
     case 'verifycode': apiVerify(); return;
@@ -2579,7 +2977,9 @@ document.addEventListener('click', e => {
     case 'signin': if (DJ.api) { apiSignin(); return; } S.signedIn = true; S.full = false; S.tab = 'home'; setTimeout(offerNudge, 1500); break;
     case 'signout': if (DJ.api) { fetch(DJ.api + '/logout', {method: 'POST'}).catch(() => {}); S.plan = 'none'; S.free = false; S.freeUntil = null; S.deal = null; S.offers = []; S.churs = []; S.email = ''; }
       splashDone = false; S.signedIn = false; S.playing = false; S.stack = []; S.full = false; closeSheet(); break;
-    case 'tab': S.tab = b.dataset.tab; S.stack = []; closeSheet(); render(); $('screen').scrollTop = 0; return;
+    case 'tab': if (b.dataset.tab === 'settings' && S.tab !== 'settings') S.prevTab = S.tab;
+      S.tab = b.dataset.tab; S.stack = []; closeSheet(); render(); $('screen').scrollTop = 0; return;
+    case 'sub': S.stack.push({type:'set', id}); S.full = false; closeSheet(); render(); $('overlay').scrollTop = 0; return;
     case 'hfilter': S.homeFilter = b.dataset.f; break;
     case 'lfilter': S.libFilter = b.dataset.f; break;
     case 'lsort': { const o = ['recent','az','date']; S.libSort = o[(o.indexOf(S.libSort) + 1) % o.length]; break; }
@@ -2629,7 +3029,7 @@ document.addEventListener('click', e => {
       const price = +b.dataset.price; closeSheet();
       S.cart = S.cart.filter(c => c.id !== id);
       bought([id], price);
-      toast(`It's yours: ${byId[id].t}`, 'Added to Your Library. Download it any time.'); break; }
+      toast(`It's yours: ${byId[id].t}`, 'Added to Your tapes. Download it any time.'); break; }
     case 'addcart':
       closeSheet();
       if (inCart(id)) { S.cart = S.cart.filter(c => c.id !== id); toast('Removed from cart'); }
@@ -2638,12 +3038,12 @@ document.addEventListener('click', e => {
     case 'remove': S.cart = S.cart.filter(c => c.id !== id); break;
     case 'checkout': {
       const t = cartTotals(), ids = S.cart.map(c => c.id);
-      S.cart = []; S.stack = []; S.tab = 'library'; S.libFilter = 'all'; bought(ids, t.total);
-      toast(`Paid $${t.total}`, `${ids.length} mix${ids.length>1?'es':''} added to Your Library.`); break; }
+      S.cart = []; S.libFilter = 'all'; S.tab = 'settings'; S.stack = [{type:'set', id:'tapes'}]; bought(ids, t.total);
+      toast(`Paid $${t.total}`, `${ids.length} mix${ids.length>1?'es':''} added to Your tapes.`); break; }
     case 'save':
       closeSheet();
-      if (S.saved.has(id)) { S.saved.delete(id); S.offline.delete(id); toast('Removed from Your Library'); }
-      else { S.saved.add(id); toast('Added to Your Library', byId[id].t); }
+      if (S.saved.has(id)) { S.saved.delete(id); S.offline.delete(id); toast('Removed from Your tapes'); }
+      else { S.saved.add(id); toast('Added to Your tapes', byId[id].t); }
       break;
     case 'offline':
       if (PASS_ONLY && member() && !canPlay(id)) { upgradeOffer(id); return; }
@@ -2700,7 +3100,7 @@ document.addEventListener('click', e => {
     case 'winback':
       closeSheet(); S.plan = 'listen'; S.lapsed = false; S.billing = 'ok';
       if (canPlay(S.now)) S.preview = false;
-      toast('Welcome back to Listen', 'First month $' + WINBACK + '. Your Library is unlocked. Demo only, nothing charged.'); break;
+      toast('Welcome back to Listen', 'First month $' + WINBACK + '. Your tapes are unlocked. Demo only, nothing charged.'); break;
     case 'install': installSheet(); return;
     case 'installnow':
       if (installEvt) { const ev = installEvt; installEvt = null; ev.prompt(); ev.userChoice.then(c => { if (c.outcome === 'accepted') markInstalled(); }); }
@@ -2736,7 +3136,7 @@ function collapse(){
   if (!t || t.type !== 'mix' || t.id !== S.now) openMix(S.now);
   render();
   requestAnimationFrame(() => {
-    const ov = $('overlay'), cur = ov.querySelector('.trk.cur');
+    const ov = $('overlay'), cur = ov.querySelector('.trk.cur, .sg.cur');
     if (cur) ov.scrollTop = Math.max(0, ov.scrollTop + cur.getBoundingClientRect().top - ov.getBoundingClientRect().top - ov.clientHeight * 0.35);
     onScroll();
   });
@@ -2836,7 +3236,7 @@ function openCtx(id, x, y){
     '<hr>',
     PASS_ONLY ? '' : own ? item('download', 'dl', 'Download MP3') : item('buynow', 'tag', `Buy · $${unitPrice()}`),
     PASS_ONLY || own ? '' : item('addcart', 'cart', inCart(id) ? 'Remove from cart' : 'Add to cart'),
-    member() && !own ? item('save', S.saved.has(id) ? 'added' : 'add', S.saved.has(id) ? 'Remove from Your Library' : 'Add to Your Library') : '',
+    member() && !own ? item('save', S.saved.has(id) ? 'added' : 'add', S.saved.has(id) ? 'Remove from Your tapes' : 'Add to Your tapes') : '',
     '<hr>',
     item('open', 'browse', 'Go to mix'),
     item('share', 'share', 'Share'),
