@@ -7,13 +7,14 @@ img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{fon
 h1,h2,h3{font-weight:300;line-height:.95;letter-spacing:-.035em;text-transform:uppercase}
 h1 em,h2 em,h3 em{font-style:normal;color:var(--mustard)}
 .dark h2 em,.dark h3 em{color:var(--blue)}
-.tag{display:inline-block;font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;border:1.5px solid currentColor;padding:.6em 1.8em;border-radius:50%;text-align:center}
+.tag{display:inline-block;font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;background:color-mix(in srgb,currentColor 13%,transparent);padding:.7em 1.5em;border-radius:999px;text-align:center}
 /* Koa's oval button */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:1.05em 2.5em;border-radius:50%;font-weight:600;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;background:var(--maroon);color:var(--cream);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
 .btn:hover{transform:translateY(-3px) scale(1.04)}
 .btn.gold{background:var(--mustard);color:var(--ink)}
 .btn.cream{background:var(--cream);color:var(--maroon)}
-.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+.btn.ghost{background:color-mix(in srgb,currentColor 13%,transparent);color:inherit}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 22%,transparent)}
 .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px}
 
