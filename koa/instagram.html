@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koa | Instagram concept</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:var(--cream)}
+.top{padding:clamp(40px,6vw,80px) 0 10px;text-align:center}
+.top h1{font-size:clamp(2.6rem,7vw,6rem);margin:.25em 0 .2em}
+.top p{max-width:56ch;margin:0 auto;font-size:1.05rem}
+.back{display:inline-block;margin-bottom:22px;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 60px;padding:40px 0 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.col>p{max-width:34ch;text-align:center;font-size:.95rem;opacity:.85}
+
+/* the phone */
+.ph{width:min(390px,94vw);background:#fff;color:#111;border-radius:44px;border:10px solid var(--ink);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 50px 60px -40px rgba(42,21,18,.7);font-stretch:100%}
+.ph .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;font-weight:700;font-size:1.02rem}
+.ph .bar span:last-child{letter-spacing:.2em;font-weight:400}
+.hd{display:flex;align-items:center;gap:18px;padding:8px 16px 0}
+.av{flex:none;width:84px;height:84px;border-radius:50%;background:var(--maroon);display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--mustard)}
+.av img{width:66%}
+.st{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:.8rem}
+.st b{display:block;font-size:1.02rem}
+.bio{padding:10px 16px 0;font-size:.84rem;line-height:1.38}
+.bio b{display:block;font-size:.88rem}
+.bio a{display:block;font-weight:600;color:#0b3a82;margin-top:2px}
+.acts{display:flex;gap:6px;padding:12px 16px 0}
+.acts span{flex:1;text-align:center;font-weight:600;font-size:.8rem;background:#efefef;border-radius:9px;padding:.55em 0}
+.acts span:first-child{background:#3b5bfd;color:#fff}
+.hl{display:flex;justify-content:space-between;padding:14px 14px 10px;font-size:.66rem;text-align:center}
+.hl div{width:62px}
+.hl i{display:block;width:58px;height:58px;margin:0 auto 5px;border-radius:50%;padding:3px;box-shadow:inset 0 0 0 1.5px #d8d8d8;background-clip:content-box}
+.hl .ck{width:100%}
+.tabs{display:flex;border-top:1px solid #e6e6e6;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#9a9a9a}
+.tabs span{flex:1;text-align:center;padding:10px 0}
+.tabs span:first-child{color:#111;box-shadow:inset 0 -2px 0 #111}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid>*,.big>*{min-width:0}
+
+/* a post tile. Sizes are in cqw so the same tile works small in the phone and large below */
+.t{position:relative;aspect-ratio:3/4;overflow:hidden;container-type:inline-size;font-family:var(--f);color:var(--maroon);background:var(--cream2);text-transform:uppercase;line-height:.92;letter-spacing:-.03em}
+.t>*{position:absolute}
+.t .k{left:8cqw;top:8cqw;font-size:4.4cqw;font-weight:600;letter-spacing:.16em;line-height:1.2}
+.t .h{left:8cqw;right:8cqw;font-size:17cqw;font-weight:300}
+.t .h b{font-weight:500}
+.t .s{left:8cqw;right:8cqw;font-size:5.2cqw;font-weight:500;letter-spacing:.06em;line-height:1.25}
+.t .ck{box-shadow:0 5cqw 6cqw -3cqw rgba(42,21,18,.6)}
+.t.wire{display:grid;place-items:center;text-align:center;text-transform:none;letter-spacing:0;line-height:1.25;font-weight:500}
+.t.wire>*{position:static;font-size:8.6cqw;padding:0 8cqw}
+.t.wire small{display:block;font-size:.72em;font-weight:400;opacity:.75;margin-top:.4em}
+.c1{background:var(--maroon);color:var(--cream)}
+.c2{background:var(--blue)}
+.c3{background:var(--mustard);color:var(--ink)}
+.c4{background:#f0e2cd}
+.c5{background:var(--ink);color:var(--cream)}
+/* 1 dessert series */
+.d1 .h{top:19cqw}.d1 .h b{color:var(--mustard)}.d1 .s{top:70cqw;color:var(--blue)}.d1 .ck{width:92cqw;left:34cqw;top:86cqw}
+/* 2 story */
+.d2 .h{top:30cqw;font-size:24cqw}.d2 .s{bottom:9cqw}
+/* 3 menu */
+.d3 .h{top:19cqw;font-size:15cqw}.d3 .m{left:7cqw;right:7cqw;bottom:8cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw}.d3 .m .ck{width:100%;box-shadow:0 2cqw 3cqw -1.5cqw rgba(42,21,18,.6)}
+/* 4 signature */
+.d4 .ck{width:76cqw;left:12cqw;top:18cqw}.d4 .h{bottom:8cqw;font-size:15cqw}
+/* 5 fresh */
+.d5::before{content:"";position:absolute;left:-40cqw;right:-40cqw;top:52cqw;height:180cqw;border-radius:50%;background:#f0e2cd}
+.d5 .p{inset:auto 0 3cqw 0;height:88cqw;background:url(hero.webp) 100% 100%/150% auto no-repeat}.d5 .h{top:19cqw;font-size:15cqw}
+/* 6 weekly deal */
+.d6 .o{left:7cqw;right:9cqw;top:38cqw;padding:10cqw 6cqw;border-radius:50%;background:var(--mustard);color:var(--ink);text-align:center;box-shadow:3cqw 2.4cqw 0 var(--maroon);font-size:12.5cqw;font-weight:500;rotate:-6deg}
+.d6 .o small{display:block;font-size:.42em;letter-spacing:.06em;margin-top:.5em;font-weight:600}.d6 .s{bottom:9cqw}
+/* 7 build your box */
+.d7 .h{top:19cqw;font-size:15cqw}.d7 .r{left:8cqw;right:8cqw;bottom:8cqw;font-size:11cqw;font-weight:300;display:grid;gap:1.5cqw}
+.d7 .r div{display:flex;justify-content:space-between;border-top:.4cqw solid rgba(241,223,192,.3);padding-top:2.4cqw}.d7 .r b{color:var(--blue);font-weight:300}
+/* 8 how we bake */
+.d8 .p{left:8cqw;right:8cqw;bottom:-2cqw;height:80cqw;background:url(hero.webp) 0% 100%/310% auto no-repeat}.d8 .h{top:19cqw;font-size:15cqw}.d8 .h b{color:var(--mustard)}
+/* 9 baking soon */
+.d9 .ck{width:78cqw;left:11cqw;top:16cqw;filter:blur(2.2cqw) brightness(.55)}.d9 .q{left:0;right:0;top:34cqw;text-align:center;font-size:44cqw;font-weight:200;color:var(--mustard)}.d9 .h{bottom:8cqw;font-size:15cqw}.d9 .h b{color:var(--blue)}
+
+.close{padding:clamp(40px,6vw,80px) 0}
+.close h2{font-size:clamp(2.2rem,5vw,4.4rem);margin-bottom:.5em;text-align:center}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(900px,92vw);margin:0 auto}
+.big .t{border-radius:10px}
+.note{width:min(900px,92vw);margin:34px auto 0;font-size:.95rem;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.note h3{font-size:1.3rem;margin-bottom:8px}
+.note ul{padding-left:1.1em}
+@media(max-width:700px){.note{grid-template-columns:1fr}.big{gap:4px}}
+footer{padding:22px 0 30px;font-size:.8rem;text-align:center;opacity:.7}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="index.html" data-wipe>← Back to the site concept</a><br>
+  <span class="tag">Instagram concept</span>
+  <h1>Koa on <em>the grid.</em></h1>
+  <p>The same nine-post plan, twice: first as a layout that says what each post is for, then dressed in Koa's own colours, type and cookies.</p>
+</div></header>
+
+<main>
+<section class="phones wrap">
+  <div class="col"><span class="tag">1 · The plan</span><div class="ph" id="plan"></div><p>What the profile has to say, and what each of the first nine posts is there to do.</p></div>
+  <div class="col"><span class="tag">2 · The look</span><div class="ph" id="look"></div><p>The same plan with Koa's brand on it. Every tile uses the colours and cookies already on the website.</p></div>
+</section>
+
+<section class="close">
+  <h2>The nine posts, <em>up close.</em></h2>
+  <div class="big" id="big"></div>
+  <div class="note">
+    <div><h3>What changes</h3><ul><li>The bio says who it is for, what Koa sells, where it is and what to do next.</li><li>Five highlights instead of one: menu, boxes, weekly deals, catering and how to find the shop.</li><li>The grid reads as one brand from a distance, and each tile still works on its own in the feed.</li></ul></div>
+    <div><h3>What stays</h3><ul><li>Koa's own photos and reels keep going between these. The nine tiles are the frame, not the whole feed.</li><li>Deals, prices and the address are the real ones from koajoy.co.nz.</li><li>Post, follower and following counts are Koa's current numbers.</li></ul></div>
+  </div>
+</section>
+</main>
+<footer>Design concept for Koa · not their live Instagram</footer>
+
+<script src="site.js"></script>
+<script>
+const IMG="https://images.squarespace-cdn.com/content/v1/6a46eb20ef7dfa553aace8e1/bf2516d1-9dd4-472f-9ff2-0a5a381eeef9/5.png?format=500w";
+const look=[
+ `<div class="t c1 d1"><span class="k">Limited edition</span><div class="h">The <b>Dessert</b> Series</div><div class="s">Thu · Fri · Sat<br>5–9pm</div>${ck(8,"",500)}</div>`,
+ `<div class="t c2 d2"><span class="k">Our story</span><div class="h">Koa means <b>joy.</b></div><div class="s">Simple things, made with aroha →</div></div>`,
+ `<div class="t d3"><span class="k">The menu</span><div class="h">Twelve <b>big</b> cookies</div><div class="m">${F.map((_,i)=>ck(i,"",100)).join("")}</div></div>`,
+ `<div class="t c3 d4"><span class="k">The signature</span>${ck(0,"",500)}<div class="h">Triple <b>Choc</b></div></div>`,
+ `<div class="t c2 d5"><span class="k">Fresh today</span><div class="h">Baked <b>daily</b></div><div class="p"></div></div>`,
+ `<div class="t d6"><span class="k">Koa weekly</span><div class="o">Double Joy Monday<small>2 cookies for $12</small></div><div class="s">A little something for every day</div></div>`,
+ `<div class="t c1 d7"><span class="k">Order ahead</span><div class="h">Build <b>your box</b></div><div class="r"><div>6 <b>$45</b></div><div>12 <b>$88</b></div><div>24 <b>$170</b></div></div></div>`,
+ `<div class="t c4 d8"><span class="k">How we bake</span><div class="h">The <b>good stuff</b></div><div class="p"></div></div>`,
+ `<div class="t c5 d9"><span class="k">Next flavour</span>${ck(1,"",500)}<div class="q">?</div><div class="h">Baking <b>soon</b></div></div>`];
+const wire=[["Limited edition","The Dessert Series","c1"],["Our story","Koa means joy","c2"],["Menu","All twelve cookies","c4"],["Signature cookie","Triple Choc","c3"],["Freshly baked","Out of the oven today","c2"],["Weekly highlight","Double Joy Monday","c4"],["Pick your cookies","Build a box","c1"],["How we bake","What goes in","c4"],["Baking soon","Tease the next flavour","c5"]]
+  .map(([a,b,c])=>`<div class="t wire ${c}"><div>${a}<small>${b}</small></div></div>`);
+const head=(bio,hl,tiles)=>`<div class="bar"><span>koa.joy.nz</span><span>···</span></div>
+ <div class="hd"><span class="av"><img src="${IMG}" alt="Koa"></span><div class="st"><div><b>47</b>posts</div><div><b>2,020</b>followers</div><div><b>20</b>following</div></div></div>
+ <div class="bio">${bio}</div><div class="acts"><span>Follow</span><span>Message</span><span>Email</span></div>
+ <div class="hl">${hl}</div><div class="tabs"><span>Posts</span><span>Reels</span><span>Tagged</span></div><div class="grid">${tiles.join("")}</div>`;
+const HL=[["Menu",0],["Boxes",2],["Weekly",7],["Catering",4],["Find us",9]];
+$("#plan").innerHTML=head(`<b>Account name + what you sell</b>WHO we serve<br>WHAT we serve<br>WHY they should choose us<br>Location<br>Call to action<a>link</a>`,
+  HL.map(([n],k)=>`<div><i style="background-color:${["#632e27","#cc8a00","#b6e4e3","#4cc4bb","#f1dfc0"][k]}"></i>${n}</div>`).join(""),wire);
+$("#look").innerHTML=head(`<b>Koa | Big Cookies · Wellington</b>For anyone who deserves a treat. That's you.<br>Twelve big cookies, coffee and soft serve.<br>Baked fresh daily, loaded with the good stuff.<br>📍 1 Grey Street, Wellington CBD<br>↓ Build your box for pickup<a>koajoy.co.nz</a>`,
+  HL.map(([n,i])=>`<div><i>${ck(i,"",100)}</i>${n}</div>`).join(""),look);
+$("#big").innerHTML=look.join("");
+</script>
+</body>
+</html>
