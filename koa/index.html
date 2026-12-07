@@ -12,34 +12,48 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-:root{--D:clamp(104px,15.5vw,220px)}
-/* HERO */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:var(--cream);padding:120px 0 calc(var(--D)*.62);background:#2a1512 url("https://images.squarespace-cdn.com/content/v1/6a46eb20ef7dfa553aace8e1/11c43825-7fd4-4681-9c91-e610c68053cf/IMG_3302.jpg?format=2500w") center/cover}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,6,.5),rgba(30,10,6,.05) 40%,rgba(30,10,6,.55))}
-.hero>*{position:relative}
-.today{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:50%;padding:.8em 2.4em;margin-bottom:22px}
+/* HERO: flat Koa blue, big headline, a stack and an open box on a cream arch, deal card over the bottom */
+.hero{position:relative;overflow:hidden;background:var(--blue);color:var(--maroon);padding:clamp(112px,11vw,150px) 0 clamp(50px,6vw,84px);text-align:center}
+.today{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:50%;padding:.8em 2.4em;margin-bottom:clamp(16px,2vw,26px)}
 .today i{width:8px;height:8px;border-radius:50%;background:var(--mustard);animation:ping 1.8s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(204,138,0,.8)}100%{box-shadow:0 0 0 12px rgba(204,138,0,0)}}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:clamp(10px,2vw,26px)}
-.hero h1{font-size:clamp(3.3rem,14.2vw,15rem);line-height:.84;letter-spacing:-.05em;white-space:nowrap}
+.hero h1{font-size:clamp(3.4rem,12.4vw,12.5rem);line-height:.84;letter-spacing:-.055em}
 .hero h1 span{display:inline-block;overflow:hidden;padding:.08em .03em;margin:-.08em -.03em}
 .hero h1 b{display:inline-block;font-weight:300;animation:up 1s cubic-bezier(.2,.9,.2,1) backwards}
-.hero h1 span:nth-child(2) b{animation-delay:.12s}
+.hero h1 span:nth-child(2) b{animation-delay:.12s;font-weight:500}
 @keyframes up{from{transform:translateY(110%)}}
-/* the rolling row: cookies roll in from the right, then keep rolling as you scroll */
-.roll{position:absolute;left:0;right:0;bottom:calc(var(--D)*-.5);z-index:3;display:flex;justify-content:space-evenly;padding:0 3vw;pointer-events:none}
-.roll a{display:block;width:var(--D);transform:translateX(120vw);pointer-events:auto;will-change:transform}
-.roll .ck{width:100%;box-shadow:0 26px 30px -18px rgba(20,6,4,.75);will-change:transform;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
-.roll a:hover .ck{scale:1.08}
-@media(max-width:700px){.roll a:nth-child(n+4){display:none}:root{--D:clamp(96px,27vw,150px)}
- .hero h1{white-space:normal;font-size:25vw;line-height:.84}.hero h1 span{display:block}
- .today{font-size:.6rem;letter-spacing:.1em;padding:1em 1.8em;max-width:92vw;text-align:center}}
+.lead{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center;margin-top:clamp(14px,2vw,26px);position:relative;z-index:2}
+.lead p{font-size:clamp(1rem,1.3vw,1.15rem);max-width:40ch}
+.stage{position:relative;width:min(1240px,92vw);margin:clamp(6px,1vw,16px) auto 0;height:clamp(300px,37vw,520px)}
+.stage::before{content:"";position:absolute;left:50%;top:7%;width:max(150vw,1400px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--arch,#f0e2cd)}
+/* Koa's own product photo, faded into the arch so the stack sits on it */
+.stk{position:absolute;left:1%;bottom:-5%;width:min(53vw,670px);aspect-ratio:1.12;background:url("https://images.squarespace-cdn.com/content/v1/6a46eb20ef7dfa553aace8e1/ed7b2c0e-c5a1-4438-bd4a-804cb57a3387/IMG_1964.JPG?format=1000w") 50% 50%/100% auto no-repeat;-webkit-mask-image:radial-gradient(ellipse 47% 46% at 50% 52%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 47% 46% at 50% 52%,#000 72%,transparent 100%)}
+/* the open box: cookies roll in from the right and settle into it */
+.bx{position:absolute;right:9%;bottom:12%;width:min(36vw,450px);aspect-ratio:3/2.06;rotate:-5deg;background:#c9a171;border:clamp(6px,.8vw,11px) solid var(--maroon);border-radius:14px;padding:3.5%;display:grid;grid-template-columns:repeat(3,1fr);gap:3%;box-shadow:inset 0 14px 26px -6px rgba(42,21,18,.5),0 46px 50px -34px rgba(42,21,18,.75)}
+.lid{position:absolute;left:calc(clamp(6px,.8vw,11px)*-1);right:calc(clamp(6px,.8vw,11px)*-1);bottom:calc(100% + clamp(6px,.8vw,11px) - 2px);height:62%;background:linear-gradient(#7c3b32,#562620);border-radius:14px 14px 0 0;transform-origin:50% 100%;transform:perspective(700px) rotateX(34deg);display:grid;place-items:center;box-shadow:inset 0 -18px 30px -14px rgba(0,0,0,.45)}
+.lid img{width:36%;opacity:.92}
+.bx a{display:block;aspect-ratio:1;border-radius:50%;background:rgba(42,21,18,.2);box-shadow:inset 0 4px 8px rgba(42,21,18,.3)}
+.bx .ck{width:100%;box-shadow:0 8px 10px -4px rgba(42,21,18,.7);animation:rollbox 1.5s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(.55s + var(--k)*.17s);transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+.bx a:hover .ck{scale:1.1}
+@keyframes rollbox{from{transform:translateX(80vw) rotate(1080deg)}}
+.badge{position:absolute;right:1%;bottom:-3%;width:clamp(92px,11vw,150px);aspect-ratio:1;z-index:4;border-radius:50%;background:var(--mustard);color:var(--maroon);display:grid;place-items:center;rotate:8deg;box-shadow:0 14px 22px -12px rgba(42,21,18,.7)}
+.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge svg text{font-size:10.4px;font-weight:600;letter-spacing:.2em;fill:currentColor;text-transform:uppercase}
+.badge b{font-weight:300;font-size:clamp(1.2rem,2.2vw,2rem);letter-spacing:-.04em}
+.dealc{position:relative;z-index:3;width:min(1240px,92vw);margin:-34px auto 0;background:var(--maroon);color:var(--cream);border-radius:36px;padding:clamp(26px,4.4vw,58px);display:grid;grid-template-columns:1.25fr 1fr;gap:26px 50px;text-align:left;align-items:center}
+.dealc h2{font-size:clamp(2.1rem,4.1vw,3.8rem);margin:0}
+.dealc h2 em{color:var(--blue)}
+.dealc dl div{padding:15px 0;border-top:1px solid rgba(241,223,192,.22)}
+.dealc dl div:first-child{border-top:0}
+.dealc dt{font-weight:600;letter-spacing:.02em}
+.dealc dd{opacity:.78;font-size:.95rem}
+@media(max-width:760px){.stage{height:86vw;margin-top:10px}.stk{display:none}.bx{right:50%;translate:50% 0;width:70vw;bottom:13%}.badge{right:0;bottom:-2%}.dealc{grid-template-columns:1fr;border-radius:28px}
+ .today{font-size:.6rem;letter-spacing:.1em;padding:1em 1.8em;max-width:92vw}.hero h1{font-size:19.5vw}}
 
 .sec{padding:clamp(70px,9vw,130px) 0}
 .sec h2{font-size:clamp(2.6rem,7vw,6.4rem);margin:.3em 0 .5em}
 
 /* WELCOME */
-.wel{padding-top:calc(var(--D)*.5 + clamp(60px,8vw,110px))}
 .wel .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;align-items:start}
 .wel h2{color:var(--mustard);margin:0;font-size:clamp(2.6rem,6.2vw,5.6rem)}
 .wel .man{font-size:clamp(.95rem,1.25vw,1.12rem);text-transform:uppercase;letter-spacing:.06em;line-height:2;color:var(--mustard)}
@@ -157,9 +171,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 26px}
 <main id="top">
 <section class="hero">
   <span class="today" id="today"><i></i><span>1 Grey Street · Wellington CBD</span></span>
-  <div class="acts"><a class="btn cream" href="box.html" data-wipe>Build a box →</a><a class="btn ghost" href="#cookies">Meet the cookies</a></div>
-  <h1><span><b>Simply</b></span> <span><b>joyful</b></span></h1>
-  <div class="roll" id="roll"></div>
+  <h1><span><b>Simply</b></span> <span><b>joyful.</b></span></h1>
+  <div class="lead"><p>Big cookies loaded with premium ingredients, baked in Wellington CBD.</p><a class="btn" href="box.html" data-wipe>Build your box →</a><a class="btn ghost" href="#cookies">Meet the cookies</a></div>
+  <div class="stage">
+    <div class="stk" role="img" aria-label="A stack of Koa Triple Choc cookies"></div>
+    <div class="bx" id="hbox"><div class="lid"><img src="https://images.squarespace-cdn.com/content/v1/6a46eb20ef7dfa553aace8e1/bf2516d1-9dd4-472f-9ff2-0a5a381eeef9/5.png?format=500w" alt=""></div></div>
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="bp" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><text><textPath href="#bp">Made with aroha · Best served with friends · </textPath></text></svg><b>KOA</b></div>
+  </div>
+  <div class="dealc">
+    <h2>Six for <em>$45.</em><br>A dozen for <em>$88.</em></h2>
+    <dl>
+      <div><dt>Mondays</dt><dd>Double Joy Monday. Two cookies for $12.</dd></div>
+      <div><dt>Order ahead, pick up</dt><dd>Collect your box from 1 Grey Street, next to our big brother, Puku.</dd></div>
+      <div><dt>Feeding the office?</dt><dd>The twenty four pack is $170.</dd></div>
+    </dl>
+  </div>
 </section>
 
 <section class="sec wel">
@@ -244,17 +270,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 26px}
 <script>
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
-/* hero row */
-const HERO=[2,0,4,6,10];
-$("#roll").innerHTML=HERO.map(i=>`<a href="box.html?add=${i}" data-wipe aria-label="Add ${esc(F[i][0])} to a box">${ck(i,"",500)}</a>`).join("");
-(function(){const cs=$$("#roll a");if(calm){cs.forEach(a=>a.style.transform="none");return}
-  const t0=performance.now();let queued=false;
-  function frame(now){queued=false;const D=cs[0].offsetWidth||1,sc=Math.min(scrollY,innerHeight*1.6);let moving=false;
-    cs.forEach((a,k)=>{const start=innerWidth-a.offsetLeft+D*.3,e=clamp((now-t0-350-k*140)/1600),ease=1-Math.pow(1-e,3),off=(1-ease)*start-sc*(.34+k*.025);
-      a.style.transform=`translateX(${off.toFixed(1)}px)`;a.firstChild.style.transform=`rotate(${(off/(D/2)).toFixed(3)}rad)`;if(e<1)moving=true});
-    if(moving)go()}
-  const go=()=>{if(!queued){queued=true;requestAnimationFrame(frame)}};
-  addEventListener("scroll",go,{passive:true});addEventListener("resize",go);go()})();
+/* hero box: six cookies roll in from the right and settle into the open box */
+$("#hbox").insertAdjacentHTML("beforeend",[0,2,4,7,9,10].map((i,k)=>`<a href="box.html?add=${i}" data-wipe aria-label="Add ${esc(F[i][0])} to a box" style="--k:${k}">${ck(i,"",500)}</a>`).join(""));
 
 /* today's deal in the hero, and on the weekly list */
 (function(){const d=welly().d,D={1:"Double Joy Monday · 2 cookies for $12",2:"Triple Choc Tuesday · free soft serve",3:"Wednesday Wildcard · win a free cookie",4:"The Dessert Series · tonight 5–9pm",5:"The Dessert Series · tonight 5–9pm",6:"The Dessert Series · tonight 5–9pm"};
