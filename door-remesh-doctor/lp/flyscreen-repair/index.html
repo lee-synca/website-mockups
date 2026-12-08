@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flyscreen Repair Melbourne, Remeshed at Your Door | Door Remesh Doctor (ad landing page concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d1d3f;--blue:#1f4fb5;--blue-soft:#e7eefb;--orange:#ef4a1b;--orange-dark:#c93a10;
+  --alu:#c9ced6;--alu-light:#eef0f3;--paper:#fbfbf9;--ink:#141821;--muted:#5a6272;--star:#f5b301;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800}
+h3{font-size:1.45rem;font-weight:800;line-height:1}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.lede{color:var(--muted);max-width:56ch;margin-top:12px}
+.section{padding:72px 0}
+.section-head{margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:6px;font-weight:700;font-size:1.04rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-dark)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.stars{color:var(--star);letter-spacing:1px}
+
+/* pitch notes */
+.pitchbar{background:#fff6d6;border-bottom:1px solid #ecd98a;font-size:.86rem;padding:8px 0}
+.pitchbar .wrap{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pitchbar a{font-weight:700}
+.pitchbar label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.note{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.01em;text-transform:none;font-weight:500;line-height:1.35;background:#fff6d6;color:#6b5200;border:1px dashed #c9a400;border-radius:4px;padding:3px 8px;vertical-align:middle}
+.notes-off .note{display:none}
+.eg{position:relative}
+.eg::after{content:"Example photo";position:absolute;left:10px;top:10px;background:rgba(255,255,255,.93);color:#2a2f3a;font:600 11px/1 system-ui,sans-serif;padding:5px 9px;border-radius:99px;pointer-events:none;z-index:2}
+
+/* header: logo and phone only, no menu */
+header.site{background:#fff;border-bottom:1px solid #e3e6eb}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo img{height:56px;width:auto}
+.head-call{text-decoration:none;text-align:right;line-height:1.15}
+.head-call small{display:block;color:var(--muted);font-size:.8rem}
+.head-call strong{font-size:1.25rem;color:var(--night)}
+
+/* hero */
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(../../img/ph/svc-flyscreen.jpg) center/cover;opacity:.22}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:52px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.9rem,7.5vw,5rem);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--orange);display:block}
+.hero .sub{font-size:1.12rem;color:#dbe4f6;margin-top:16px;max-width:44ch}
+.rating{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:600;flex-wrap:wrap}
+.rating b{font-size:1.3rem}
+.rating .stars{font-size:1.15rem}
+.pricechip{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:10px 14px;font-weight:600}
+.pricechip span b{color:#ffd8c9}
+.cta-row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.hero .note{margin-top:14px}
+
+/* quote card */
+.qcard{background:#fff;color:var(--ink);border-radius:10px;padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.qcard h2{font-size:2rem}
+.qcard .lede{margin-top:6px;font-size:.98rem}
+.qform{display:grid;gap:14px;margin-top:18px}
+.qform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qform label.f{display:grid;gap:6px;font-weight:600;font-size:.93rem}
+.qform input[type=text],.qform input[type=tel]{min-height:50px;border:2px solid #d5dae2;border-radius:6px;padding:0 14px;font:inherit;font-weight:400;background:#fff;width:100%}
+.qform input:focus{border-color:var(--blue);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border:2px solid #d5dae2;border-radius:99px;font-weight:600;font-size:.93rem}
+.chips input:checked+span{border-color:var(--orange);background:#fff0ea}
+.chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.legend{font-weight:600;font-size:.93rem;margin-bottom:6px}
+.photo{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;border:2px dashed #b9c3d3;border-radius:8px;padding:14px 16px;background:var(--blue-soft);cursor:pointer}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo .cam{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.photo .cam svg{width:24px;height:24px}
+.photo b{display:block}
+.photo small{color:var(--muted)}
+.photo img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none}
+.qform .btn{width:100%}
+.next{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;color:var(--muted)}
+.next svg{flex:none;width:20px;height:20px;margin-top:2px}
+.formmsg{font-weight:600;color:var(--blue)}
+.formmsg:empty{display:none}
+.alt{font-size:.93rem;text-align:center}
+.alt a{font-weight:700;color:var(--blue)}
+
+/* trust strip */
+.trust{background:#fff;border-bottom:1px solid #e3e6eb}
+.trust ul{list-style:none;margin:0 auto;padding:18px 20px;max-width:1120px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.95rem}
+.trust svg{flex:none;width:26px;height:26px;color:var(--blue)}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ba figure{margin:0;background:#fff;border-radius:8px;overflow:hidden;border:1px solid rgba(16,32,63,.14)}
+.ba .pair{position:relative}
+.ba img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.ba .tg{position:absolute;bottom:10px;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:99px;color:#fff;background:var(--night)}
+.ba .tg.b{left:10px}
+.ba .tg.a{left:calc(50% + 10px);background:var(--orange)}
+.ba figcaption{padding:12px 16px 14px;font-size:.93rem;color:var(--muted)}
+.ba figcaption b{display:block;color:var(--ink);font-size:1rem}
+
+/* prices */
+.pricesec{background:var(--alu-light)}
+.pricegrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pricelist{list-style:none;margin:0;padding:0;background:#fff;border-radius:10px;border:1px solid #dde1e8}
+.pricelist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 20px;border-bottom:1px solid #e8ebf0;font-weight:600}
+.pricelist li:last-child{border-bottom:0}
+.pricelist .amt{font-family:var(--display);font-size:1.7rem;font-weight:800;white-space:nowrap}
+.pricelist .amt small{font-family:var(--body);font-size:.78rem;color:var(--muted);font-weight:600;margin-right:6px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:#fff;border:1px solid #dde1e8;border-radius:10px;padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-family:var(--display);font-weight:900;font-size:1.4rem;margin-bottom:14px}
+.step p{color:var(--muted);margin-top:8px}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{margin:0;background:#fff;border:1px solid #dde1e8;border-radius:10px;padding:22px}
+.review blockquote{margin:10px 0 12px;font-size:1.02rem}
+.review figcaption{font-weight:700;color:var(--muted);font-size:.93rem}
+.revscore{display:flex;align-items:center;gap:14px;margin-top:14px}
+.revscore b{font-family:var(--display);font-size:3rem;line-height:1}
+
+/* meet */
+.meet{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.meet figure{margin:0;border-radius:10px;overflow:hidden}
+.meet img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid #dde1e8;padding:16px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:1.05rem}
+.faq details p{color:var(--muted);margin-top:8px}
+
+/* final cta */
+.final{background:var(--night);color:#fff;text-align:center}
+.final .cta-row{justify-content:center}
+.final .lede{color:#cdd8ef;margin:12px auto 0}
+
+footer{background:#0a1530;color:#aeb9d3;font-size:.88rem;padding:22px 0 26px}
+footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
+
+/* sticky mobile bar */
+.mbar{display:none}
+@media (max-width:900px){
+  .hero .wrap,.pricegrid,.meet{grid-template-columns:1fr;gap:28px}
+  .hero .wrap{padding-top:30px;padding-bottom:30px}
+  .ba,.steps,.reviews{grid-template-columns:1fr}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .section{padding:52px 0}
+  .head-call small{display:none}
+  .logo img{height:48px}
+  header.site .wrap{height:64px}
+  .hero .cta-row .btn{flex:1}
+  .qcard{padding:20px}
+  body{padding-bottom:70px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font-weight:700;text-decoration:none;color:#fff;font-size:1.02rem}
+  .mbar a:first-child{background:var(--night)}
+  .mbar a:last-child{background:var(--orange)}
+}
+@media (max-width:420px){.qform .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="pitchbar">
+  <div class="wrap">
+    <span><a href="../../">← Homepage concepts</a> &nbsp;·&nbsp; Ad landing page concept: where "flyscreen repair" ads would send people</span>
+    <label><input type="checkbox" id="notesToggle" checked> Show pitch notes</label>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <span class="logo"><img src="../../img/logo.png" alt="Door Remesh Doctor"></span>
+    <a class="head-call" href="tel:0468499725"><small>Call or text Adam</small><strong>0468 499 725</strong></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Torn flyscreen? <em>Remeshed at your door.</em></h1>
+      <p class="sub">Window and door flyscreens remeshed on the spot, anywhere within 100&nbsp;km of Melbourne. Send a photo and get your price by text.</p>
+      <div class="rating"><b>4.8</b><span class="stars" aria-hidden="true">★★★★★</span><span>from 63 Google reviews</span></div>
+      <div class="pricechip"><span>Window screens from <b>$—</b></span><span>Screen doors from <b>$—</b></span></div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#price">Get my price</a>
+        <a class="btn btn-ghost" href="tel:0468499725">Call Adam</a>
+      </div>
+      <p><span class="note">Headline repeats the search. Stars and a starting price sit above the fold, where the current page has neither.</span></p>
+    </div>
+
+    <div class="qcard" id="price">
+      <h2>Get your price by text</h2>
+      <p class="lede">Four quick things and a photo. That's all Adam needs to quote.</p>
+      <form class="qform" id="qform" novalidate>
+        <div>
+          <p class="legend">What needs fixing?</p>
+          <div class="chips">
+            <label><input type="radio" name="job" value="window" checked><span>Window screen</span></label>
+            <label><input type="radio" name="job" value="sliding"><span>Sliding door</span></label>
+            <label><input type="radio" name="job" value="hinged"><span>Hinged door</span></label>
+            <label><input type="radio" name="job" value="unsure"><span>Not sure</span></label>
+          </div>
+        </div>
+        <div class="two">
+          <label class="f">First name<input type="text" name="name" autocomplete="given-name"></label>
+          <label class="f">Suburb<input type="text" name="suburb" autocomplete="address-level2"></label>
+        </div>
+        <label class="f">Mobile<input type="tel" name="mobile" autocomplete="tel" inputmode="tel"></label>
+        <label class="photo" id="photoLabel">
+          <span class="cam" id="photoThumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <span><b id="photoText">Add a photo of the damage</b><small>Optional, but it gets you an exact price</small></span>
+          <input type="file" accept="image/*" id="photo">
+        </label>
+        <button class="btn btn-primary" type="submit">Text me a price</button>
+        <p class="formmsg" role="status" aria-live="polite"></p>
+        <p class="next"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4fb5" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Adam texts you a price, usually the same day. No obligation, and no email needed.</span></p>
+        <p class="alt">Rather see a price now? <a href="../../quote/?c=a">Try the instant quote →</a></p>
+      </form>
+      <p style="margin-top:12px"><span class="note">Today's form asks for name, email, phone, location, measurements, message and a file. This one asks for what Adam quotes from.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Licensed &amp; insured</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>We come to you</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Fixed in one visit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Free quote</li>
+  </ul>
+  <p class="wrap" style="padding-bottom:14px"><span class="note">Adam to confirm each claim, licence number included, before this goes live</span></p>
+</div>
+
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Before and after</p>
+      <h2>Same screen, an hour apart</h2>
+      <p class="lede">Real jobs, shot from the same spot. <span class="note">Adam: 6 to 10 of these, each with suburb, screen type and mesh</span></p>
+    </div>
+    <div class="ba">
+      <figure><div class="pair eg"><img loading="lazy" src="../../img/ph/ba-flyscreen.jpg" alt="Window flyscreen with a torn hole, then with new mesh"><span class="tg b">Before</span><span class="tg a">After</span></div><figcaption><b>Torn window flyscreen</b>Suburb · window screen · fibreglass mesh</figcaption></figure>
+      <figure><div class="pair eg"><img loading="lazy" src="../../img/ph/ba-sliding.jpg" alt="Sliding screen door shredded by a dog, then repaired"><span class="tg b">Before</span><span class="tg a">After</span></div><figcaption><b>The dog went through it</b>Suburb · sliding door · pet-resistant mesh</figcaption></figure>
+      <figure><div class="eg"><img loading="lazy" src="../../img/ph/job-measure.jpg" alt="Flyscreen frame being measured before remeshing" style="width:100%;aspect-ratio:3/2;object-fit:cover"></div><figcaption><b>Measured and remeshed on site</b>Suburb · hinged door · fibreglass mesh</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section pricesec" id="prices">
+  <div class="wrap pricegrid">
+    <div>
+      <p class="eyebrow">Prices</p>
+      <h2>What a flyscreen repair usually costs</h2>
+      <p class="lede">Your exact price depends on size and mesh. These are starting points, and the quote is free.</p>
+      <p style="margin-top:16px"><span class="note">The first question every caller asks. A visible "from" price also screens out people shopping for $20.</span></p>
+      <a class="btn btn-primary" href="#price" style="margin-top:22px">Get my exact price</a>
+    </div>
+    <ul class="pricelist">
+      <li><span>Window flyscreen, new mesh</span><span class="amt"><small>from</small>$—</span></li>
+      <li><span>Sliding screen door, new mesh</span><span class="amt"><small>from</small>$—</span></li>
+      <li><span>Hinged flyscreen door, new mesh</span><span class="amt"><small>from</small>$—</span></li>
+      <li><span>Pet-resistant mesh upgrade</span><span class="amt"><small>add</small>$—</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, one visit</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Send a photo</h3><p>Use the form or text it to 0468 499 725. Rough sizes help, but aren't needed.</p></div>
+      <div class="step"><h3>Get your price</h3><p>Adam texts back a price and a time that suits. No obligation.</p></div>
+      <div class="step"><h3>Fixed at your place</h3><p>Old mesh out, new mesh in, offcuts taken away. Your screen goes straight back on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Reviews</p>
+      <h2>What Melbourne customers say</h2>
+      <div class="revscore"><b>4.8</b><div><span class="stars" aria-hidden="true">★★★★★</span><br>63 reviews on Google</div></div>
+    </div>
+    <div class="reviews">
+      <figure class="review"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>“They provided us with wonderful service and competitive pricing for our flyscreens, the job was done in just a couple of hours.”</blockquote><figcaption>Gabriel Lardner</figcaption></figure>
+      <figure class="review"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>“Thanks Adam for an outstanding job. We couldn't be more impressed with the quality of our new mesh on our doors, great service too.”</blockquote><figcaption>Jasmine Lang</figcaption></figure>
+      <figure class="review"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>“I was thrilled with the work done on my new mesh doors. The team were both very professional and friendly.”</blockquote><figcaption>Will Latour</figcaption></figure>
+    </div>
+    <p style="margin-top:16px"><span class="note">Quotes taken from the current site. Swap in live Google reviews that mention flyscreens, speed or price, with suburb.</span></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap meet">
+    <figure class="eg"><img loading="lazy" src="../../img/ph/tradie-van.jpg" alt="Tradesman beside his van holding a roll of mesh"></figure>
+    <div>
+      <p class="eyebrow">Who turns up</p>
+      <h2>Adam, and a van full of mesh</h2>
+      <p class="lede">You deal with the person who does the work. He carries the mesh, spline and tools to finish your screen on the day.</p>
+      <p style="margin-top:14px"><span class="note">Adam: a real photo of you with the van, plus years in the trade</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section pricesec">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:14px">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you book</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Do I need to measure my screen?</summary><p>No. A photo is enough for a price, and Adam measures on the day.</p></details>
+      <details><summary>Can you fix it on the day?</summary><p>Most flyscreens are remeshed in the one visit, at your place. <span class="note">Adam to confirm</span></p></details>
+      <details><summary>My dog keeps tearing it. Is there a tougher mesh?</summary><p>Yes, pet-resistant mesh is much harder to tear than standard fibreglass. <span class="note">Adam to confirm he offers it</span></p></details>
+      <details><summary>Which suburbs do you cover?</summary><p>Anywhere within about 100&nbsp;km of Melbourne.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="wrap">
+    <h2>Get that screen fixed this week</h2>
+    <p class="lede">Send a photo now and Adam will text you a price.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#price">Get my price</a>
+      <a class="btn btn-ghost" href="tel:0468499725">Call 0468 499 725</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Door Remesh Doctor · ABN 41 629 576 165</span>
+    <span>Mon to Sat, 7am to 5pm <span class="note">Match Google and the ad schedule</span></span>
+    <span>Mobile service within 100&nbsp;km of Melbourne</span>
+  </div>
+  <p class="wrap" style="margin-top:12px"><span class="note">No menu or outside links: on an ad page every exit is a lost lead. Form sends go to a thank-you page, and call taps count as Google Ads conversions.</span></p>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:0468499725">Call Adam</a>
+  <a href="#price">Get my price</a>
+</nav>
+
+<script>
+document.querySelectorAll('img').forEach(function (img) {
+  img.addEventListener('error', function () {
+    var d = document.createElement('div');
+    d.style.cssText = 'aspect-ratio:3/2;background:#e7eefb;display:grid;place-items:center;color:#5a6272;font-size:.85rem;padding:12px;text-align:center';
+    d.textContent = img.alt ? 'Photo: ' + img.alt.toLowerCase() : '';
+    if (img.closest('.logo')) { d.style.cssText = 'font-weight:800;color:#0d1d3f'; d.textContent = 'Door Remesh Doctor'; }
+    img.replaceWith(d);
+  });
+});
+document.getElementById('notesToggle').addEventListener('change', function (e) {
+  document.body.classList.toggle('notes-off', !e.target.checked);
+});
+var photo = document.getElementById('photo'), lastUrl = null;
+photo.addEventListener('change', function () {
+  if (!photo.files[0]) return;
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = URL.createObjectURL(photo.files[0]);
+  document.getElementById('photoThumb').outerHTML = '<img id="photoThumb" src="' + lastUrl + '" alt="Your photo">';
+  document.getElementById('photoText').textContent = 'Photo added. Tap to change.';
+});
+document.getElementById('qform').addEventListener('submit', function (e) {
+  e.preventDefault();
+  this.querySelector('.formmsg').textContent = 'This is a concept page, so nothing was sent. Live, this texts Adam the details and photo, and sends the customer to a thank-you page.';
+});
+</script>
+</body>
+</html>
