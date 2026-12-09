@@ -31,7 +31,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | JP Electrical & Airconditioning | https://mockups.getsynca.com.au/jp-electrical/ |
 | Koa: homepage with rolling cookies, box builder and demo kitchen board (concept pitch) | https://mockups.getsynca.com.au/koa/ |
 | Le Makete | https://mockups.getsynca.com.au/le-makete/ |
-| Maoli: homepage (concept pitch) | https://mockups.getsynca.com.au/maoli/ |
+| Maoli: two homepage concepts (concept pitch) | https://mockups.getsynca.com.au/maoli/ |
 | McCarthy Plumbing Group: three homepage concepts, plus the nine-page site for concept 1 | https://mockups.getsynca.com.au/mccarthy-plumbing/ |
 | McCarthy Plumbing Group: earlier homepage concept | https://mockups.getsynca.com.au/mccarthy-plumbing/earlier-concept/ |
 | Metrocool Refrigeration & Air-Conditioning | https://mockups.getsynca.com.au/metrocool/ |
