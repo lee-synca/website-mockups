@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josh Tatofi · Show poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700;800&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe5cc;--paper2:#e4d8b9;--ink:#1c1915;--red:#c33f27;--green:#2e5a3a;--gold:#dda032;
+ --slab:"Alfa Slab One",Rockwell,serif;--tall:"Barlow Condensed",Impact,sans-serif;--type:"Courier Prime",Courier,monospace;--sans:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden}
+/* paper fibre */
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--paper)}
+.wrap{width:min(1260px,100% - 40px);margin-inline:auto}
+.tall{font-family:var(--tall);font-weight:800;text-transform:uppercase;line-height:.82;letter-spacing:-.005em}
+.slab{font-family:var(--slab);font-weight:400;text-transform:uppercase;line-height:.95}
+.tw{font-family:var(--type);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.rule{border:0;border-top:5px solid var(--ink);position:relative;margin:0}
+.rule::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid var(--ink)}
+.btn{display:inline-block;font-family:var(--tall);font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:12px 26px 10px;background:var(--ink);color:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--red)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:6px 6px 0 var(--gold)}.btn.alt:hover{box-shadow:3px 3px 0 var(--gold)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:20px}
+header nav{display:flex;gap:26px}
+header nav a{border-bottom:2px solid transparent}header nav a:hover{border-color:var(--red)}
+@media(max-width:800px){header nav{display:none}}
+
+/* poster hero */
+.poster{border:5px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;margin:8px 0 70px;padding:26px 30px 30px;position:relative;text-align:center;overflow:hidden}
+.poster .top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.poster h1{font-size:clamp(48px,16.4vw,262px);margin:10px 0 0;white-space:nowrap}
+.poster h1 span{display:inline-block;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.5) rotate(-4deg)}to{opacity:1;transform:none}}
+.band{background:var(--red);color:var(--paper);margin:6px -30px 0;padding:14px 20px 10px;font-size:clamp(20px,6.3vw,104px);white-space:nowrap}
+.mid{display:grid;grid-template-columns:1fr minmax(260px,430px) 1fr;gap:30px;align-items:center;margin-top:34px;text-align:left}
+.mid .l p,.mid .r p{font-family:var(--type);font-size:15px;line-height:1.5}
+.mid h2{font-size:clamp(38px,4.6vw,68px);margin-bottom:12px}
+.mid .r{text-align:right}
+.disc{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--ink);background:var(--gold)}
+.disc img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply;transition:filter .5s,mix-blend-mode .5s}
+.disc:hover img{filter:none;mix-blend-mode:normal}
+.seal{position:absolute;right:calc(50% - min(215px,34vw) - 26px);top:46%;width:128px;height:128px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;text-align:center;font-family:var(--tall);font-weight:800;font-size:19px;line-height:1;text-transform:uppercase;transform:rotate(12deg);border:3px double var(--paper);outline:3px solid var(--green);animation:wob 6s ease-in-out infinite}
+.seal b{display:block;font-size:46px}
+@keyframes wob{50%{transform:rotate(-6deg) scale(1.05)}}
+.cta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.stars{font-size:26px;letter-spacing:.6em;color:var(--red);margin-top:26px}
+@media(max-width:900px){.mid{grid-template-columns:1fr;text-align:center}.mid .r{text-align:center}.disc{width:min(78vw,380px);margin-inline:auto;order:-1}.seal{right:6%;top:44%;width:96px;height:96px;font-size:14px}.seal b{font-size:34px}.poster{padding:18px 16px 24px}.band{margin-inline:-16px}}
+
+.roll{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:10px 0 6px}
+.roll div{display:inline-block;animation:roll 40s linear infinite;font-family:var(--tall);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.04em}
+.roll i{font-style:normal;color:var(--gold);margin:0 20px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+section{padding:90px 0}
+.h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.h h2{font-size:clamp(64px,11vw,170px)}
+.h h2 em{font-style:normal;color:var(--red)}
+
+/* programme */
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;align-items:start}
+.bill{list-style:none;counter-reset:b}
+.bill li{counter-increment:b;border-bottom:2px solid var(--ink)}
+.bill button{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;padding:10px 8px 6px;transition:background .2s,color .2s,padding .2s}
+.bill button::before{content:counter(b,decimal-leading-zero);font-family:var(--type);font-size:14px}
+.bill b{font-family:var(--tall);font-weight:800;font-size:clamp(26px,3vw,40px);text-transform:uppercase;line-height:1}
+.bill time{font-family:var(--type);font-size:14px}
+.bill button:hover{background:var(--gold);padding-left:18px}
+.bill li.on button{background:var(--red);color:var(--paper);padding-left:18px}
+.box{position:sticky;top:24px}
+.frame{position:relative;aspect-ratio:16/9;border:5px solid var(--ink);background:var(--ink);box-shadow:12px 12px 0 var(--green);overflow:hidden}
+.frame img,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.frame button{position:absolute;inset:0;display:grid;place-items:center}
+.frame button i{font-family:var(--slab);font-style:normal;font-size:24px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);padding:10px 26px 8px;box-shadow:6px 6px 0 var(--red);text-transform:uppercase;transition:.15s}
+.frame button:hover i{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--red)}
+.box h3{font-size:clamp(30px,3.4vw,48px);margin-top:30px}
+.box p{font-family:var(--type);margin-top:6px}
+@media(max-width:900px){.prog{grid-template-columns:1fr}.box{position:static;order:-1}}
+
+/* story */
+#story{background:var(--green);color:var(--paper)}
+#story .rule{border-color:var(--paper)}#story .rule::after{border-color:var(--paper)}
+#story .h h2 em{color:var(--gold)}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-top:44px}
+.cols .txt{columns:2;column-gap:36px;font-size:16.5px}
+.cols .txt p{margin-bottom:14px;break-inside:avoid}
+.cols .txt p:first-child::first-letter{font-family:var(--slab);font-size:78px;float:left;line-height:.8;padding:6px 10px 0 0;color:var(--gold)}
+.q{font-family:var(--slab);text-transform:uppercase;font-size:clamp(26px,3vw,42px);line-height:1.08;border:4px solid var(--paper);padding:26px;transform:rotate(1.5deg)}
+.q cite{display:block;font:400 13px var(--type);letter-spacing:.12em;margin-top:14px}
+.led{list-style:none;margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);border-top:5px solid var(--paper)}
+.led li{padding:18px 18px 0 0;border-right:1px solid rgba(239,229,204,.35);margin-right:18px}
+.led li:last-child{border:0}
+.led b{display:block;font-family:var(--tall);font-weight:800;font-size:64px;line-height:.9;color:var(--gold)}
+.led strong{display:block;margin:6px 0 2px}.led span{font-size:14.5px;opacity:.9}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.cols .txt{columns:1}.led{grid-template-columns:1fr 1fr;row-gap:20px}}
+
+/* more songs */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.sg a{position:relative;border:4px solid var(--ink);background:var(--gold);overflow:hidden;aspect-ratio:4/3;display:block}
+.sg a:nth-child(3n+2){background:var(--red)}.sg a:nth-child(3n){background:var(--green)}
+.sg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply;transition:.4s}
+.sg a:hover img{filter:none;mix-blend-mode:normal;transform:scale(1.05)}
+.sg div{position:absolute;left:0;bottom:0;background:var(--paper);border-top:4px solid var(--ink);border-right:4px solid var(--ink);padding:6px 12px 3px}
+.sg b{display:block;font-family:var(--tall);font-weight:800;font-size:24px;text-transform:uppercase;line-height:1}
+.sg span{font-family:var(--type);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}}
+
+/* board */
+#shows{background:var(--paper2)}
+.board{margin-top:36px;columns:3;column-gap:36px}
+.board div{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:8px 0 6px;border-bottom:1px dashed var(--ink);break-inside:avoid;align-items:baseline}
+.board time{font-family:var(--type);font-weight:700;font-size:14px;text-transform:uppercase}
+.board b{font-family:var(--tall);font-weight:800;font-size:25px;text-transform:uppercase;line-height:1}
+.board span{display:block;font-size:13px}
+.board .home b{color:var(--red)}
+@media(max-width:1000px){.board{columns:2}}@media(max-width:640px){.board{columns:1}}
+.coupon{margin-top:60px;border:3px dashed var(--ink);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;background:var(--paper)}
+.coupon::before{content:"✂";position:absolute;top:-17px;left:30px;font-size:24px;background:var(--paper2);padding:0 8px}
+.coupon h3{font-size:clamp(30px,3.6vw,50px)}
+.coupon p{font-family:var(--type);margin-top:8px}
+form{display:grid;gap:12px}form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;font:400 16px var(--type);color:var(--ink);background:transparent;border:0;border-bottom:3px solid var(--ink);padding:12px 4px}
+input::placeholder,textarea::placeholder{color:#6d6553}
+input:focus,select:focus,textarea:focus{outline:0;background:rgba(221,160,50,.25)}
+form .btn{justify-self:start;margin-top:8px}.ok{display:none;font-family:var(--type);font-weight:700;color:var(--red)}form.sent .ok{display:block}
+@media(max-width:860px){.coupon{grid-template-columns:1fr;padding:24px}form .two{grid-template-columns:1fr}}
+#contact{background:var(--red);color:var(--paper)}
+#contact input,#contact select,#contact textarea{color:var(--paper);border-color:var(--paper)}
+#contact input::placeholder,#contact textarea::placeholder{color:#f3cfc4}#contact select option{color:#000}
+#contact .btn{box-shadow:6px 6px 0 var(--gold)}#contact .ok{color:var(--paper)}
+.two-up{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.two-up h2{font-size:clamp(60px,9vw,140px)}.two-up p{font-family:var(--type);margin-top:14px;max-width:30em}
+@media(max-width:860px){.two-up{grid-template-columns:1fr}}
+footer{padding:40px 0 90px}
+footer .f{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}footer a:hover{color:var(--red)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="slab" href="#top" style="font-size:20px">Josh Tatofi</a>
+    <nav class="tw"><a href="#programme">Album</a><a href="#story">About</a><a href="#songs">Songs</a><a href="#shows">Shows</a><a href="#contact">Bookings</a></nav>
+    <a class="tw" id="l0" target="_blank" rel="noopener" style="border-bottom:2px solid var(--red)">Listen ↗</a>
+  </header>
+
+  <main id="top">
+  <div class="poster">
+    <div class="top tw"><span>Rock Wall / EMPIRE</span><span>Honolulu, Hawaiʻi</span><span>2 October 2026</span></div>
+    <h1 class="tall" id="h1">Josh Tatofi</h1>
+    <div class="band slab">Paniolo Country</div>
+    <div class="mid">
+      <div class="l"><h2 class="tall">The new album</h2><p>12 songs. 45 minutes. Recorded in Nashville, Tennessee. Includes “Tennessee Whiskey” and a duet with Abby Anderson.</p></div>
+      <div class="disc"><img id="cover" alt="Paniolo Country album cover: Josh Tatofi in a straw cowboy hat and denim jacket"></div>
+      <div class="r"><h2 class="tall">On the road</h2><p>44 shows in 2026. Hawaiʻi, Aotearoa, Australia, the United States and Canada.</p></div>
+    </div>
+    <div class="seal"><span><b>12</b>songs<br>out now</span></div>
+    <div class="cta"><a class="btn" id="l1" target="_blank" rel="noopener">Listen to the album</a><a class="btn alt" href="#programme">Watch the videos</a></div>
+    <div class="stars" aria-hidden="true">★★★</div>
+  </div>
+  </main>
+</div>
+
+<div class="roll" aria-hidden="true"><div id="roll"></div></div>
+
+<section id="programme"><div class="wrap">
+  <div class="h reveal"><h2 class="tall">The <em>album</em></h2><p class="tw">12 tracks · choose one to play</p></div>
+  <hr class="rule">
+  <div class="prog">
+    <ol class="bill reveal" id="bill"></ol>
+    <div class="box reveal"><div class="frame" id="frame"></div><h3 class="slab" id="bt"></h3><p id="bm"></p></div>
+  </div>
+</div></section>
+
+<section id="story"><div class="wrap">
+  <div class="h reveal"><h2 class="tall">About <em>Josh</em></h2><p class="tw">Singer · songwriter · musician</p></div>
+  <hr class="rule">
+  <div class="cols">
+    <div class="txt reveal">
+      <p>Josh Tatofi was born and raised in Honolulu and is of Tongan and Samoan heritage. His father is the musician Tiva Tatofi. He has performed across the Hawaiian Islands since he was thirteen.</p>
+      <p>His debut album, <em>This Love</em>, came out in 2011. <em>Pua Kiele</em> (2016) and <em>Ua Kui A Lawa</em> (2019) are both in Hawaiian. Together they won seven Nā Hōkū Hanohano Awards, and <em>Pua Kiele</em> was nominated for a Grammy.</p>
+      <p>He also records in Tongan and Samoan. He made “ʻOuana” in a 10-by-12-foot bedroom in Hawaiʻi.</p>
+      <p>In late 2025 he signed with EMPIRE, the label’s first global deal with an artist from Hawaiʻi and the South Pacific. <em>Paniolo Country</em>, recorded in Nashville, is his first country album. Paniolo is the Hawaiian word for cowboy.</p>
+    </div>
+    <blockquote class="q reveal">“Love songs are just my favourite to sing and write about.”<cite>Josh, to PMN, March 2026</cite></blockquote>
+  </div>
+  <ul class="led reveal">
+    <li><b>7</b><strong>Nā Hōkū Hanohano Awards</strong><span>Two in 2017, five in 2020</span></li>
+    <li><b>1</b><strong>Grammy nomination</strong><span>Best Regional Roots Music Album, <em>Pua Kiele</em></span></li>
+    <li><b>200M+</b><strong>Streams</strong><span>Across his catalogue</span></li>
+    <li><b>4</b><strong>Languages</strong><span>English, Hawaiian, Tongan, Samoan</span></li>
+  </ul>
+</div></section>
+
+<section id="songs"><div class="wrap">
+  <div class="h reveal"><h2 class="tall">More <em>songs</em></h2><p class="tw">2016 to 2025 · opens on YouTube</p></div>
+  <hr class="rule">
+  <div class="sg reveal" id="sg"></div>
+</div></section>
+
+<section id="shows"><div class="wrap">
+  <div class="h reveal"><h2 class="tall">Shows <em>2026</em></h2><p class="tw">Looking for Love Tour · Honolulu dates in red</p></div>
+  <hr class="rule">
+  <div class="board reveal" id="board"></div>
+  <div class="coupon reveal">
+    <div><h3 class="slab">No new dates announced yet</h3><p>Leave your email and city. You get an email when shows near you go on sale.</p></div>
+    <form id="f1"><div class="two"><input type="email" placeholder="Email" aria-label="Email" required><input type="text" placeholder="City" aria-label="City" required></div>
+      <button class="btn" type="submit">Sign up</button><p class="ok" role="status">Thanks. You’re signed up.</p></form>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap two-up">
+  <div class="reveal"><h2 class="tall">Bookings &amp; press</h2><p>For shows, festivals, private events, interviews and partnerships. Management will reply.</p></div>
+  <form id="f2" class="reveal"><div class="two"><input type="text" placeholder="Name" aria-label="Name" required><input type="email" placeholder="Email" aria-label="Email" required></div>
+    <div class="two"><select aria-label="Enquiry type"><option>Live booking</option><option>Festival</option><option>Private event</option><option>Press</option><option>Partnership</option></select><input type="text" placeholder="Date and city" aria-label="Date and city"></div>
+    <textarea rows="3" placeholder="Message" aria-label="Message"></textarea>
+    <button class="btn" type="submit">Send enquiry</button><p class="ok" role="status">Thanks. Your enquiry has been sent.</p></form>
+</div></section>
+
+<footer><div class="wrap">
+  <hr class="rule">
+  <div class="f tw"><nav id="soc" aria-label="Social"></nav><span>℗ 2026 Rock Wall / EMPIRE · Concept design, not the official site</span></div>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), D=window.JT;
+$("#l0").href=$("#l1").href=D.listen; $("#cover").src=D.cover;
+$("#h1").innerHTML=[..."Josh Tatofi"].map((c,i)=>c===" "?" ":`<span style="animation-delay:${i*.05}s">${c}</span>`).join("");
+$("#roll").innerHTML=D.album.map(t=>`${t[0].replace(/ \(feat.*\)/,"")}<i>★</i>`).join("").repeat(4);
+const bill=$("#bill"),frame=$("#frame");
+bill.innerHTML=D.album.map((t,i)=>`<li data-i="${i}"><button><b>${t[0].replace(" (feat. Abby Anderson)","")}</b><time>${t[2]}</time></button></li>`).join("");
+function show(i,play){const t=D.album[i];
+  bill.querySelectorAll("li").forEach(l=>l.classList.toggle("on",+l.dataset.i===i));
+  $("#bt").textContent=t[0]; $("#bm").textContent=`Track ${i+1} of 12 · ${t[2]}`;
+  frame.innerHTML=play?`<iframe src="https://www.youtube-nocookie.com/embed/${t[1]}?autoplay=1&rel=0" title="${t[0]}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+   :`<img src="${D.thumb(t[1])}" alt=""><button aria-label="Play ${t[0]}"><i>Play</i></button>`}
+bill.addEventListener("click",e=>{const l=e.target.closest("li");if(l)show(+l.dataset.i,true)});
+frame.addEventListener("click",e=>{if(e.target.closest("button"))show(+bill.querySelector(".on").dataset.i,true)});
+show(3,false);
+$("#sg").innerHTML=D.songs.map(s=>`<a href="https://www.youtube.com/watch?v=${s[1]}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${s[1]}/mqdefault.jpg" alt="" loading="lazy"><div><b>${s[0]}</b><span>${s[2]}${s[3]?" · "+s[3]:""}</span></div></a>`).join("");
+$("#board").innerHTML=D.shows.map(s=>`<div class="${s[1]==="Honolulu"?"home":""}"><time>${s[0]}</time><p><b>${s[1]}</b><span>${s[2]}</span></p></div>`).join("");
+$("#soc").innerHTML=D.social.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join("");
+["#f1","#f2"].forEach(i=>$(i).addEventListener("submit",e=>{e.preventDefault();e.target.classList.add("sent")}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+<script src="switch.js"></script>
+</body>
+</html>
