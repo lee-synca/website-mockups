@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maoli | Country reggae from upcountry Maui</title>
+<meta name="description" content="Maoli. Singer and songwriter from upcountry Maui, Hawaiʻi. Country reggae: island reggae and country songs, sung by the grandson of a Hawaiian cowboy.">
+<meta property="og:title" content="Maoli | Country reggae from upcountry Maui">
+<meta property="og:image" content="assets/golden-field.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/maoli-cutout.webp">
+<style>
+:root{
+  --ink:#15110D;
+  --ink-2:#211A14;
+  --paper:#F3EADB;
+  --paper-2:#E8DCC6;
+  --sun:#F4B63F;
+  --ember:#E2582B;
+  --ember-deep:#B83F17;
+  --maile:#2F4A2A;
+  --maile-lit:#8DB36B;
+  --disp:"Fraunces",Georgia,serif;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:"Barlow",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--paper);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.disp{font-family:var(--disp);font-weight:800;line-height:.95;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.label{font-family:var(--cond);font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;font-family:var(--cond);font-weight:600;font-size:17px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:2px solid currentColor;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer;background:none;color:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:var(--paper);border-color:var(--paper)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.ink:hover{background:var(--ember-deep);border-color:var(--ember-deep)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .35s,padding .35s}
+.nav.stuck{background:rgba(21,17,13,.9);backdrop-filter:blur(12px);padding-block:10px}
+.nav .mark{height:30px;opacity:0;transform:translateY(-6px);transition:.35s}
+.nav.stuck .mark{opacity:1;transform:none}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;padding:0;align-items:center}
+.nav a{text-decoration:none;font-family:var(--cond);font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.nav li a:not(.btn){position:relative;padding:6px 0}
+.nav li a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav li a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{padding:7px 18px;font-size:15px}
+@media(max-width:820px){.nav li.hide-s{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;display:grid;grid-template-rows:1fr auto;overflow:hidden;background:radial-gradient(90% 70% at 50% 78%,#4A2110 0%,#2A150C 38%,var(--ink) 72%)}
+.sun-disc{position:absolute;left:50%;top:60%;width:min(64vh,92vw);aspect-ratio:1;margin:calc(min(64vh,92vw)/-2) 0 0 calc(min(64vh,92vw)/-2);border-radius:50%;background:linear-gradient(180deg,#F8CE63 0%,var(--sun) 38%,var(--ember) 100%);box-shadow:0 0 140px 30px rgba(244,182,63,.28);animation:m-rise 2s var(--ease) both;will-change:translate}
+.hero-logo{position:absolute;z-index:2;left:50%;top:clamp(72px,10vh,120px);width:min(92vw,112vh);margin-left:calc(min(92vw,112vh)/-2);animation:m-fade 1.2s .5s both;will-change:translate}
+.hero-logo img{width:100%}
+.hero-logo .on-sun{position:absolute;inset:0;clip-path:circle(0 at 50% 50%)}
+.hero-man{position:absolute;z-index:3;left:50%;bottom:0;height:min(70vh,110vw);aspect-ratio:1500/1432;translate:-50% 0;animation:m-up 1.6s .15s var(--ease) both;will-change:translate;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+.hero-man img{width:100%;height:100%}
+.hero::after{content:"";position:absolute;z-index:4;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,rgba(21,17,13,0),rgba(21,17,13,.82) 62%,var(--ink));pointer-events:none}
+.hero-foot{position:relative;z-index:5;align-self:end;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding:0 var(--pad) clamp(22px,3.4vw,40px);animation:m-fade .9s 1.3s both}
+.hero-foot .where{color:var(--sun);margin-bottom:10px}
+.hero-foot h1{font-size:clamp(44px,6.6vw,104px)}
+.hero-foot h1 em{font-style:italic;font-weight:500;color:var(--sun)}
+@keyframes m-rise{from{transform:translateY(46vh)}}
+@keyframes m-up{from{opacity:0;transform:translateY(8vh)}}
+@keyframes m-fade{from{opacity:0}}
+.ticker{position:relative;z-index:5;background:var(--sun);color:var(--ink);overflow:hidden;white-space:nowrap}
+.ticker-run{display:inline-flex;animation:m-slide 70s linear infinite;padding-block:10px}
+.ticker:hover .ticker-run{animation-play-state:paused}
+.ticker span{font-family:var(--cond);font-weight:700;font-size:19px;letter-spacing:.12em;text-transform:uppercase;padding-inline:16px}
+.ticker i{font-style:normal;color:var(--ember-deep)}
+@keyframes m-slide{to{transform:translateX(-50%)}}
+@media(max-width:780px){
+  .hero-foot{grid-template-columns:1fr}
+  .hero-logo{top:84px}
+  .hero-man{bottom:21svh;height:min(52svh,118vw)}
+  .sun-disc{top:52%}
+  .hero::after{height:38%}
+  .hero-foot .btn{padding:10px 16px;font-size:15px}
+  .hero-foot .row{gap:8px}
+}
+
+/* shared */
+.sec{padding:clamp(72px,10vw,150px) var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,60px)}
+.sec-head h2{font-size:clamp(56px,9vw,150px)}
+.sec-head p{max-width:440px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* quote band */
+.said{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;overflow:hidden;background:#000}
+.said img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%}
+.said::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.5) 46%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 40%)}
+.said blockquote{position:relative;z-index:2;padding:clamp(60px,9vw,130px) var(--pad);max-width:min(900px,100%)}
+.said q{display:block;quotes:"“" "”";font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(38px,5.6vw,88px);line-height:1.02;letter-spacing:-.015em;font-variation-settings:"opsz" 144}
+.said q b{font-weight:500;color:var(--sun)}
+.said cite{display:block;margin-top:22px;font-style:normal;color:var(--sun)}
+@media(max-width:780px){.said img{object-position:56% 20%}.said::after{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.1))}}
+
+/* roots */
+.roots{background:var(--paper);color:var(--ink)}
+.name{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,90px);align-items:end;padding-bottom:clamp(36px,5vw,70px);border-bottom:3px solid var(--ink)}
+.name h2{font-size:clamp(84px,15vw,250px);font-style:italic;font-weight:600;line-height:.8;color:var(--ember-deep)}
+.name dl{font-size:clamp(20px,2vw,28px);line-height:1.35}
+.name dt{margin-bottom:10px}
+.name dd{margin:0;max-width:22em}
+.name dd + dd{margin-top:14px;font-size:18px;max-width:30em}
+.four{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.four li{padding:clamp(24px,3.4vw,50px) clamp(0px,3vw,50px) clamp(24px,3.4vw,50px) 0;border-bottom:1px solid rgba(21,17,13,.3);display:grid;grid-template-columns:auto 1fr;column-gap:clamp(14px,2vw,28px);align-items:start}
+.four li:nth-child(even){padding-left:clamp(0px,3vw,50px);padding-right:0;border-left:1px solid rgba(21,17,13,.3)}
+.four .n{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.14em;padding-top:.9em;color:var(--ember-deep)}
+.four h3{font-size:clamp(34px,4.6vw,72px);transition:color .3s}
+.four li:hover h3{color:var(--ember-deep)}
+.four p{grid-column:2;margin-top:12px;max-width:27em}
+@media(max-width:860px){.name{grid-template-columns:1fr}.four{grid-template-columns:1fr}.four li:nth-child(even){padding-left:0;border-left:0}}
+
+/* watch */
+.watch{background:var(--ink)}
+.watch .sec-head h2{color:var(--sun)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(20px,3vw,34px)}
+.tab{font-family:var(--cond);font-weight:600;font-size:clamp(17px,1.7vw,22px);letter-spacing:.1em;text-transform:uppercase;padding:11px 22px;border-radius:999px;border:2px solid rgba(243,234,219,.4);background:none;color:var(--paper);cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--paper)}
+.tab[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden;border-radius:6px;color:#fff}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .4s}
+.vid:hover img{transform:scale(1.04)}
+.vid .go{position:absolute;z-index:2;left:24px;bottom:24px;width:84px;height:84px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;transition:transform .3s}
+.vid:hover .go{transform:scale(1.1)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.now{margin-top:16px}
+.now h3{font-size:clamp(30px,3.6vw,54px);margin-top:4px}
+.now .label{color:var(--sun)}
+.way-note{margin-bottom:14px;max-width:26em}
+.picks{list-style:none;padding:0;border-top:2px solid var(--paper)}
+.picks button{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;width:100%;padding:12px 0;border:0;border-bottom:1px solid rgba(243,234,219,.25);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:padding .3s var(--ease),color .25s}
+.picks button:hover{padding-left:10px;color:var(--sun)}
+.picks img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.picks b{display:block;font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.1}
+.picks small{font-size:14px;opacity:.75}
+.picks button[aria-current=true]{color:var(--sun)}
+.latest{margin-top:clamp(50px,7vw,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(18px,3vw,44px);align-items:center}
+.latest h3{font-size:clamp(34px,4.4vw,66px)}
+.latest p{margin:14px 0 22px;max-width:24em}
+.latest .frame{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--ink-2)}
+.latest iframe{width:100%;height:100%;border:0}
+@media(max-width:900px){.stage,.latest{grid-template-columns:1fr}.vid .go{width:60px;height:60px;left:14px;bottom:14px}}
+
+/* listen */
+.listen{background:var(--ember);color:var(--ink);padding-inline:0;overflow:hidden}
+.listen>*{margin-inline:var(--pad)}
+.album{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,80px);align-items:center}
+.album .cover{border-radius:4px;box-shadow:0 40px 70px -30px rgba(21,17,13,.8);rotate:-3deg;transition:rotate .6s var(--ease)}
+.album .cover:hover{rotate:0deg}
+.album h2{font-size:clamp(90px,15vw,240px);line-height:.82;margin:6px 0 20px}
+.album .lede{font-size:clamp(19px,1.8vw,24px);max-width:27em}
+.album .row{margin-top:24px}
+.spot{margin-top:clamp(44px,6vw,90px)}
+.spot iframe{width:100%;height:352px;border:0;border-radius:12px}
+.shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:clamp(50px,7vw,100px);margin-bottom:22px}
+.shelf-head h3{font-size:clamp(36px,5vw,76px)}
+.shelf-head p{max-width:400px}
+.rail{margin-inline:0;display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;padding:6px var(--pad) 24px;scroll-snap-type:x proximity;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;list-style:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail li{flex:0 0 clamp(170px,19vw,260px);scroll-snap-align:start}
+.rail a{display:block;text-decoration:none}
+.rail img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;box-shadow:0 20px 34px -20px rgba(21,17,13,.9);transition:transform .4s var(--ease);pointer-events:none}
+.rail a:hover img{transform:translateY(-8px)}
+.rail .y{font-family:var(--cond);font-weight:700;font-size:30px;line-height:1;margin-top:14px;display:block}
+.rail b{font-family:var(--disp);font-weight:700;font-size:20px;line-height:1.15;display:block;margin-top:2px}
+.rail small{font-size:14px}
+@media(max-width:860px){.album{grid-template-columns:1fr}.album .cover{width:70%}}
+
+/* live */
+.live{background:var(--ink);padding:0 0 clamp(72px,10vw,150px);overflow:hidden}
+.live-top{position:relative;min-height:min(86vh,760px);display:grid;align-items:end}
+.live-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.live-top::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 0%,rgba(21,17,13,.3) 46%,rgba(21,17,13,.2))}
+.live-top .sec-head{position:relative;z-index:2;padding:0 var(--pad);margin-bottom:clamp(26px,4vw,50px)}
+.live-top h2{color:var(--paper)}
+.strip{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;padding:0 var(--pad) 22px;scroll-snap-type:x proximity;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--sun) transparent}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip figure{flex:0 0 auto;height:clamp(320px,58vh,640px);border-radius:4px;overflow:hidden;scroll-snap-align:center;background:var(--ink-2)}
+.strip img{height:100%;width:auto;max-width:none;pointer-events:none;transition:transform 1.2s var(--ease)}
+.strip figure:hover img{transform:scale(1.05)}
+.dates{margin:clamp(44px,6vw,90px) var(--pad) 0;background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:start}
+.dates h3{font-size:clamp(40px,5vw,78px)}
+.dates .note{margin:14px 0 22px;max-width:24em}
+.dates .seat{min-height:160px;font-family:var(--sans)}
+@media(max-width:900px){.dates{grid-template-columns:1fr}}
+
+/* story */
+.story{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px)}
+.story-side{position:sticky;top:86px;align-self:start}
+.story-side h2{font-size:clamp(44px,5.6vw,92px)}
+.story-side figure{margin-top:26px;border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
+.story-side img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.story-side figcaption{font-size:14px;padding-top:10px;opacity:.75}
+.story .lede{font-size:clamp(20px,1.9vw,26px);line-height:1.4;max-width:30em}
+.years{list-style:none;padding:0;margin-top:clamp(28px,4vw,50px)}
+.years li{display:grid;grid-template-columns:clamp(84px,9vw,130px) 1fr;gap:20px;padding:20px 0;border-top:2px solid var(--ink)}
+.years .y{font-family:var(--cond);font-weight:700;font-size:clamp(28px,3vw,42px);line-height:1;color:var(--ember-deep)}
+.years h3{font-family:var(--disp);font-size:24px;font-weight:700;line-height:1.15;margin-bottom:4px}
+.with{margin-top:clamp(28px,4vw,50px);padding-top:22px;border-top:2px solid var(--ink)}
+.with ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.with li{font-family:var(--cond);font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);border-radius:999px;padding:3px 14px}
+@media(max-width:860px){.story{grid-template-columns:1fr}.story-side{position:static}}
+
+/* foundation */
+.fund{background:var(--maile);color:var(--paper);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,90px);align-items:end}
+.fund .label{color:var(--maile-lit)}
+.fund h2{font-size:clamp(46px,7vw,116px);margin-top:10px}
+.fund h2 em{font-style:italic;font-weight:500;color:var(--maile-lit)}
+.fund p{font-size:clamp(19px,1.7vw,23px);max-width:27em;margin-bottom:22px}
+@media(max-width:860px){.fund{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--ink)}
+.contact .sec-head h2{color:var(--sun);font-size:clamp(50px,7.6vw,124px)}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.cards li{background:var(--ink-2);border-radius:6px;padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--sun)}
+.cards .label{color:var(--sun)}
+.cards h3{font-family:var(--disp);font-size:clamp(26px,2.4vw,34px);font-weight:700;line-height:1.1;margin-top:8px}
+.cards p{opacity:.8}
+.cards a{margin-top:auto;padding-top:16px;font-weight:600;text-decoration-color:var(--sun);text-underline-offset:4px;word-break:break-word}
+.cards a:hover{color:var(--sun)}
+.shop{margin-top:clamp(12px,1.6vw,22px);background:var(--sun);color:var(--ink);border-radius:6px;padding:clamp(22px,2.6vw,36px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.shop h3{font-size:clamp(30px,3.4vw,50px)}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);border-top:1px solid rgba(243,234,219,.15);padding:clamp(50px,7vw,96px) var(--pad) 34px;display:grid;gap:32px;justify-items:center;text-align:center}
+footer .f-logo{width:min(420px,76vw)}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none;padding:0}
+footer ul a{text-decoration:none;font-family:var(--cond);font-weight:600;font-size:17px;letter-spacing:.16em;text-transform:uppercase}
+footer ul a:hover{color:var(--sun)}
+footer small{opacity:.55;font-size:13px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="#top" aria-label="Maoli, back to top"><img class="mark" src="assets/logo-cream.png" alt="Maoli"></a>
+  <ul>
+    <li class="hide-s"><a href="#watch">Videos</a></li>
+    <li class="hide-s"><a href="#listen">Music</a></li>
+    <li><a href="#live">Shows</a></li>
+    <li class="hide-s"><a href="#story">Story</a></li>
+    <li class="hide-s"><a href="#foundation">Foundation</a></li>
+    <li><a class="btn sun" href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="sun-disc" id="sunDisc" aria-hidden="true"></div>
+  <div class="hero-logo" id="heroLogo" aria-hidden="true"><img src="assets/logo-cream.png" alt=""><img class="on-sun" id="onSun" src="assets/logo-ink.png" alt=""></div>
+  <div class="hero-man" id="heroMan"><img src="assets/maoli-cutout.webp" alt="Maoli in a white cowboy hat, aviator sunglasses and a paisley shirt, photographed in black and white"></div>
+  <div class="hero-foot">
+    <div>
+      <p class="label where">Upcountry Maui, Hawaiʻi</p>
+      <h1 class="disp"><span style="position:absolute;left:-9999px">Maoli. </span>Country <em>reggae.</em></h1>
+    </div>
+    <div class="row">
+      <a class="btn sun" href="#watch">Watch</a>
+      <a class="btn" href="#listen">Listen</a>
+      <a class="btn" href="#dates">Tour dates</a>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
+</header>
+
+<main>
+
+<section class="said" aria-label="In his words">
+  <img loading="lazy" src="assets/portrait-bw.jpg" alt="Maoli seated in a straw cowboy hat and a plaid western shirt, looking to one side, in black and white">
+  <blockquote class="rv">
+    <q>That island-boy country mix. <b>It's not a vacation, it's a real lifestyle.</b></q>
+    <cite class="label">Maoli</cite>
+  </blockquote>
+</section>
+
+<section class="sec roots" id="roots">
+  <div class="name rv">
+    <h2 class="disp">maoli</h2>
+    <dl>
+      <dt class="label">Hawaiian word</dt>
+      <dd>Native. Real. Genuine.</dd>
+      <dd>It is the stage name of Glenn Awong, a singer and songwriter from Haʻikū, in the hills of Maui that locals call upcountry. He has made eleven albums since 2008.</dd>
+    </dl>
+  </div>
+  <ol class="four">
+    <li class="rv"><span class="n">01</span><h3 class="disp">Paniolo</h3><p>The Hawaiian word for cowboy. Upcountry Maui is ranch land. His grandfather and several of his uncles were cowboys there.</p></li>
+    <li class="rv"><span class="n">02</span><h3 class="disp">Steel guitar</h3><p>Invented on Oʻahu in the 1880s by a schoolboy named Joseph Kekuku. Country music took it up later.</p></li>
+    <li class="rv"><span class="n">03</span><h3 class="disp">Grandma's radio</h3><p>His grandmother played music all day: George Strait, Dolly Parton, Willie Nelson, Stevie Wonder and Aaron Neville.</p></li>
+    <li class="rv"><span class="n">04</span><h3 class="disp">Reggae</h3><p>Always on at family gatherings. Bruddah Waltah, who recorded the album <i>Hawaiian Reggae</i>, was his father's best friend.</p></li>
+  </ol>
+</section>
+
+<section class="sec watch" id="watch">
+  <div class="sec-head rv">
+    <h2 class="disp">Watch</h2>
+    <p>He makes three kinds of record. Pick one, then pick a song. It plays on this page.</p>
+  </div>
+  <div class="rv">
+    <div class="tabs" role="tablist" aria-label="Kinds of song" id="tabs"></div>
+    <div class="stage">
+      <div>
+        <button class="vid" id="player" aria-label="Play video">
+          <img id="playerImg" src="" alt="">
+          <span class="go" aria-hidden="true"><svg width="22" height="26" viewBox="0 0 12 14"><path fill="currentColor" d="M1 0l11 7-11 7z"/></svg></span>
+        </button>
+        <div class="now"><p class="label" id="nowSub"></p><h3 class="disp" id="nowTitle"></h3></div>
+      </div>
+      <div>
+        <p class="way-note" id="wayNote"></p>
+        <ul class="picks" id="picks"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="latest rv">
+    <div>
+      <p class="label" style="color:var(--sun)">New on YouTube</p>
+      <h3 class="disp">His latest uploads</h3>
+      <p>This player shows whatever he posted most recently. Use the list icon in its corner to see more.</p>
+      <a class="btn" href="https://www.youtube.com/@MaoliMusic" target="_blank" rel="noopener">The full channel ↗</a>
+    </div>
+    <div class="frame">
+      <!-- YouTube uploads playlist: updates itself. Nothing to maintain. -->
+      <iframe title="Maoli's latest YouTube uploads" loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUiYFsAyCAcTT-f0eqRQqdCg&rel=0" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="sec listen" id="listen">
+  <div class="album">
+    <img class="cover rv" loading="lazy" src="assets/cover-mmo3.jpg" alt="MMO3 album cover: Maoli in profile in a straw cowboy hat, in black and white">
+    <div class="rv">
+      <p class="label">The album</p>
+      <h2 class="disp">MMO3</h2>
+      <p class="lede">Twelve songs. The third record in his Maoli Music Overload series, produced by J-Vibe, the producer he started out with. Kabaka Pyramid sings on “Clarity” and Maddie Font on “Runnin' Me Off”.</p>
+      <div class="row">
+        <a class="btn ink" href="https://open.spotify.com/artist/6EKzehEG2fwJtRMH4KbjsA" target="_blank" rel="noopener">Play on Spotify</a>
+        <a class="btn" href="https://music.apple.com/us/album/mmo3/6780620981" target="_blank" rel="noopener">Play on Apple Music</a>
+      </div>
+    </div>
+  </div>
+  <div class="spot rv">
+    <p class="label" style="margin-bottom:14px">Most played on Spotify</p>
+    <!-- Spotify's artist embed updates itself. Nothing to maintain. -->
+    <iframe title="Maoli on Spotify" loading="lazy" src="https://open.spotify.com/embed/artist/6EKzehEG2fwJtRMH4KbjsA?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </div>
+  <div class="shelf-head rv">
+    <h3 class="disp">Eleven albums</h3>
+    <p>In order, first to latest. The cowboy hat first appears on the 2023 covers. Drag sideways.</p>
+  </div>
+  <ol class="rail rv" id="rail" tabindex="0" aria-label="Albums, scroll sideways"></ol>
+</section>
+
+<section class="live" id="live">
+  <div class="live-top">
+    <img loading="lazy" src="assets/arena.jpg" alt="A full arena seen from the upper seats, with Maoli's band on a lit stage at the far end">
+    <div class="sec-head rv">
+      <h2 class="disp">Live</h2>
+      <p>He tours with a full band. A green lei hangs from his microphone stand. Drag the photos sideways.</p>
+    </div>
+  </div>
+  <div class="strip rv" id="strip" tabindex="0" aria-label="Live photos, scroll sideways"></div>
+  <div class="dates rv" id="dates">
+    <div>
+      <p class="label">Shows</p>
+      <h3 class="disp">Tour dates</h3>
+      <p class="note">This list comes from Seated, the tour listing his team already keeps up to date. When they add a show there, it appears here.</p>
+      <div class="row">
+        <a class="btn ink" href="https://www.bandsintown.com/a/508131-maoli" target="_blank" rel="noopener">Bandsintown ↗</a>
+        <a class="btn" href="https://instagram.com/maolimusic" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="seat">
+      <!-- Seated widget: self-updating tour dates. Nothing to maintain. -->
+      <div id="seated-55fdf2c0" data-artist-id="5296bdbb-9f0e-4fad-a176-fbb616b61a7b" data-css-version="3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec story" id="story">
+  <div class="story-side rv">
+    <p class="label">The story</p>
+    <h2 class="disp">From upcountry Maui to the Opry</h2>
+    <figure>
+      <img loading="lazy" src="assets/golden-field.jpg" alt="Maoli standing in a field at sunset in a cowboy hat and tan jacket, playing an acoustic guitar">
+      <figcaption>The photograph used on the cover of <i>Last Sip of Summer</i>.</figcaption>
+    </figure>
+  </div>
+  <div class="rv">
+    <p class="lede">He grew up in Haʻikū among cattle ranches and pineapple fields. He learned ukulele at school, formed a band in high school, then left music to work construction. An uncle talked him back into it.</p>
+    <ol class="years" id="years"></ol>
+    <div class="with">
+      <p class="label">Recorded with</p>
+      <ul id="with"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec fund" id="foundation">
+  <div class="rv">
+    <p class="label">Non-profit</p>
+    <h2 class="disp">Maoli Music <em>Foundation</em></h2>
+  </div>
+  <div class="rv">
+    <p>His foundation runs music education programmes, workshops and performance opportunities for children.</p>
+    <a class="btn" href="https://www.maolimusicfoundation.org/" target="_blank" rel="noopener">Visit the foundation ↗</a>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="sec-head rv">
+    <h2 class="disp">Contact</h2>
+    <p>Three teams look after him. Pick the one that matches your question.</p>
+  </div>
+  <ul class="cards rv">
+    <li><p class="label">Booking</p><h3>Chris Hrovat</h3><p>William Morris Endeavor</p><a href="mailto:CHrovat@wmeagency.com">CHrovat@wmeagency.com</a></li>
+    <li><p class="label">Management</p><h3>Emilie Glover</h3><p>Red Light Management</p><a href="mailto:emilie.glover@redlightmanagement.com">emilie.glover@redlightmanagement.com</a></li>
+    <li><p class="label">Publicity</p><h3>Carla Sacks and Kate Rakvic</h3><p>Sacks &amp; Co.</p><a href="mailto:carla@sacksco.com,kate.rakvic@sacksco.com">carla@sacksco.com<br>kate.rakvic@sacksco.com</a></li>
+  </ul>
+  <div class="shop rv">
+    <h3 class="disp">Merchandise</h3>
+    <div class="row">
+      <a class="btn ink" href="https://maoli-tmc.myshopify.com/" target="_blank" rel="noopener">US store ↗</a>
+      <a class="btn" href="https://maoli.bandtshirts.com.au/" target="_blank" rel="noopener">Australia store ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img class="f-logo" src="assets/logo-cream.png" alt="Maoli">
+  <ul>
+    <li><a href="https://instagram.com/maolimusic" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@maolimusic" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@MaoliMusic" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.facebook.com/maolimusic" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://open.spotify.com/artist/6EKzehEG2fwJtRMH4KbjsA" target="_blank" rel="noopener">Spotify</a></li>
+    <li><a href="https://music.apple.com/us/artist/maoli/305290663" target="_blank" rel="noopener">Apple Music</a></li>
+  </ul>
+  <small>© <span id="yr"></span> Maoli Music. Concept prototype.</small>
+</footer>
+
+<script>
+/* ============ EDITABLE LISTS: the only content that ever needs touching ============ */
+const songs=["Mercy","Every Night Every Morning","Shoot Down","Last Sip of Summer","I Got a Beer for That","God on a Gravel Road","Heart of a Cowboy","No One","Rock Easy","Country Reggae","Broke Heart Break","Clarity"];
+
+/* WATCH. Three kinds of song. Each row: [YouTube id, title, small line under it]. First row of each kind shows first. */
+const ways=[
+  {name:"Reggae",note:"Where he started. Island reggae, often with Fiji.",v:[
+    ["zIbz7K1vpFI","Shoot Down","With Fiji and Jamey Ferguson"],
+    ["fvPVtMul92Y","We Open","With Fiji"],
+    ["bcBvpEvYiog","Sweet Remedy","Official video"],
+    ["MgycMGRfOok","Rock Me Sober","Official video"]]},
+  {name:"Country songs, island style",note:"Country hits by other singers, replayed over a reggae rhythm.",v:[
+    ["ljAKoum7eOQ","Mercy","First recorded by Brett Young"],
+    ["20k90wvdLco","Every Night Every Morning","First recorded by Maddie & Tae"],
+    ["jexZv3MVdNE","If I Said You Had a Beautiful Body","First recorded by the Bellamy Brothers"],
+    ["8r0Y8QjMZWY","What My World Spins Around","First recorded by Jordan Davis"]]},
+  {name:"Country",note:"His own country songs, from Last Sip of Summer and MMO3.",v:[
+    ["yZAQwnMQtR4","Last Sip of Summer","Official video"],
+    ["ZPId1j90fnU","I Got a Beer for That","Official video"],
+    ["Q0hQoIY7gMk","In a Bar","Official video"],
+    ["ciJwZ39zMWg","Better Off on a Beach","Official video"]]}
+];
+
+/* ALBUMS, first to latest: [cover file, year, title, small line, Apple Music link] */
+const AM="https://music.apple.com/us/album/";
+const albums=[
+  ["cover-groovin.jpg","2008","Groovin'","10 songs",AM+"groovin/1760202217"],
+  ["cover-rock-easy.jpg","2010","Rock Easy","12 songs",AM+"rock-easy/1760201283"],
+  ["cover-arise.jpg","2012","Arise","11 songs",AM+"arise/589958278"],
+  ["cover-one-eighty.jpg","2015","One Eighty","7 songs",AM+"one-eighty/1760202660"],
+  ["cover-with-love.jpg","2018","With Love","10 songs",AM+"with-love/1760203586"],
+  ["cover-sense-of-purpose.jpg","2019","Sense of Purpose","10 songs",AM+"sense-of-purpose/1760206835"],
+  ["cover-the-breakthrough.jpg","2020","The Breakthrough","10 songs",AM+"the-breakthrough/1760203327"],
+  ["cover-mmo.jpg","2023","Maoli Music Overload","19 songs",AM+"maoli-music-overload/1761629603"],
+  ["cover-mmo2.jpg","2023","MMO2","9 songs",AM+"mmo2/1760237017"],
+  ["cover-last-sip.jpg","2025","Last Sip of Summer","12 songs",AM+"last-sip-of-summer/1805633325"],
+  ["cover-mmo3.jpg","2026","MMO3","12 songs",AM+"mmo3/6780620981"]
+];
+
+const photos=[
+  ["live-lei.jpg","Maoli leaning into the microphone under purple light, a green lei hanging from the stand"],
+  ["live-arms-bw.jpg","Maoli with his arms spread wide at the microphone, guitar on his shoulder, in black and white"],
+  ["stage-flares.jpg","Maoli alone at the front of a dark stage with stage lights flaring behind him"],
+  ["live-green.jpg","Maoli pointing up to the crowd under green light, holding an electric guitar"],
+  ["live-guitars-bw.jpg","Maoli and his guitarist playing side by side, in black and white"],
+  ["live-wide.jpg","The whole stage from the back of the hall, lit orange and purple"],
+  ["live-pink.jpg","Maoli walking the front of the stage with the microphone under pink light"],
+  ["live-blue.jpg","Maoli playing a red electric guitar under blue light, the lei on the microphone stand beside him"],
+  ["live-drums.jpg","The crowd seen from behind the drummer, phone lights filling the amphitheatre"],
+  ["live-purple-guitar.jpg","Maoli with one boot up on a riser, playing guitar in front of the drum kit"]
+];
+
+const years=[
+  ["School","Kalama Intermediate, Makawao","His music teacher made every student sing in front of the class to move up a level. He did, and the class cheered."],
+  ["2008","Groovin'","His first album. Hawaiʻi radio played “No One”."],
+  ["2010","Rock Easy","It reached the top five of Billboard's reggae albums chart."],
+  ["2018","Mercy","He recorded Brett Young's song over a reggae rhythm. Friends on the mainland told him his music already sounded like country."],
+  ["2020","Sense of Purpose","It won Reggae Album of the Year at the Nā Hōkū Hanohano Awards, Hawaiʻi's music awards."],
+  ["2023","Maoli Music Overload","Nineteen songs in April. MMO2 added nine more in November."],
+  ["2024","Broke Heart Break","A single with Brett Young, who wrote it with Jesse Frasure."],
+  ["2025","Last Sip of Summer","His first album made in Nashville, produced by Dann Huff and David Huff with the band playing together in one room. He also sang at the Grand Ole Opry for the first time."],
+  ["2026","MMO3","Twelve songs, back with J-Vibe."]
+];
+const recordedWith=["Fiji","Brett Young","J Boog","Kabaka Pyramid","Maddie Font","Jamey Ferguson"];
+/* ================================================================================== */
+
+const $=id=>document.getElementById(id);
+const run=songs.map(s=>`<span>${s}</span><i>✦</i>`).join("");
+$("ticker").innerHTML=run+run+run+run;
+
+/* watch */
+const player=$("player"),thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+let way=0;
+function show(i,play){
+  const [id,t,sub]=ways[way].v[i];
+  player.querySelector("iframe")?.remove();
+  const img=$("playerImg");
+  img.src=`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  img.onerror=()=>{img.onerror=null;img.src=thumb(id)};
+  player.dataset.id=id;player.setAttribute("aria-label","Play "+t);
+  $("nowTitle").textContent=t;$("nowSub").textContent=sub;
+  [...$("picks").children].forEach((li,n)=>li.firstChild.setAttribute("aria-current",n===i));
+  if(play)start();
+}
+function start(){
+  if(player.querySelector("iframe"))return;
+  const f=document.createElement("iframe");
+  f.src=`https://www.youtube-nocookie.com/embed/${player.dataset.id}?autoplay=1&rel=0`;
+  f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title=player.getAttribute("aria-label");
+  player.appendChild(f);
+}
+function pick(w){
+  way=w;
+  [...$("tabs").children].forEach((b,n)=>b.setAttribute("aria-selected",n===w));
+  $("wayNote").textContent=ways[w].note;
+  $("picks").innerHTML=ways[w].v.map(([id,t,sub])=>`<li><button><img loading="lazy" src="${thumb(id)}" alt=""><span><b>${t}</b><small>${sub}</small></span></button></li>`).join("");
+  [...$("picks").children].forEach((li,n)=>li.firstChild.addEventListener("click",()=>show(n,true)));
+  show(0,false);
+}
+$("tabs").innerHTML=ways.map(w=>`<button class="tab" role="tab">${w.name}</button>`).join("");
+[...$("tabs").children].forEach((b,n)=>b.addEventListener("click",()=>pick(n)));
+player.addEventListener("click",start);
+pick(1);
+
+/* albums, photos, story */
+$("rail").innerHTML=albums.map(([f,y,t,m,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="assets/${f}" alt="${t} album cover"><span class="y">${y}</span><b>${t}</b><small>${m}</small></a></li>`).join("");
+$("strip").innerHTML=photos.map(([f,a])=>`<figure><img loading="lazy" src="assets/${f}" alt="${a}"></figure>`).join("");
+$("years").innerHTML=years.map(([y,t,p])=>`<li><span class="y">${y}</span><div><h3>${t}</h3><p>${p}</p></div></li>`).join("");
+$("with").innerHTML=recordedWith.map(n=>`<li>${n}</li>`).join("");
+
+/* drag to scroll */
+[$("strip"),$("rail")].forEach(el=>{
+  let down=false,moved=false,sx=0,sl=0;
+  el.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=el.scrollLeft});
+  el.addEventListener("pointermove",e=>{if(!down)return;if(Math.abs(e.clientX-sx)>4){moved=true;el.classList.add("drag")}el.scrollLeft=sl-(e.clientX-sx)});
+  ["pointerup","pointerleave","pointercancel"].forEach(t=>el.addEventListener(t,()=>{down=false;el.classList.remove("drag")}));
+  el.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
+  el.addEventListener("dragstart",e=>e.preventDefault());
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* hero: the sun, the name and the portrait move at different speeds */
+const nav=$("nav"),sun=$("sunDisc"),logo=$("heroLogo"),man=$("heroMan");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let mx=0,my=0,sy=0,tick=false;
+function paint(){
+  tick=false;
+  sun.style.translate=`${mx*-26}px ${my*-14+sy*.34}px`;
+  logo.style.translate=`${mx*-12}px ${my*-8+sy*.16}px`;
+  man.style.translate=`calc(-50% + ${mx*16}px) ${my*6}px`;
+  clip();
+}
+/* the part of the name that sits over the sun is drawn in ink */
+const onSun=$("onSun");
+function clip(){
+  const s=sun.getBoundingClientRect(),l=logo.getBoundingClientRect();
+  onSun.style.clipPath=`circle(${s.width/2}px at ${s.left+s.width/2-l.left}px ${s.top+s.height/2-l.top}px)`;
+}
+const t0=performance.now();(function settle(){clip();if(performance.now()-t0<2600)requestAnimationFrame(settle)})();
+addEventListener("resize",clip);
+const ask=()=>{if(!tick&&!calm){tick=true;requestAnimationFrame(paint)}};
+addEventListener("scroll",()=>{
+  nav.classList.toggle("stuck",scrollY>innerHeight*.7);
+  if(scrollY<innerHeight){sy=scrollY;ask()}
+},{passive:true});
+$("top").addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;ask()});
+
+$("yr").textContent=new Date().getFullYear();
+</script>
+<script src="https://widget.seated.com/app.js" async></script>
+</body>
+</html>
