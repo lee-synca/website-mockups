@@ -239,8 +239,8 @@ footer{background:var(--ink);padding:80px 0 34px;overflow:hidden}
   <a href="#top" class="mark" aria-label="Josh Tatofi, home"><span>Josh</span><span>Tatofi</span></a>
   <ul>
     <li><a href="#record">The record</a></li>
-    <li><a href="#story">Story</a></li>
-    <li><a href="#songbook">Songbook</a></li>
+    <li><a href="#story">About</a></li>
+    <li><a href="#songbook">More songs</a></li>
     <li><a href="#road">Shows</a></li>
     <li><a href="#contact">Bookings</a></li>
   </ul>
@@ -257,9 +257,9 @@ footer{background:var(--ink);padding:80px 0 34px;overflow:hidden}
   </div>
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow"><b></b> The new album · out now</p>
+      <p class="eyebrow"><b></b> The new album · released 2 October 2026</p>
       <h1 class="display"><span class="l"><i>Paniolo</i></span><span class="l"><i>Country</i></span></h1>
-      <p class="lede">Twelve songs, recorded in Nashville. Released 2 October 2026 on Rock Wall / EMPIRE.</p>
+      <p class="lede">Twelve songs, recorded in Nashville. On Rock Wall / EMPIRE.</p>
       <div class="cta">
         <a class="btn btn-gold" href="https://music.empi.re/paniolocountry.OWE" target="_blank" rel="noopener">Listen to the album</a>
         <a class="btn btn-line" href="#record">Play the tracks ↓</a>
@@ -302,7 +302,7 @@ footer{background:var(--ink);padding:80px 0 34px;overflow:hidden}
 <section id="story">
   <div class="wrap">
     <div class="head reveal">
-      <div><p class="eyebrow">Liner notes</p><h2 class="display">Honolulu to<br><em>Nashville</em></h2></div>
+      <div><p class="eyebrow">Singer · songwriter · musician</p><h2 class="display">About <em>Josh</em></h2></div>
       <p>Born in Honolulu. Tongan and Samoan heritage. Performing since he was 13.</p>
     </div>
     <div class="liner">
@@ -340,7 +340,7 @@ footer{background:var(--ink);padding:80px 0 34px;overflow:hidden}
 <section id="songbook">
   <div class="wrap">
     <div class="head reveal">
-      <div><p class="eyebrow">2011 to 2026</p><h2 class="display">The <em>songbook</em></h2></div>
+      <div><p class="eyebrow">2011 to 2026</p><h2 class="display">More <em>songs</em></h2></div>
       <div class="tabs" id="tabs" role="group" aria-label="Filter songs">
         <button class="on" data-f="all">Everything</button>
         <button data-f="soul">Island soul</button>
@@ -357,7 +357,7 @@ footer{background:var(--ink);padding:80px 0 34px;overflow:hidden}
 <section id="road">
   <div class="wrap">
     <div class="head reveal">
-      <div><p class="eyebrow">Looking for Love Tour · 2026</p><h2 class="display">The <em>road</em></h2></div>
+      <div><p class="eyebrow">Looking for Love Tour</p><h2 class="display">Shows <em>2026</em></h2></div>
       <p><span class="count" id="count"></span> Hawaiʻi, Aotearoa, Australia, the US and Canada. Drag to scroll.</p>
     </div>
   </div>
@@ -429,7 +429,7 @@ footer{background:var(--ink);padding:80px 0 34px;overflow:hidden}
 const $=s=>document.querySelector(s), yt=id=>`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
 /* marquee */
-const bits=["Honolulu","Nashville","Auckland","Sydney","New York","Paniolo Country","Out now"];
+const bits=["Honolulu","Nashville","Auckland","Sydney","New York","Paniolo Country","2 October 2026"];
 $("#tape").innerHTML=(bits.map(b=>`<span>${b}</span><em>✦</em>`).join("")).repeat(6);
 
 /* the record */
