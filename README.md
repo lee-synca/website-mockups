@@ -16,7 +16,7 @@ Static website mockups by Synca, served at **https://mockups.getsynca.com.au**
 | Door Remesh Doctor: concept A, screen door (homepage pitch) | https://mockups.getsynca.com.au/door-remesh-doctor/ |
 | Door Remesh Doctor: concept B, the clinic | https://mockups.getsynca.com.au/door-remesh-doctor/b/ |
 | Door Remesh Doctor: concept C, text a photo | https://mockups.getsynca.com.au/door-remesh-doctor/c/ |
-| Fia: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/fia/ |
+| Fia: homepage (concept pitch) | https://mockups.getsynca.com.au/fia/ |
 | Fia: link-in-bio page | https://mockups.getsynca.com.au/fia/links.html |
 | Harlan & Light Photography: three homepage concepts (concept pitch) | https://mockups.getsynca.com.au/harlan-and-light/ |
 | Hudzo Studio: seven homepage concepts on one page, switcher bar along the top | https://mockups.getsynca.com.au/hudzo-studio/ |
